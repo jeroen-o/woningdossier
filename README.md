@@ -1,6 +1,6 @@
 # PandWise — gratis woningcheck op open data
 
-> **Model 2.29.0 · november 2026** · https://pandwise.nl  
+> **Model 2.29.1 · november 2026** · https://pandwise.nl  
 > Eén standalone HTML-bestand. Geen backend, geen account, geen API-sleutel, geen opslag.
 
 PandWise combineert openbare registers tot een feitencheck voor een woning: BAG, BRK, CBS, RIVM, PDOK, RVO en de Leefbaarometer, met een indicatieve woningwaarde (bandbreedte, geen taxatie), funderingscijfer, klimaatcijfer, geluid, bied- en verkoopstrategie en een adviseursrapport. De pagina draait volledig in de browser.
