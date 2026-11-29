@@ -2,9 +2,12 @@
 
 Ontstaan uit de oorspronkelijke README (28 november 2026). Nieuwste versie bovenaan. De huidige werking staat in [README.md](README.md); constanten van het waardemodel staan in `INDIC` in `index.html`.
 
-### 2.29.0 – Bieden zonder voorbehoud van financiering
-- Bodbrief: keuzelijst Financiering (met voorbehoud, zonder voorbehoud maar afgedekt met een biedverzekering of financieringsgarantie, of zonder voorbehoud) met bijpassende tekst in NL en EN; slotzin aangepast aan het schriftelijkheidsvereiste bij een particuliere woningkoop (schriftelijk vastgelegd en door beide partijen ondertekend).
-- Biedstrategie, Voorbehouden: uitleg over bieden zonder voorbehoud van financiering (gebonden aan de koop, meestal boete tot 10%) en over afdekking via een biedverzekering of financieringsgarantie, met voorbeelden uit de markt (De Hypotheker "Bieden met Zekerheid" met BNP Paribas Cardif; Univé). Geen aanbeveling; voorwaarden, kosten en limieten verschillen en veranderen.
+### 2.30.0 – Pagina voor de browserextensie
+- `extensie.html`: uitleg, installatie (Chrome/Edge/Brave en Firefox), privacy en beperkingen, met downloadknop voor `pandwise-extensie.zip` (in de repo). Link "Browserextensie voor Funda" in de footer, FAQ-vraag (zichtbaar, JSON-LD en `llms.txt`), `sitemap.xml`.
+
+### 2.29.0 en 2.29.1 – Bieden zonder voorbehoud van financiering
+- Bodbrief: keuzelijst Financiering (met voorbehoud, zonder voorbehoud maar met een Garantiestelling "Bieden met Zekerheid" van BNP Paribas Cardif, of zonder voorbehoud) met bijpassende tekst in NL en EN; slotzin aangepast aan het schriftelijkheidsvereiste bij een particuliere woningkoop (schriftelijk vastgelegd en door beide partijen ondertekend).
+- Biedstrategie, Voorbehouden: uitleg over bieden zonder voorbehoud van financiering (gebonden aan de koop, meestal boete tot 10%) en over de Garantiestelling "Bieden met Zekerheid" volgens de pagina van BNP Paribas Cardif voor adviseurs (alleen dit product; geen andere aanbieders). Geen aanbeveling; voorwaarden en kosten staan bij de aanbieder.
 
 ### 2.28.0 – Browserextensie voor Funda
 - Map `extension/` (Manifest V3, Chrome/Edge/Brave, Firefox als tijdelijke add-on): knop "Check met PandWise" op Funda-woningpagina's en rechtermuisknop-optie voor een geselecteerd adres. De link `https://pandwise.nl/#q=<Funda-link>&vp=<prijs>&w=<woonopp.>&pc=<perceel>` vult PandWise lokaal in (het deel na # gaat niet naar een server). PandWise ondersteunt daarvoor nu ook de parameters `w` (woonoppervlak, 15-2000 m²) en `pc` (perceel, 15-100.000 m²) in de deellink. Zie `extension/README.md` voor installatie en privacy.

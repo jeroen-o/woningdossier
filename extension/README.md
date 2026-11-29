@@ -20,3 +20,6 @@ Voegt op een woningpagina van Funda de knop **Check met PandWise** toe en een re
 - De extensie leest vraagprijs en oppervlakten uit de zichtbare tekst van de Funda-pagina. Past Funda de opmaak aan, dan ontbreken die gegevens; het adres komt altijd uit de Funda-link. Controleer in stap 2 van PandWise altijd of de gegevens kloppen.
 - Niet gepubliceerd in een extensiewinkel; installatie als uitgepakte extensie.
 - Indicatie, geen taxatie of waardebepaling.
+
+## Voor de beheerder
+De downloadzip op de site (`pandwise-extensie.zip`, pagina `extensie.html`) wordt herbouwd na elke wijziging in `extension/`: `rm -f pandwise-extensie.zip && zip -qr pandwise-extensie.zip extension`.
