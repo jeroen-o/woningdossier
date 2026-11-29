@@ -1502,7 +1502,7 @@ function render(d, idx){
       <div class="kpi kpi-ind" id="ik-${idx}">${indicKpi(d)}</div>
     </div>
     ${advChips.length?`<div class="chip-facts">${advChips.map(c=>`<span>${esc(c)}</span>`).join('')}</div>`:''}
-    <div class="dtabs" role="tablist" data-i="${idx}">${[['dossier','Dossier'],['fund','Funderingscijfer'],['klim','Klimaatcijfer']].map(([k,l])=>`<button role="tab" data-tab="${k}" aria-selected="${tab===k}">${l}</button>`).join('')}${duurzaamLink(adr)?`<a class="tab-link" href="${esc(duurzaamLink(adr))}" target="_blank" rel="noopener">Bekijk duurzaamheidsprofiel ↗</a>`:''}<span class="dact"><button class="printbtn" data-print="${idx}" title="Drukt het rapport van het geopende tabblad af">Rapport afdrukken</button><button class="printbtn" data-print="${idx}" data-tab="advies" title="Volledig adviseursrapport met voorblad en samenvatting">Adviseursrapport</button><button class="printbtn" data-print="${idx}" data-tab="adviesKort" title="Kort rapport: voorblad, samenvatting, signalen, indicatie en checklist">Kort rapport</button><button class="printbtn" data-vergelijk="${idx}" title="Voeg dit adres toe aan de vergelijking (maximaal 3)">+ Vergelijk</button><button class="printbtn" data-deel="${idx}">Deel link</button></span></div>
+    <div class="dtabs" role="tablist" data-i="${idx}">${[['dossier','Dossier'],['fund','Funderingscijfer'],['klim','Klimaatcijfer']].map(([k,l])=>`<button role="tab" data-tab="${k}" aria-selected="${tab===k}">${l}</button>`).join('')}${duurzaamLink(adr)?`<a class="tab-link" href="${esc(duurzaamLink(adr))}" target="_blank" rel="noopener">Bekijk duurzaamheidsprofiel ↗</a>`:''}${leefbaarLink(adr)?`<a class="tab-link" href="${esc(leefbaarLink(adr))}" target="_blank" rel="noopener">Bekijk leefbaarheid ↗</a>`:''}<span class="dact"><button class="printbtn" data-print="${idx}" title="Drukt het rapport van het geopende tabblad af">Rapport afdrukken</button><button class="printbtn" data-print="${idx}" data-tab="advies" title="Volledig adviseursrapport met voorblad en samenvatting">Adviseursrapport</button><button class="printbtn" data-print="${idx}" data-tab="adviesKort" title="Kort rapport: voorblad, samenvatting, signalen, indicatie en checklist">Kort rapport</button><button class="printbtn" data-vergelijk="${idx}" title="Voeg dit adres toe aan de vergelijking (maximaal 3)">+ Vergelijk</button><button class="printbtn" data-deel="${idx}">Deel link</button></span></div>
   </div>`;
 
   return `<div class="dwrap" id="dw-${idx}">` + hero
@@ -2521,6 +2521,12 @@ const Klim = (()=>{
   return {ophalen, bereken, uit, kpi, labelProxy};
 })();
 
+function leefbaarLink(adr){
+  // Leefbaarometer (Ministerie van BZK): kaart op het adres, zoeken op postcode en huisnummer
+  if(!adr||!adr.postcode||!adr.huisnummer) return null;
+  const pc=String(adr.postcode).replace(/\s+/g,'').toUpperCase();
+  return 'https://www.leefbaarometer.nl/kaart/?indicator=0&level=0&periode=8&referencemap=1&locatie='+encodeURIComponent(pc)+'+'+encodeURIComponent(adr.huisnummer)+'&latitude=&longitude=#kaart';
+}
 function duurzaamLink(adr){
   // Prefill: ?postal_code=3825%20BK&house_number=1
   if(!adr||!adr.postcode||!adr.huisnummer) return null;
@@ -3363,7 +3369,7 @@ document.addEventListener('input',e=>{
 });
 
 bronReset();
-const MODEL_VERSIE = '2.24.1'; const MODEL_DATUM = '2026-12-17';
+const MODEL_VERSIE = '2.25.0'; const MODEL_DATUM = '2026-12-17';
 function maakDeelLink(adres, vraagprijs, status, datum) {
   const p=new URLSearchParams(); if(adres) p.set('q',adres); if(vraagprijs) p.set('vp',String(Math.round(vraagprijs))); if(status) p.set('st',status); if(datum) p.set('dt',datum);
   return location.pathname+'#'+p.toString(); }

@@ -295,6 +295,9 @@ const dom=new JSDOM(require('fs').readFileSync('index.html','utf8'),
 - Onderbouwing: 41 vrijstaande woningen uit drie steekproeven met Funda-vraagprijzen zaten zonder toeslag mediaan 18,5% onder de vraagprijs (90%-interval 11,5 tot 22,5%). De afwijking is het kleinst bij een toeslag van 12 tot 15%; 12% is gekozen omdat de laatste, kleinste steekproef (n=6) bij 15% te hoog uitkwam. Een toeslag afgesteld op twee steekproeven (7%) verbeterde de derde (gerichte) steekproef van een gemiddelde afwijking van 20,0% naar 16,7%.
 - De toeslag is een aanname, niet gekalibreerd (vraagprijzen zijn geen transactieprijzen), staat als regel D8 in de berekeningstabel en is niet gecorrigeerd voor buurten die uit vrijstaande woningen bestaan.
 
+### 2.25.0 – Link naar de Leefbaarometer
+- In de tabbalk van het dossier staat een link "Bekijk leefbaarheid" naar de kaart van de Leefbaarometer (Ministerie van BZK, leefbaarometer.nl) op het adres (zoeken op postcode en huisnummer). Er worden geen gegevens van de Leefbaarometer opgehaald of in het dossier opgenomen; het is alleen een link.
+
 ### Bekende beperkingen om op te letten
 - **KEA-laagnamen:** de Klimaateffectatlas-laagnamen (`hitte_stress_2050`, etc.) zijn gebaseerd op de PDOK-service van september 2026. Controleer via [PDOK WMS Capabilities](https://service.pdok.nl/rivm/klimaateffectatlas/wms/v1_0?SERVICE=WMS&REQUEST=GetCapabilities) als scores onverwacht op regioprofiel terugvallen.
 - **Regioprofielen:** de klimaatregioprofielen zijn expertwaarden per postcodegebied, geen gemeten data. Ze zijn bedoeld als vangnet voor locaties zonder live KEA-data.
