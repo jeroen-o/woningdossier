@@ -307,6 +307,9 @@ const dom=new JSDOM(require('fs').readFileSync('index.html','utf8'),
 - **Leefbaarheid in het rapportvoorblad** en een fix zodat de voetregel van het adviseursrapport niet alleen op een laatste pagina belandt.
 - **Niet gebouwd:** jaarlijkse woonlasten (OZB, riool, afval). De open CBS-tabellen bevatten alleen opbrengsten per inwoner (83642NED) en waterschapstarieven (80892NED), geen tarieven per gemeente; zonder tarieven zou elk bedrag een gok zijn.
 
+### 2.28.0 – Browserextensie voor Funda
+- Map `extension/` (Manifest V3, Chrome/Edge/Brave, Firefox als tijdelijke add-on): knop "Check met PandWise" op Funda-woningpagina's en rechtermuisknop-optie voor een geselecteerd adres. De link `https://pandwise.nl/#q=<Funda-link>&vp=<prijs>&w=<woonopp.>&pc=<perceel>` vult PandWise lokaal in (het deel na # gaat niet naar een server). PandWise ondersteunt daarvoor nu ook de parameters `w` (woonoppervlak, 15-2000 m²) en `pc` (perceel, 15-100.000 m²) in de deellink. Zie `extension/README.md` voor installatie en privacy.
+
 ### Bekende beperkingen om op te letten
 - **KEA-laagnamen:** de Klimaateffectatlas-laagnamen (`hitte_stress_2050`, etc.) zijn gebaseerd op de PDOK-service van september 2026. Controleer via [PDOK WMS Capabilities](https://service.pdok.nl/rivm/klimaateffectatlas/wms/v1_0?SERVICE=WMS&REQUEST=GetCapabilities) als scores onverwacht op regioprofiel terugvallen.
 - **Regioprofielen:** de klimaatregioprofielen zijn expertwaarden per postcodegebied, geen gemeten data. Ze zijn bedoeld als vangnet voor locaties zonder live KEA-data.

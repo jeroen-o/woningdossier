@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "PandWise woningcheck voor Funda",
+  "short_name": "PandWise",
+  "version": "1.0.0",
+  "description": "Open met één klik de gratis PandWise-woningcheck (indicatieve waarde, fundering, klimaat) voor de woning die je op Funda bekijkt.",
+  "homepage_url": "https://pandwise.nl",
+  "icons": { "16": "icons/icon16.png", "48": "icons/icon48.png", "128": "icons/icon128.png" },
+  "permissions": ["contextMenus"],
+  "action": { "default_title": "PandWise woningcheck", "default_popup": "popup.html" },
+  "background": { "service_worker": "background.js", "scripts": ["background.js"] },
+  "content_scripts": [
+    {
+      "matches": ["https://www.funda.nl/detail/koop/*", "https://www.funda.nl/koop/*/detail/*", "https://www.funda.nl/en/detail/buy/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "browser_specific_settings": { "gecko": { "id": "extensie@pandwise.nl", "strict_min_version": "121.0" } }
+}
