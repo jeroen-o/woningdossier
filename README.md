@@ -1,6 +1,6 @@
 # PandWise — gratis woningcheck op open data
 
-> **Model 2.29.1 · november 2026** · https://pandwise.nl  
+> **Model 2.30.0 · november 2026** · https://pandwise.nl  
 > Eén standalone HTML-bestand. Geen backend, geen account, geen API-sleutel, geen opslag.
 
 PandWise combineert openbare registers tot een feitencheck voor een woning: BAG, BRK, CBS, RIVM, PDOK, RVO en de Leefbaarometer, met een indicatieve woningwaarde (bandbreedte, geen taxatie), funderingscijfer, klimaatcijfer, geluid, bied- en verkoopstrategie en een adviseursrapport. De pagina draait volledig in de browser.
@@ -116,7 +116,7 @@ xdg-open index.html     # macOS: open, Windows: start
 
 ## Browserextensie
 
-De map [`extension/`](extension/) bevat een Manifest V3-extensie (Chrome, Edge, Brave; Firefox tijdelijk): een knop "Check met PandWise" op Funda-woningpagina's en een rechtermuisknop-optie voor een geselecteerd adres. De gegevens gaan in het deel na `#` van de link (verlaat de browser niet). Zie [`extension/README.md`](extension/README.md).
+De map [`extension/`](extension/) bevat een Manifest V3-extensie (Chrome, Edge, Brave; Firefox tijdelijk): een knop "Check met PandWise" op Funda-woningpagina's en een rechtermuisknop-optie voor een geselecteerd adres. De gegevens gaan in het deel na `#` van de link (verlaat de browser niet). Zie [`extension/README.md`](extension/README.md); de uitleg en downloadzip staan op https://pandwise.nl/extensie.html.
 
 ## SEO en GEO
 
