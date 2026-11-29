@@ -36,7 +36,7 @@ Nee. De indicatieve woningwaarde is een rekenkundige benadering op basis van buu
 PandWise deelt de gemiddelde WOZ-waarde van de buurt (CBS) door de gemiddelde woonoppervlakte (BAG) en rekent dat door naar jouw woning, met de CBS-prijsindex als marktfactor. Daarna volgen correcties voor oppervlakte, perceel, energielabel, funderingscijfer, bouwjaar, woningtype en staat, met een bandbreedte. De correcties zijn aannames en niet gekalibreerd; elke stap staat in de berekeningstabel.
 
 ### Welke bronnen gebruikt PandWise?
-Openbare bronnen: BAG en BRK van het Kadaster, CBS Wijken en Buurten en prijsindex, PDOK, RIVM (geluid en klimaat), de Leefbaarometer (Ministerie van BZK), RVO (funderingsaandachtsgebieden), de 3D BAG en de WOZ-gegevens die je zelf invult. Per dossier staat bij 'Bronnen en status' welke bron is opgehaald en welke is geschat.
+Openbare bronnen: BAG en BRK van het Kadaster, CBS Wijken en Buurten en prijsindex, PDOK, RIVM (geluid en klimaat), de Leefbaarometer (Ministerie van BZK), geregistreerde criminaliteit (CBS), RVO (funderingsaandachtsgebieden), de 3D BAG en de WOZ-gegevens die je zelf invult. Per dossier staat bij 'Bronnen en status' welke bron is opgehaald en welke is geschat.
 
 ### Is PandWise gratis en worden mijn gegevens opgeslagen?
 PandWise is gratis, werkt zonder account en zonder cookies en slaat niets op. De tool draait in je browser en haalt openbare gegevens rechtstreeks bij de bronnen op.
