@@ -1633,7 +1633,7 @@ const kkTotaal = k => ['kosten','notaris','taxKosten','advies','makelaar','keuri
 /* Bod- en verkoopbrief als sjabloon: bewust zonder bedrag, de gebruiker vult dat zelf in */
 const BRIEF_PLAATS='[…]';
 function briefInit(d){
-  if(!d.brief) d.brief={ bied:{taal:'nl',koper:'',verkoper:'',oplever:'',geldig:'',vw:{fin:true,keuring:true,nhg:false,verkoop:false}}, verkoop:{taal:'nl',naam:'',contact:'',biedwijze:'vanaf',biedtermijn:'',bezicht:'',oplever:''} };
+  if(!d.brief) d.brief={ bied:{taal:'nl',finmodus:'voorbehoud',koper:'',verkoper:'',oplever:'',geldig:'',vw:{fin:true,keuring:true,nhg:false,verkoop:false}}, verkoop:{taal:'nl',naam:'',contact:'',biedwijze:'vanaf',biedtermijn:'',bezicht:'',oplever:''} };
   return d.brief;
 }
 function briefTekst(soort,d){
@@ -1647,7 +1647,9 @@ function briefTekst(soort,d){
   const lijst=a=>a.map(x=>'- '+x).join('\n');
   if(soort==='bied'){
     const vw=B.vw||{}, vwr=[];
-    if(vw.fin) vwr.push(t('het verkrijgen van een passende financiering; wij verwachten dit uiterlijk op '+PH+' te kunnen bevestigen','obtaining suitable financing; we expect to confirm this by '+PH+' at the latest'));
+    const fm=B.finmodus||'voorbehoud';
+    if(fm==='voorbehoud'&&vw.fin) vwr.push(t('het verkrijgen van een passende financiering; wij verwachten dit uiterlijk op '+PH+' te kunnen bevestigen','obtaining suitable financing; we expect to confirm this by '+PH+' at the latest'));
+    const finZin=fm==='zekerheid'?t('Dit bod is gedaan zonder voorbehoud van financiering. De financiële gevolgen van een mislukte financiering zijn afgedekt met een biedverzekering of financieringsgarantie; een bevestiging kan op verzoek worden verstrekt.\n\n','This offer is made without a financing condition. The financial consequences of failed financing are covered by a bid insurance or financing guarantee; confirmation can be provided on request.\n\n'):fm==='zonder'?t('Dit bod is gedaan zonder voorbehoud van financiering.\n\n','This offer is made without a financing condition.\n\n'):'';
     if(vw.keuring) vwr.push(t('een bouwkundige keuring met een uitkomst die voor ons acceptabel is'+(oudbouw||fundZwak?', waarbij ook de fundering wordt beoordeeld':'')+' (herstelkosten boven '+PH+' euro geven ons het recht het voorbehoud in te roepen)','a building survey with an outcome that is acceptable to us'+(oudbouw||fundZwak?', including an assessment of the foundation':'')+' (repair costs above '+PH+' euros entitle us to invoke this condition)'));
     if(vw.nhg) vwr.push(t('het verkrijgen van een hypotheek met Nationale Hypotheek Garantie','obtaining a mortgage with the National Mortgage Guarantee (NHG)'));
     if(vw.verkoop) vwr.push(t('de verkoop van onze huidige woning','the sale of our current home'));
@@ -1659,8 +1661,8 @@ function briefTekst(soort,d){
     if(perceelAfw) st.push(t('de kadastrale aanduiding van de percelen die worden geleverd','the cadastral designation of the plots to be transferred'));
     const gd=v(B.geldig,t('[datum en tijdstip]','[date and time]'));
     return EN
-      ? `${PH}, ${PH}\n\nTo: ${v(B.verkoper,'[name of seller or listing agent]')}\n\nRe: offer on the property at ${plek}\n\nDear Sir or Madam,\n\nI hereby submit an offer on the property at ${plek}.\n\nOffer amount: € [enter amount]\n\nThis offer is valid until ${gd}.\nPreferred date of transfer: ${v(B.oplever,'[date]')}.\n\nConditions (this offer is subject to):\n${vwr.length?lijst(vwr):'- [choose the conditions you want to include]'}\n\nBefore the purchase agreement is signed, I would like to receive:\n${lijst(st)}\n\nI look forward to your written reply before ${gd}. A purchase agreement only comes into being once both parties have confirmed it in writing.\n\nKind regards,\n\n${v(B.koper,'[name, address, telephone number and email address]')}`
-      : `${PH}, ${PH}\n\nAan: ${v(B.verkoper,'[naam verkoper of verkopend makelaar]')}\n\nBetreft: bod op de woning aan ${plek}\n\nGeachte heer/mevrouw,\n\nHierbij breng ik een bod uit op de woning aan ${plek}.\n\nBodbedrag: € [bedrag invullen]\n\nDit bod is geldig tot ${gd}.\nGewenste datum van levering: ${v(B.oplever,'[datum]')}.\n\nVoorbehouden:\n${vwr.length?lijst(vwr):'- [kies de voorbehouden die u wilt opnemen]'}\n\nVoor het sluiten van de koopovereenkomst ontvang ik graag:\n${lijst(st)}\n\nIk verneem uw reactie graag schriftelijk vóór ${gd}. Een koopovereenkomst komt pas tot stand na schriftelijke bevestiging van beide partijen.\n\nMet vriendelijke groet,\n\n${v(B.koper,'[naam, adres, telefoonnummer en e-mailadres]')}`;
+      ? `${PH}, ${PH}\n\nTo: ${v(B.verkoper,'[name of seller or listing agent]')}\n\nRe: offer on the property at ${plek}\n\nDear Sir or Madam,\n\nI hereby submit an offer on the property at ${plek}.\n\nOffer amount: € [enter amount]\n\nThis offer is valid until ${gd}.\nPreferred date of transfer: ${v(B.oplever,'[date]')}.\n\n${finZin}Conditions (this offer is subject to):\n${vwr.length?lijst(vwr):'- [choose the conditions you want to include]'}\n\nBefore the purchase agreement is signed, I would like to receive:\n${lijst(st)}\n\nI look forward to your written reply before ${gd}. A purchase agreement for a home only comes into being once it has been put in writing and signed by both parties.\n\nKind regards,\n\n${v(B.koper,'[name, address, telephone number and email address]')}`
+      : `${PH}, ${PH}\n\nAan: ${v(B.verkoper,'[naam verkoper of verkopend makelaar]')}\n\nBetreft: bod op de woning aan ${plek}\n\nGeachte heer/mevrouw,\n\nHierbij breng ik een bod uit op de woning aan ${plek}.\n\nBodbedrag: € [bedrag invullen]\n\nDit bod is geldig tot ${gd}.\nGewenste datum van levering: ${v(B.oplever,'[datum]')}.\n\n${finZin}Voorbehouden:\n${vwr.length?lijst(vwr):'- [kies de voorbehouden die u wilt opnemen]'}\n\nVoor het sluiten van de koopovereenkomst ontvang ik graag:\n${lijst(st)}\n\nIk verneem uw reactie graag schriftelijk vóór ${gd}. Een koopovereenkomst voor een woning komt pas tot stand als deze schriftelijk is vastgelegd en door beide partijen is ondertekend.\n\nMet vriendelijke groet,\n\n${v(B.koper,'[naam, adres, telefoonnummer en e-mailadres]')}`;
   }
   const kern=[];
   if(vbo.oppervlakte) kern.push(t('Gebruiksoppervlakte (BAG): ','Usable floor area (BAG register): ')+vbo.oppervlakte+' m²');
@@ -1681,7 +1683,7 @@ function briefHtml(soort,d,idx){
   const taalSel=`<div><label>Taal / language</label><select data-brief="${soort}.taal"><option value="nl"${B.taal!=='en'?' selected':''}>Nederlands</option><option value="en"${B.taal==='en'?' selected':''}>English</option></select></div>`;
   const velden=soort==='bied'
     ? `<div class="row3">${taalSel}${inp('koper','Jouw naam en contactgegevens','naam, adres, telefoon, e-mail',B.koper)}${inp('verkoper','Aan (verkoper of makelaar)','naam',B.verkoper)}${inp('geldig','Bod geldig tot','bijv. vrijdag 12 december 17.00 uur',B.geldig)}${inp('oplever','Gewenste leveringsdatum','bijv. 1 maart 2027',B.oplever)}</div>
-       <div style="margin:10px 0"><b>Voorbehouden</b><div style="display:grid;gap:4px;margin-top:6px">${vwBox('fin','Financiering')}${vwBox('keuring','Bouwkundige keuring')}${vwBox('nhg','NHG')}${vwBox('verkoop','Verkoop huidige woning')}</div></div>`
+       <div style="margin:10px 0"><div style="max-width:420px;margin-bottom:8px"><label>Financiering</label><select data-brief="bied.finmodus"><option value="voorbehoud"${(B.finmodus||'voorbehoud')==='voorbehoud'?' selected':''}>Met voorbehoud van financiering</option><option value="zekerheid"${B.finmodus==='zekerheid'?' selected':''}>Zonder voorbehoud, afgedekt (biedverzekering of financieringsgarantie)</option><option value="zonder"${B.finmodus==='zonder'?' selected':''}>Zonder voorbehoud van financiering</option></select></div><b>Voorbehouden</b><div style="display:grid;gap:4px;margin-top:6px">${vwBox('fin','Financiering')}${vwBox('keuring','Bouwkundige keuring')}${vwBox('nhg','NHG')}${vwBox('verkoop','Verkoop huidige woning')}</div></div>`
     : `<div class="row3">${taalSel}${inp('naam','Naam verkoper of makelaar','',B.naam)}${inp('contact','Contact voor vragen','naam, telefoon, e-mail',B.contact)}<div><label>Wijze van verkoop</label><select data-brief="verkoop.biedwijze"><option value="vanaf"${B.biedwijze==='vanaf'?' selected':''}>Bieden vanaf vraagprijs</option><option value="vrij"${B.biedwijze==='vrij'?' selected':''}>Vrij bieden</option><option value="inschrijving"${B.biedwijze==='inschrijving'?' selected':''}>Inschrijving</option></select></div>${inp('biedtermijn','Biedtermijn','bijv. zondag 14 december 12.00 uur',B.biedtermijn)}${inp('bezicht','Bezichtiging','data of op afspraak',B.bezicht)}${inp('oplever','Oplevering','in overleg',B.oplever)}</div>`;
   return `<div class="nodruk" data-brief-box data-i="${idx}" data-soort="${soort}">
     <p class="small" style="margin-top:0">Een sjabloon dat op de gegevens uit het dossier is gebaseerd. Het ${soort==='bied'?'bodbedrag':'bedrag van de vraagprijs'} staat er bewust niet in: vul dat zelf in. Je kunt de tekst hieronder aanpassen; kies je opnieuw een optie, dan wordt de tekst opnieuw opgebouwd.</p>
@@ -1807,6 +1809,7 @@ function biedHtml(d,idx){
 
   const vp=a.bod||a.vraagprijs;
   const voorbehouden=[
+    ['Bieden zonder voorbehoud van financiering','Zonder dit voorbehoud ben je aan de koop gebonden, ook als de hypotheek niet doorgaat; de verkoper kan dan meestal een boete tot 10% van de koopsom eisen. Er bestaan constructies die dat risico afdekken, zoals een biedverzekering of een financieringsgarantie van een verzekeraar (voorbeelden uit de markt: "Bieden met Zekerheid" van De Hypotheker in samenwerking met BNP Paribas Cardif, of een financieringsgarantie van Univé). Voorwaarden, kosten, maximale koopsom en dekking verschillen en kunnen veranderen; dit is geen aanbeveling. Bespreek het met je hypotheekadviseur voordat je zonder voorbehoud biedt.'],
     ['Financiering','Neem het concrete hypotheekbedrag, de maximale rente of maandlast en een uiterste datum op. Een algemeen voorbehoud zonder bedrag beschermt minder.'],
     ['Bouwkundige keuring', pand.bouwjaar&&pand.bouwjaar<1970 ? `Bij bouwjaar ${pand.bouwjaar} sterk aan te raden, inclusief beoordeling van de fundering. Leg een grensbedrag aan herstelkosten vast.` : 'Aan te raden. Leg een grensbedrag aan herstelkosten vast waarboven je mag ontbinden.'],
     vp&&vp<=470000?['Nationale Hypotheek Garantie','De koopsom valt binnen de NHG-kostengrens 2026. Neem het verkrijgen van NHG op als voorbehoud.']:null,
@@ -3510,7 +3513,7 @@ document.addEventListener('input',e=>{
 });
 
 bronReset();
-const MODEL_VERSIE = '2.28.0'; const MODEL_DATUM = '2026-12-17';
+const MODEL_VERSIE = '2.29.0'; const MODEL_DATUM = '2026-12-17';
 function maakDeelLink(adres, vraagprijs, status, datum) {
   const p=new URLSearchParams(); if(adres) p.set('q',adres); if(vraagprijs) p.set('vp',String(Math.round(vraagprijs))); if(status) p.set('st',status); if(datum) p.set('dt',datum);
   return location.pathname+'#'+p.toString(); }
