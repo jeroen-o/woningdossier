@@ -1811,8 +1811,8 @@ function render(d, idx){
   const percelenTabel=(r.percelen&&r.percelen.length>1)?`<h3>Kadastrale percelen uit de aangepaste gegevens</h3><table><tr><th>Aanduiding</th><th class="num">Grootte (BRK)</th><th>Soort</th></tr>${r.percelen.map(x=>`<tr><td>${esc(x.aanduiding)}</td><td class="num">${m2(x.grootte)}</td><td>${esc(x.soort_grootte||'')}</td></tr>`).join('')}<tr class="tot"><td>Totaal</td><td class="num">${m2(r.percelenTotaal)}</td><td></td></tr></table>`:'';
   const registersBlok=`${kaartBlok(d)}${percelenTabel}
     <div class="grid2 reg2" style="margin-top:10px">
-      <div><h3>Verblijfsobject en pand (BAG)${LEES_MEER}</h3>${kvMeer({'Verblijfsobject-ID':vbo.identificatie,'Oppervlakte':vbo.oppervlakte?m2(vbo.oppervlakte):null,'Gebruiksdoel':vbo.gebruiksdoel,'Status':vbo.status,'Bronhouder':vbo.bronhouder,'Documentdatum':vbo.documentdatum,'Pand-ID':pand.identificatie,'Bouwjaar':pand.bouwjaar,'Status pand':pand.status,'Verblijfsobjecten in pand':pand.aantal_verblijfsobjecten},3)}</div>
-      <div><h3>Adres en perceel (BRK)${LEES_MEER}</h3>${kvMeer({'Adres':adr.weergavenaam,'Gemeente':adr.gemeente,'Buurt':adr.buurt,'Buurtcode':adr.buurtcode,'Wijk':adr.wijk,'Nummeraanduiding-ID':adr.nummeraanduiding_id,'Kadastrale aanduiding':perc.aanduiding,'Kadastrale grootte':perc.grootte?m2(perc.grootte):null,'Soort grootte':perc.soort_grootte,'Coördinaat':adr.lat?adr.lat.toFixed(6)+', '+adr.lon.toFixed(6):null},3)}
+      <div><h3>Verblijfsobject en pand (BAG)${LEES_MEER}</h3>${kvMeer({'Verblijfsobject-ID':vbo.identificatie,'Oppervlakte':vbo.oppervlakte?m2(vbo.oppervlakte):null,'Gebruiksdoel':vbo.gebruiksdoel,'Status':vbo.status,'Bronhouder':vbo.bronhouder,'Documentdatum':vbo.documentdatum,'Pand-ID':pand.identificatie,'Bouwjaar':pand.bouwjaar,'Status pand':pand.status,'Verblijfsobjecten in pand':pand.aantal_verblijfsobjecten},0)}</div>
+      <div><h3>Adres en perceel (BRK)${LEES_MEER}</h3>${kvMeer({'Adres':adr.weergavenaam,'Gemeente':adr.gemeente,'Buurt':adr.buurt,'Buurtcode':adr.buurtcode,'Wijk':adr.wijk,'Nummeraanduiding-ID':adr.nummeraanduiding_id,'Kadastrale aanduiding':perc.aanduiding,'Kadastrale grootte':perc.grootte?m2(perc.grootte):null,'Soort grootte':perc.soort_grootte,'Coördinaat':adr.lat?adr.lat.toFixed(6)+', '+adr.lon.toFixed(6):null},0)}
       <p class="small" style="margin-top:8px"><a href="https://www.google.com/maps?q=${adr.lat},${adr.lon}" target="_blank" rel="noopener">Google Maps</a> · <a href="https://www.kadastralekaart.com/adres/${encodeURIComponent((adr.weergavenaam||'').replace(/,.*/,''))}" target="_blank" rel="noopener">Kadastralekaart.com</a></p></div>
     </div>`;
 
@@ -3935,7 +3935,7 @@ document.addEventListener('input',e=>{
 });
 
 bronReset();
-const MODEL_VERSIE = '2.44.0'; const MODEL_DATUM = '2026-12-01';
+const MODEL_VERSIE = '2.44.1'; const MODEL_DATUM = '2026-12-01';
 function maakDeelLink(adres, vraagprijs, status, datum) {
   const p=new URLSearchParams(); if(adres) p.set('q',adres); if(vraagprijs) p.set('vp',String(Math.round(vraagprijs))); if(status) p.set('st',status); if(datum) p.set('dt',datum);
   return location.pathname+'#'+p.toString(); }
