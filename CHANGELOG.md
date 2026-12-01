@@ -2,6 +2,12 @@
 
 Ontstaan uit de oorspronkelijke README (28 november 2026). Nieuwste versie bovenaan. De huidige werking staat in [README.md](README.md); constanten van het waardemodel staan in `INDIC` in `index.html`.
 
+### 2.36.0 – MijnHuiszaken in de verkoopstrategie
+- Kaart "Hoeveel mensen willen jouw huis kopen?" met link naar MijnHuiszaken (Nobel financieel advies), met vermelding dat het een externe dienst van een financieel adviesbedrijf is. Niet in de afdruk. Laat de tekst en de vermelding van de samenwerking juridisch en door compliance controleren.
+
+### 2.35.0 – Kaartontwerp en Funda-aanbod
+- Dossierblokken als ronde kaarten met kleuraccent bovenin (de PandWise-kleuren blijven), tegels met rand, op breed scherm twee kolommen voor Risico's en Zon (05b en 06b naast elkaar). Kaart "Bekijk het aanbod op Funda" bovenaan het dossier (gewone link, geen samenwerking). Alle informatie blijft staan; op mobiel en bij afdrukken één kolom.
+
 ### 2.34.2 – Blok 04b verwijderd
 - Het blok "Historie en aanbod" (plakvelden voor verkoophistorie en buuraanbod) is uit het dossier gehaald.
 
