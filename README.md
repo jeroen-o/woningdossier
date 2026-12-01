@@ -39,7 +39,6 @@ Wat er per versie is veranderd staat in [CHANGELOG.md](CHANGELOG.md). Deze READM
 | **Verkoopstrategie** | Positionering, waarde-indicatie, mededelingsplicht met dossiersignalen, documenten, verkoopmethode, netto-opbrengst, stappen, verkoopbrief (sjabloon, NL/EN) |
 | **Adviseursrapport** | PDF via `window.open()` met voorblad (adviseur, kantoor, klant, samenvatting), dossier, fundering en klimaat; ook een korte versie en losse strategie-PDF's |
 | **Adviseurs-tab** | Bedrijfsnaam, adres, e-mail, telefoon en logo in het rapport; insluiten op de eigen site |
-| **Vergelijken** | Tot drie adressen naast elkaar (alleen in het geheugen) |
 | **Advertentietekst-check** | Geplakte Funda-tekst op trefwoorden controleren (erfpacht, asbest, VvE, funderingsherstel, …); geen beoordeling van de woning |
 
 De brieven bevatten bewust **geen bedrag** ("€ [bedrag invullen]"); PandWise noemt geen bod of vraagprijs om te hanteren.

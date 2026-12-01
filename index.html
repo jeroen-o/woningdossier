@@ -552,10 +552,10 @@
   .dtabs.panel{display:block;margin:0 0 22px;padding:16px 18px;border-top:1px solid var(--line);scroll-margin-top:64px}
   [data-pane="dossier"]>.dtabs.panel{margin-bottom:0}
   .dt-rij{display:grid;gap:10px;margin:0 0 10px}.dt-rij:last-child{margin-bottom:0}.dt-rij:empty{display:none}
-  .dt-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}.dt-links{grid-template-columns:repeat(4,minmax(0,1fr))}.dtabs.panel .dt-act{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-left:0}
+  .dt-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}.dt-links{grid-template-columns:repeat(4,minmax(0,1fr))}.dtabs.panel .dt-act{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-left:0}
   .dtabs.panel .dt-rij>*{display:flex;align-items:center;justify-content:center;text-align:center;box-sizing:border-box;width:100%;min-height:48px;margin:0;padding:8px 10px;font-size:14px;line-height:1.25;font-weight:700;border-width:2px;border-radius:8px}
   .dtabs.panel .dt-tabs>*{font-size:15px}
-  @media(max-width:900px){.dt-links{grid-template-columns:repeat(2,minmax(0,1fr))}.dtabs.panel .dt-act{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  @media(max-width:900px){.dt-links{grid-template-columns:repeat(2,minmax(0,1fr))}.dtabs.panel .dt-act{grid-template-columns:repeat(2,minmax(0,1fr))}}
   @media(max-width:600px){.dt-tabs,.dt-links,.dtabs.panel .dt-act{grid-template-columns:1fr}.dtabs.panel .dt-rij>*{min-height:56px}}
   .dlinks{flex:1 1 100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
   .dlinks .tab-link{text-align:center;padding:11px 10px;font-size:14px;display:flex;align-items:center;justify-content:center}
@@ -668,9 +668,9 @@
       <div><b>Klimaat en geluid</b><span>Overstroming, hitte, wateroverlast, droogte en geluidsbelasting op het adres.</span></div>
       <div><b>Signalen</b><span>Wat in de aangepaste gegevens afwijkt van BAG en kadaster: oppervlakte, perceel, bouwjaar en trefwoorden in de tekst.</span></div>
       <div><b>Checklist en bronnen</b><span>Een bezichtigingschecklist op maat en per bron wat is opgehaald en wat geschat.</span></div>
-      <div><b>Rapport</b><span>Adviseursrapport of kort rapport met voorblad, en tot drie adressen naast elkaar vergelijken.</span></div>
+      <div><b>Rapport</b><span>Adviseursrapport of kort rapport met voorblad; elk blok is los te delen of te printen.</span></div>
     </div>
-    <ol class="wd-stappen"><li>Vul een adres of Funda-link in en klik op Analyseren.</li><li>Bekijk het dossier. Pas daarna de woningdata aan, bijvoorbeeld vraagprijs, oppervlakte of staat.</li><li>Print het rapport of vergelijk adressen.</li></ol>
+    <ol class="wd-stappen"><li>Vul een adres of Funda-link in en klik op Analyseren.</li><li>Bekijk het dossier. Pas daarna de woningdata aan, bijvoorbeeld vraagprijs, oppervlakte of staat.</li><li>Print of deel het rapport, of een los blok.</li></ol>
     <h3 class="wd-faqkop">Veelgestelde vragen</h3><div class="wd-faq"><details><summary>Wat is PandWise?</summary><p>PandWise is een gratis woningcheck. Je vult een adres of Funda-link in en krijgt in één dossier wat de openbare registers over het pand zeggen: een indicatieve woningwaarde met bandbreedte, een funderingscijfer, klimaatrisico&#x27;s, geluidsbelasting, een geschat energielabel, signalen en een bezichtigingschecklist.</p></details><details><summary>Is de woningwaarde van PandWise een taxatie?</summary><p>Nee. De indicatieve woningwaarde is een rekenkundige benadering op basis van buurtgemiddelden en de gegevens die je invult. Het is geen taxatie of waardebepaling door een erkend taxateur (NRVT of NWWI), geen financieel advies en niet geschikt voor een hypotheekaanvraag, financiering of bod.</p></details><details><summary>Hoe berekent PandWise de indicatieve woningwaarde?</summary><p>PandWise deelt de gemiddelde WOZ-waarde van de buurt (CBS) door de gemiddelde woonoppervlakte (BAG) en rekent dat door naar jouw woning, met de CBS-prijsindex als marktfactor. Daarna volgen correcties voor oppervlakte, perceel, energielabel, funderingscijfer, bouwjaar, woningtype en staat, met een bandbreedte. De correcties zijn aannames en niet gekalibreerd; elke stap staat in de berekeningstabel.</p></details><details><summary>Welke bronnen gebruikt PandWise?</summary><p>Openbare bronnen: BAG en BRK van het Kadaster, CBS Wijken en Buurten en prijsindex, PDOK, RIVM (geluid en klimaat), de Leefbaarometer (Ministerie van BZK), geregistreerde criminaliteit (CBS), RVO (funderingsaandachtsgebieden), de 3D BAG en de WOZ-gegevens die je zelf invult. Per dossier staat bij &#x27;Bronnen en status&#x27; welke bron is opgehaald en welke is geschat.</p></details><details><summary>Is PandWise gratis en worden mijn gegevens opgeslagen?</summary><p>PandWise is gratis, werkt zonder account en zonder cookies en slaat niets op. De tool draait in je browser en haalt openbare gegevens rechtstreeks bij de bronnen op.</p></details><details><summary>Hoe schat PandWise het energielabel?</summary><p>Zonder geregistreerd label schat PandWise het label uit het bouwjaar, aan de hand van de energie-eisen van het Bouwbesluit per periode (EPC-eisen en eerdere isolatie-eisen). Verbouwing en isolatie sinds de bouw zijn niet meegenomen. Je kunt het label zelf aanpassen; een ingevuld label gaat voor.</p></details><details><summary>Kunnen adviseurs PandWise met hun eigen gegevens gebruiken?</summary><p>Ja. Via &#x27;Voor adviseurs&#x27; vul je bedrijfsnaam, adres, e-mailadres, telefoonnummer en logo in. Die komen in het rapport, en je kunt PandWise met die gegevens als iframe op je eigen website insluiten. Er wordt niets opgeslagen.</p></details><details><summary>Hoe nauwkeurig is PandWise?</summary><p>De nauwkeurigheid is niet gemeten en niet gegarandeerd. De parameters zijn niet gekalibreerd aan verkoopdata. De betrouwbaarheidsscore beoordeelt alleen of de gebruikte gegevens consistent zijn. Gebruik de uitkomst als startpunt voor je eigen onderzoek en laat een erkend taxateur een waarde vaststellen als dat nodig is.</p></details><details><summary>Is er een browserextensie?</summary><p>Ja. De gratis PandWise-extensie voor Chrome, Edge, Brave en Firefox voegt op een Funda-woningpagina de knop Check met PandWise toe en een rechtermuisknop-optie voor een geselecteerd adres. Er is geen tracking: het adres, de vraagprijs en de oppervlakten staan in het deel na # van de link en worden alleen in je browser gelezen. Download en installatie via <a href="extensie.html">pandwise.nl/extensie.html</a>. De extensie staat niet in een extensiewinkel.</p></details></div>
     <p class="small wd-slot">Een indicatie en geen taxatie, waardebepaling of financieel advies. Zie "Waarom gratis?" onderaan.</p>
   </section>
@@ -740,7 +740,6 @@
 
 
   <div id="strat"></div>
-  <div id="vergelijk"></div>
 
   <section class="panel insluit noembed" id="insluiten">
     <h2 style="margin-top:0">Insluiten op je eigen site</h2>
@@ -2155,7 +2154,7 @@ function render(d, idx){
   const knopBlok=`<div class="panel dtabs" data-i="${idx}">
       <div class="dt-rij dt-tabs" role="tablist" aria-label="Onderdelen van het dossier">${[['dossier','Dossier'],['fund','Funderingscijfer'],['klim','Klimaatcijfer']].map(([k,l])=>`<button role="tab" data-tab="${k}" aria-selected="${tab===k}">${l}</button>`).join('')}</div>
       <div class="dt-rij dt-links">${duurzaamLink(adr)?`<a class="tab-link" href="${esc(duurzaamLink(adr))}" target="_blank" rel="noopener">Bekijk duurzaamheidsprofiel ↗</a>`:''}${leefbaarLink(adr)?`<a class="tab-link" href="${esc(leefbaarLink(adr))}" target="_blank" rel="noopener">Bekijk leefbaarheid ↗</a>`:''}${marktKnoppen(adr,'tab-link')}</div>
-      <div class="dt-rij dt-act dact"><button class="printbtn" data-print="${idx}" title="Drukt het rapport van het geopende tabblad af">Rapport afdrukken</button><button class="printbtn" data-print="${idx}" data-tab="advies" title="Volledig adviseursrapport met voorblad en samenvatting">Adviseursrapport</button><button class="printbtn" data-print="${idx}" data-tab="adviesKort" title="Kort rapport: voorblad, samenvatting, signalen, indicatie en checklist">Kort rapport</button><button class="printbtn" data-vergelijk="${idx}" title="Voeg dit adres toe aan de vergelijking (maximaal 3)">+ Vergelijk</button><button class="printbtn" data-deel="${idx}">Deel link</button></div>
+      <div class="dt-rij dt-act dact"><button class="printbtn" data-print="${idx}" title="Drukt het rapport van het geopende tabblad af">Rapport afdrukken</button><button class="printbtn" data-print="${idx}" data-tab="advies" title="Volledig adviseursrapport met voorblad en samenvatting">Adviseursrapport</button><button class="printbtn" data-print="${idx}" data-tab="adviesKort" title="Kort rapport: voorblad, samenvatting, signalen, indicatie en checklist">Kort rapport</button><button class="printbtn" data-deel="${idx}">Deel link</button></div>
     </div>`;
   return `<div class="dwrap" id="dw-${idx}">` + hero
     + `<div data-pane="dossier"${tab!=='dossier'?' hidden':''}>`
@@ -2511,6 +2510,7 @@ function verkoopHtml(d,idx){
     ['Eigendomsbewijs en kadastraal uittreksel','basis',''],
     ['Vragenlijst verkoper en lijst van zaken','standaard',''],
     ['Meetrapport NEN 2580', oppAfw?'sterk aanbevolen':'aanbevolen', oppAfw?'Aangepaste gegevens en BAG wijken meer dan 4% af.':''],
+    ['Bouwkundig rapport', 'aanbevolen', 'Ter voorkoming van discussie over verborgen gebreken: een recent bouwkundig rapport laat kopers vooraf zien wat de staat van de woning is.'],
     oudbouw?['Bouwkundig verkooprapport','aanbevolen','Neemt onzekerheid bij kopers weg bij bouwjaar vóór 1970.']:null,
     oudbouw?['Funderingsinformatie','aanbevolen','Eerder onderzoek, herstel of informatie van het gemeentelijk funderingsloket.']:null,
     meer?['VvE-stukken','nodig','Splitsingsakte, meerjarenonderhoudsplan, reservefonds, notulen, bijdrage.']:null,
@@ -3362,56 +3362,7 @@ function adviesVoorblad(d){
   </div>`;
 }
 
-/* ============ vergelijking van maximaal 3 adressen (alleen in het geheugen) ============ */
-const vergelijkLijst=[];
 function toonMsg(t){ const m=$('msg'); if(!m) return; m.className='msg ok'; m.textContent=t; }
-function vergelijkHtml(){
-  if(!vergelijkLijst.length) return '';
-  const L=vergelijkLijst, fmt=n=>n==null?'–':(Math.round(n*2)/2).toLocaleString('nl-NL',{minimumFractionDigits:1,maximumFractionDigits:1});
-  const rij=(k,f)=>`<tr><td class="k">${k}</td>${L.map(x=>`<td class="num">${f(x)}</td>`).join('')}</tr>`;
-  return `<div class="panel"><div class="strat-head"><h2>Vergelijking</h2><button class="printbtn" data-vergelijkprint="1">Vergelijking afdrukken</button></div>
-    <p class="small">Voeg tot drie adressen toe via "+ Vergelijk" bij een dossier. De lijst staat alleen in dit venster en verdwijnt bij vernieuwen.</p>
-    <div class="tabwrap"><table>
-    <tr><th></th>${L.map((x,i)=>`<th class="num">${esc(x.adres.split(',')[0]||'Adres')}<br><button class="link" data-vergelijkweg="${i}">verwijderen</button></th>`).join('')}</tr>
-    ${rij('Adres',x=>esc(x.adres))}
-    ${rij('Woningtype',x=>esc(x.woningtype||'–'))}
-    ${rij('Bouwjaar',x=>x.bouwjaar??'–')}
-    ${rij('Oppervlakte (BAG)',x=>x.bagM2?m2(x.bagM2):'–')}
-    ${rij('Vraagprijs',x=>x.vraagprijs?eur(x.vraagprijs):'–')}
-    ${rij('Per m² BAG',x=>x.prijsM2?eur(x.prijsM2):'–')}
-    ${rij('Gemiddelde WOZ buurt',x=>x.wozBuurt?eur(x.wozBuurt):'–')}
-    ${rij('Indicatie naar staat',x=>x.indic?eur(x.indic[0])+' tot '+eur(x.indic[1]):'–')}
-    ${rij('Funderingscijfer (hoger is beter)',x=>x.fund!=null?x.fund+' / 10':'–')}
-    ${rij('Klimaatcijfer (hoger is beter)',x=>x.klimaat!=null?fmt(x.klimaat)+' / 10':'–')}
-    ${rij('Energielabel',x=>esc(x.label||'–'))}
-    ${rij('Geluid (Lden)',x=>x.geluid!=null?x.geluid+' dB':'–')}
-    ${rij('Signalen',x=>`${x.rood} rood · ${x.geel} geel · ${x.groen} groen`)}
-    </table></div>
-    <p class="small">Indicatief. Geen taxatie, waardebepaling of advies. Kleine verschillen in cijfers zijn geen betrouwbaar onderscheid tussen woningen.</p></div>`;
-}
-function renderVergelijk(){ const el=$('vergelijk'); if(el) el.innerHTML=vergelijkHtml(); }
-function vergelijkAfdrukken(){
-  if(!vergelijkLijst.length) return;
-  const win=window.open('','_blank'); if(!win){ alert('Sta pop-ups toe voor deze pagina om het rapport af te drukken.'); return; }
-  const c=document.createElement('div'); c.innerHTML=vergelijkHtml(); c.querySelectorAll('.printbtn,.link,.strat-head .printbtn').forEach(x=>x.remove());
-  const css=[...document.querySelectorAll('style')].map(x=>x.textContent).join('\n');
-  const datum=new Date().toLocaleDateString('nl-NL',{day:'numeric',month:'long',year:'numeric'});
-  win.document.open();
-  win.document.write(`<!DOCTYPE html><html lang="nl"><head><meta charset="utf-8"><title>Vergelijking woningen</title>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<style>${css}
-  @page{size:A4 landscape;margin:14mm 12mm} html,body{background:#fff} body{font-size:12.5px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  main{max-width:1100px;padding:18px 20px} .panel{box-shadow:none} tr{break-inside:avoid}
-  .rap-kop{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:3px solid var(--accent);padding-bottom:10px;margin-bottom:16px}
-  .rap-kop h1{font-family:var(--head);color:var(--primary);font-size:22px;margin:0} .rap-kop p{margin:2px 0 0;color:var(--muted);font-size:12px}
-  .noprint{margin:0 0 14px;display:flex;gap:8px} @media print{.noprint{display:none!important}}
-</style></head><body><main>
-  <div class="noprint"><button onclick="window.print()">Afdrukken / opslaan als PDF</button><button class="sec-btn" onclick="window.close()">Sluiten</button></div>
-  <div class="rap-kop"><div><h1>Vergelijking woningen</h1><p>${vergelijkLijst.length} adres${vergelijkLijst.length>1?'sen':''}</p></div><p>PandWise · opgesteld ${esc(datum)} · model ${MODEL_VERSIE}</p></div>
-  ${c.innerHTML}
-</main><script>setTimeout(function(){window.focus();window.print();},400);<\/script></body></html>`);
-  win.document.close();
-}
 function rapportAfdrukken(i,tabOverride){
   const d=dossiers[i]; if(!d) return;
   const tab=tabOverride||d.tab||'dossier';
@@ -4041,16 +3992,6 @@ document.querySelector('main').addEventListener('click',e=>{
     if(pk.dataset.plak==='hist'){ d.hist=parseHistorieTekst(($('ph-'+i)||{}).value); const el=$('hr-'+i); if(el) el.innerHTML=histHtml(d); return; }
     if(pk.dataset.plak==='aanbod'){ d.aanbod=parseAanbodTekst(($('pa-'+i)||{}).value); const el=$('ar-'+i); if(el) el.innerHTML=aanbodHtml(d); return; }
     return; }
-  const vg=e.target.closest('[data-vergelijk]');
-  if(vg){ const d=dossiers[+vg.dataset.vergelijk]; if(!d) return; const sm=samenvatting(d);
-    const bestaand=vergelijkLijst.findIndex(x=>x.adres===sm.adres);
-    if(bestaand>=0) vergelijkLijst[bestaand]=sm;
-    else if(vergelijkLijst.length>=3){ toonMsg('Maximaal 3 adressen. Verwijder eerst een adres uit de vergelijking.'); return; }
-    else vergelijkLijst.push(sm);
-    renderVergelijk(); toonMsg('Toegevoegd aan de vergelijking ('+vergelijkLijst.length+' van 3).');
-    const el=$('vergelijk'); if(el) el.scrollIntoView({behavior:'smooth',block:'start'}); return; }
-  const vw=e.target.closest('[data-vergelijkweg]'); if(vw){ vergelijkLijst.splice(+vw.dataset.vergelijkweg,1); renderVergelijk(); return; }
-  if(e.target.closest('[data-vergelijkprint]')){ vergelijkAfdrukken(); return; }
   const pr=e.target.closest('[data-print]'); if(pr){ rapportAfdrukken(+pr.dataset.print,pr.dataset.tab||null); return; }
   const dl=e.target.closest('[data-deel]');
   if(dl){ const d=dossiers[+dl.dataset.deel]; if(!d) return; const a=d.registers&&d.registers.adres||{}; const adv=d.advertentie||{};
@@ -4113,7 +4054,7 @@ document.addEventListener('input',e=>{
 });
 
 bronReset();
-const MODEL_VERSIE = '2.49.0'; const MODEL_DATUM = '2026-12-01';
+const MODEL_VERSIE = '2.49.2'; const MODEL_DATUM = '2026-12-01';
 function maakDeelLink(adres, vraagprijs, status, datum) {
   const p=new URLSearchParams(); if(adres) p.set('q',adres); if(vraagprijs) p.set('vp',String(Math.round(vraagprijs))); if(status) p.set('st',status); if(datum) p.set('dt',datum);
   return location.pathname+'#'+p.toString(); }
