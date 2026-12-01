@@ -465,6 +465,11 @@
   .dtabs .printbtn{margin-left:auto;align-self:center;border:1px solid var(--primary);border-radius:8px;background:var(--primary);color:#fff;padding:8px 14px;font-size:13px}
   .dtabs .printbtn:hover{background:var(--primary-2);color:#fff;box-shadow:0 2px 8px rgba(0,48,87,.2)}
   @media(max-width:600px){.dtabs .printbtn{margin:8px 0 4px;width:100%}}
+  .zon-kaart{position:relative;max-width:520px;margin:0 auto 8px;border-radius:10px;overflow:hidden;background:#dde}
+  .zon-kaart img{display:block;width:100%;height:auto}.zon-kaart .zon-svg{position:absolute;inset:0;width:100%;height:100%}
+  .zon-knoppen{max-width:520px;margin:0 auto 8px}.zon-stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 18px;margin:8px 0}
+  .zon [data-zs][aria-pressed=true]{background:var(--blauw,#1b4f9c);color:#fff}
+  @media print{.zon-knoppen{display:none!important}}
   @media print{header,.zoekpanel,.btns,.del{display:none!important} .panel{box-shadow:none;break-inside:avoid}}
 </style>
 </head>
@@ -996,10 +1001,74 @@ async function cbsBuurt(pt){
     onderwijs:{ basis:{afstand:g('basisonderwijsGemiddeldeAfstandInKm'), n1:g('basisonderwijsGemiddeldAantalBinnen1Km'), n3:g('basisonderwijsGemiddeldAantalBinnen3Km'), n5:g('basisonderwijsGemiddeldAantalBinnen5Km')},
       vo:{afstand:g('voortgezetOnderwijsGemAfstandInKm'), n3:g('voortgezetOnderwijsGemiddeldAantalBinnen3Km'), n5:g('voortgezetOnderwijsGemiddeldAantalBinnen5Km'), n10:g('voortgezetOnderwijsGemiddeldAantalBinnen10Km')},
       bso:{afstand:g('buitenschoolseOpvangGemAfstandInKm'), n1:g('buitenschoolseOpvangGemiddeldAantalBinnen1Km'), n3:g('buitenschoolseOpvangGemiddeldAantalBinnen3Km'), n5:g('buitenschoolseOpvangGemiddeldAantalBinnen5Km')} },
-    gas:g('gemiddeldGasverbruikTotaal'), elektra:g('gemiddeldElektriciteitsverbruikTotaal'),
+    gas:g('gemiddeldGasverbruikTotaal')??g('gemiddeldAardgasverbruik'), elektra:g('gemiddeldElektriciteitsverbruikTotaal')??g('gemiddeldeElektriciteitslevering'), aardgasPct:g('percentageAardgaswoningen'), zonnestroom:g('percentageWoningenMetZonnestroom'),
     _geom:f0.geometry||null
   };
 }
+
+/* ============ energie per maand en zonnebaan ============ */
+function energieMaand(b,t){
+  if(!b||!t) return null; const n=x=>(x==null||isNaN(x))?0:+x;
+  let gas=null, el=null;
+  if(b.gas>0&&!(b.aardgasPct!=null&&b.aardgasPct<50)) gas=(n(t.Transporttarief_1)+n(t.VastLeveringstariefVasteEnVar_2)+b.gas*(n(t.VariabelLeveringstariefContractprijs_3)+n(t.OpslagDuurzameEnergieODE_5)+n(t.Energiebelasting_6)))/12;
+  if(b.elektra>0) el=Math.max(0,(n(t.Transporttarief_7)+n(t.VastLeveringstariefVasteEnVar_8)+b.elektra*(n(t.VariabelLeveringstariefContractprijs_9)+n(t.OpslagDuurzameEnergieODE_13)+n(t.Energiebelasting_14))+n(t.VerminderingEnergiebelasting_15))/12);
+  if(gas==null&&el==null) return null;
+  return {gas,el,totaal:(gas||0)+(el||0),periode:String(t.Perioden||'')};
+}
+function energieRegel(b,t){
+  const e=energieMaand(b,t); if(!e) return '';
+  const p=e.periode.replace(/^(\d{4})MM(\d\d)$/,(m,y,mm)=>mm+'-'+y);
+  return `<h3>Geschatte energiekosten per maand</h3>${e.gas!=null?stat('Gas',eur(Math.round(e.gas))):''}${e.el!=null?stat('Stroom',eur(Math.round(e.el))):''}${stat('Totaal',eur(Math.round(e.totaal)))}<p class="small" style="margin:4px 0 0"><b>Schatting, geen offerte.</b> Buurtgemiddelde verbruik × gemiddeld CBS-tarief (variabel contract, incl. btw${p?', '+p:''}). Jouw verbruik hangt af van gezinsgrootte, isolatie en installaties.</p>`;
+}
+function zonPos(lat,lon,dag,minuten,tz){
+  const rad=Math.PI/180, B=360/365*(dag-81)*rad;
+  const decl=23.44*Math.sin(B)*rad, eot=9.87*Math.sin(2*B)-7.53*Math.cos(B)-1.5*Math.sin(B);
+  const tst=minuten-tz*60+4*lon+eot, H=(tst/4-180)*rad, phi=lat*rad;
+  const sinE=Math.sin(phi)*Math.sin(decl)+Math.cos(phi)*Math.cos(decl)*Math.cos(H);
+  const el=Math.asin(Math.max(-1,Math.min(1,sinE)));
+  const azS=Math.atan2(Math.sin(H),Math.cos(H)*Math.sin(phi)-Math.tan(decl)*Math.cos(phi));
+  return {el:el/rad, az:((azS/rad)+180+360)%360};
+}
+const ZON_SEIZOEN={zomer:{naam:'Zomer',dag:172,tz:2,t:'21 juni'},lente:{naam:'Lente / herfst',dag:80,tz:1,t:'20 maart / 23 september'},winter:{naam:'Winter',dag:355,tz:1,t:'21 december'}};
+function zonTeken(root){
+  const lat=+root.dataset.lat, lon=+root.dataset.lon, s=ZON_SEIZOEN[root.dataset.s]||ZON_SEIZOEN.zomer;
+  const slider=root.querySelector('input[type=range]'), min=+slider.value;
+  const bij=[]; let op=null, onder=null, maxE=-90, maxM=720;
+  for(let m=0;m<1440;m+=4){ const p=zonPos(lat,lon,s.dag,m,s.tz); if(p.el>maxE){maxE=p.el;maxM=m;} if(p.el>-0.833){ if(op==null) op=m; onder=m; } if(p.el>0) bij.push(p); }
+  const W=600, c=W/2, R=c-34, xy=p=>{ const r=R*(1-Math.max(0,p.el)/90), a=p.az*Math.PI/180; return [c+r*Math.sin(a), c-r*Math.cos(a)]; };
+  const pad=bij.map((p,i)=>(i?'L':'M')+xy(p).map(v=>v.toFixed(1)).join(' ')).join(' ');
+  const nu=zonPos(lat,lon,s.dag,min,s.tz), pm=zonPos(lat,lon,s.dag,maxM,s.tz);
+  const hh=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+  const rich=az=>['noord','noordoost','oost','zuidoost','zuid','zuidwest','west','noordwest'][Math.round(az/45)%8];
+  let mark='';
+  if(nu.el>0){ const [x,y]=xy(nu); mark=`<line x1="${c}" y1="${c}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="#f5b400" stroke-width="2" stroke-dasharray="4 4"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="13" fill="#ffd23f" stroke="#b07d00" stroke-width="2.5"/>`; }
+  const fmt=v=>num(v,0)+'°';
+  root.querySelector('.zon-svg').innerHTML=`<circle cx="${c}" cy="${c}" r="${R}" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="2"/><circle cx="${c}" cy="${c}" r="${R/2}" fill="none" stroke="#fff" stroke-opacity=".5" stroke-dasharray="3 5"/>`
+   +(pad?`<path d="${pad}" fill="none" stroke="#ffd23f" stroke-width="5" stroke-linecap="round" stroke-opacity=".95"/>`:'')
+   +`<g fill="#fff" font-size="20" font-weight="700" text-anchor="middle" style="paint-order:stroke;stroke:#0008;stroke-width:3px"><text x="${c}" y="22">N</text><text x="${W-14}" y="${c+7}">O</text><text x="${c}" y="${W-8}">Z</text><text x="14" y="${c+7}">W</text></g>`+mark;
+  root.querySelector('.zon-tijd').textContent=hh(min);
+  root.querySelector('.zon-stat').innerHTML=
+    `<div class="stat"><span>Zonshoogte om ${hh(min)}</span><b>${nu.el>0?fmt(nu.el)+' · '+rich(nu.az):'zon onder de horizon'}</b></div>`
+   +`<div class="stat"><span>Opkomst / ondergang</span><b>${op!=null?hh(op)+' / '+hh(onder):'—'}</b></div>`
+   +`<div class="stat"><span>Middagzon (hoogste stand)</span><b>${hh(maxM)} · ${fmt(pm.el)} · ${rich(pm.az)}</b></div>`
+   +`<div class="stat"><span>Daglicht</span><b>${op!=null?num((onder-op)/60,1)+' uur':'—'}</b></div>`;
+  root.querySelectorAll('[data-zs]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.zs===root.dataset.s)));
+}
+function zonSectie(a,idx){
+  if(!a||a.lat==null||a.lon==null) return '';
+  const dLat=0.00055, dLon=dLat/Math.cos(a.lat*Math.PI/180);
+  const bx=[a.lat-dLat,a.lon-dLon,a.lat+dLat,a.lon+dLon].map(x=>x.toFixed(7)).join(',');
+  const img=`${LUCHT}?service=WMS&version=1.3.0&request=GetMap&layers=Actueel_orthoHR&styles=&crs=EPSG:4326&bbox=${bx}&width=600&height=600&format=image/jpeg`;
+  return `<div class="zon" data-lat="${a.lat}" data-lon="${a.lon}" data-s="zomer" data-zon="${idx}">
+    <div class="btns zon-knoppen" style="margin:0 0 8px">${Object.entries(ZON_SEIZOEN).map(([k,v])=>`<button type="button" class="sec-btn" data-zs="${k}" aria-pressed="${k==='zomer'}" title="${v.t}">${v.naam}</button>`).join('')}</div>
+    <div class="zon-kaart"><img alt="Luchtfoto van de omgeving, noord boven" src="${img}" loading="lazy" width="600" height="600"><svg class="zon-svg" viewBox="0 0 600 600" role="img" aria-label="Baan van de zon over de dag"></svg></div>
+    <div class="zon-knoppen"><label class="small" for="zon-r-${idx}">Tijdstip: <b class="zon-tijd">13:00</b></label><input id="zon-r-${idx}" type="range" min="0" max="1439" step="10" value="780" style="width:100%"></div>
+    <div class="zon-stat"></div>
+    <p class="small" style="margin-bottom:0">De zonnebaan wordt berekend uit de coördinaten van het adres en de datum (astronomische formules, geen externe bron). <b>Schaduw van bomen, buren en het eigen gebouw is niet meegenomen.</b> De windrichting van de gevel en tuin staat niet in de registers; controleer die ter plaatse. Luchtfoto: PDOK.</p></div>`;
+}
+document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('.zon [data-zs]'); if(!b) return; const z=b.closest('.zon'); z.dataset.s=b.dataset.zs; zonTeken(z); });
+document.addEventListener('input',e=>{ if(e.target.closest&&e.target.matches&&e.target.matches('.zon input[type=range]')) zonTeken(e.target.closest('.zon')); });
+function zonInit(root){ (root||document).querySelectorAll('.zon').forEach(zonTeken); }
 
 /* ============ dossier opbouwen ============ */
 async function bouwDossier(input){
@@ -1072,7 +1141,8 @@ async function bouwDossier(input){
           if(!w){ try{ w=await bagWoningenOmgeving(pt); }catch(e){ d.fouten.push('BAG woningen omgeving: '+e.message); } }
           if(w){ b.woningM2=w; bronStatus('cbs','ok',(b.buurt||'')+' · gem. '+m2(w.gemiddelde)); } })();
         const pZ = (async()=>{ const z=await kwbWozRecent(b.buurtcode); if(z){ b.wozGem2024=b.wozGem; b.wozGem=z.waarde; b.wozJaar=z.jaar; b.wozPeiljaar=z.peiljaar; } })();
-        await Promise.all([pW,pZ]);
+        const pT = (async()=>{ try{ const j=await getJson("https://opendata.cbs.nl/ODataApi/odata/85592NED/TypedDataSet?$filter=Btw%20eq%20'A048944'"); const t=(j.value||[]).filter(x=>x.Transporttarief_1!=null&&x.Transporttarief_7!=null).sort((x,y)=>String(y.Perioden).localeCompare(String(x.Perioden)))[0]; if(t) d.registers.tarief=t; }catch(e){} })();
+        await Promise.all([pW,pZ,pT]);
         if(!b.wozGem){ try{ const fb=await cbsWozFallback(pt); if(fb){ b.wozGem=fb.waarde; b.wozBasis=fb.basis; b.wozBasisNaam=fb.naam; } }catch(e){ d.fouten.push('WOZ-terugval: '+e.message); } }
       } else bronStatus('cbs','fail','niet gevonden'); }
     catch(e){ d.fouten.push('CBS buurt: '+e.message); bronStatus('cbs','fail','fout'); }
@@ -1466,7 +1536,7 @@ function render(d, idx){
       <div><h3 style="margin-top:0">Voorzieningen (gem. afstand)</h3>
         ${Object.entries(b.afstand).map(([k,v])=>stat(k,v!=null?num(v,1)+' km':null)).join('')}
         ${b.onderwijs&&(b.onderwijs.basis.n1!=null||b.onderwijs.basis.n3!=null)?`<h3>Scholen en opvang in de omgeving (gem. aantal, CBS)</h3>${stat('Basisscholen binnen 1 / 3 / 5 km',[b.onderwijs.basis.n1,b.onderwijs.basis.n3,b.onderwijs.basis.n5].map(v=>v!=null?num(v,1):'–').join(' / '))}${stat('Voortgezet onderwijs binnen 3 / 5 / 10 km',[b.onderwijs.vo.n3,b.onderwijs.vo.n5,b.onderwijs.vo.n10].map(v=>v!=null?num(v,1):'–').join(' / '))}${stat('Buitenschoolse opvang binnen 1 / 3 / 5 km',[b.onderwijs.bso.n1,b.onderwijs.bso.n3,b.onderwijs.bso.n5].map(v=>v!=null?num(v,1):'–').join(' / '))}`:''}
-        ${b.gas||b.elektra?`<h3>Energie (buurtgemiddelde)</h3>${stat('Gasverbruik',b.gas?num(b.gas)+' m³/jaar':null)}${stat('Elektriciteit',b.elektra?num(b.elektra)+' kWh/jaar':null)}`:''}</div>
+        ${b.gas||b.elektra?`<h3>Energie (buurtgemiddelde)</h3>${stat('Gasverbruik',b.gas?num(b.gas)+' m³/jaar':null)}${stat('Elektriciteit',b.elektra?num(b.elektra)+' kWh/jaar':null)}${energieRegel(b,r.tarief)}`:''}${b.zonnestroom!=null?stat('Woningen met zonnepanelen',pctPlain(b.zonnestroom)):''}</div>
     </div>
     ${lbBlok}${misBlok}
     `;
@@ -1507,8 +1577,11 @@ function render(d, idx){
   const bronBlok=`<p class="small" style="margin-top:0"><b>${nOk} van ${bronLijst.length}</b> bronnen leverden bij deze opvraag een eigen waarde. De rest is een schatting of niet beschikbaar; dat is hieronder te zien en weegt mee in de bandbreedte.</p>
     ${bronLijst.map(([n,sv,u,url])=>`<div class="bronrij"><span class="sig ${sv==='ok'?'groen':sv==='schat'?'geel':'grijs'}">${sv==='ok'?'opgehaald':sv==='schat'?'schatting':'niet beschikbaar'}</span><span><a href="${esc(url)}" target="_blank" rel="noopener">${esc(n)}</a> · <span class="small">${esc(u)}</span></span></div>`).join('')}
     <p class="small" style="margin-bottom:0">Stand op het moment van opvragen (${esc(new Date(d.gemaakt).toLocaleString('nl-NL'))}). Alle bronnen zijn openbaar; PandWise combineert ze zonder tussenserver.</p>`;
+  /* --- zon en ligging --- */
+  const zonBlok=zonSectie(r.adres,idx);
   /* --- checklist bezichtiging --- */
   const wtn=(fu.woningtype&&fu.woningtype.naam)||'', bjc=(fu.bouwjaarOverride||fu.bagBouwjaar||(r.pand&&r.pand.bouwjaar))||null;
+  const lblC=(d.klimaat&&((d.klimaat.ep&&d.klimaat.ep.label)||d.klimaat.labelOverride))||(a&&a.energielabel)||null;
   const appC=/appartement|meergezins/i.test(wtn)||((r.pand&&r.pand.aantal_verblijfsobjecten)>=3);
   const vinkItems=[
     'Laat de verkoper of makelaar het energielabel, de isolatie en de installaties toelichten (cv-ketel, ventilatie, zonnepanelen).',
@@ -1521,6 +1594,9 @@ function render(d, idx){
     ...(appC?['Vraag de VvE-stukken: reservefonds, meerjarenonderhoudsplan, jaarrekening, maandelijkse bijdrage en lopende of geplande kosten.']:[]),
     ...(/erfpacht/i.test((d.advertentie||{}).eigendom||'')?['Erfpacht: controleer canon, looptijd, afkoop en voorwaarden in de akte.']:[]),
     ...((r.geluid&&r.geluid.db>=55)?['De geluidsbelasting is verhoogd ('+r.geluid.db+' dB Lden): beoordeel geluidwering en slaapkamerligging.']:[]),
+    ...(bjc&&bjc<1945?['Oude woning ('+bjc+'): vraag naar de staat van leidingen (lood, gas, water) en elektra (groepenkast, aarding, verouderde bedrading) en of die zijn vervangen.']:[]),
+    ...(/^A/.test(String(lblC||''))?['Energielabel '+lblC+': vraag hoe dit label is gehaald (isolatie, installaties, zonnepanelen) en vraag de documentatie, facturen en garanties op.']:[]),
+    'Fotografeer de woning en alle gebreken tijdens de bezichtiging, ook details zoals meterkast, dakrand en kruipruimte; zo kun je later vergelijken en een bod onderbouwen.',
     'Controleer de buurt: parkeren, voorzieningen, bouwplannen en de staat van de openbare ruimte.',
     'Vraag de verkoopgeschiedenis en reden van verkoop; controleer ontbindende voorwaarden en de koopakte met een makelaar of notaris.'
   ];
@@ -1578,6 +1654,7 @@ function render(d, idx){
     + sectie('05 / Object','Perceel en pand','Ligging, kadastrale aanduiding en BAG-registratie','',registersBlok)
     + sectie('06 / Buurt','Buurt en omgeving','CBS-buurtcijfers en bouwjaren van omliggende panden','paars',buurtBlok)
     + sectie('07 / Verduurzamen','Energielabel en verduurzamingsmogelijkheden','Algemene verwijzingen, geen advies','groen',duurzaamBlok)
+    + (zonBlok?sectie('06b / Zon en ligging','Zon en ligging','Zonnebaan over de luchtfoto, berekend uit de plek en de datum','geel',zonBlok):'')
     + sectie('08 / Checklist','Checklist voor de bezichtiging','Aangepast aan dit dossier','blauw',checkBlok)
     + sectie('09 / Bronnen','Bronnen en status','Wat is opgehaald en wat is geschat','',bronBlok)
     + `${d.fouten.length?`<p class="small" style="margin:-8px 0 26px">Niet beschikbaar bij deze opvraag: ${esc(d.fouten.map(x=>String(x).replace(/ bij \/.*$/,'').replace(/HTTP (\d+)/,'foutmelding $1')).join(' · '))}. Waar mogelijk is een schatting gebruikt; zie «Bronnen en status».</p>`:''}</div>`
@@ -3167,6 +3244,7 @@ function renderResult(){
   const op=$('opties'); if(op&&$('optiesHome')) $('optiesHome').appendChild(op);
   const wd=$('watDoet'); if(wd) wd.classList.toggle('hidden',!!dossiers.length);
   $('result').innerHTML=dossiers.map(render).join('');
+  zonInit($('result'));
   $('strat').innerHTML=dossiers.map((d,i)=>`<div class="dwrap" id="sw-${i}">
     <div class="panel" id="bied-${i}"><div class="strat-head"><h2>Biedstrategie</h2><button class="printbtn" data-print="${i}" data-tab="bied">Rapport afdrukken</button></div><div class="btabs" role="tablist"><button type="button" role="tab" data-biedtab="bied" data-scope="bied" data-i="${i}" aria-selected="true">Biedstrategie</button><button type="button" role="tab" data-biedtab="data" data-scope="bied" data-i="${i}" aria-selected="false">Aangepaste woningdata</button></div><div data-pane="bied">${biedHtml(d,i)}</div><div class="btab-data nodruk" data-pane="biedData" hidden></div></div>
     <div class="panel" id="verkoop-${i}"><div class="strat-head"><h2>Verkoopstrategie</h2><button class="printbtn" data-print="${i}" data-tab="verkoop">Rapport afdrukken</button></div><div class="btabs" role="tablist"><button type="button" role="tab" data-biedtab="verkoop" data-scope="verkoop" data-i="${i}" aria-selected="true">Verkoopstrategie</button><button type="button" role="tab" data-biedtab="data" data-scope="verkoop" data-i="${i}" aria-selected="false">Aangepaste woningdata</button></div><div data-pane="verkoop">${verkoopHtml(d,i)}</div><div class="btab-data nodruk" data-pane="verkoopData" hidden></div></div></div>`).join('');
@@ -3522,7 +3600,7 @@ document.addEventListener('input',e=>{
 });
 
 bronReset();
-const MODEL_VERSIE = '2.30.0'; const MODEL_DATUM = '2026-12-17';
+const MODEL_VERSIE = '2.31.0'; const MODEL_DATUM = '2026-12-01';
 function maakDeelLink(adres, vraagprijs, status, datum) {
   const p=new URLSearchParams(); if(adres) p.set('q',adres); if(vraagprijs) p.set('vp',String(Math.round(vraagprijs))); if(status) p.set('st',status); if(datum) p.set('dt',datum);
   return location.pathname+'#'+p.toString(); }

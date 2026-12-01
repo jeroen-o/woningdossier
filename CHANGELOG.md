@@ -2,6 +2,12 @@
 
 Ontstaan uit de oorspronkelijke README (28 november 2026). Nieuwste versie bovenaan. De huidige werking staat in [README.md](README.md); constanten van het waardemodel staan in `INDIC` in `index.html`.
 
+### 2.31.0 – Zon en ligging, energiekosten per maand, extra bezichtigingstips
+- Nieuw blok "Zon en ligging": zonnebaan over de PDOK-luchtfoto (noord boven) met keuze zomer/lente-herfst/winter en tijdschuif; zonshoogte, opkomst/ondergang, middagzon en daglicht. Berekend in de browser uit coördinaten en datum (astronomische formules, geen externe bron). Schaduw van bomen en buren en de gevelrichting zijn niet meegenomen.
+- Buurt: geschatte energiekosten per maand (buurtgemiddeld gas en stroom × gemiddeld CBS-tarief, tabel 85592NED, variabel contract incl. btw; schatting, geen offerte) en het percentage woningen met zonnepanelen (CBS). Gas en stroom gebruiken nu ook de velden `gemiddeldAardgasverbruik` en `gemiddeldeElektriciteitslevering`, omdat de totaalvelden vaak ontbreken.
+- Checklist: tips bij bouwjaar vóór 1945 (leidingen en elektra), bij label A (hoe is het label gehaald) en een tip om te fotograferen.
+- Niet gebouwd: labelverdeling van buren (EP-Online vraagt een sleutel), verzakking tot 2050 (geen controleerbare open laag gevonden), extra leenruimte door een beter label (financieel advies, AFM-gevoelig).
+
 ### 2.30.0 – Pagina voor de browserextensie
 - `extensie.html`: uitleg, installatie (Chrome/Edge/Brave en Firefox), privacy en beperkingen, met downloadknop voor `pandwise-extensie.zip` (in de repo). Link "Browserextensie voor Funda" in de footer, FAQ-vraag (zichtbaar, JSON-LD en `llms.txt`), `sitemap.xml`.
 
