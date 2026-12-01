@@ -1598,7 +1598,7 @@ function render(d, idx){
     'Controleer de oppervlakte: wonen, overige inpandige ruimte en buitenruimte (meetinstructie NEN 2580).',
     'Ga op verschillende tijden langs (spits, avond, weekend) en luister naar geluid van weg, spoor, buren of horeca.',
     ...(bjc&&bjc<1970?['Vraag naar funderingsonderzoek of -herstel; een bouwkundige keuring is bij dit bouwjaar verdedigbaar. Let op asbest.']:[]),
-    ...(appC?['Vraag de VvE-stukken: reservefonds, meerjarenonderhoudsplan, jaarrekening, maandelijkse bijdrage en lopende of geplande kosten.']:[]),
+    ...(appC?['Vraag het Meerjarenonderhoudsplan (MJOP) en de VvE-stukken: reservefonds, jaarrekening, notulen, begroting, maandelijkse bijdrage en lopende of geplande kosten (zie het blok VvE).']:[]),
     ...(/erfpacht/i.test((d.advertentie||{}).eigendom||'')?['Erfpacht: controleer canon, looptijd, afkoop en voorwaarden in de akte.']:[]),
     ...((r.geluid&&r.geluid.db>=55)?['De geluidsbelasting is verhoogd ('+r.geluid.db+' dB Lden): beoordeel geluidwering en slaapkamerligging.']:[]),
     ...(bjc&&bjc<1945?['Oude woning ('+bjc+'): vraag naar de staat van leidingen (lood, gas, water) en elektra (groepenkast, aarding, verouderde bedrading) en of die zijn vervangen.']:[]),
@@ -1608,6 +1608,19 @@ function render(d, idx){
     'Vraag de verkoopgeschiedenis en reden van verkoop; controleer ontbindende voorwaarden en de koopakte met een makelaar of notaris.'
   ];
   const checkBlok=`<ul class="vink">${vinkItems.map(x=>'<li>'+esc(x)+'</li>').join('')}</ul><p class="small" style="margin-bottom:0">Algemene checklist, aangepast aan bouwjaar, woningtype en signalen in dit dossier. Geen bouwkundig of juridisch advies.</p>`;
+  const vveBlok=appC?`<p style="margin-top:0">Bij een appartement word je automatisch lid van de Vereniging van Eigenaars (VvE). Samen met de andere eigenaren ben je verantwoordelijk voor het onderhoud van de gemeenschappelijke delen, zoals dak, gevel, fundering en eventueel de lift. <b>Vraag daarom vóór je bod naar het Meerjarenonderhoudsplan (MJOP) en de reserves.</b></p>
+    <h3>Wat is een MJOP?</h3><p>Een overzicht, meestal opgesteld door een bouwkundig adviseur, van het groot onderhoud van de komende 10 tot 25 jaar: wat, wanneer en tegen welke geschatte kosten. Denk aan schilderwerk, dak, lift, voegwerk en kozijnen.</p>
+    <h3>Waarom is dit belangrijk?</h3><ul class="vink">
+      <li><b>Geen onverwachte rekening.</b> Moet het dak over twee jaar vervangen worden (bijvoorbeeld € 60.000) en is er te weinig gespaard, dan betalen alle eigenaren een extra bijdrage.</li>
+      <li><b>Inzicht in de maandelijkse bijdrage.</b> Een lage bijdrage kan betekenen dat er te weinig wordt gespaard; zijn de reserves nu te laag, dan stijgt de bijdrage waarschijnlijk binnenkort.</li>
+      <li><b>Wettelijke spaarplicht en hypotheek.</b> Sinds 2018 moet elke VvE sparen voor groot onderhoud: op basis van een MJOP, of jaarlijks minimaal 0,5% van de herbouwwaarde reserveren. Geldverstrekkers kunnen kijken naar de financiële gezondheid van de VvE.</li>
+      <li><b>Waardebehoud.</b> Tijdig onderhoud houdt het gebouw in goede staat en beschermt de verkoopwaarde.</li></ul>
+    <h3>Welke stukken vraag je op?</h3><ol class="vink" style="list-style:decimal">
+      <li><b>Het meest recente MJOP.</b> Controleer hoe oud het is (idealiter niet ouder dan 3 tot 5 jaar).</li>
+      <li><b>Balans en jaarrekening van het afgelopen jaar.</b> Zie hoeveel er op de spaarrekening staat en vergelijk dat met de geplande uitgaven in het MJOP.</li>
+      <li><b>Notulen van de laatste vergaderingen.</b> Zijn er plannen voor verduurzaming, discussies over achterstallig onderhoud of een aanstaande verhoging van de bijdrage?</li>
+      <li><b>Begroting van het lopende of komende jaar.</b> Hoe is de maandelijkse bijdrage opgebouwd en welk deel gaat naar de spaarpot voor onderhoud?</li></ol>
+    <p class="small" style="margin-bottom:0">Overweeg de stukken als ontbindende voorwaarde in je bod op te nemen. Algemene informatie, geen juridisch of bouwkundig advies; laat de stukken beoordelen door een makelaar, aankoopbegeleider of bouwkundig adviseur.</p>`:'';
   /* --- verduurzamen --- */
   let lblSchat=null; try{ const kb0=d.fundering?Klim.bereken(d):null; if(kb0&&kb0.lab&&kb0.lab.bron==='schatting'&&kb0.lab.label!=='Onbekend') lblSchat=kb0.lab; }catch(e){}
   const lblK=(d.klimaat&&((d.klimaat.ep&&d.klimaat.ep.label)||d.klimaat.labelOverride))||a.energielabel||(lblSchat?lblSchat.label:null);
@@ -1663,6 +1676,7 @@ function render(d, idx){
     + sectie('07 / Verduurzamen','Energielabel en verduurzamingsmogelijkheden','Algemene verwijzingen, geen advies','groen',duurzaamBlok)
     + (plekBlok?sectie('05b / De plek',"Risico's op deze plek",'Fundering, overstroming en monumentstatus in één oogopslag','paars',plekBlok):'')
     + (zonBlok?sectie('06b / Zon en ligging','Zon en ligging','Zonnebaan over de luchtfoto, berekend uit de plek en de datum','geel',zonBlok):'')
+    + (vveBlok?sectie('07b / VvE','Appartement: vraag naar het Meerjarenonderhoudsplan','Meerjarenonderhoudsplan, reserves en de stukken die je opvraagt','geel',vveBlok):'')
     + sectie('08 / Checklist','Checklist voor de bezichtiging','Aangepast aan dit dossier','blauw',checkBlok)
     + sectie('09 / Bronnen','Bronnen en status','Wat is opgehaald en wat is geschat','',bronBlok)
     + `${d.fouten.length?`<p class="small" style="margin:-8px 0 26px">Niet beschikbaar bij deze opvraag: ${esc(d.fouten.map(x=>String(x).replace(/ bij \/.*$/,'').replace(/HTTP (\d+)/,'foutmelding $1')).join(' · '))}. Waar mogelijk is een schatting gebruikt; zie «Bronnen en status».</p>`:''}</div>`
@@ -3608,7 +3622,7 @@ document.addEventListener('input',e=>{
 });
 
 bronReset();
-const MODEL_VERSIE = '2.32.0'; const MODEL_DATUM = '2026-12-01';
+const MODEL_VERSIE = '2.33.0'; const MODEL_DATUM = '2026-12-01';
 function maakDeelLink(adres, vraagprijs, status, datum) {
   const p=new URLSearchParams(); if(adres) p.set('q',adres); if(vraagprijs) p.set('vp',String(Math.round(vraagprijs))); if(status) p.set('st',status); if(datum) p.set('dt',datum);
   return location.pathname+'#'+p.toString(); }

@@ -2,6 +2,9 @@
 
 Ontstaan uit de oorspronkelijke README (28 november 2026). Nieuwste versie bovenaan. De huidige werking staat in [README.md](README.md); constanten van het waardemodel staan in `INDIC` in `index.html`.
 
+### 2.33.0 – VvE en MJOP bij appartementen
+- Nieuw blok 07b bij appartementen: wat een MJOP is, waarom het ertoe doet (extra bijdragen, bijdrage, spaarplicht sinds 2018, waardebehoud) en welke vier VvE-stukken je opvraagt. Checklistpunt verwijst ernaar. Juridische claim (spaarplicht 0,5% herbouwwaarde of MJOP) is algemeen geformuleerd; laat de tekst juridisch controleren.
+
 ### 2.32.0 – Risico's op deze plek
 - Nieuw blok 05b met funderingsrisico, overstroming (indien overstroomik.nl data levert) en rijksmonument in één oogopslag. Verzakking/verschilzetting en labelverdeling van buren niet opgenomen (geen open bron / EP-Online-sleutel); leenruimte door label bewust niet gebouwd (financieel advies).
 
