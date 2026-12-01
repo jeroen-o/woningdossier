@@ -1939,7 +1939,8 @@ const SECINFO={
 function sectie(nr,titel,sub,kleur,inhoud,id){
   const inf=SECINFO[nr], sm=SAMEN[nr]||'';
   const iid='si-'+String(nr).replace(/\W/g,'')+(id||'')+'-'+(++_secTeller);
-  return `<div class="panel sec ${kleur}" data-nr="${esc(String(nr).split(' ')[0])}" ${id?`id="${id}"`:''}><div class="kop"><div><span class="num-eye">${nr}</span><h2><button type="button" class="kop-knop" aria-expanded="true">${esc(titel)}</button></h2>${sub?`<p class="sub">${esc(sub)}</p>`:''}</div><span class="sec-acties">${inf?`<button type="button" class="sec-i" aria-expanded="false" aria-controls="${iid}" aria-label="Uitleg: wat doet het blok ${esc(titel)}" title="Wat doet dit blok?">i</button>`:''}<button type="button" class="sec-actie" data-secdeel="1" aria-label="Deel ${esc(titel)}" title="Delen">Deel</button><button type="button" class="sec-actie" data-secprint="1" aria-label="Print ${esc(titel)}" title="Printen">Print</button></span></div>${sm?`<div class="sec-samen"><b>Samenvatting</b> ${esc(sm)}</div>`:''}${inf?`<div class="sec-uitleg" id="${iid}" hidden><b>Wat doet dit blok?</b> ${esc(inf[0]+' '+inf[1])}</div>`:''}${inhoud}</div>`;
+  const startDicht=/^03 /.test(nr);
+  return `<div class="panel sec ${kleur}${startDicht?' dicht':''}" data-nr="${esc(String(nr).split(' ')[0])}" ${id?`id="${id}"`:''}><div class="kop"><div><span class="num-eye">${nr}</span><h2><button type="button" class="kop-knop" aria-expanded="${startDicht?'false':'true'}">${esc(titel)}</button></h2>${sub?`<p class="sub">${esc(sub)}</p>`:''}</div><span class="sec-acties">${inf?`<button type="button" class="sec-i" aria-expanded="false" aria-controls="${iid}" aria-label="Uitleg: wat doet het blok ${esc(titel)}" title="Wat doet dit blok?">i</button>`:''}<button type="button" class="sec-actie" data-secdeel="1" aria-label="Deel ${esc(titel)}" title="Delen">Deel</button><button type="button" class="sec-actie" data-secprint="1" aria-label="Print ${esc(titel)}" title="Printen">Print</button></span></div>${sm?`<div class="sec-samen"><b>Samenvatting</b> ${esc(sm)}</div>`:''}${inf?`<div class="sec-uitleg" id="${iid}" hidden><b>Wat doet dit blok?</b> ${esc(inf[0]+' '+inf[1])}</div>`:''}${inhoud}</div>`;
 }
 function stat(l,v){ return v==null||v==='–'?'':`<div class="stat"><span>${esc(l)}</span><span>${v}</span></div>`; }
 function meterRow(l,p){ return p==null?'':`<div style="margin:8px 0"><div style="display:flex;justify-content:space-between;font-size:13px"><span>${esc(l)}</span><b>${pctPlain(p)}</b></div><div class="meter"><i style="width:${Math.min(100,p)}%"></i></div></div>`; }
@@ -2211,7 +2212,7 @@ function render(d, idx){
     + sectie('06c / Klimaat per maand','Klimaat per maand','Temperatuur, neerslag en zon volgens het dichtstbijzijnde KNMI-station','geel',klimaatMaandBlok(r.klimaatMaand))
     + sectie('01 / Signalen','Signalen voor het dossier','Wat afwijkt, wat aandacht vraagt en wat in orde is',kleurSec,sig)
     + (indicBlok?sectie('03 / Indicatie','Indicatie op basis van buurt en staat','Gemiddelde WOZ per m² in de buurt, doorgerekend naar dit object, met bandbreedte naar staat','geel',indicBlok):'')
-    + sectie('04 / WOZ en markt','Marktstatus en WOZ-waarde','','geel',wozBlok(d,idx),`woz-${idx}`)
+    + wozSectie(d,idx)
     + bekSectie
     + (plekBlok?sectie('05b / De plek',"Risico's op deze plek",'Fundering, overstroming, wind en monumentstatus in één oogopslag','paars',plekBlok):'')
     + sectie('06 / Buurt','Buurt en omgeving','CBS-buurtcijfers en bouwjaren van omliggende panden','paars',buurtBlok)
@@ -2688,6 +2689,7 @@ function marktKnoppen(adr,cls){
     adr.weergavenaam?L('https://www.kadastralekaart.com/adres/'+encodeURIComponent((adr.weergavenaam||'').replace(/,.*/,'')),'Kadastralekaart.com'):''
   ].filter(Boolean).join('');
 }
+function wozSectie(d,idx){ return wozBereken(d)?sectie('04 / WOZ en markt','Marktstatus en WOZ-waarde','','geel',wozBlok(d,idx),`woz-${idx}`):`<div id="woz-${idx}" hidden></div>`; }
 function wozBlok(d,idx){
   const adr=d.registers.adres||{}, w=d.woz||{bron:'handmatig',reeks:[]};
   const loket=wozLoketLink(adr), bagv=bagViewerLink(adr);
@@ -3423,6 +3425,7 @@ function rapportAfdrukken(i,tabOverride){
   const srcVelden=[...src.querySelectorAll('input,select')], kloonVelden=[...c.querySelectorAll('input,select')];
   kloonVelden.forEach((el,k)=>{ const o=srcVelden[k]; const v=o.tagName==='SELECT'?(o.options[o.selectedIndex]||{}).text:o.value;
     const div=document.createElement('div'); div.className='printval'; div.textContent=v||'–'; el.replaceWith(div); });
+  c.querySelectorAll('.dicht').forEach(x=>x.classList.remove('dicht'));
   c.querySelectorAll('.sec-acties,.gevel,.dtabs,.strat-head .printbtn,.gevel-link,.woz-knop,.fc-corr,.plak-in,.noembed,script').forEach(x=>x.remove());
   const advies=tab==='advies'||tab==='adviesKort';
   const houd=(tab==='advies'||tab==='dossier')?['dossier','fund','klim']:tab==='adviesKort'?['dossier']:[tab];
@@ -4033,7 +4036,7 @@ document.querySelector('main').addEventListener('click',e=>{
     if(pk.dataset.plak==='woz'){ const w=parseWozTekst(($('pw-'+i)||{}).value), n=Object.keys(w).length, m=$('pwm-'+i);
       if(!n){ if(m) m.textContent='Niets herkend. Plak de tabel met peildatum en WOZ-waarde.'; return; }
       d.woz=d.woz||{bron:'handmatig',reeks:[]}; d.woz.handmatig=d.woz.handmatig||{}; Object.entries(w).forEach(([j,v])=>{ d.woz.handmatig[j]=v; });
-      const sec=$('woz-'+i); if(sec) sec.outerHTML=sectie('04 / WOZ en markt','Marktstatus en WOZ-waarde','','geel',wozBlok(d,i),`woz-${i}`);
+      const sec=$('woz-'+i); if(sec) sec.outerHTML=wozSectie(d,i);
       const io=$('io-'+i); if(io) io.innerHTML=indicUit(d); const ik=$('ik-'+i); if(ik) ik.innerHTML=indicKpi(d);
       const m2e=$('pwm-'+i); if(m2e) m2e.textContent=n+' WOZ-waarde'+(n===1?'':'n')+' overgenomen. Controleer ze in de tabel; ze zijn handmatig en niet geverifieerd.'; return; }
     if(pk.dataset.plak==='hist'){ d.hist=parseHistorieTekst(($('ph-'+i)||{}).value); const el=$('hr-'+i); if(el) el.innerHTML=histHtml(d); return; }
@@ -4058,7 +4061,7 @@ document.querySelector('main').addEventListener('click',e=>{
     d.klimaat.labelOverride= kl ? ($('kclbl-'+i).value||null) : null;
     const w=$('dw-'+i); w.querySelector('[data-pane="klim"] .pane-in').innerHTML=Klim.uit(d,i); const kk=$('kk-'+i); if(kk) kk.outerHTML=Klim.kpi(d,i); verversIndicatie(d,i); return; }
   const wr=e.target.closest('[data-woz-reset]');
-  if(wr){ const i=+wr.dataset.wozReset, d=dossiers[i]; if(d&&d.woz){ d.woz.handmatig={}; const sec=$('woz-'+i); if(sec) sec.outerHTML=sectie('04 / WOZ en markt','Marktstatus en WOZ-waarde','','geel',wozBlok(d,i),`woz-${i}`); } return; }
+  if(wr){ const i=+wr.dataset.wozReset, d=dossiers[i]; if(d&&d.woz){ d.woz.handmatig={}; const sec=$('woz-'+i); if(sec) sec.outerHTML=wozSectie(d,i); } return; }
   const gt=e.target.closest('[data-gotab]'); if(!gt) return;
   { const p=$('pane-'+gt.dataset.gotab+'-'+gt.dataset.i); if(p) p.scrollIntoView({behavior:'smooth',block:'start'}); }
 });
@@ -4096,7 +4099,7 @@ document.addEventListener('input',e=>{
 });
 
 bronReset();
-const MODEL_VERSIE = '2.50.3'; const MODEL_DATUM = '2026-12-01';
+const MODEL_VERSIE = '2.50.4'; const MODEL_DATUM = '2026-12-01';
 function maakDeelLink(adres, vraagprijs, status, datum) {
   const p=new URLSearchParams(); if(adres) p.set('q',adres); if(vraagprijs) p.set('vp',String(Math.round(vraagprijs))); if(status) p.set('st',status); if(datum) p.set('dt',datum);
   return location.pathname+'#'+p.toString(); }
