@@ -3909,6 +3909,8 @@ $('btnUpdate').onclick=async()=>{
   const el=$('dossier-0'); if(el) el.scrollIntoView({behavior:'smooth',block:'start'});
 };
 $('btnNieuw').onclick=()=>{
+  // het invulblok staat tijdens een dossier in de biedstrategie; eerst terugzetten, anders verdwijnt het bij het leegmaken
+  { const op=$('opties'); if(op&&$('optiesHome')) $('optiesHome').appendChild(op); }
   laatsteZoek=null; wisOpties();
   $('oStatus').value=''; $('oPrijsdatum').value=''; $('oPlak').value=''; delete $('oPlak').dataset.label; $('plakMsg').textContent='';
   dossiers.length=0; if($('opties')) $('opties').classList.add('hidden'); if($('watDoet')) $('watDoet').classList.remove('hidden');
@@ -4193,7 +4195,7 @@ document.addEventListener('input',e=>{
 });
 
 bronReset();
-const MODEL_VERSIE = '2.54.1'; const MODEL_DATUM = '2026-12-01';
+const MODEL_VERSIE = '2.54.2'; const MODEL_DATUM = '2026-12-01';
 function maakDeelLink(adres, vraagprijs, status, datum) {
   const p=new URLSearchParams(); if(adres) p.set('q',adres); if(vraagprijs) p.set('vp',String(Math.round(vraagprijs))); if(status) p.set('st',status); if(datum) p.set('dt',datum);
   return location.pathname+'#'+p.toString(); }
