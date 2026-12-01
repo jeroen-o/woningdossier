@@ -1908,9 +1908,10 @@ function render(d, idx){
   const plekRijen=[]; try{
     if(d.fundering){ const sc=Fund.bereken(d.fundering).score; plekRijen.push(['Funderingsrisico (paalrot)',sc.cijfer>=7?'laag':sc.cijfer>=5?'matig':'verhoogd',sc.cijfer>=7?'groen':sc.cijfer>=5?'':'rood',sc.cijfer+'/10 · '+sc.titel]); }
     const ov=d.klimaat&&d.klimaat.ovik; if(ov&&ov.max!=null&&!isNaN(parseFloat(ov.max))){ const m=parseFloat(ov.max); plekRijen.push(['Overstroming (maximale waterdiepte)',m>0.5?'meer dan 50 cm':m>0?'tot 50 cm':'geen',m>0.5?'rood':m>0?'':'groen','overstroomik.nl']); }
+    else if(d.fundering&&d.klimaat){ try{ const o=Klim.bereken(d).D.overstroming; if(o&&o.score!=null){ const sc=Math.round(o.score); plekRijen.push(['Overstromingsrisico (schatting voor de regio)',(sc>=7?'laag':sc>=5?'matig':'verhoogd')+' · '+sc+'/10',sc>=7?'groen':sc>=5?'':'rood','regioprofiel']); } }catch(e){} }
     const mo=d.fundering&&d.fundering.monument; plekRijen.push(['Rijksmonument',mo===null?'niet gecontroleerd':mo&&mo.gevonden?'ja, op of naast dit adres':'nee',mo&&mo.gevonden?'rood':'', 'RCE']);
   }catch(e){}
-  const plekBlok=plekRijen.length?plekRijen.map(x=>`<div class="stat"><span>${esc(x[0])}</span><b${x[2]==='groen'?' style="color:#0a7a3a"':x[2]==='rood'?' style="color:#b3261e"':''}>${esc(x[1])}</b></div>`).join('')+`<p class="small" style="margin-bottom:0">Samenvatting van de funderings-, water- en monumentcheck hieronder en in de tabbladen. Indicatie op basis van open data (bouwjaar, bodem, RVO, RCE), geen bouwkundig oordeel. Een bouwkundige keuring of funderingsonderzoek geeft zekerheid. Verzakking en verschilzetting zijn niet opgenomen: daarvoor is geen open landelijke bron beschikbaar.</p>`:'';
+  const plekBlok=plekRijen.length?plekRijen.map(x=>`<div class="stat"><span>${esc(x[0])}</span><b${x[2]==='groen'?' style="color:#0a7a3a"':x[2]==='rood'?' style="color:#b3261e"':''}>${esc(x[1])}</b></div>`).join('')+`<p class="small" style="margin-bottom:0">Samenvatting van de funderings-, water- en monumentcheck hieronder en in de tabbladen. Indicatie op basis van open data (bouwjaar, bodem, RVO, RCE), geen bouwkundig oordeel. Een bouwkundige keuring of funderingsonderzoek geeft zekerheid. Het overstromingsrisico is een schatting uit het regioprofiel en de hoogteligging (zie het tabblad Klimaatcijfer), geen waterdiepte op dit adres; controleer die op <a href="https://www.overstroomik.nl" target="_blank" rel="noopener">overstroomik.nl</a>. Verzakking en verschilzetting zijn niet opgenomen: daarvoor is geen open landelijke bron beschikbaar.</p>`:'';
   /* --- zon en ligging --- */
   const zonBlok=zonSectie(r.adres,idx);
   /* --- checklist bezichtiging --- */
@@ -3953,7 +3954,7 @@ document.addEventListener('input',e=>{
 });
 
 bronReset();
-const MODEL_VERSIE = '2.44.4'; const MODEL_DATUM = '2026-12-01';
+const MODEL_VERSIE = '2.44.5'; const MODEL_DATUM = '2026-12-01';
 function maakDeelLink(adres, vraagprijs, status, datum) {
   const p=new URLSearchParams(); if(adres) p.set('q',adres); if(vraagprijs) p.set('vp',String(Math.round(vraagprijs))); if(status) p.set('st',status); if(datum) p.set('dt',datum);
   return location.pathname+'#'+p.toString(); }
