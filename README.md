@@ -35,7 +35,7 @@ Wat er per versie is veranderd staat in [CHANGELOG.md](CHANGELOG.md). Deze READM
 | **Dossier** | Signalen (rood/geel/groen), vergelijking met de aangepaste gegevens, indicatieve waarde met vijf scenario's naar staat, WOZ en markt, object en kadaster, buurt (CBS, scholen en opvang, geregistreerde criminaliteit per gemeente, Leefbaarometer met vijf dimensies), geluid, gebouw en verdieping, kaart, bronnen |
 | **Funderingscijfer** (2–8) | Bouwjaar, bodem (BRO), maaiveld (AHN4), RVO-aandachtsgebied en grondwater; aanpasbaar |
 | **Klimaatcijfer** (1–10) | Fundering, overstroming, hitte, wateroverlast, droogte; energielabel en bergingspotentieel apart |
-| **Biedstrategie** | Uitgangspositie, waarde-indicatie naast vraagprijs en bod, onderhandelingspunten uit het dossier, scenario-doorrekening met uitsplitsbare kosten koper, voorbehouden, vragen en stappen, bodbrief (sjabloon, NL/EN) |
+| **Biedstrategie** | Uitgangspositie, waarde-indicatie naast vraagprijs en bod, onderhandelingspunten uit het dossier, scenario-doorrekening met uitsplitsbare kosten koper, voorbehouden, vragen en stappen, biedbrief (sjabloon, NL/EN) |
 | **Verkoopstrategie** | Positionering, waarde-indicatie, mededelingsplicht met dossiersignalen, documenten, verkoopmethode, netto-opbrengst, stappen, verkoopbrief (sjabloon, NL/EN) |
 | **Adviseursrapport** | PDF via `window.open()` met voorblad (adviseur, kantoor, klant, samenvatting), dossier, fundering en klimaat; ook een korte versie en losse strategie-PDF's |
 | **Adviseurs-tab** | Bedrijfsnaam, adres, e-mail, telefoon en logo in het rapport; insluiten op de eigen site |
