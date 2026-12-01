@@ -231,6 +231,7 @@
   .buurt-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:stretch;margin:0 0 6px}
   .bcard{background:#fff;border:1px solid var(--line);border-top:3px solid var(--primary-2);border-radius:12px;padding:14px 16px 10px;min-width:0}
   .bcard h3{margin:0 0 6px;font-size:15px;line-height:1.3;min-height:2.6em;display:flex;align-items:flex-start}
+  .bcard h3+*{margin-top:0}.bcard .stat~h3{min-height:0;margin:12px 0 4px;font-size:14px}
   .bcard .stat{font-size:13.5px;gap:8px}.bcard .stat>span:last-child,.bcard .stat>b{text-align:right}
   @media(max-width:1100px){.buurt-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
   @media(max-width:600px){.buurt-grid{grid-template-columns:1fr}.bcard h3{min-height:0}}
@@ -2026,13 +2027,14 @@ function render(d, idx){
         ${stat('Huishoudens met kinderen',pctPlain(b.metKinderen))}${stat('Eenpersoonshuishoudens',pctPlain(b.eenpersoons))}
         </div><div class="bcard"><h3>Leeftijdsopbouw</h3>${Object.entries(b.leeftijd).map(([k,v])=>meterRow(k+' jaar',v)).join('')}</div>
       <div class="bcard"><h3>Woningen</h3>
-        ${stat('Woningvoorraad',num(b.woningvoorraad))}${stat('Gemiddelde WOZ-waarde',b.wozGem?eur(b.wozGem)+` <span class="small">(${b.wozJaar}, peildatum 1-1-${b.wozPeiljaar})</span>`:null)}${b.woningM2?stat('Gemiddelde woningoppervlakte (BAG)',m2(b.woningM2.gemiddelde))+stat('Mediaan · middelste helft',m2(b.woningM2.mediaan)+' · '+num(b.woningM2.p25)+'–'+m2(b.woningM2.p75))+(b.woningM2.objectPercentiel!=null?stat('Dit object',`${m2(vbo.oppervlakte)} · ${b.woningM2.objectTovGemiddeld>=0?'+':''}${num(b.woningM2.objectTovGemiddeld)}% t.o.v. gemiddeld`)+meterRow('Groter dan … van de woningen in de buurt',b.woningM2.objectPercentiel):''):''}${stat('Eengezins / meergezins',b.eengezins!=null?pctPlain(b.eengezins)+' / '+pctPlain(b.meergezins):null)}
+        ${stat('Woningvoorraad',num(b.woningvoorraad))}${stat('Gemiddelde WOZ-waarde',b.wozGem?eur(b.wozGem)+` <span class="small">(${b.wozJaar}, peildatum 1-1-${b.wozPeiljaar})</span>`:null)}${stat('Eengezins / meergezins',b.eengezins!=null?pctPlain(b.eengezins)+' / '+pctPlain(b.meergezins):null)}
         ${meterRow('Koopwoningen',b.koop)}${meterRow('Huurwoningen',b.huur)}${b.corporatie!=null?meterRow('… waarvan corporatiebezit',b.corporatie):''}
-        </div>${omg?`<div class="bcard"><h3>Bouwjaren in de omgeving (BAG)</h3>${stat('Panden binnen ±250 m',num(omg.aantal))}${stat('Mediaan bouwjaar',String(omg.mediaan))}${stat('Oudste / nieuwste',omg.oudste+' / '+omg.nieuwste)}${meterRow('Gebouwd vóór 1970',omg.pctVoor1970)}</div>`:''}
+        </div>${b.woningM2?`<div class="bcard"><h3>Woninggrootte (BAG)</h3>${stat('Gemiddelde woningoppervlakte',m2(b.woningM2.gemiddelde))+stat('Mediaan · middelste helft',m2(b.woningM2.mediaan)+' · '+num(b.woningM2.p25)+'–'+m2(b.woningM2.p75))+(b.woningM2.objectPercentiel!=null?stat('Dit object',`${m2(vbo.oppervlakte)} · ${b.woningM2.objectTovGemiddeld>=0?'+':''}${num(b.woningM2.objectTovGemiddeld)}% t.o.v. gemiddeld`)+meterRow('Groter dan … van de woningen in de buurt',b.woningM2.objectPercentiel):'')}</div>`:''}
+        ${omg?`<div class="bcard"><h3>Bouwjaren in de omgeving (BAG)</h3>${stat('Panden binnen ±250 m',num(omg.aantal))}${stat('Mediaan bouwjaar',String(omg.mediaan))}${stat('Oudste / nieuwste',omg.oudste+' / '+omg.nieuwste)}${meterRow('Gebouwd vóór 1970',omg.pctVoor1970)}</div>`:''}
       <div class="bcard"><h3>Voorzieningen (gem. afstand)</h3>
         ${Object.entries(b.afstand).map(([k,v])=>stat(k,v!=null?num(v,1)+' km':null)).join('')}</div>
         ${b.onderwijs&&(b.onderwijs.basis.n1!=null||b.onderwijs.basis.n3!=null)?`<div class="bcard"><h3>Scholen en opvang (gem. aantal, CBS)</h3>${stat('Basisscholen binnen 1 / 3 / 5 km',[b.onderwijs.basis.n1,b.onderwijs.basis.n3,b.onderwijs.basis.n5].map(v=>v!=null?num(v,1):'–').join(' / '))}${stat('Voortgezet onderwijs binnen 3 / 5 / 10 km',[b.onderwijs.vo.n3,b.onderwijs.vo.n5,b.onderwijs.vo.n10].map(v=>v!=null?num(v,1):'–').join(' / '))}${stat('Buitenschoolse opvang binnen 1 / 3 / 5 km',[b.onderwijs.bso.n1,b.onderwijs.bso.n3,b.onderwijs.bso.n5].map(v=>v!=null?num(v,1):'–').join(' / '))}</div>`:''}
-        ${(b.gas||b.elektra||b.zonnestroom!=null)?`<div class="bcard"><h3>Energie (buurtgemiddelde)</h3>${stat('Gasverbruik',b.gas?num(b.gas)+' m³/jaar':null)}${stat('Elektriciteit',b.elektra?num(b.elektra)+' kWh/jaar':null)}${b.zonnestroom!=null?stat('Woningen met zonnepanelen',pctPlain(b.zonnestroom)):''}</div>`:''}${(er=>er?`<div class="bcard">${er}</div>`:'')((b.gas||b.elektra)?energieRegel(b,r.tarief):'')}
+        ${(b.gas||b.elektra||b.zonnestroom!=null)?`<div class="bcard"><h3>Energie (buurtgemiddelde)</h3>${stat('Gasverbruik',b.gas?num(b.gas)+' m³/jaar':null)}${stat('Elektriciteit',b.elektra?num(b.elektra)+' kWh/jaar':null)}${b.zonnestroom!=null?stat('Woningen met zonnepanelen',pctPlain(b.zonnestroom)):''}${(b.gas||b.elektra)?energieRegel(b,r.tarief):''}</div>`:''}
     </div>
     ${misBlok}
     `;
@@ -2223,6 +2225,8 @@ function render(d, idx){
 }
 
 /* ============ bied- en verkoopstrategie ============ */
+const NHG_GRENS={2026:[470000,498200],2027:[500000,530000]};
+function nhgNu(){ const j=Math.min(2027,Math.max(2026,new Date().getFullYear())); return {jaar:j,grens:NHG_GRENS[j][0],ebv:NHG_GRENS[j][1]}; }
 const OVB = {
   eigen:{l:'Eigen bewoning (2%)',p:2},
   starter:{l:'Startersvrijstelling (0% tot € 555.000)',p:0},
@@ -2367,7 +2371,7 @@ function biedUit(d){
     const eigenNodig=maxHyp!=null?totaal-maxHyp:null;
     return { b, tov:a.vraagprijs?(b-a.vraagprijs)/a.vraagprijs*100:null, m2bag:bag?b/bag:null, m2adv:wonen?b/wonen:null,
       ovb, kosten:kk, kkPct:b?(ovb+kk)/b*100:null, totaal, tekort:k.taxatie?Math.max(0,b-k.taxatie):null, maxHyp, eigenNodig,
-      rest:(eigenNodig!=null&&k.eigen!=null)?k.eigen-eigenNodig:null, nhg:b<=470000 };
+      rest:(eigenNodig!=null&&k.eigen!=null)?k.eigen-eigenNodig:null, nhg:b<=nhgNu().grens };
   });
   if(!cols.some(Boolean)) return '<p class="small">Vul minimaal één bodbedrag in om de doorrekening te zien.</p>';
   const row=(l,f,cls)=>`<tr${cls?` class="${cls}"`:''}><td class="k">${l}</td>${cols.map(c=>`<td class="num">${c?f(c):'–'}</td>`).join('')}</tr>`;
@@ -2386,7 +2390,7 @@ function biedUit(d){
     ${row('Maximaal te financieren o.b.v. marktwaarde',c=>c.maxHyp!=null?eur(c.maxHyp):'–')}
     ${row('Eigen geld nodig',c=>c.eigenNodig!=null?eur(c.eigenNodig):'–','tot')}
     ${row('Resterend eigen geld',c=>c.rest!=null?kleur(c.rest):'–')}
-    ${row('Binnen NHG-kostengrens 2026',c=>c.nhg?'ja':'nee')}
+    ${row('Binnen NHG-kostengrens '+nhgNu().jaar,c=>c.nhg?'ja':'nee')}
   </table></div>`;
 }
 
@@ -2449,7 +2453,7 @@ function biedHtml(d,idx){
       </div>
       <p class="small">Vul bedragen uit offertes in; PandWise noemt bewust geen standaardbedragen. De posten tellen op bij “Overige kosten koper”.</p></details>
     <div id="bo-${idx}" style="margin-top:16px">${biedUit(d)}</div>
-    <p class="small">Maximaal te financieren is gerekend als 100% van de marktwaarde (Tijdelijke regeling hypothecair krediet), zonder toets op inkomen — de werkelijke maximale hypotheek kan lager zijn. Kosten koper zijn niet mee te financieren. Startersvrijstelling alleen bij eerste aankoop, leeftijd onder 35 jaar en eigen bewoning; boven € 555.000 geldt 2%. NHG-kostengrens 2026: € 470.000, met energiebesparende voorzieningen € 498.200. Controleer tarieven en grenzen altijd actueel.</p>
+    <p class="small">Maximaal te financieren is gerekend als 100% van de marktwaarde (Tijdelijke regeling hypothecair krediet), zonder toets op inkomen — de werkelijke maximale hypotheek kan lager zijn. Kosten koper zijn niet mee te financieren. Startersvrijstelling alleen bij eerste aankoop, leeftijd onder 35 jaar en eigen bewoning; boven € 555.000 geldt 2%. NHG-kostengrens ${nhgNu().jaar}: ${eur(nhgNu().grens)}, met energiebesparende voorzieningen ${eur(nhgNu().ebv)}${nhgNu().jaar<2027?'. Voor een bindend aanbod vanaf 1 januari 2027: € 500.000, met energiebesparende voorzieningen € 530.000':''}. Controleer tarieven en grenzen altijd actueel.</p>
   </div>`;
 
   const vp=a.bod||a.vraagprijs;
@@ -2457,7 +2461,7 @@ function biedHtml(d,idx){
     ['Bieden zonder voorbehoud van financiering','Zonder dit voorbehoud ben je aan de koop gebonden, ook als de hypotheek niet doorgaat; de verkoper kan dan meestal een boete tot 10% van de koopsom eisen. Dit risico kan worden afgedekt met een Garantiestelling "Bieden met Zekerheid" van BNP Paribas Cardif, die je via een hypotheekadviseur aanvraagt. Volgens BNP Paribas Cardif omvat het proces een beoordeling van de haalbaarheid en betaalbaarheid van de hypotheek en een schatting van de woningwaarde, en ontvang je een certificaat met het maximale bedrag waarvoor het verantwoord is te bieden. Biedt je niet meer dan dat bedrag en wordt je bod geaccepteerd, dan wordt de Garantiestelling enkele dagen na het tekenen van het koopcontract verstrekt; wordt de hypotheek toch niet goedgekeurd en wordt de Garantiestelling ingeroepen, dan betaalt BNP Paribas Cardif het garantiebedrag. Voorwaarden en kosten staan bij BNP Paribas Cardif (zie de link onder de tabel); het is maatwerk en geen aanbeveling. Bespreek het met je hypotheekadviseur voordat je zonder voorbehoud biedt.'],
     ['Financiering','Neem het concrete hypotheekbedrag, de maximale rente of maandlast en een uiterste datum op. Een algemeen voorbehoud zonder bedrag beschermt minder.'],
     ['Bouwkundige keuring', pand.bouwjaar&&pand.bouwjaar<1970 ? `Bij bouwjaar ${pand.bouwjaar} sterk aan te raden, inclusief beoordeling van de fundering. Leg een grensbedrag aan herstelkosten vast.` : 'Aan te raden. Leg een grensbedrag aan herstelkosten vast waarboven je mag ontbinden.'],
-    vp&&vp<=470000?['Nationale Hypotheek Garantie','De koopsom valt binnen de NHG-kostengrens 2026. Neem het verkrijgen van NHG op als voorbehoud.']:null,
+    vp&&vp<=nhgNu().grens?['Nationale Hypotheek Garantie','De koopsom valt binnen de NHG-kostengrens '+nhgNu().jaar+' ('+eur(nhgNu().grens)+'). Neem het verkrijgen van NHG op als voorbehoud.']:(vp&&nhgNu().jaar<2027&&vp<=500000?['Nationale Hypotheek Garantie vanaf 2027','De koopsom valt boven de NHG-kostengrens 2026 (€ 470.000), maar binnen die van 2027 (€ 500.000). Die geldt voor een bindend aanbod vanaf 1 januari 2027; bespreek de timing met je hypotheekadviseur.']:null),
     ['Verkoop huidige woning','Alleen als de aankoop daarvan afhangt; verkopers accepteren dit zelden. Een overbruggingsfinanciering is het gebruikelijke alternatief.'],
     vbo.gebruiksdoel&&!/woonfunctie/i.test(vbo.gebruiksdoel)?['Gebruik als woning','Voorbehoud dat bewoning is toegestaan volgens omgevingsplan en vergunningen.']:null
   ].filter(Boolean);
@@ -4090,7 +4094,7 @@ document.addEventListener('input',e=>{
 });
 
 bronReset();
-const MODEL_VERSIE = '2.50.1'; const MODEL_DATUM = '2026-12-01';
+const MODEL_VERSIE = '2.50.2'; const MODEL_DATUM = '2026-12-01';
 function maakDeelLink(adres, vraagprijs, status, datum) {
   const p=new URLSearchParams(); if(adres) p.set('q',adres); if(vraagprijs) p.set('vp',String(Math.round(vraagprijs))); if(status) p.set('st',status); if(datum) p.set('dt',datum);
   return location.pathname+'#'+p.toString(); }
