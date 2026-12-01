@@ -143,3 +143,5 @@ De map [`extension/`](extension/) bevat een Manifest V3-extensie (Chrome, Edge, 
 MIT — vrij te gebruiken, aan te passen en te verspreiden. Vermeld de oorsprong bij hergebruik.
 
 > Ontwikkeld door [Jeroen Oversteegen](https://github.com/jeroen-o) · Blinqx Verzekering & Hypotheek
+
+**Zon en ligging, energie (2.31.0).** Zonnebaan over de luchtfoto (berekend in de browser), geschatte energiekosten per maand uit CBS-buurtverbruik en CBS-tarieven (85592NED), en het percentage woningen met zonnepanelen (CBS). Schatting, geen offerte.
