@@ -532,14 +532,17 @@
     .indtabel td:not(.k){flex:1 1 0;text-align:left!important;white-space:normal!important;font-weight:700;color:var(--primary);font-size:15px;overflow-wrap:anywhere}
     .indtabel td.small:not(.k){font-size:13px;font-weight:600}
   }
+  .dtabs.panel{display:block;margin:0 0 22px;padding:16px 18px;border-top:1px solid var(--line);scroll-margin-top:64px}
+  [data-pane="dossier"]>.dtabs.panel{margin-bottom:0}
+  .dt-rij{display:grid;gap:10px;margin:0 0 10px}.dt-rij:last-child{margin-bottom:0}.dt-rij:empty{display:none}
+  .dt-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}.dt-links{grid-template-columns:repeat(4,minmax(0,1fr))}.dtabs.panel .dt-act{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-left:0}
+  .dtabs.panel .dt-rij>*{display:flex;align-items:center;justify-content:center;text-align:center;box-sizing:border-box;width:100%;min-height:48px;margin:0;padding:8px 10px;font-size:14px;line-height:1.25;font-weight:700;border-width:2px;border-radius:8px}
+  .dtabs.panel .dt-tabs>*{font-size:15px}
+  @media(max-width:900px){.dt-links{grid-template-columns:repeat(2,minmax(0,1fr))}.dtabs.panel .dt-act{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  @media(max-width:600px){.dt-tabs,.dt-links,.dtabs.panel .dt-act{grid-template-columns:1fr}.dtabs.panel .dt-rij>*{min-height:56px}}
   .dlinks{flex:1 1 100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
   .dlinks .tab-link{text-align:center;padding:11px 10px;font-size:14px;display:flex;align-items:center;justify-content:center}
   @media(max-width:900px) and (min-width:601px){.dlinks{grid-template-columns:1fr 1fr}}
-  @media(max-width:600px){
-    .dtabs{gap:10px}
-    .dtabs .dact,.dtabs .dlinks{display:contents}
-    .dtabs button[data-tab],.dtabs .tab-link,.dtabs .dact .printbtn{flex:1 1 100%;width:100%;box-sizing:border-box;min-height:56px;padding:8px 12px;font-size:14px;line-height:1.25;font-weight:700;text-align:center;border-width:2px;border-radius:8px;margin:0;display:flex;align-items:center;justify-content:center}
-  }
   .sprong{position:sticky;top:0;z-index:5;display:flex;gap:6px;overflow-x:auto;background:rgba(255,255,255,.96);backdrop-filter:blur(4px);border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin:0 0 4px;scrollbar-width:thin}
   .sprong a{flex:none;font-size:13px;font-weight:600;color:var(--primary);text-decoration:none;background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:5px 12px;white-space:nowrap}
   .sprong a:hover{background:#fff;border-color:var(--primary-2)}
@@ -1360,24 +1363,6 @@ function zonSectie(a,idx){
 }
 document.addEventListener('click',e=>{ const i=e.target.closest&&e.target.closest('.sec-i'); if(i){ const u=document.getElementById(i.getAttribute('aria-controls')); if(u){ const open=u.hidden; u.hidden=!open; i.setAttribute('aria-expanded',String(open)); } return; } const b=e.target.closest&&e.target.closest('.zon [data-zs]'); if(!b) return; const z=b.closest('.zon'); z.dataset.s=b.dataset.zs; zonTeken(z); });
 document.addEventListener('input',e=>{ if(e.target.closest&&e.target.matches&&e.target.matches('.zon input[type=range]')) zonTeken(e.target.closest('.zon')); });
-function kpiOpruimen(root){
-  const houd=['Oppervlakte','Bouwjaar','Perceel','Energielabel','Funderingscijfer','Klimaatcijfer'];
-  const lab=k=>((k.querySelector('.lab')||{}).textContent||'').trim().toLowerCase();
-  (root||document).querySelectorAll('.kpis').forEach(g=>{
-    if(g.dataset.opgeruimd) return; g.dataset.opgeruimd='1';
-    const kids=[...g.children].filter(k=>k.classList.contains('kpi')&&!k.classList.contains('kpi-ind'));
-    const rest=kids.filter(k=>!houd.some(h=>lab(k).startsWith(h.toLowerCase())));
-    if(rest.length<2) return;
-    const anker=kids.find(k=>lab(k).startsWith('klimaatcijfer'))||kids.filter(k=>!rest.includes(k)).pop();
-    const id='km-'+Math.random().toString(36).slice(2,8);
-    const tegel=document.createElement('button'); tegel.type='button'; tegel.className='kpi kpi-meer-tegel'; tegel.setAttribute('aria-expanded','false'); tegel.setAttribute('aria-controls',id);
-    tegel.innerHTML='<span class="lab">Meer kenmerken</span><b>+'+rest.length+'</b><span class="src">Toon alle kenmerken</span>';
-    const paneel=document.createElement('div'); paneel.className='kpi-meer-paneel'; paneel.id=id; paneel.hidden=true; paneel.innerHTML='<div class="kpis" data-opgeruimd="1"></div>';
-    rest.forEach(k=>paneel.firstChild.appendChild(k));
-    (anker||g.lastChild).after(tegel); tegel.after(paneel);
-  });
-}
-document.addEventListener('click',e=>{ const t=e.target.closest&&e.target.closest('.kpi-meer-tegel'); if(!t) return; const p=document.getElementById(t.getAttribute('aria-controls')); if(!p) return; const open=p.hidden; p.hidden=!open; t.setAttribute('aria-expanded',String(open)); t.querySelector('.src').textContent=open?'Verberg kenmerken':'Toon alle kenmerken'; t.querySelector('b').textContent=open?'−':'+'+p.querySelectorAll('.kpi').length; });
 function sprongInit(root){
   (root||document).querySelectorAll('[data-pane="dossier"]').forEach(p=>{
     if(p.querySelector('.sprong')) return;
@@ -2115,7 +2100,6 @@ function render(d, idx){
       <div class="kpi kpi-ind" id="ik-${idx}">${indicKpi(d)}</div>
     </div>
     ${advChips.length?`<div class="chip-facts">${advChips.map(c=>`<span>${esc(c)}</span>`).join('')}</div>`:''}
-    <div class="dtabs" role="tablist" data-i="${idx}">${[['dossier','Dossier'],['fund','Funderingscijfer'],['klim','Klimaatcijfer']].map(([k,l])=>`<button role="tab" data-tab="${k}" aria-selected="${tab===k}">${l}</button>`).join('')}${duurzaamLink(adr)?`<a class="tab-link" href="${esc(duurzaamLink(adr))}" target="_blank" rel="noopener">Bekijk duurzaamheidsprofiel ↗</a>`:''}${leefbaarLink(adr)?`<a class="tab-link" href="${esc(leefbaarLink(adr))}" target="_blank" rel="noopener">Bekijk leefbaarheid ↗</a>`:''}<span class="dlinks">${marktKnoppen(adr,'tab-link')}</span><span class="dact"><button class="printbtn" data-print="${idx}" title="Drukt het rapport van het geopende tabblad af">Rapport afdrukken</button><button class="printbtn" data-print="${idx}" data-tab="advies" title="Volledig adviseursrapport met voorblad en samenvatting">Adviseursrapport</button><button class="printbtn" data-print="${idx}" data-tab="adviesKort" title="Kort rapport: voorblad, samenvatting, signalen, indicatie en checklist">Kort rapport</button><button class="printbtn" data-vergelijk="${idx}" title="Voeg dit adres toe aan de vergelijking (maximaal 3)">+ Vergelijk</button><button class="printbtn" data-deel="${idx}">Deel link</button></span></div>
   </div>`;
 
   try{ SAMEN={
@@ -2125,11 +2109,17 @@ function render(d, idx){
     '08 / Checklist':vinkItems.length+' punten voor tijdens de bezichtiging.',
     '09 / Bronnen':nOk+' van '+bronLijst.length+' bronnen leverden een eigen waarde.'
   }; }catch(e){ SAMEN={}; }
+  const knopBlok=`<div class="panel dtabs" data-i="${idx}">
+      <div class="dt-rij dt-tabs" role="tablist" aria-label="Onderdelen van het dossier">${[['dossier','Dossier'],['fund','Funderingscijfer'],['klim','Klimaatcijfer']].map(([k,l])=>`<button role="tab" data-tab="${k}" aria-selected="${tab===k}">${l}</button>`).join('')}</div>
+      <div class="dt-rij dt-links">${duurzaamLink(adr)?`<a class="tab-link" href="${esc(duurzaamLink(adr))}" target="_blank" rel="noopener">Bekijk duurzaamheidsprofiel ↗</a>`:''}${leefbaarLink(adr)?`<a class="tab-link" href="${esc(leefbaarLink(adr))}" target="_blank" rel="noopener">Bekijk leefbaarheid ↗</a>`:''}${marktKnoppen(adr,'tab-link')}</div>
+      <div class="dt-rij dt-act dact"><button class="printbtn" data-print="${idx}" title="Drukt het rapport van het geopende tabblad af">Rapport afdrukken</button><button class="printbtn" data-print="${idx}" data-tab="advies" title="Volledig adviseursrapport met voorblad en samenvatting">Adviseursrapport</button><button class="printbtn" data-print="${idx}" data-tab="adviesKort" title="Kort rapport: voorblad, samenvatting, signalen, indicatie en checklist">Kort rapport</button><button class="printbtn" data-vergelijk="${idx}" title="Voeg dit adres toe aan de vergelijking (maximaal 3)">+ Vergelijk</button><button class="printbtn" data-deel="${idx}">Deel link</button></div>
+    </div>`;
   return `<div class="dwrap" id="dw-${idx}">` + hero
     + `<div data-pane="dossier"${tab!=='dossier'?' hidden':''}>`
     + luchtHero(d)
     + sectie('05 / Object','Perceel en pand','Ligging, kadastrale aanduiding en BAG-registratie','',registersBlok)
     + (zonBlok?sectie('06b / Zon en ligging','Zon en ligging','Zonnebaan over de luchtfoto, berekend uit de plek en de datum','geel',zonBlok):'')
+    + knopBlok
     + sectie('06c / Klimaat per maand','Klimaat per maand','Temperatuur, neerslag en zon volgens het dichtstbijzijnde KNMI-station','geel',klimaatMaandBlok(r.klimaatMaand))
     + sectie('01 / Signalen','Signalen voor het dossier','Wat afwijkt, wat aandacht vraagt en wat in orde is',kleurSec,sig)
     + (d.heeftAdvertentie?sectie('02 / Vergelijking','Aangepaste gegevens tegenover registers','Oppervlakte, perceel en bouwjaar naast BAG en BRK','blauw',vergelijk+geld):'')
@@ -2144,8 +2134,8 @@ function render(d, idx){
     + sectie('08 / Checklist','Checklist voor de bezichtiging','Aangepast aan dit dossier','blauw',checkBlok)
     + sectie('09 / Bronnen','Bronnen en status','Wat is opgehaald en wat is geschat','',bronBlok)
     + `${d.fouten.length?`<p class="small" style="margin:-8px 0 26px">Niet beschikbaar bij deze opvraag: ${esc(d.fouten.map(x=>String(x).replace(/ bij \/.*$/,'').replace(/HTTP (\d+)/,'foutmelding $1')).join(' · '))}. Waar mogelijk is een schatting gebruikt; zie «Bronnen en status».</p>`:''}</div>`
-    + `<div data-pane="fund"${tab!=='fund'?' hidden':''}>${Fund.uit(d,idx)}</div>`
-    + `<div data-pane="klim"${tab!=='klim'?' hidden':''}>${Klim.uit(d,idx)}</div>`
+    + `<div data-pane="fund"${tab!=='fund'?' hidden':''}>${knopBlok}<div class="pane-in">${Fund.uit(d,idx)}</div></div>`
+    + `<div data-pane="klim"${tab!=='klim'?' hidden':''}>${knopBlok}<div class="pane-in">${Klim.uit(d,idx)}</div></div>`
     + `</div>`;
 }
 
@@ -3723,7 +3713,7 @@ function renderResult(){
   const op=$('opties'); if(op&&$('optiesHome')) $('optiesHome').appendChild(op);
   const wd=$('watDoet'); if(wd) wd.classList.toggle('hidden',!!dossiers.length);
   $('result').innerHTML=dossiers.map(render).join('');
-  zonInit($('result')); kpiOpruimen($('result')); sprongInit($('result'));
+  zonInit($('result')); sprongInit($('result'));
   if(window.__naarIndic){ window.__naarIndic=false; const ik=$('ik-0'); if(ik) setTimeout(()=>ik.scrollIntoView({behavior:'smooth',block:'start'}),60); }
   $('strat').innerHTML=dossiers.map((d,i)=>`<div class="dwrap" id="sw-${i}">
     <div class="panel" id="bied-${i}"><div class="strat-head"><h2>Biedstrategie</h2><button class="printbtn" data-print="${i}" data-tab="bied">Rapport afdrukken</button></div><div class="btabs" role="tablist"><button type="button" role="tab" data-biedtab="bied" data-scope="bied" data-i="${i}" aria-selected="true">Biedstrategie</button><button type="button" role="tab" data-biedtab="data" data-scope="bied" data-i="${i}" aria-selected="false">Aangepaste woningdata</button></div><div data-pane="bied">${biedHtml(d,i)}</div><div class="btab-data nodruk" data-pane="biedData" hidden></div></div>
@@ -4031,20 +4021,20 @@ document.querySelector('main').addEventListener('click',e=>{
   if(fb||fr){ const i=+(fb||fr).dataset[fb?'fundBj':'fundBjReset'], d=dossiers[i]; if(!d||!d.fundering) return;
     if(fb){ const v=parseInt($('fcbj-'+i).value,10); if(!(v>=1500&&v<=2030)){ $('fcbj-'+i).focus(); alert('Vul een geldig bouwjaar in (1500–2030).'); return; } d.fundering.bouwjaarOverride=v; }
     else d.fundering.bouwjaarOverride=null;
-    const w=$('dw-'+i); w.querySelector('[data-pane="fund"]').innerHTML=Fund.uit(d,i); const k=$('fk-'+i); if(k) k.outerHTML=Fund.kpi(d,i); const kp=w.querySelector('[data-pane="klim"]'); if(kp) kp.innerHTML=Klim.uit(d,i); const kk=$('kk-'+i); if(kk) kk.outerHTML=Klim.kpi(d,i); verversIndicatie(d,i); return; }
+    const w=$('dw-'+i); w.querySelector('[data-pane="fund"] .pane-in').innerHTML=Fund.uit(d,i); const k=$('fk-'+i); if(k) k.outerHTML=Fund.kpi(d,i); const kp=w.querySelector('[data-pane="klim"]'); if(kp) kp.innerHTML=Klim.uit(d,i); const kk=$('kk-'+i); if(kk) kk.outerHTML=Klim.kpi(d,i); verversIndicatie(d,i); return; }
   const kl=e.target.closest('[data-klim-label]'), kr=e.target.closest('[data-klim-label-reset]');
   if(kl||kr){ const i=+(kl||kr).dataset[kl?'klimLabel':'klimLabelReset'], d=dossiers[i]; if(!d||!d.klimaat) return;
     d.klimaat.labelOverride= kl ? ($('kclbl-'+i).value||null) : null;
-    const w=$('dw-'+i); w.querySelector('[data-pane="klim"]').innerHTML=Klim.uit(d,i); const kk=$('kk-'+i); if(kk) kk.outerHTML=Klim.kpi(d,i); verversIndicatie(d,i); return; }
+    const w=$('dw-'+i); w.querySelector('[data-pane="klim"] .pane-in').innerHTML=Klim.uit(d,i); const kk=$('kk-'+i); if(kk) kk.outerHTML=Klim.kpi(d,i); verversIndicatie(d,i); return; }
   const wr=e.target.closest('[data-woz-reset]');
   if(wr){ const i=+wr.dataset.wozReset, d=dossiers[i]; if(d&&d.woz){ d.woz.handmatig={}; const sec=$('woz-'+i); if(sec) sec.outerHTML=sectie('04 / WOZ en markt','Marktstatus en WOZ-waarde','','geel',wozBlok(d,i),`woz-${i}`); } return; }
   const gt=e.target.closest('[data-gotab]');
   const b=gt||e.target.closest('.dtabs button[data-tab]'); if(!b) return;
   const i=+(gt?gt.dataset.i:b.closest('.dtabs').dataset.i), t=gt?gt.dataset.gotab:b.dataset.tab; dossiers[i].tab=t;
   const w=$('dw-'+i);
-  w.querySelectorAll('.dtabs button').forEach(x=>x.setAttribute('aria-selected',String(x.dataset.tab===t)));
+  w.querySelectorAll('.dtabs button[role=tab]').forEach(x=>x.setAttribute('aria-selected',String(x.dataset.tab===t)));
   w.querySelectorAll('[data-pane]').forEach(p=>{ p.hidden=p.dataset.pane!==t; });
-  if(gt){ const tb=w.querySelector('.dtabs'); if(tb) tb.scrollIntoView({behavior:'smooth',block:'start'}); }
+  { const tb=w.querySelector('[data-pane="'+t+'"] .dtabs'); if(tb&&(gt||t!=='dossier'||b.closest('[data-pane]')!==tb.closest('[data-pane]'))) tb.scrollIntoView({behavior:'smooth',block:'start'}); }
 });
 function calcUpdate(e){
   const el=e.target; if(!el.dataset||!(el.dataset.calc||el.dataset.woz)) return;
@@ -4080,7 +4070,7 @@ document.addEventListener('input',e=>{
 });
 
 bronReset();
-const MODEL_VERSIE = '2.47.0'; const MODEL_DATUM = '2026-12-01';
+const MODEL_VERSIE = '2.48.1'; const MODEL_DATUM = '2026-12-01';
 function maakDeelLink(adres, vraagprijs, status, datum) {
   const p=new URLSearchParams(); if(adres) p.set('q',adres); if(vraagprijs) p.set('vp',String(Math.round(vraagprijs))); if(status) p.set('st',status); if(datum) p.set('dt',datum);
   return location.pathname+'#'+p.toString(); }
