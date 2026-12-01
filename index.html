@@ -172,6 +172,14 @@
   .sec .kop{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;padding-bottom:12px;border-bottom:1px dashed var(--line);margin-bottom:14px}
   .sec .kop .sub{color:var(--muted);font-size:13px;margin:0}
   .sec-i{flex:none;width:28px;height:28px;border-radius:50%;border:2px solid var(--info,#1b4f9c);background:#fff;color:var(--info,#1b4f9c);font:italic 700 15px/1 Georgia,serif;cursor:pointer;padding:0}
+  .sec-acties{display:flex;gap:6px;align-items:center;flex:none}
+  .sec-actie{font:inherit;font-size:13px;font-weight:600;padding:5px 12px;min-height:30px;border-radius:99px;background:#fff;color:var(--primary);border:1px solid var(--primary-2);box-shadow:none}
+  .sec-actie:hover{background:var(--bg);box-shadow:none}
+  .deel-dlg{width:min(92vw,420px);border:0;border-radius:16px;padding:18px}.deel-dlg::backdrop{background:rgba(0,20,40,.55)}
+  .deel-dlg h3{margin:0 0 4px}.deel-dlg .deel-knoppen{display:grid;gap:8px;margin-top:12px}
+  .deel-dlg .deel-knoppen a,.deel-dlg .deel-knoppen button{display:flex;align-items:center;justify-content:center;min-height:46px;border-radius:8px;border:2px solid var(--primary-2);background:#fff;color:var(--primary);font:inherit;font-weight:700;text-decoration:none;padding:8px 12px;box-shadow:none}
+  .deel-dlg .deel-knoppen .hoofd{background:var(--primary);color:#fff;border-color:var(--primary)}
+  @media print{.sec-acties{display:none!important}}
   .sec-i-s{width:22px;height:22px;font-size:13px;vertical-align:middle;margin-left:6px}
   .sec-uitleg h3:first-child{margin-top:0}
   .sec-i[aria-expanded=true]{background:var(--info,#1b4f9c);color:#fff}
@@ -1325,8 +1333,53 @@ function sprongInit(root){
     p.insertBefore(nav,p.firstChild);
   });
 }
+function secTekst(sec){
+  const k=sec.cloneNode(true); k.querySelectorAll('.kop,button,.sec-acties,.sec-uitleg[hidden],svg,img,input,select,textarea,.lh-zoom,.bp-tabs,.nodruk').forEach(x=>x.remove());
+  k.querySelectorAll('.sec-samen>b:first-child').forEach(x=>x.insertAdjacentText('beforeend',': '));
+  k.querySelectorAll('[hidden]').forEach(x=>x.removeAttribute('hidden'));
+  k.querySelectorAll('li').forEach(li=>li.insertAdjacentText('afterbegin','• ')); k.querySelectorAll('tr').forEach(tr=>tr.querySelectorAll('td,th').forEach((c,i)=>{ if(i) c.insertAdjacentText('afterbegin',': '); }));
+  k.querySelectorAll('p,li,tr,h2,h3,div').forEach(x=>x.insertAdjacentText('beforeend','\n'));
+  return k.textContent.replace(/[ \t]+/g,' ').replace(/ ?\n ?/g,'\n').replace(/\n{3,}/g,'\n\n').replace(/\n: /g,': ').trim();
+}
+function secInfo(sec){
+  const dw=sec.closest('.dwrap'), ix=dw?+String(dw.id).replace(/^\D+-/,''):0, d=dossiers[ix]||dossiers[0]||{}, a=(d.registers&&d.registers.adres)||{}, adv=d.advertentie||{};
+  const titel=((sec.querySelector('.kop h2')||{}).textContent||'').trim(), adres=a.weergavenaam||'';
+  let link='https://pandwise.nl/'; try{ link=new URL(maakDeelLink(a.weergavenaam||d.adres,adv.vraagprijs,adv.status,adv.prijsdatum),location.href).href; }catch(e){}
+  if(!/^https?:/.test(link)) link='https://pandwise.nl/';
+  return {titel,adres,link};
+}
+function secDeel(sec){
+  const {titel,adres,link}=secInfo(sec); let tekst=secTekst(sec); if(tekst.length>1800) tekst=tekst.slice(0,1800).replace(/\s+\S*$/,'')+' …';
+  const kop=titel+(adres?' – '+adres:''), bericht=kop+'\n\n'+tekst+'\n\nVia PandWise (indicatie op open data, geen taxatie of advies): '+link;
+  let dlg=document.getElementById('deelDlg');
+  if(!dlg){ dlg=document.createElement('dialog'); dlg.id='deelDlg'; dlg.className='deel-dlg'; document.body.appendChild(dlg); dlg.addEventListener('click',ev=>{ if(ev.target===dlg||ev.target.closest('[data-deelsluit]')) dlg.close(); }); }
+  dlg.innerHTML=`<h3>Deel dit blok</h3><p class="small" style="margin:0">${esc(kop)}</p><div class="deel-knoppen">
+    <a class="hoofd" href="https://wa.me/?text=${encodeURIComponent(bericht)}" target="_blank" rel="noopener">WhatsApp</a>
+    <a href="mailto:?subject=${encodeURIComponent(kop)}&body=${encodeURIComponent(bericht)}">E-mail</a>
+    ${navigator.share?'<button type="button" data-deelmeer="1">Andere app…</button>':''}
+    <button type="button" data-deelkopie="1">Kopieer tekst</button>
+    <button type="button" data-deelsluit="1">Sluiten</button></div><p class="small" style="margin:10px 0 0">Je deelt de tekst van dit blok, met het adres. Deel gegevens over een woning alleen met direct betrokkenen.</p>`;
+  dlg.querySelector('[data-deelkopie]').onclick=()=>{ const klaar=()=>{ toonMsg('Tekst gekopieerd.'); dlg.close(); }; if(navigator.clipboard&&window.isSecureContext) navigator.clipboard.writeText(bericht).then(klaar).catch(()=>prompt('Kopieer:',bericht)); else prompt('Kopieer:',bericht); };
+  const meer=dlg.querySelector('[data-deelmeer]'); if(meer) meer.onclick=()=>{ navigator.share({title:kop,text:kop+'\n\n'+tekst,url:link}).catch(()=>{}); };
+  if(!dlg.open) dlg.showModal();
+}
+function secPrint(sec){
+  const {titel,adres}=secInfo(sec); const k=sec.cloneNode(true);
+  k.classList.remove('dicht'); k.querySelectorAll('.sec-acties,.lh-zoom,.lees-meer,.sprong,.nodruk').forEach(x=>x.remove()); k.querySelectorAll('[hidden]').forEach(x=>x.removeAttribute('hidden'));
+  const css=[...document.querySelectorAll('style')].map(st=>st.textContent).join('\n');
+  const w=window.open('','_blank'); if(!w){ toonMsg('Sta pop-ups toe om te printen.'); return; }
+  w.document.write(`<!doctype html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(titel)} – PandWise</title><style>${css}
+    body{background:#fff;padding:18px;max-width:900px;margin:0 auto}.pkop{margin:0 0 12px}.pknop{margin:0 0 14px;display:flex;gap:8px}.panel.sec{box-shadow:none}
+    @media print{.pknop{display:none!important}body{padding:0}}</style></head><body>
+    <div class="pknop"><button onclick="window.print()">Afdrukken / opslaan als PDF</button><button class="sec-btn" onclick="window.close()">Sluiten</button></div>
+    <p class="pkop"><b>PandWise</b>${adres?' · '+esc(adres):''} · ${new Date().toLocaleDateString('nl-NL')}</p>${k.outerHTML}
+    <p class="small">Indicatie op basis van open data. Geen taxatie, waardebepaling of financieel advies. pandwise.nl</p></body></html>`);
+  w.document.close();
+}
 document.addEventListener('click',e=>{
   const t=e.target; if(!t.closest) return;
+  const sd=t.closest('[data-secdeel]'); if(sd){ secDeel(sd.closest('.panel.sec')); return; }
+  const sp=t.closest('[data-secprint]'); if(sp){ secPrint(sp.closest('.panel.sec')); return; }
   const lm=t.closest('.lees-meer'); if(lm){ const kolom=lm.closest('div'), rest=kolom&&kolom.querySelector('.kv-rest'); if(rest){ const open=rest.hidden; rest.hidden=!open; lm.setAttribute('aria-expanded',String(open)); lm.textContent=open?'Lees minder ‹':'Lees meer ›'; } return; }
   const zb=t.closest('[data-lhz]'); if(zb){ const h=zb.closest('.lucht-hero'); if(zb.dataset.lhz==='pop') luchtPopup(h); else luchtZoom(h,zb.dataset.lhz==='+'?-1:1); return; }
   const bz=t.closest('[data-bpz]'); if(bz){ const w=bz.closest('.bp-wrap'), dw=bz.closest('.dwrap'), d=dw&&dossiers[+dw.id.replace('dw-','')], bp=d&&d.registers&&d.registers.buurtPubs; if(w&&bp){ const z=Math.max(0,Math.min(BP_ZOOM.length-1,(+w.dataset.z)+(bz.dataset.bpz==='+'?1:-1))); w.dataset.z=z; w.querySelector('.bp-svg').innerHTML=buurtKaartSvg(bp,z); w.querySelector('[data-bpz="+"]').disabled=z===BP_ZOOM.length-1; w.querySelector('[data-bpz="-"]').disabled=z===0; } return; }
@@ -1770,7 +1823,7 @@ const SECINFO={
 function sectie(nr,titel,sub,kleur,inhoud,id){
   const inf=SECINFO[nr], sm=SAMEN[nr]||'';
   const iid='si-'+String(nr).replace(/\W/g,'')+(id||'');
-  return `<div class="panel sec ${kleur}" data-nr="${esc(String(nr).split(' ')[0])}" ${id?`id="${id}"`:''}><div class="kop"><div><span class="num-eye">${nr}</span><h2>${esc(titel)}</h2>${sub?`<p class="sub">${esc(sub)}</p>`:''}</div>${inf?`<button type="button" class="sec-i" aria-expanded="false" aria-controls="${iid}" aria-label="Uitleg bij ${esc(titel)}" title="Uitleg">i</button>`:''}</div>${sm?`<div class="sec-samen"><b>Samenvatting</b> ${esc(sm)}</div>`:''}${inf?`<div class="sec-uitleg" id="${iid}" hidden><b>Uitleg</b> ${esc(inf[0]+' '+inf[1])}</div>`:''}${inhoud}</div>`;
+  return `<div class="panel sec ${kleur}" data-nr="${esc(String(nr).split(' ')[0])}" ${id?`id="${id}"`:''}><div class="kop"><div><span class="num-eye">${nr}</span><h2>${esc(titel)}</h2>${sub?`<p class="sub">${esc(sub)}</p>`:''}</div><span class="sec-acties"><button type="button" class="sec-actie" data-secdeel="1" aria-label="Deel ${esc(titel)}" title="Delen">Deel</button><button type="button" class="sec-actie" data-secprint="1" aria-label="Print ${esc(titel)}" title="Printen">Print</button>${inf?`<button type="button" class="sec-i" aria-expanded="false" aria-controls="${iid}" aria-label="Uitleg bij ${esc(titel)}" title="Uitleg">i</button>`:''}</span></div>${sm?`<div class="sec-samen"><b>Samenvatting</b> ${esc(sm)}</div>`:''}${inf?`<div class="sec-uitleg" id="${iid}" hidden><b>Uitleg</b> ${esc(inf[0]+' '+inf[1])}</div>`:''}${inhoud}</div>`;
 }
 function stat(l,v){ return v==null||v==='–'?'':`<div class="stat"><span>${esc(l)}</span><span>${v}</span></div>`; }
 function meterRow(l,p){ return p==null?'':`<div style="margin:8px 0"><div style="display:flex;justify-content:space-between;font-size:13px"><span>${esc(l)}</span><b>${pctPlain(p)}</b></div><div class="meter"><i style="width:${Math.min(100,p)}%"></i></div></div>`; }
@@ -1967,9 +2020,9 @@ function render(d, idx){
     ${lijst([
       '<a href="https://www.rvo.nl/subsidies-financiering/isde" target="_blank" rel="noopener">ISDE-subsidie (RVO)</a>: subsidie voor onder meer isolatie, warmtepompen en zonneboilers; voorwaarden en bedragen wijzigen regelmatig.',
       '<a href="https://www.warmtefonds.nl" target="_blank" rel="noopener">Nationaal Warmtefonds</a>: financiering voor verduurzamen, ook met een lage rente voor bepaalde doelgroepen.',
-      'Energiebesparende voorzieningen (EBV): bij de hypotheek is extra leenruimte mogelijk voor verduurzaming. Het maximum wijzigt jaarlijks; laat dit door een hypotheekadviseur berekenen.'
+      'Energiebesparende voorzieningen (EBV): bij de hypotheek is extra leenruimte mogelijk voor verduurzaming. <b>Maximum in 2027</b>, afhankelijk van het energielabel vóór de verduurzaming: € 20.000 bij label E, F of G; € 15.000 bij label C of D; € 10.000 bij label A, B, A+ of A++; geen extra bedrag bij A+++ en A++++. De hypotheek mag daarmee tot 106% van de woningwaarde komen. Stand december 2026; de bedragen zijn gelijk aan 2026 (bron: <a href="https://www.volkshuisvestingnederland.nl/onderwerpen/tijdelijke-regeling-hypothecair-krediet/maximale-hypotheek-op-basis-van-energielabel" target="_blank" rel="noopener">Volkshuisvesting Nederland</a> en <a href="https://www.consumentenbond.nl/hypotheek/dit-verandert-er-voor-je-hypotheek-in-2027" target="_blank" rel="noopener">Consumentenbond</a>). Of en hoeveel je kunt lenen hangt af van je inkomen en de geldverstrekker; laat dit door een hypotheekadviseur berekenen.'
     ])}
-    <p class="small">Algemene informatie, geen advies. Subsidiebedragen en leenruimte zijn bewust niet opgenomen omdat ze jaarlijks wijzigen.</p>`;
+    <p class="small">Algemene informatie, geen financieel advies en geen toezegging. De EBV-bedragen zijn wettelijke maxima uit de leennormen en wijzigen jaarlijks; subsidiebedragen zijn niet opgenomen.</p>`;
   /* --- hero --- */
   const tab=d.tab||'dossier';
   const sv=d.streetview;
@@ -3964,7 +4017,7 @@ document.addEventListener('input',e=>{
 });
 
 bronReset();
-const MODEL_VERSIE = '2.44.6'; const MODEL_DATUM = '2026-12-01';
+const MODEL_VERSIE = '2.45.0'; const MODEL_DATUM = '2026-12-01';
 function maakDeelLink(adres, vraagprijs, status, datum) {
   const p=new URLSearchParams(); if(adres) p.set('q',adres); if(vraagprijs) p.set('vp',String(Math.round(vraagprijs))); if(status) p.set('st',status); if(datum) p.set('dt',datum);
   return location.pathname+'#'+p.toString(); }
