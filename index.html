@@ -3458,6 +3458,12 @@ function rapportAfdrukken(i,tabOverride){
     if(leeg('wo')){ const sc=c.querySelector('#woz-'+i); if(sc) sc.remove(); }
     if(!d.indicBevestigd) c.querySelectorAll('.kpi-ind').forEach(x=>x.remove());
     c.querySelectorAll('.nodruk,.btabs,.kpi-ind button,button.link').forEach(x=>x.remove()); }
+  // publicaties in de buurt: in het rapport alleen de tien dichtstbijzijnde
+  c.querySelectorAll('.bp-meer').forEach(m=>{ const n=m.querySelectorAll('li').length; const p=document.createElement('p'); p.className='small'; p.textContent='En nog '+n+' publicaties binnen 2,5 km. De volledige lijst staat in het dossier op pandwise.nl.'; m.replaceWith(p); });
+  c.querySelectorAll('.bp-lijst li[hidden]').forEach(x=>x.removeAttribute('hidden'));
+  c.querySelectorAll('.sprong,.lh-zoom,.lees-meer,.bp-tabs,.zon-knoppen,.sec-i').forEach(x=>x.remove());
+  c.querySelectorAll('.kv-rest[hidden]').forEach(x=>x.removeAttribute('hidden'));
+  c.querySelectorAll('.kop-knop').forEach(k=>{ const sp=document.createElement('span'); sp.textContent=k.textContent; k.replaceWith(sp); });
   c.querySelectorAll('details').forEach(x=>x.setAttribute('open',''));
   c.querySelectorAll('[id]').forEach(x=>x.removeAttribute('id'));
   const css=[...document.querySelectorAll('style')].map(x=>x.textContent).join('\n');
@@ -3474,7 +3480,39 @@ function rapportAfdrukken(i,tabOverride){
   .panel{box-shadow:none;border-color:#D5DCE3;padding:14px 16px;margin-bottom:12px}
   .panel.sec{break-inside:auto}
   .kop,.kop *{break-inside:avoid!important} .kop{break-after:avoid-page} .panel.sec .kop+*{break-before:avoid-page}
-  .indtabel td.k{width:58%} .indtabel td.num{white-space:nowrap}
+  /* rekentabel: altijd als gewone tabel, ook op A4-breedte */
+  .tabwrap{overflow:visible!important}
+  .indtabel{display:table!important;width:100%!important;table-layout:fixed!important;border-collapse:collapse}
+  .indtabel tbody{display:table-row-group!important;width:auto!important}
+  .indtabel tr{display:table-row!important;padding:0!important}
+  .indtabel th,.indtabel td{display:table-cell!important;padding:5px 8px!important;font-size:11px!important;line-height:1.35!important;white-space:normal!important;overflow-wrap:anywhere;border-bottom:1px solid var(--line)!important;vertical-align:top}
+  .indtabel th{font-size:10px!important;text-align:right!important;background:var(--bg)!important}
+  .indtabel tr:first-child th:first-child{display:table-cell!important;text-align:left!important}
+  .indtabel td.k{width:54%!important;font-weight:500!important;color:var(--text)!important;font-size:11px!important}
+  .indtabel td:not(.k){text-align:right!important;font-weight:600!important;color:var(--primary)!important}
+  /* opmaak rapport */
+  .sec .kop h2::after{display:none!important} .sec .kop h2{cursor:default}
+  .alleen-rapport{display:block!important}
+  .pane-kop{break-before:page;break-after:avoid;font-size:22px!important;margin:0 0 12px!important;padding:0 0 8px!important;border-top:0!important;border-bottom:3px solid var(--accent)}
+  [data-pane="dossier"]{display:block!important} [data-pane="dossier"]>[data-pane]{border-bottom:0!important}
+  [data-pane="klim"]+.panel.sec,[data-pane="fund"]+.panel.sec{break-before:page}
+  .panel.sec{border-top-width:3px!important;border-radius:10px!important}
+  .num-eye{font-size:9.5px!important;padding:2px 7px!important;margin-bottom:3px!important}
+  .sec .kop{margin-bottom:8px!important} .sec .kop .sub{font-size:11px!important}
+  .sec-samen{padding:7px 10px!important;margin-bottom:8px!important;font-size:12px!important}
+  .zon{display:grid!important;grid-template-columns:250px minmax(0,1fr)!important;gap:0 18px!important;align-items:start}
+  .zon .zon-kaart{grid-column:1!important;grid-row:1/span 4!important;margin:0!important;max-width:250px!important}
+  .zon>:not(.zon-kaart){grid-column:2!important;max-width:none!important}
+  .zon .zon-stat{grid-template-columns:1fr!important;margin:0 0 8px!important}
+  .lucht-hero{padding:6px!important;box-shadow:none!important;margin-bottom:12px} .lh-kaart{aspect-ratio:1000/330!important}
+  .buurt-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important} .bcard{padding:9px 12px 6px!important;break-inside:avoid} .bcard h3{min-height:0!important;font-size:13px!important} .bcard .stat{font-size:11.5px!important;padding:5px 0!important}
+  .stat{padding:5px 0!important;font-size:12px!important}
+  .bp-kaart{max-height:300px;object-fit:cover} .bp-lijst li{padding:5px 0!important;break-inside:avoid} .bp-lijst b{font-size:11.5px!important} .bp-uitleg{break-inside:avoid;padding:8px 12px!important;font-size:11.5px!important}
+  .km-tabel td,.km-tabel th{padding:4px 8px!important;font-size:11.5px!important}
+  .samen-strook{box-shadow:none!important;padding:12px 14px!important;break-inside:avoid} .ss-tegels{grid-template-columns:repeat(4,minmax(0,1fr))!important} .ss-tegel b{font-size:19px!important}
+  .tijdlijn li{break-inside:avoid} .leen-vak{break-inside:avoid}
+  table{font-size:11.5px} td,th{padding:5px 8px}
+  .notice{break-inside:avoid;font-size:11.5px}
   .grid2{grid-template-columns:1fr!important} .reg2{grid-template-columns:1fr 1fr!important;gap:0 24px!important}
   .panel.sec:has(.fc-top){break-inside:avoid!important}
   .row{grid-template-columns:1fr 1fr!important}
@@ -4129,7 +4167,7 @@ document.addEventListener('input',e=>{
 });
 
 bronReset();
-const MODEL_VERSIE = '2.51.10'; const MODEL_DATUM = '2026-12-01';
+const MODEL_VERSIE = '2.52.0'; const MODEL_DATUM = '2026-12-01';
 function maakDeelLink(adres, vraagprijs, status, datum) {
   const p=new URLSearchParams(); if(adres) p.set('q',adres); if(vraagprijs) p.set('vp',String(Math.round(vraagprijs))); if(status) p.set('st',status); if(datum) p.set('dt',datum);
   return location.pathname+'#'+p.toString(); }
