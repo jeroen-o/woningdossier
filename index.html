@@ -180,6 +180,17 @@
   /* kaartontwerp: ronde kaarten, kleuraccent bovenin, tegels en twee kolommen op breed scherm */
   .panel.sec{border-left:1px solid var(--line);border-top:4px solid var(--primary);border-radius:16px;padding:22px 24px 20px}
   .sec.groen{border-top-color:var(--ok);border-left-color:var(--line)} .sec.geel{border-top-color:var(--accent);border-left-color:var(--line)} .sec.rood{border-top-color:var(--err);border-left-color:var(--line)} .sec.blauw{border-top-color:var(--info);border-left-color:var(--line)} .sec.paars{border-top-color:#6B4EBA;border-left-color:var(--line)}
+  .samen-strook{background:var(--white);border:1px solid var(--line);border-top:4px solid var(--primary);border-radius:16px;padding:16px 18px;margin:16px 0 4px;box-shadow:var(--shadow)}
+  .ss-kop{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:10px}.ss-kop b{font-family:var(--head);font-size:18px;color:var(--primary)}
+  .ss-tegels{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+  .ss-tegel{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:3px}
+  .ss-tegel.sterk{background:#fff;border:2px solid var(--primary-2)}
+  .ss-tegel .lab{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  .ss-tegel b{font-family:var(--head);font-size:24px;color:var(--primary);line-height:1.15}.ss-tegel b small{font-size:14px;color:var(--muted);font-weight:600}
+  .ss-tegel .sub{font-size:12px;color:var(--muted);line-height:1.35}
+  .ss-punten{margin-top:12px;border-top:1px dashed var(--line);padding-top:10px}.ss-punten .lab{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  .ss-punten ul{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:5px}.ss-punten li{font-size:14px;display:flex;gap:8px;align-items:flex-start}
+  .ss-stip{flex:none;width:10px;height:10px;border-radius:50%;margin-top:6px}.ss-stip.rood{background:var(--err)}.ss-stip.geel{background:var(--accent)}
   .kpi-meer{margin:6px 0 4px}.kpi-meer summary{cursor:pointer;font-weight:700;color:var(--primary-2);padding:6px 2px}
   .bp-kaart{display:block;width:100%;max-width:640px;height:auto;border-radius:12px;margin:0 0 12px}
   .bp-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px}.bp-tabs button{padding:7px 14px;font-size:14px}
@@ -1154,6 +1165,24 @@ function buurtPubBlok(bp){
       <li><span class="bp-stip" style="background:${BUURT_CAT.melding[1]}"></span><b>Melding:</b> een melding of gemeld voornemen, geen vergunning.</li></ul></div>
     <p class="small" style="margin-bottom:0">Bron: KOOP, Officiële bekendmakingen (${bp.bekeken} recente omgevingsvergunning-publicaties van gemeente ${esc(bp.gemeente)} bekeken). De afstand volgt uit het locatiepunt in de publicatie en is een benadering. De status is afgeleid uit de titel, dus indicatief; lees de publicatie voor de details. Niet elke vergunning wordt gepubliceerd. De publicaties noemen adressen van omwonenden; gebruik ze alleen voor je eigen oriëntatie.</p>`;
 }
+/* ============ samenvattende strook ============ */
+function samenStrook(d,idx){
+  try{
+    const r=d.registers||{}, gd=r.verblijfsobject&&r.verblijfsobject.gebruiksdoel, nonWoon=!!(gd&&!/woonfunctie/i.test(gd));
+    const T=(lab,val,sub,kl)=>`<div class="ss-tegel${kl?' '+kl:''}"><span class="lab">${esc(lab)}</span><b>${val}</b><span class="sub">${sub}</span></div>`;
+    let waarde;
+    if(nonWoon) waarde=T('Waarde-indicatie','Geen indicatie','Geen woonfunctie ('+esc(gd)+')');
+    else{ const x=d.indicBevestigd?indicBereken(d):null;
+      if(x&&x.hoofd) waarde=T('Waarde-indicatie',eur(x.hoofd.midden),'Bandbreedte '+eur(x.hoofd.laag)+' – '+eur(x.hoofd.hoog)+'<br>Geen taxatie · staat is een aanname','sterk');
+      else waarde=T('Waarde-indicatie','Nog niet berekend','Controleer de gegevens hieronder en klik op "Toon indicatieve woningwaarde"'); }
+    let fund='', klim='', lab='';
+    if(d.fundering){ try{ const sc=Fund.bereken(d.fundering).score; fund=T('Fundering',sc.cijfer+'<small>/10</small>',esc(sc.titel)+' · '+(sc.cijfer>=7?'laag':sc.cijfer>=5?'matig':'verhoogd')+' risico'); }catch(e){}
+      try{ const kb=Klim.bereken(d); if(kb&&kb.eind) klim=T('Klimaat',num(kb.eind.cijfer,1)+'<small>/10</small>','Klimaatprofiel'); if(kb&&kb.lab&&kb.lab.label&&kb.lab.label!=='Onbekend') lab=T('Energielabel',esc(kb.lab.label),kb.lab.bron==='EP-online'?'Geregistreerd':kb.lab.bron==='handmatig'?'Handmatig ingevoerd':'Geschat uit bouwjaar'); }catch(e){} }
+    const sg=(d.signalen||[]).filter(x=>x.niveau==='rood'||x.niveau==='geel').slice(0,3);
+    const lijst=sg.length?`<ul>${sg.map(x=>`<li><span class="ss-stip ${x.niveau}"></span><b>${esc(x.titel)}</b></li>`).join('')}</ul>`:'<p class="small" style="margin:4px 0 0">Geen signalen of aandachtspunten uit de registers.</p>';
+    return `<div class="samen-strook" id="ss-${idx}"><div class="ss-kop"><b>In één oogopslag</b><span class="small">Indicatie op open data, geen taxatie of advies</span></div><div class="ss-tegels">${waarde}${fund}${lab}${klim}</div><div class="ss-punten"><span class="lab">Aandachtspunten</span>${lijst}</div></div>`;
+  }catch(e){ return ''; }
+}
 /* ============ energie per maand en zonnebaan ============ */
 function energieMaand(b,t){
   if(!b||!t) return null; const n=x=>(x==null||isNaN(x))?0:+x;
@@ -1876,6 +1905,7 @@ function render(d, idx){
       ${oordeel}</div>
       <div class="prijs">${a.vraagprijs?eur(a.vraagprijs):'<span class="small" style="font-weight:400">Geen vraagprijs ingevuld</span>'}<small>${an.prijsPerM2Bag?eur(an.prijsPerM2Bag)+' per m² op BAG-oppervlakte':''}</small>${(a.status||a.prijsdatum)?`<small>${a.status?esc({'te koop':'Te koop','onder bod':'Onder bod','verkocht ovb':'Verkocht onder voorbehoud','verkocht':'Verkocht','ingetrokken':'Ingetrokken'}[a.status]||a.status):'Prijs'}${a.prijsdatum?' · '+(a.status==='verkocht'||a.status==='verkocht ovb'?'verkocht op ':'aangeboden sinds ')+esc(a.prijsdatum):''} · bron: aangepaste gegevens</small>`:''}${an.bod?`<small style="margin-top:8px;color:var(--primary);font-weight:600">Bod ${eur(an.bod.bod)}${an.bod.verschilPct!=null?' · '+pct(an.bod.verschilPct)+' t.o.v. vraagprijs':''}</small>${an.bod.prijsPerM2Bag?`<small>${eur(an.bod.prijsPerM2Bag)} per m² op BAG-oppervlakte</small>`:''}`:''}</div>
     </div>
+    ${samenStrook(d,idx)}
     <div class="kpis">
       <div class="kpi"><span class="lab">Oppervlakte</span><b>${m2(vbo.oppervlakte)}</b><span class="src"><em>BAG</em> gebruiksoppervlakte${a.wonen?' · aangepast '+m2(a.wonen+(a.overigInpandig||0)):''}</span></div>
       <div class="kpi"><span class="lab">Bouwjaar</span><b>${pand.bouwjaar??'–'}</b><span class="src"><em>BAG</em> pand${a.bouwjaar&&a.bouwjaar!==pand.bouwjaar?' · aangepast '+a.bouwjaar:''}</span></div>
@@ -1912,11 +1942,11 @@ function render(d, idx){
     + (indicBlok?sectie('03 / Indicatie','Indicatie op basis van buurt en staat','Gemiddelde WOZ per m² in de buurt, doorgerekend naar dit object, met bandbreedte naar staat','geel',indicBlok):'')
     + sectie('04 / WOZ en markt','Marktstatus en WOZ-waarde','Aanbod en status op Funda, en vastgestelde WOZ-waarden per peildatum','geel',wozBlok(d,idx),`woz-${idx}`)
     + sectie('05 / Object','Perceel en pand','Ligging, kadastrale aanduiding en BAG-registratie','',registersBlok)
-    + sectie('06 / Buurt','Buurt en omgeving','CBS-buurtcijfers en bouwjaren van omliggende panden','paars',buurtBlok)
-    + bekSectie
-    + sectie('05d / Wat gebeurt er in de buurt','Wat gebeurt er in mijn buurt?','Vergunningen en aanvragen binnen 2 km volgens de officiële bekendmakingen','blauw',buurtPubBlok(r.buurtPubs))
-    + (plekBlok?sectie('05b / De plek',"Risico's op deze plek",'Fundering, overstroming en monumentstatus in één oogopslag','paars',plekBlok):'')
     + (zonBlok?sectie('06b / Zon en ligging','Zon en ligging','Zonnebaan over de luchtfoto, berekend uit de plek en de datum','geel',zonBlok):'')
+    + bekSectie
+    + (plekBlok?sectie('05b / De plek',"Risico's op deze plek",'Fundering, overstroming en monumentstatus in één oogopslag','paars',plekBlok):'')
+    + sectie('06 / Buurt','Buurt en omgeving','CBS-buurtcijfers en bouwjaren van omliggende panden','paars',buurtBlok)
+    + sectie('05d / Wat gebeurt er in de buurt','Wat gebeurt er in mijn buurt?','Vergunningen en aanvragen binnen 2 km volgens de officiële bekendmakingen','blauw',buurtPubBlok(r.buurtPubs))
     + sectie('07 / Verduurzamen','Energielabel en verduurzamingsmogelijkheden','Algemene verwijzingen, geen advies','groen',duurzaamBlok)
     + (vveBlok?sectie('07b / VvE','Appartement: vraag naar het Meerjarenonderhoudsplan','Meerjarenonderhoudsplan, reserves en de stukken die je opvraagt','geel',vveBlok):'')
     + sectie('08 / Checklist','Checklist voor de bezichtiging','Aangepast aan dit dossier','blauw',checkBlok)
@@ -3861,7 +3891,7 @@ document.addEventListener('input',e=>{
 });
 
 bronReset();
-const MODEL_VERSIE = '2.41.1'; const MODEL_DATUM = '2026-12-01';
+const MODEL_VERSIE = '2.42.1'; const MODEL_DATUM = '2026-12-01';
 function maakDeelLink(adres, vraagprijs, status, datum) {
   const p=new URLSearchParams(); if(adres) p.set('q',adres); if(vraagprijs) p.set('vp',String(Math.round(vraagprijs))); if(status) p.set('st',status); if(datum) p.set('dt',datum);
   return location.pathname+'#'+p.toString(); }
