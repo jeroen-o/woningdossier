@@ -2057,6 +2057,7 @@ function render(d, idx){
       <div><h3>Verblijfsobject en pand (BAG)${LEES_MEER}</h3>${kvMeer({'Verblijfsobject-ID':vbo.identificatie,'Oppervlakte':vbo.oppervlakte?m2(vbo.oppervlakte):null,'Gebruiksdoel':vbo.gebruiksdoel,'Status':vbo.status,'Bronhouder':vbo.bronhouder,'Documentdatum':vbo.documentdatum,'Pand-ID':pand.identificatie,'Bouwjaar':pand.bouwjaar,'Status pand':pand.status,'Verblijfsobjecten in pand':pand.aantal_verblijfsobjecten},0)}</div>
       <div><h3>Adres en perceel (BRK)${LEES_MEER}</h3>${kvMeer({'Adres':adr.weergavenaam,'Gemeente':adr.gemeente,'Buurt':adr.buurt,'Buurtcode':adr.buurtcode,'Wijk':adr.wijk,'Nummeraanduiding-ID':adr.nummeraanduiding_id,'Kadastrale aanduiding':perc.aanduiding,'Kadastrale grootte':perc.grootte?m2(perc.grootte):null,'Soort grootte':perc.soort_grootte,'Coördinaat':adr.lat?adr.lat.toFixed(6)+', '+adr.lon.toFixed(6):null},0)}
       <p class="small" style="margin-top:8px"><a href="https://www.google.com/maps?q=${adr.lat},${adr.lon}" target="_blank" rel="noopener">Google Maps</a> · <a href="https://www.kadastralekaart.com/adres/${encodeURIComponent((adr.weergavenaam||'').replace(/,.*/,''))}" target="_blank" rel="noopener">Kadastralekaart.com</a></p></div>
+      <p class="small" style="grid-column:1/-1;margin:8px 0 0"><b>Losse parkeerplaats of garagebox.</b> Een losse parkeerplaats, garagebox of berging met een eigen kadastraal nummer of eigen adres zit niet in deze gegevens en niet in de indicatie. Hoort die bij de koop, tel de waarde er dan zelf bij en controleer de kadastrale aanduidingen in de koopakte.</p>
     </div>`;
 
   /* --- buurt --- */
@@ -2152,6 +2153,7 @@ function render(d, idx){
     'Open en sluit ramen en deuren; klemmende deuren of scheve kozijnen kunnen op zetting wijzen.',
     'Vraag naar verbouwingen: vergunningen, constructieberekeningen en wie het werk deed.',
     'Controleer de oppervlakte: wonen, overige inpandige ruimte en buitenruimte (meetinstructie NEN 2580).',
+    'Hoort er een losse parkeerplaats, garagebox of berging bij? Vraag de kadastrale aanduiding op; die zit niet in dit dossier en niet in de indicatie.',
     'Ga op verschillende tijden langs (spits, avond, weekend) en luister naar geluid van weg, spoor, buren of horeca.',
     ...(bjc&&bjc<1970?['Vraag naar funderingsonderzoek of -herstel; een bouwkundige keuring is bij dit bouwjaar verdedigbaar. Let op asbest.']:[]),
     ...(appC?['Vraag het Meerjarenonderhoudsplan (MJOP) en de VvE-stukken: reservefonds, jaarrekening, notulen, begroting, maandelijkse bijdrage en lopende of geplande kosten (zie het blok VvE).']:[]),
@@ -3295,7 +3297,9 @@ const Klim = (()=>{
     const ctxBlok=`<p class="small" style="margin-top:0">Een energielabel is een woningeigenschap en bergingspotentieel een maatregel; beide zeggen niets over de blootstelling aan klimaatrisico's en tellen daarom niet mee.</p><div class="grid2">${DIMS_CTX.map(x=>dimKaart(x,C[x.id],true)).join('')}</div>
       ${lblTabel}`;
     const tijd=`<div class="tabwrap"><table><tr><th>Dimensie</th><th class="num">Nu</th><th class="num">2030</th><th class="num">2050</th></tr>${DIMS.map(x=>{const s0=scores[x.id],s30=clamp(Math.round((s0+KNMI[x.id].d30)*10)/10,1,10),s50=clamp(Math.round((s0+KNMI[x.id].d50)*10)/10,1,10);const cel=v=>`<td class="num"><b style="color:${KL(v)}">${num(v,1)}</b></td>`;return `<tr><td>${x.name}</td>${cel(s0)}${cel(s30)}${cel(s50)}</tr>`;}).join('')}</table></div><p class="small">Richting-indicatie op basis van de KNMI'23-klimaatscenario's (W+, peildatum oktober 2023), zonder aanvullende maatregelen. Geen voorspelling voor dit specifieke adres.</p>`;
-    const profielBlok=`<div class="grid2"><div>${radar(scores)}</div><div><h3 style="margin-top:0">Ontwikkeling 2030 / 2050</h3>${tijd}</div></div>`;
+    const wi=d.registers&&d.registers.wind;
+    const windBlok=wi?(()=>{ const m=String(wi.maxDatum||'').match(/^(\d{4})-(\d\d)-(\d\d)/), dn=m?m[3]+'-'+m[2]+'-'+m[1]:''; return `<h3>Wind en storm <span class="small" style="font-weight:400">(telt niet mee in het cijfer)</span></h3>${stat('Dagen per jaar met zware windstoten (75 km/u of meer)','gemiddeld '+num(wi.zwaarPerJaar,0))}${stat('Dagen met zeer zware windstoten (100 km/u of meer), '+wi.van+'–'+wi.tot,num(wi.zeerZwaar,0))}${stat('Zwaarste windstoot',num(wi.maxKmu,0)+' km/u'+(dn?' op '+dn:''))}<p class="small" style="margin-bottom:0">Metingen van KNMI-station ${esc(wi.station)}, ${num(wi.km,0)} km van het adres, over ${wi.van}–${wi.tot}. Het is een stationsmeting: ze geldt niet voor dit adres en zegt niets over dit dak, over schade of over verzekerbaarheid. Daarom telt wind niet mee in het klimaatcijfer.</p>`; })():'';
+    const profielBlok=`<div class="grid2"><div>${radar(scores)}</div><div><h3 style="margin-top:0">Ontwikkeling 2030 / 2050</h3>${tijd}</div></div>${windBlok}`;
     // overstroming detail
     let ovBlok='';
     if(K.ovik){ const mx=parseFloat(K.ovik.max||K.ovik.midden||0), f=v=>v?num(parseFloat(v),2)+' m':'–';
@@ -3785,6 +3789,7 @@ function indicKpi(d){
     <span class="lab" style="margin-top:10px;display:block">Vijf scenario's naar staat (binnen en buiten gelijk)</span>
     <div class="ind3">${sc.map(z=>`<div${(x.binnen===x.buiten&&z.niv===x.binnen)?' class="mid"':''}><i>${z.label}</i><b><bdi>${eur(z.hoofd.laag)}</bdi> – <bdi>${eur(z.hoofd.hoog)}</bdi></b><span>midden ${eur(z.hoofd.midden)}</span></div>`).join('')}</div>
     <span class="src ind-aanname">Aanname: de staat staat standaard op uitstekend, binnen en buiten. Niet gebaseerd op data en geen oordeel over deze woning. Kies zelf de staat die erbij past.</span>
+    <span class="src ind-los">Een losse parkeerplaats, garagebox of berging met een eigen kadastraal nummer of eigen adres zit niet in deze gegevens en niet in de indicatie. Hoort die bij de koop, tel de waarde er dan zelf bij en controleer de kadastrale aanduidingen in de koopakte.</span>
     ${x.anker?`<span class="src">Anker 2, eigen WOZ geïndexeerd: <b>${eur(x.anker.waarde)}</b> · jouw midden ${h.tovAnker!=null?pct(h.tovAnker):'–'} t.o.v. dit anker</span>`:''}
     <span class="src">betrouwbaarheid ${x.betrouwbaarheid.label.toLowerCase()} · jouw invoer: binnen ${STAAT.label[x.binnen].toLowerCase()}, buiten ${STAAT.label[x.buiten].toLowerCase()}: ${eur(h.laag)} – ${eur(h.hoog)} (midden ${eur(h.midden)})${h.positie?' · vraagprijs '+h.positie.t:''}</span>
     <div class="nodruk" style="display:flex;justify-content:flex-end;margin-top:10px"><button type="button" data-stapterug="1">Pas gegevens aan</button></div>`;
@@ -4195,7 +4200,7 @@ document.addEventListener('input',e=>{
 });
 
 bronReset();
-const MODEL_VERSIE = '2.54.2'; const MODEL_DATUM = '2026-12-01';
+const MODEL_VERSIE = '2.54.4'; const MODEL_DATUM = '2026-12-01';
 function maakDeelLink(adres, vraagprijs, status, datum) {
   const p=new URLSearchParams(); if(adres) p.set('q',adres); if(vraagprijs) p.set('vp',String(Math.round(vraagprijs))); if(status) p.set('st',status); if(datum) p.set('dt',datum);
   return location.pathname+'#'+p.toString(); }
