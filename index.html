@@ -2195,19 +2195,21 @@ function render(d, idx){
     '08 / Checklist':vinkItems.length+' punten voor tijdens de bezichtiging.',
     '09 / Bronnen':nOk+' van '+bronLijst.length+' bronnen leverden een eigen waarde.'
   }; }catch(e){ SAMEN={}; }
+  const gegevensAangepast=(()=>{ try{ const rp=r.percelenTotaal||(r.perceel&&r.perceel.grootte)||null;
+    return !!((a.wonen&&vbo.oppervlakte&&Math.round(a.wonen+(a.overigInpandig||0))!==Math.round(vbo.oppervlakte))||(a.overigInpandig>0)||(a.perceel&&rp&&Math.round(a.perceel)!==Math.round(rp))||(a.bouwjaar&&pand.bouwjaar&&+a.bouwjaar!==+pand.bouwjaar)); }catch(e){ return false; } })();
   const knopBlok=`<div class="panel dtabs" data-i="${idx}">
       <div class="dt-rij dt-links">${duurzaamLink(adr)?`<a class="tab-link" href="${esc(duurzaamLink(adr))}" target="_blank" rel="noopener">Bekijk duurzaamheidsprofiel ↗</a>`:''}${leefbaarLink(adr)?`<a class="tab-link" href="${esc(leefbaarLink(adr))}" target="_blank" rel="noopener">Bekijk leefbaarheid ↗</a>`:''}${marktKnoppen(adr,'tab-link')}</div>
       <div class="dt-rij dt-act dact"><button class="printbtn" data-print="${idx}" title="Drukt het dossier met funderingscijfer en klimaatcijfer af">Rapport afdrukken</button><button class="printbtn" data-print="${idx}" data-tab="advies" title="Volledig adviseursrapport met voorblad en samenvatting">Adviseursrapport</button><button class="printbtn" data-print="${idx}" data-tab="adviesKort" title="Kort rapport: voorblad, samenvatting, signalen, indicatie en checklist">Kort rapport</button><button class="printbtn" data-deel="${idx}">Deel link</button></div>
     </div>`;
   return `<div class="dwrap" id="dw-${idx}">` + hero
     + `<div data-pane="dossier">`
+    + (gegevensAangepast?sectie('02 / Vergelijking','Aangepaste gegevens tegenover registers','Oppervlakte, perceel en bouwjaar naast BAG en BRK','blauw',vergelijk+geld):'')
     + luchtHero(d)
     + sectie('05 / Object','Perceel en pand','Ligging, kadastrale aanduiding en BAG-registratie','',registersBlok)
     + (zonBlok?sectie('06b / Zon en ligging','Zon en ligging','Zonnebaan over de luchtfoto, berekend uit de plek en de datum','geel',zonBlok):'')
     + knopBlok
     + sectie('06c / Klimaat per maand','Klimaat per maand','Temperatuur, neerslag en zon volgens het dichtstbijzijnde KNMI-station','geel',klimaatMaandBlok(r.klimaatMaand))
     + sectie('01 / Signalen','Signalen voor het dossier','Wat afwijkt, wat aandacht vraagt en wat in orde is',kleurSec,sig)
-    + (d.heeftAdvertentie?sectie('02 / Vergelijking','Aangepaste gegevens tegenover registers','Oppervlakte, perceel en bouwjaar naast BAG en BRK','blauw',vergelijk+geld):'')
     + (indicBlok?sectie('03 / Indicatie','Indicatie op basis van buurt en staat','Gemiddelde WOZ per m² in de buurt, doorgerekend naar dit object, met bandbreedte naar staat','geel',indicBlok):'')
     + sectie('04 / WOZ en markt','Marktstatus en WOZ-waarde','','geel',wozBlok(d,idx),`woz-${idx}`)
     + bekSectie
@@ -4094,7 +4096,7 @@ document.addEventListener('input',e=>{
 });
 
 bronReset();
-const MODEL_VERSIE = '2.50.2'; const MODEL_DATUM = '2026-12-01';
+const MODEL_VERSIE = '2.50.3'; const MODEL_DATUM = '2026-12-01';
 function maakDeelLink(adres, vraagprijs, status, datum) {
   const p=new URLSearchParams(); if(adres) p.set('q',adres); if(vraagprijs) p.set('vp',String(Math.round(vraagprijs))); if(status) p.set('st',status); if(datum) p.set('dt',datum);
   return location.pathname+'#'+p.toString(); }
