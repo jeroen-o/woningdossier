@@ -182,6 +182,12 @@
   @media print{.sec-acties{display:none!important}}
   .leen-vak{border:1px solid var(--line);border-radius:12px;padding:6px 14px 12px;margin:10px 0 14px}.leen-vak .stat b{white-space:nowrap;font-size:18px;color:var(--primary)}
   .leen-meer summary{cursor:pointer;font-weight:600;color:var(--primary-2);padding:6px 0;min-height:24px}
+  .alleen-rapport{display:none!important}
+  .pane-kop{font-size:24px;margin:34px 0 14px;padding-top:18px;border-top:2px solid var(--line);scroll-margin-top:64px}[data-pane="fund"],[data-pane="klim"]{scroll-margin-top:64px}
+  .wft-voet{margin:26px 0 0}
+  @media print{.wft-voet{display:none!important}}
+  #strat .panel.sec table{width:100%;max-width:100%}#strat .panel.sec td,#strat .panel.sec th{overflow-wrap:anywhere;min-width:0}
+  @media(max-width:600px){#strat .panel.sec td .sig,#strat .panel.sec td .tag{white-space:normal}}
   .skip{position:absolute;left:8px;top:-60px;z-index:100;background:var(--primary);color:#fff;padding:10px 16px;border-radius:8px;font-weight:700;text-decoration:none}
   .skip:focus{top:8px}
   .kop-knop{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;text-align:left;cursor:pointer;box-shadow:none;letter-spacing:inherit;border-radius:4px}
@@ -661,16 +667,22 @@
 
   <section class="panel watdoet noembed" id="watDoet" aria-labelledby="watDoetKop">
     <h2 id="watDoetKop" style="margin-top:0">Wat doet PandWise?</h2>
-    <p class="wd-lead">PandWise is een gratis feitencheck voor een woning. Vul een adres of Funda-link in en je krijgt in één dossier wat de openbare registers over het pand zeggen, met een herleidbare indicatie van de waarde.</p>
+    <p class="wd-lead">PandWise is een gratis feitencheck voor een woning. Je vult een adres of Funda-link in en krijgt in één dossier wat de openbare registers zeggen over het pand, de plek en de buurt, met een herleidbare indicatie van de waarde. Alles komt rechtstreeks uit openbare bronnen; bij elk cijfer staat waar het vandaan komt en of het is opgehaald of geschat.</p>
     <div class="wd-grid">
-      <div><b>Waarde-indicatie</b><span>Vijf scenario's (slecht, matig, redelijk, goed, uitstekend) met bandbreedte, gebaseerd op buurt-WOZ, prijsindex en eventueel de eigen WOZ van het pand.</span></div>
-      <div><b>Fundering</b><span>Cijfer op bouwjaar, bodem, ligging en RVO-aandachtsgebieden, met de volledige rekentabel.</span></div>
-      <div><b>Klimaat en geluid</b><span>Overstroming, hitte, wateroverlast, droogte en geluidsbelasting op het adres.</span></div>
-      <div><b>Signalen</b><span>Wat in de aangepaste gegevens afwijkt van BAG en kadaster: oppervlakte, perceel, bouwjaar en trefwoorden in de tekst.</span></div>
-      <div><b>Checklist en bronnen</b><span>Een bezichtigingschecklist op maat en per bron wat is opgehaald en wat geschat.</span></div>
-      <div><b>Rapport</b><span>Adviseursrapport of kort rapport met voorblad; elk blok is los te delen of te printen.</span></div>
+      <div><b>Waarde-indicatie</b><span>Een rekenkundige indicatie met bandbreedte en vijf scenario's naar de staat van de woning, op basis van de WOZ-waarde in de buurt, de prijsindex en de kenmerken van het pand. Geen taxatie.</span></div>
+      <div><b>Pand en perceel</b><span>Oppervlakte, bouwjaar, gebruiksdoel en perceel uit BAG en Kadaster, met luchtfoto, kadastrale grenzen en de afwijkingen ten opzichte van de advertentie.</span></div>
+      <div><b>Fundering</b><span>Een funderingscijfer uit bouwjaar, bodem, hoogteligging, grondwater en aandachtsgebieden, met de volledige rekentabel.</span></div>
+      <div><b>Klimaat en weer</b><span>Overstroming, hitte, wateroverlast en droogte, plus windstoten en het weer per maand van het dichtstbijzijnde KNMI-station.</span></div>
+      <div><b>Zon en ligging</b><span>De baan van de zon over de luchtfoto, per seizoen en per uur, met opkomst, ondergang en zonshoogte.</span></div>
+      <div><b>Buurt</b><span>Bewoners, woningen, voorzieningen, scholen, leefbaarheid, geluid en criminaliteit, en het energieverbruik met geschatte kosten per maand.</span></div>
+      <div><b>Wat gebeurt er in de buurt</b><span>Vergunningen, aanvragen, sloop en meldingen binnen 2,5 km op de kaart, en wat er op het adres zelf is gepubliceerd.</span></div>
+      <div><b>Energie en verduurzamen</b><span>Het energielabel, regelingen voor verduurzaming en de normbedragen uit de leennormen per energielabel.</span></div>
+      <div><b>Bieden en verkopen</b><span>Onderhandelingspunten, doorrekeningen, voorbehouden, documenten en stappen, met een biedbrief en verkoopbrief zonder bedrag om zelf af te maken.</span></div>
+      <div><b>Signalen en checklist</b><span>Wat aandacht vraagt in één overzicht, en een checklist voor de bezichtiging die past bij dit pand. Bij een appartement ook de VvE-stukken.</span></div>
+      <div><b>Rapport, delen en printen</b><span>Een volledig of kort rapport met voorblad, en elk blok los te delen via WhatsApp of e-mail of te printen.</span></div>
+      <div><b>Zonder account</b><span>Gratis, zonder aanmelden. PandWise slaat geen gegevens op; je browser haalt alles zelf op bij de bronnen.</span></div>
     </div>
-    <ol class="wd-stappen"><li>Vul een adres of Funda-link in en klik op Analyseren.</li><li>Bekijk het dossier. Pas daarna de woningdata aan, bijvoorbeeld vraagprijs, oppervlakte of staat.</li><li>Print of deel het rapport, of een los blok.</li></ol>
+    <ol class="wd-stappen"><li>Vul een adres of Funda-link in en klik op Analyseren.</li><li>Controleer de gegevens uit de registers en pas aan wat anders is, bijvoorbeeld oppervlakte, staat of vraagprijs.</li><li>Klik op "Toon indicatieve woningwaarde" en lees het dossier.</li><li>Print of deel het rapport, of een los blok.</li></ol>
     <h3 class="wd-faqkop">Veelgestelde vragen</h3><div class="wd-faq"><details><summary>Wat is PandWise?</summary><p>PandWise is een gratis woningcheck. Je vult een adres of Funda-link in en krijgt in één dossier wat de openbare registers over het pand zeggen: een indicatieve woningwaarde met bandbreedte, een funderingscijfer, klimaatrisico&#x27;s, geluidsbelasting, een geschat energielabel, signalen en een bezichtigingschecklist.</p></details><details><summary>Is de woningwaarde van PandWise een taxatie?</summary><p>Nee. De indicatieve woningwaarde is een rekenkundige benadering op basis van buurtgemiddelden en de gegevens die je invult. Het is geen taxatie of waardebepaling door een erkend taxateur (NRVT of NWWI), geen financieel advies en niet geschikt voor een hypotheekaanvraag, financiering of bod.</p></details><details><summary>Hoe berekent PandWise de indicatieve woningwaarde?</summary><p>PandWise deelt de gemiddelde WOZ-waarde van de buurt (CBS) door de gemiddelde woonoppervlakte (BAG) en rekent dat door naar jouw woning, met de CBS-prijsindex als marktfactor. Daarna volgen correcties voor oppervlakte, perceel, energielabel, funderingscijfer, bouwjaar, woningtype en staat, met een bandbreedte. De correcties zijn aannames en niet gekalibreerd; elke stap staat in de berekeningstabel.</p></details><details><summary>Welke bronnen gebruikt PandWise?</summary><p>Openbare bronnen: BAG en BRK van het Kadaster, CBS Wijken en Buurten en prijsindex, PDOK, RIVM (geluid en klimaat), de Leefbaarometer (Ministerie van BZK), geregistreerde criminaliteit (CBS), RVO (funderingsaandachtsgebieden), de 3D BAG en de WOZ-gegevens die je zelf invult. Per dossier staat bij &#x27;Bronnen en status&#x27; welke bron is opgehaald en welke is geschat.</p></details><details><summary>Is PandWise gratis en worden mijn gegevens opgeslagen?</summary><p>PandWise is gratis, werkt zonder account en zonder cookies en slaat niets op. De tool draait in je browser en haalt openbare gegevens rechtstreeks bij de bronnen op.</p></details><details><summary>Hoe schat PandWise het energielabel?</summary><p>Zonder geregistreerd label schat PandWise het label uit het bouwjaar, aan de hand van de energie-eisen van het Bouwbesluit per periode (EPC-eisen en eerdere isolatie-eisen). Verbouwing en isolatie sinds de bouw zijn niet meegenomen. Je kunt het label zelf aanpassen; een ingevuld label gaat voor.</p></details><details><summary>Kunnen adviseurs PandWise met hun eigen gegevens gebruiken?</summary><p>Ja. Via &#x27;Voor adviseurs&#x27; vul je bedrijfsnaam, adres, e-mailadres, telefoonnummer en logo in. Die komen in het rapport, en je kunt PandWise met die gegevens als iframe op je eigen website insluiten. Er wordt niets opgeslagen.</p></details><details><summary>Hoe nauwkeurig is PandWise?</summary><p>De nauwkeurigheid is niet gemeten en niet gegarandeerd. De parameters zijn niet gekalibreerd aan verkoopdata. De betrouwbaarheidsscore beoordeelt alleen of de gebruikte gegevens consistent zijn. Gebruik de uitkomst als startpunt voor je eigen onderzoek en laat een erkend taxateur een waarde vaststellen als dat nodig is.</p></details><details><summary>Is er een browserextensie?</summary><p>Ja. De gratis PandWise-extensie voor Chrome, Edge, Brave en Firefox voegt op een Funda-woningpagina de knop Check met PandWise toe en een rechtermuisknop-optie voor een geselecteerd adres. Er is geen tracking: het adres, de vraagprijs en de oppervlakten staan in het deel na # van de link en worden alleen in je browser gelezen. Download en installatie via <a href="extensie.html">pandwise.nl/extensie.html</a>. De extensie staat niet in een extensiewinkel.</p></details></div>
     <p class="small wd-slot">Een indicatie en geen taxatie, waardebepaling of financieel advies. Zie "Waarom gratis?" onderaan.</p>
   </section>
@@ -1400,6 +1412,7 @@ function sprongInit(root){
     const kort={'01':'Signalen','02':'Vergelijking','03':'Indicatie','04':'WOZ en markt','05':'Object','05c':'Bouwgeschiedenis','05d':'In de buurt','05b':'De plek','06':'Buurt','06b':'Zon','06c':'Klimaat','07':'Verduurzamen','07b':'VvE','08':'Checklist','09':'Bronnen'};
     const nav=document.createElement('nav'); nav.className='sprong'; nav.setAttribute('aria-label','Spring naar een onderdeel');
     secs.forEach(sc=>{ const n=sc.dataset.nr; if(!sc.id) sc.id='sec-'+n+'-'+ix; const a=document.createElement('a'); a.href='#'+sc.id; a.textContent=kort[n]||n; a.addEventListener('click',e=>{ e.preventDefault(); sc.classList.remove('dicht'); const kb=sc.querySelector('.kop-knop'); if(kb){ kb.setAttribute('aria-expanded','true'); kb.focus({preventScroll:true}); } sc.scrollIntoView({behavior:'smooth',block:'start'}); }); nav.appendChild(a); });
+    ['fund','klim'].forEach(k=>{ const pn=dw&&dw.querySelector('[data-pane="'+k+'"]'); if(!pn) return; const a=document.createElement('a'); a.href='#'+pn.id; a.textContent=k==='fund'?'Funderingscijfer':'Klimaatcijfer'; a.addEventListener('click',e=>{ e.preventDefault(); pn.scrollIntoView({behavior:'smooth',block:'start'}); }); nav.appendChild(a); });
     p.insertBefore(nav,p.firstChild);
   });
 }
@@ -1875,8 +1888,37 @@ function kvMeer(o,n){
 }
 const LEES_MEER=' <button type="button" class="lees-meer" aria-expanded="false">Lees meer ›</button>';
 function kv(o){ const r=Object.entries(o).filter(([,v])=>v!=null&&v!=='').map(([k,v])=>`<tr><td class="k">${esc(k)}</td><td>${esc(v)}</td></tr>`).join(''); return r?`<table>${r}</table>`:'<p class="small">Niet beschikbaar.</p>'; }
-let SAMEN={};
+let SAMEN={}; let _secTeller=0;
 const SECINFO={
+ 'A / Uitgangspositie':['Wat je invulde naast wat de registers zeggen.','Het startpunt voor een bod: vraagprijs, eventueel bod, oppervlakte, bouwjaar en de buurtcijfers op een rij. De registers zijn leidend; jouw invoer staat ernaast.'],
+ 'B / Waarde-indicatie':['Vraagprijs en bod naast de rekenkundige indicatie.','Laat zien waar de vraagprijs en je bod liggen ten opzichte van de indicatieve bandbreedte per staat van de woning. De indicatie is een rekenmodel op buurtcijfers, geen taxatie en geen biedadvies.'],
+ 'C / Onderhandelingspunten':['Controleerbare punten om te bespreken.','Afwijkingen en aandachtspunten uit het dossier die je kunt gebruiken in je vragen of je bod. Het zijn aanknopingspunten, geen oordeel over de woning.'],
+ 'D / Doorrekening':['Reken zelf scenario\'s door.','Vul bodbedragen, kosten koper, marktwaarde en eigen geld in en zie per scenario wat je nodig hebt. De uitkomst is een rekenhulp met vaste aannames, geen financieel advies.'],
+ 'E / Voorbehouden':['Ontbindende voorwaarden die bij dit object passen.','Een overzicht van gangbare voorbehouden, zoals financiering en bouwkundige keuring, en wat het betekent om zonder voorbehoud te bieden. Algemene informatie, geen juridisch advies.'],
+ 'F / Vragen en stappen':['Wat je vraagt en hoe het biedproces loopt.','Vragen voor de verkopend makelaar en de stappen van bezichtiging tot overdracht, afgestemd op dit dossier.'],
+ 'G / Biedbrief':['Een biedbrief zonder bedrag om zelf af te maken.','Een sjabloon op basis van het dossier. Het bedrag vul je zelf in en de tekst kun je aanpassen. Laat een brief bij twijfel nalezen door een makelaar of adviseur.'],
+ 'A / Positionering':['De vraagprijs naast de registers.','Zet de vraagprijs rekenkundig naast oppervlakte en buurtcijfers. PandWise doet geen uitspraak over de hoogte van de vraagprijs.'],
+ 'C / Mededelingsplicht':['Wat kopers gaan vragen en wat je moet melden.','De verkoper moet bekende gebreken melden; de koper moet zelf onderzoek doen. Dit blok zet op een rij wat uit de registers naar voren komt. Algemene informatie, geen juridisch advies.'],
+ 'D / Documenten':['Welke stukken je klaarzet voor de verkoop.','Een lijst van documenten die kopers en hun adviseurs opvragen, met wat verplicht, standaard of aanbevolen is, afgestemd op dit object.'],
+ 'E / Verkoopmethode':['De gangbare manieren om te verkopen.','Een neutraal overzicht van vraagprijs, vanafprijs, bieden vanaf en inschrijving, met waar je op let. Geen advies over welke methode je kiest.'],
+ 'F / Netto-opbrengst':['Reken zelf de opbrengst door.','Vul verkoopprijzen, kosten en hypotheek in en zie per scenario wat er overblijft. Een rekenhulp met jouw invoer, geen financieel of fiscaal advies.'],
+ 'G / Stappen':['De stappen in het verkoopproces.','Van waardebepaling en documenten tot overdracht bij de notaris, in volgorde.'],
+ 'H / Verkoopbrief':['Een verkoopbrief zonder bedrag om zelf af te maken.','Een sjabloon op basis van het dossier. Het bedrag vul je zelf in en de tekst kun je aanpassen.'],
+ 'A / Woning en ondergrond':['De gegevens waarop het funderingscijfer rust.','Bouwjaar, bodemtype, hoogteligging, grondwater en ligging in een aandachtsgebied. Waar een bron niets leverde, staat er een schatting.'],
+ 'B / Funderingstype':['Het funderingstype dat je mag verwachten.','Afgeleid uit bouwjaar en bodemtype. Het is een inschatting; alleen funderingsonderzoek of het bouwdossier van de gemeente geeft zekerheid.'],
+ 'C / RVO en grondwater':['Aandachtsgebied en grondwaterstand.','Of het adres in een indicatief aandachtsgebied van de RVO ligt en wat het grondwatermodel zegt over de hoogste en laagste stand. Het zegt niets over de staat van deze ene woning.'],
+ 'D / Omgeving':['Bouwjaren van de panden om de woning.','Panden uit dezelfde bouwperiode hebben vaak hetzelfde funderingstype. Dit blok laat zien hoe oud de bebouwing binnen circa 100 meter is.'],
+ 'E / Monument en aardbeving':['Twee aanvullende checks.','Of er een rijksmonument op of naast het adres staat en of de gemeente in het aardbevingsgebied valt. Deze checks tellen niet mee in het cijfer.'],
+ 'F / Berekening':['Hoe het funderingscijfer is opgebouwd.','Per factor de waarde, het effect op het cijfer en de toelichting, zodat je de uitkomst kunt narekenen.'],
+ 'G / Vervolg':['Wat je kunt controleren en doen.','Zichtbare signalen om op te letten, een globaal beeld van kosten en de vervolgstappen bij een verhoogd risico.'],
+ 'H / Bronnen':['Welke bronnen zijn gebruikt.','Per bron staat of er een eigen waarde is opgehaald of dat er een schatting is gebruikt.'],
+ 'A / Profiel':['Het klimaatprofiel van deze plek, nu en later.','Vijf risico\'s (fundering, overstroming, hitte, wateroverlast, droogte) met een richting voor 2030 en 2050 volgens de klimaatscenario\'s van het KNMI. Geen voorspelling voor dit adres.'],
+ "B / Risico's":['De risico\'s die het klimaatcijfer bepalen.','Per risico de score, de bron en hoe de score is opgebouwd, zodat je kunt zien waar het cijfer vandaan komt.'],
+ 'C / Context':['Informatie die niet meetelt in het cijfer.','Het energielabel en de ruimte om water te bergen zeggen iets over de woning, niet over het klimaatrisico van de plek. Daarom staan ze apart.'],
+ 'D / Overstroming':['Waterdiepte en dijkring.','Wat bekend is over overstroming op deze plek en de waarden uit de klimaatkaarten. Controleer de waterdiepte op het adres zelf op overstroomik.nl.'],
+ 'E / Waterschap en gemeente':['Bij wie je terechtkunt.','Het waterschap en het klimaatplan van de gemeente, met contactgegevens waar die bekend zijn.'],
+ 'F / Financiering':['Regelingen voor klimaatmaatregelen.','Algemene regelingen en leenmogelijkheden voor verduurzaming en waterberging. Geen toezegging en geen financieel advies.'],
+ 'G / Aanbevelingen':['Wat je kunt controleren en doen.','Praktische stappen op basis van het klimaatprofiel van dit adres.'],
  '01 / Signalen':['Wat afwijkt tussen de aangepaste gegevens en de registers, en wat aandacht vraagt.','PandWise vergelijkt wat je invulde of wat in de advertentie staat met BAG, BRK en andere registers en zet de uitkomst als signaal (rood), aandachtspunt (geel) of in orde (groen). Het zijn aanleidingen om te vragen of te controleren, geen oordeel.'],
  '02 / Vergelijking':['Jouw aangepaste cijfers naast de registers.','Oppervlakte, perceel en bouwjaar uit de advertentie of je eigen invoer naast de officiële registratie (BAG en BRK). Afwijkingen kunnen een verbouwing, een andere meetwijze of een fout in de advertentie zijn.'],
  '03 / Indicatie':['Een rekenkundige waarde-indicatie met bandbreedte, geen taxatie.','Gebaseerd op de gemiddelde WOZ-waarde per m² in de buurt, doorgerekend naar dit object met correcties voor maat, staat, label, fundering en type. De correcties zijn aannames en niet gekalibreerd; het is geen taxatie, geen waardebepaling en geen financieel advies.'],
@@ -1895,8 +1937,8 @@ const SECINFO={
 };
 function sectie(nr,titel,sub,kleur,inhoud,id){
   const inf=SECINFO[nr], sm=SAMEN[nr]||'';
-  const iid='si-'+String(nr).replace(/\W/g,'')+(id||'');
-  return `<div class="panel sec ${kleur}" data-nr="${esc(String(nr).split(' ')[0])}" ${id?`id="${id}"`:''}><div class="kop"><div><span class="num-eye">${nr}</span><h2><button type="button" class="kop-knop" aria-expanded="true">${esc(titel)}</button></h2>${sub?`<p class="sub">${esc(sub)}</p>`:''}</div><span class="sec-acties"><button type="button" class="sec-actie" data-secdeel="1" aria-label="Deel ${esc(titel)}" title="Delen">Deel</button><button type="button" class="sec-actie" data-secprint="1" aria-label="Print ${esc(titel)}" title="Printen">Print</button>${inf?`<button type="button" class="sec-i" aria-expanded="false" aria-controls="${iid}" aria-label="Uitleg bij ${esc(titel)}" title="Uitleg">i</button>`:''}</span></div>${sm?`<div class="sec-samen"><b>Samenvatting</b> ${esc(sm)}</div>`:''}${inf?`<div class="sec-uitleg" id="${iid}" hidden><b>Uitleg</b> ${esc(inf[0]+' '+inf[1])}</div>`:''}${inhoud}</div>`;
+  const iid='si-'+String(nr).replace(/\W/g,'')+(id||'')+'-'+(++_secTeller);
+  return `<div class="panel sec ${kleur}" data-nr="${esc(String(nr).split(' ')[0])}" ${id?`id="${id}"`:''}><div class="kop"><div><span class="num-eye">${nr}</span><h2><button type="button" class="kop-knop" aria-expanded="true">${esc(titel)}</button></h2>${sub?`<p class="sub">${esc(sub)}</p>`:''}</div><span class="sec-acties">${inf?`<button type="button" class="sec-i" aria-expanded="false" aria-controls="${iid}" aria-label="Uitleg: wat doet het blok ${esc(titel)}" title="Wat doet dit blok?">i</button>`:''}<button type="button" class="sec-actie" data-secdeel="1" aria-label="Deel ${esc(titel)}" title="Delen">Deel</button><button type="button" class="sec-actie" data-secprint="1" aria-label="Print ${esc(titel)}" title="Printen">Print</button></span></div>${sm?`<div class="sec-samen"><b>Samenvatting</b> ${esc(sm)}</div>`:''}${inf?`<div class="sec-uitleg" id="${iid}" hidden><b>Wat doet dit blok?</b> ${esc(inf[0]+' '+inf[1])}</div>`:''}${inhoud}</div>`;
 }
 function stat(l,v){ return v==null||v==='–'?'':`<div class="stat"><span>${esc(l)}</span><span>${v}</span></div>`; }
 function meterRow(l,p){ return p==null?'':`<div style="margin:8px 0"><div style="display:flex;justify-content:space-between;font-size:13px"><span>${esc(l)}</span><b>${pctPlain(p)}</b></div><div class="meter"><i style="width:${Math.min(100,p)}%"></i></div></div>`; }
@@ -2152,12 +2194,11 @@ function render(d, idx){
     '09 / Bronnen':nOk+' van '+bronLijst.length+' bronnen leverden een eigen waarde.'
   }; }catch(e){ SAMEN={}; }
   const knopBlok=`<div class="panel dtabs" data-i="${idx}">
-      <div class="dt-rij dt-tabs" role="tablist" aria-label="Onderdelen van het dossier">${[['dossier','Dossier'],['fund','Funderingscijfer'],['klim','Klimaatcijfer']].map(([k,l])=>`<button role="tab" data-tab="${k}" aria-selected="${tab===k}">${l}</button>`).join('')}</div>
       <div class="dt-rij dt-links">${duurzaamLink(adr)?`<a class="tab-link" href="${esc(duurzaamLink(adr))}" target="_blank" rel="noopener">Bekijk duurzaamheidsprofiel ↗</a>`:''}${leefbaarLink(adr)?`<a class="tab-link" href="${esc(leefbaarLink(adr))}" target="_blank" rel="noopener">Bekijk leefbaarheid ↗</a>`:''}${marktKnoppen(adr,'tab-link')}</div>
-      <div class="dt-rij dt-act dact"><button class="printbtn" data-print="${idx}" title="Drukt het rapport van het geopende tabblad af">Rapport afdrukken</button><button class="printbtn" data-print="${idx}" data-tab="advies" title="Volledig adviseursrapport met voorblad en samenvatting">Adviseursrapport</button><button class="printbtn" data-print="${idx}" data-tab="adviesKort" title="Kort rapport: voorblad, samenvatting, signalen, indicatie en checklist">Kort rapport</button><button class="printbtn" data-deel="${idx}">Deel link</button></div>
+      <div class="dt-rij dt-act dact"><button class="printbtn" data-print="${idx}" title="Drukt het dossier met funderingscijfer en klimaatcijfer af">Rapport afdrukken</button><button class="printbtn" data-print="${idx}" data-tab="advies" title="Volledig adviseursrapport met voorblad en samenvatting">Adviseursrapport</button><button class="printbtn" data-print="${idx}" data-tab="adviesKort" title="Kort rapport: voorblad, samenvatting, signalen, indicatie en checklist">Kort rapport</button><button class="printbtn" data-deel="${idx}">Deel link</button></div>
     </div>`;
   return `<div class="dwrap" id="dw-${idx}">` + hero
-    + `<div data-pane="dossier"${tab!=='dossier'?' hidden':''}>`
+    + `<div data-pane="dossier">`
     + luchtHero(d)
     + sectie('05 / Object','Perceel en pand','Ligging, kadastrale aanduiding en BAG-registratie','',registersBlok)
     + (zonBlok?sectie('06b / Zon en ligging','Zon en ligging','Zonnebaan over de luchtfoto, berekend uit de plek en de datum','geel',zonBlok):'')
@@ -2176,8 +2217,8 @@ function render(d, idx){
     + sectie('08 / Checklist','Checklist voor de bezichtiging','Aangepast aan dit dossier','blauw',checkBlok)
     + sectie('09 / Bronnen','Bronnen en status','Wat is opgehaald en wat is geschat','',bronBlok)
     + `${d.fouten.length?`<p class="small" style="margin:-8px 0 26px">Niet beschikbaar bij deze opvraag: ${esc(d.fouten.map(x=>String(x).replace(/ bij \/.*$/,'').replace(/HTTP (\d+)/,'foutmelding $1')).join(' · '))}. Waar mogelijk is een schatting gebruikt; zie «Bronnen en status».</p>`:''}</div>`
-    + `<div data-pane="fund"${tab!=='fund'?' hidden':''}>${knopBlok}<div class="pane-in">${Fund.uit(d,idx)}</div></div>`
-    + `<div data-pane="klim"${tab!=='klim'?' hidden':''}>${knopBlok}<div class="pane-in">${Klim.uit(d,idx)}</div></div>`
+    + `<div data-pane="fund" id="pane-fund-${idx}"><h2 class="pane-kop">Funderingscijfer</h2><div class="pane-in">${Fund.uit(d,idx)}</div></div>`
+    + `<div data-pane="klim" id="pane-klim-${idx}"><h2 class="pane-kop">Klimaatcijfer</h2><div class="pane-in">${Klim.uit(d,idx)}</div></div>`
     + `</div>`;
 }
 
@@ -2952,7 +2993,7 @@ const Fund = (()=>{
     ];
     const bronnen=`<table>${br.map(([n,s,v,u])=>`<tr><td class="k"><a href="${u}" target="_blank" rel="noopener">${esc(n)}</a></td><td><span class="sig ${s==='ok'?'groen':s==='schat'?'geel':'grijs'}">${s==='ok'?'opgehaald':s==='schat'?'schatting / geen data':'info'}</span> ${esc(v)}</td></tr>`).join('')}</table>`;
 
-    return `<div class="notice"><b>Geen advies in de zin van de Wft.</b> Het funderingscijfer is algemene informatie uit openbare registers, geen advies over een financieel product en geen officieel funderingsrapport. Gebruik je dit in een adviesgesprek, leg dan vast dat het een indicatie uit publieke bronnen is en dat funderingsonderzoek nodig is voordat er financiële conclusies aan worden verbonden.</div>`
+    return `<div class="notice alleen-rapport"><b>Geen advies in de zin van de Wft.</b> Het funderingscijfer is algemene informatie uit openbare registers, geen advies over een financieel product en geen officieel funderingsrapport. Gebruik je dit in een adviesgesprek, leg dan vast dat het een indicatie uit publieke bronnen is en dat funderingsonderzoek nodig is voordat er financiële conclusies aan worden verbonden.</div>`
       + (score.handmatig?`<div class="panel sec geel">${punt(['geel','Funderingscijfer handmatig aangepast','Het cijfer is aangepast naar '+score.cijfer+' / 10 (berekend op basis van de registers: '+score.berekend+' / 10). Zonder funderingsonderzoek blijft dit een inschatting. Het aangepaste cijfer telt mee in de waarde. Terugzetten kan via «Gegevens aanpassen» bovenaan het dossier: kies bij Funderingscijfer "Berekend".'])}</div>`:'')
       + (altBouwjaar(d)?(()=>{ const al=altBouwjaar(d); return `<div class="panel sec geel">${punt(['geel','Bouwjaar wijkt sterk af: twee funderingscijfers','De BAG noemt '+al.bagBj+', de aangepaste gegevens '+al.bj+' (verschil '+Math.abs(al.bj-al.bagBj)+' jaar). Met het BAG-bouwjaar is het cijfer '+c+' / 10; met het bouwjaar uit de aangepaste gegevens '+al.cijfer+' / 10 (verwacht label '+al.label+'; '+al.titel.toLowerCase()+'). Welk jaar geldt, hangt af van herbouw of herstel. Vraag het bouwdossier en eventueel funderingsonderzoek op. Wil je het andere jaar doorrekenen, vul het hieronder in bij «Bouwjaar klopt niet?».'])}</div>`; })():'')
       + `<div class="panel sec ${niv(c)}">${kop}</div>`
@@ -3376,9 +3417,9 @@ function rapportAfdrukken(i,tabOverride){
   const srcVelden=[...src.querySelectorAll('input,select')], kloonVelden=[...c.querySelectorAll('input,select')];
   kloonVelden.forEach((el,k)=>{ const o=srcVelden[k]; const v=o.tagName==='SELECT'?(o.options[o.selectedIndex]||{}).text:o.value;
     const div=document.createElement('div'); div.className='printval'; div.textContent=v||'–'; el.replaceWith(div); });
-  c.querySelectorAll('.gevel,.dtabs,.strat-head .printbtn,.gevel-link,.woz-knop,.fc-corr,.plak-in,.noembed,script').forEach(x=>x.remove());
+  c.querySelectorAll('.sec-acties,.gevel,.dtabs,.strat-head .printbtn,.gevel-link,.woz-knop,.fc-corr,.plak-in,.noembed,script').forEach(x=>x.remove());
   const advies=tab==='advies'||tab==='adviesKort';
-  const houd=tab==='advies'?['dossier','fund','klim']:tab==='adviesKort'?['dossier']:[tab];
+  const houd=(tab==='advies'||tab==='dossier')?['dossier','fund','klim']:tab==='adviesKort'?['dossier']:[tab];
   c.querySelectorAll('[data-pane]').forEach(p=>{ if(!houd.includes(p.dataset.pane)) p.remove(); else p.removeAttribute('hidden'); });
   c.querySelectorAll('.panel').forEach(pn=>{ if(pn.querySelector('.strat-head')&&!pn.querySelector('[data-pane]')) pn.remove(); });
   if(tab==='adviesKort') c.querySelectorAll('[data-pane="dossier"] > .panel.sec').forEach(pn=>{ const n=((pn.querySelector('.num-eye')||{}).textContent||'').trim(); if(!/^0[138]\b/.test(n)) pn.remove(); });
@@ -3711,7 +3752,7 @@ function renderResult(){
   if(window.__naarIndic){ window.__naarIndic=false; const ik=$('ik-0'); if(ik) setTimeout(()=>ik.scrollIntoView({behavior:'smooth',block:'start'}),60); }
   $('strat').innerHTML=dossiers.map((d,i)=>`<div class="dwrap" id="sw-${i}">
     <div class="panel" id="bied-${i}"><div class="strat-head"><h2>Biedstrategie</h2><button class="printbtn" data-print="${i}" data-tab="bied">Rapport afdrukken</button></div><div class="btabs" role="tablist"><button type="button" role="tab" data-biedtab="bied" data-scope="bied" data-i="${i}" aria-selected="true">Biedstrategie</button><button type="button" role="tab" data-biedtab="data" data-scope="bied" data-i="${i}" aria-selected="false">Aangepaste woningdata</button></div><div data-pane="bied">${biedHtml(d,i)}</div><div class="btab-data nodruk" data-pane="biedData" hidden></div></div>
-    <div class="panel" id="verkoop-${i}"><div class="strat-head"><h2>Verkoopstrategie</h2><button class="printbtn" data-print="${i}" data-tab="verkoop">Rapport afdrukken</button></div><div class="btabs" role="tablist"><button type="button" role="tab" data-biedtab="verkoop" data-scope="verkoop" data-i="${i}" aria-selected="true">Verkoopstrategie</button><button type="button" role="tab" data-biedtab="data" data-scope="verkoop" data-i="${i}" aria-selected="false">Aangepaste woningdata</button></div><div data-pane="verkoop">${verkoopHtml(d,i)}</div><div class="btab-data nodruk" data-pane="verkoopData" hidden></div></div></div>`).join('');
+    <div class="panel" id="verkoop-${i}"><div class="strat-head"><h2>Verkoopstrategie</h2><button class="printbtn" data-print="${i}" data-tab="verkoop">Rapport afdrukken</button></div><div class="btabs" role="tablist"><button type="button" role="tab" data-biedtab="verkoop" data-scope="verkoop" data-i="${i}" aria-selected="true">Verkoopstrategie</button><button type="button" role="tab" data-biedtab="data" data-scope="verkoop" data-i="${i}" aria-selected="false">Aangepaste woningdata</button></div><div data-pane="verkoop">${verkoopHtml(d,i)}</div><div class="btab-data nodruk" data-pane="verkoopData" hidden></div></div></div>`).join('')+(dossiers.length?`<div class="notice wft-voet"><b>Geen advies in de zin van de Wft.</b> Het funderingscijfer is algemene informatie uit openbare registers, geen advies over een financieel product en geen officieel funderingsrapport. Gebruik je dit in een adviesgesprek, leg dan vast dat het een indicatie uit publieke bronnen is en dat funderingsonderzoek nodig is voordat er financiële conclusies aan worden verbonden.</div>`:'');
   const o0=op&&op.querySelector('#oType option[value=""]'); if(o0){ const dn=dossiers.length&&dossiers[0]._typeAuto&&dossiers[0]._typeAuto.naam; o0.textContent=dn||'— Automatisch —'; }
   if(op){ const slot=document.querySelector('#bied-0 .btab-data'); if(dossiers.length&&slot){ slot.appendChild(op); op.classList.remove('hidden'); } else op.classList.add('hidden'); }
 }
@@ -4012,13 +4053,8 @@ document.querySelector('main').addEventListener('click',e=>{
     const w=$('dw-'+i); w.querySelector('[data-pane="klim"] .pane-in').innerHTML=Klim.uit(d,i); const kk=$('kk-'+i); if(kk) kk.outerHTML=Klim.kpi(d,i); verversIndicatie(d,i); return; }
   const wr=e.target.closest('[data-woz-reset]');
   if(wr){ const i=+wr.dataset.wozReset, d=dossiers[i]; if(d&&d.woz){ d.woz.handmatig={}; const sec=$('woz-'+i); if(sec) sec.outerHTML=sectie('04 / WOZ en markt','Marktstatus en WOZ-waarde','','geel',wozBlok(d,i),`woz-${i}`); } return; }
-  const gt=e.target.closest('[data-gotab]');
-  const b=gt||e.target.closest('.dtabs button[data-tab]'); if(!b) return;
-  const i=+(gt?gt.dataset.i:b.closest('.dtabs').dataset.i), t=gt?gt.dataset.gotab:b.dataset.tab; dossiers[i].tab=t;
-  const w=$('dw-'+i);
-  w.querySelectorAll('.dtabs button[role=tab]').forEach(x=>x.setAttribute('aria-selected',String(x.dataset.tab===t)));
-  w.querySelectorAll('[data-pane]').forEach(p=>{ p.hidden=p.dataset.pane!==t; });
-  { const tb=w.querySelector('[data-pane="'+t+'"] .dtabs'); if(tb&&(gt||t!=='dossier'||b.closest('[data-pane]')!==tb.closest('[data-pane]'))) tb.scrollIntoView({behavior:'smooth',block:'start'}); }
+  const gt=e.target.closest('[data-gotab]'); if(!gt) return;
+  { const p=$('pane-'+gt.dataset.gotab+'-'+gt.dataset.i); if(p) p.scrollIntoView({behavior:'smooth',block:'start'}); }
 });
 function calcUpdate(e){
   const el=e.target; if(!el.dataset||!(el.dataset.calc||el.dataset.woz)) return;
@@ -4054,7 +4090,7 @@ document.addEventListener('input',e=>{
 });
 
 bronReset();
-const MODEL_VERSIE = '2.49.2'; const MODEL_DATUM = '2026-12-01';
+const MODEL_VERSIE = '2.50.1'; const MODEL_DATUM = '2026-12-01';
 function maakDeelLink(adres, vraagprijs, status, datum) {
   const p=new URLSearchParams(); if(adres) p.set('q',adres); if(vraagprijs) p.set('vp',String(Math.round(vraagprijs))); if(status) p.set('st',status); if(datum) p.set('dt',datum);
   return location.pathname+'#'+p.toString(); }
