@@ -193,7 +193,10 @@
   .ss-punten{margin-top:12px;border-top:1px dashed var(--line);padding-top:10px}.ss-punten .lab{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
   .ss-punten ul{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:5px}.ss-punten li{font-size:14px;display:flex;gap:8px;align-items:flex-start}
   .ss-stip{flex:none;width:10px;height:10px;border-radius:50%;margin-top:6px}.ss-stip.rood{background:var(--err)}.ss-stip.geel{background:var(--accent)}
-  .kpi-meer{margin:6px 0 4px}.kpi-meer summary{cursor:pointer;font-weight:700;color:var(--primary-2);padding:6px 2px}
+  .kpi-meer-tegel{font:inherit;text-align:left;cursor:pointer;background:#fff;border:2px dashed var(--primary-2);color:var(--text);box-shadow:none}
+  .kpi-meer-tegel:hover{background:var(--bg);box-shadow:none}.kpi-meer-tegel[aria-expanded=true]{border-style:solid}
+  .kpi-meer-paneel .kpi b{font-size:20px}
+  .kpi-meer-paneel{grid-column:1/-1}.kpi-meer-paneel .kpis{margin:0}
   .bp-kaart{display:block;width:100%;max-width:none;height:auto;border-radius:12px;margin:0 0 12px}
   .bp-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px}.bp-tabs button{padding:7px 14px;font-size:14px}
   .bp-tabs button[aria-pressed=true]{background:var(--primary);color:#fff}.bp-n{background:var(--bg);color:var(--primary);border-radius:99px;padding:0 7px;margin-left:4px;font-size:12px}
@@ -302,7 +305,8 @@
   .kpi{background:var(--bg);border-radius:10px;padding:14px 14px 12px;position:relative}
   .kpi .lab{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
   .kpi b{display:block;white-space:nowrap;font-family:var(--head);font-size:24px;font-weight:800;color:var(--primary);line-height:1.15;margin:4px 0 2px;letter-spacing:-.01em}
-  .kpi b.small{font-size:16px;word-break:break-word}
+  .kpi b.small{font-size:16px;word-break:break-word;white-space:normal}
+  .kpi{min-width:0}
   .kpi .src{font-size:11px;color:var(--muted)}
   .kpi-fund{cursor:pointer;border:1px solid transparent}
   .kpi-fund:hover{border-color:var(--accent)}
@@ -1250,28 +1254,22 @@ document.addEventListener('click',e=>{ const i=e.target.closest&&e.target.closes
 document.addEventListener('input',e=>{ if(e.target.closest&&e.target.matches&&e.target.matches('.zon input[type=range]')) zonTeken(e.target.closest('.zon')); });
 function kpiOpruimen(root){
   const houd=['Oppervlakte','Bouwjaar','Perceel','Energielabel','Funderingscijfer','Klimaatcijfer'];
+  const lab=k=>((k.querySelector('.lab')||{}).textContent||'').trim().toLowerCase();
   (root||document).querySelectorAll('.kpis').forEach(g=>{
     if(g.dataset.opgeruimd) return; g.dataset.opgeruimd='1';
-    const rest=[...g.children].filter(k=>{ if(!k.classList.contains('kpi')||k.classList.contains('kpi-ind')) return false; const l=((k.querySelector('.lab')||{}).textContent||'').trim(); return !houd.some(h=>l.toLowerCase().startsWith(h.toLowerCase())); });
+    const kids=[...g.children].filter(k=>k.classList.contains('kpi')&&!k.classList.contains('kpi-ind'));
+    const rest=kids.filter(k=>!houd.some(h=>lab(k).startsWith(h.toLowerCase())));
     if(rest.length<2) return;
-    const det=document.createElement('details'); det.className='kpi-meer'; det.innerHTML='<summary>Meer kenmerken ('+rest.length+')</summary><div class="kpis"></div>';
-    rest.forEach(k=>det.lastChild.appendChild(k)); g.after(det);
+    const anker=kids.find(k=>lab(k).startsWith('klimaatcijfer'))||kids.filter(k=>!rest.includes(k)).pop();
+    const id='km-'+Math.random().toString(36).slice(2,8);
+    const tegel=document.createElement('button'); tegel.type='button'; tegel.className='kpi kpi-meer-tegel'; tegel.setAttribute('aria-expanded','false'); tegel.setAttribute('aria-controls',id);
+    tegel.innerHTML='<span class="lab">Meer kenmerken</span><b>+'+rest.length+'</b><span class="src">Toon alle kenmerken</span>';
+    const paneel=document.createElement('div'); paneel.className='kpi-meer-paneel'; paneel.id=id; paneel.hidden=true; paneel.innerHTML='<div class="kpis" data-opgeruimd="1"></div>';
+    rest.forEach(k=>paneel.firstChild.appendChild(k));
+    (anker||g.lastChild).after(tegel); tegel.after(paneel);
   });
 }
-function sprongInit(root){
-  (root||document).querySelectorAll('[data-pane="dossier"]').forEach(p=>{
-    if(p.querySelector('.sprong')) return;
-    const dw=p.closest('.dwrap'), ix=dw?dw.id.replace('dw-',''):'0';
-    const secs=[...p.querySelectorAll(':scope>.panel.sec[data-nr]')]; if(secs.length<4) return;
-    const kort={'01':'Signalen','02':'Vergelijking','03':'Indicatie','04':'WOZ en markt','05':'Object','05c':'Bouwgeschiedenis','05d':'In de buurt','05b':'De plek','06':'Buurt','06b':'Zon','07':'Verduurzamen','07b':'VvE','08':'Checklist','09':'Bronnen'};
-    const nav=document.createElement('nav'); nav.className='sprong'; nav.setAttribute('aria-label','Spring naar een onderdeel');
-    secs.forEach(sc=>{ const n=sc.dataset.nr; if(!sc.id) sc.id='sec-'+n+'-'+ix; const a=document.createElement('a'); a.href='#'+sc.id; a.textContent=kort[n]||n; a.addEventListener('click',e=>{ e.preventDefault(); sc.classList.remove('dicht'); sc.scrollIntoView({behavior:'smooth',block:'start'}); }); nav.appendChild(a); });
-    p.insertBefore(nav,p.firstChild);
-  });
-}
-document.addEventListener('click',e=>{ const zb=e.target.closest&&e.target.closest('[data-lhz]'); if(zb){ const h=zb.closest('.lucht-hero'); if(zb.dataset.lhz==='pop') luchtPopup(h); else luchtZoom(h,zb.dataset.lhz==='+'?-1:1); return; }
-  const bt=e.target.closest&&e.target.closest('[data-bp]'); if(bt){ const sc=bt.closest('.panel.sec'), k=bt.dataset.bp; sc.querySelectorAll('[data-bp]').forEach(x=>x.setAttribute('aria-pressed',String(x===bt))); sc.querySelectorAll('.bp-lijst li').forEach(li=>{ li.hidden=!(k==='alle'||li.dataset.cat===k); }); if(k!=='alle'){ const m=sc.querySelector('.bp-meer'); if(m) m.open=true; } return; }
-  const h=e.target.closest&&e.target.closest('.panel.sec .kop h2'); if(h) h.closest('.panel.sec').classList.toggle('dicht'); });
+document.addEventListener('click',e=>{ const t=e.target.closest&&e.target.closest('.kpi-meer-tegel'); if(!t) return; const p=document.getElementById(t.getAttribute('aria-controls')); if(!p) return; const open=p.hidden; p.hidden=!open; t.setAttribute('aria-expanded',String(open)); t.querySelector('.src').textContent=open?'Verberg kenmerken':'Toon alle kenmerken'; t.querySelector('b').textContent=open?'−':'+'+p.querySelectorAll('.kpi').length; });
 function zonInit(root){ (root||document).querySelectorAll('.zon').forEach(zonTeken); }
 
 /* ============ dossier opbouwen ============ */
@@ -3897,7 +3895,7 @@ document.addEventListener('input',e=>{
 });
 
 bronReset();
-const MODEL_VERSIE = '2.42.6'; const MODEL_DATUM = '2026-12-01';
+const MODEL_VERSIE = '2.42.7'; const MODEL_DATUM = '2026-12-01';
 function maakDeelLink(adres, vraagprijs, status, datum) {
   const p=new URLSearchParams(); if(adres) p.set('q',adres); if(vraagprijs) p.set('vp',String(Math.round(vraagprijs))); if(status) p.set('st',status); if(datum) p.set('dt',datum);
   return location.pathname+'#'+p.toString(); }
