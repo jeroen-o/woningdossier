@@ -3266,6 +3266,8 @@ const Klim = (()=>{
     if(K.ovik){ const mx=parseFloat(K.ovik.max||K.ovik.midden||0), f=v=>v?num(parseFloat(v),2)+' m':'–';
       ovBlok=punt([mx>2?'rood':mx>0.5?'geel':'groen','Overstromingsscenario\'s (overstroomik.nl)','Dijkring '+(K.ovik.dijkring||'–')+' · norm '+(K.ovik.norm||'–')+'. Waterdiepte klein '+f(K.ovik.klein)+', midden '+f(K.ovik.midden)+', groot '+f(K.ovik.groot)+', extreem '+f(K.ovik.extreem)+'.'])+`<div class="btns"><a class="btn-woz" href="${esc(K.ovik.link)}" target="_blank" rel="noopener">Bekijk op overstroomik.nl ↗</a></div>`; }
     else ovBlok=punt(['grijs','Geen overstromingsdata van overstroomik.nl','Overstroomik.nl heeft geen officiële publieke API; controleer de waterdiepte en vluchtroutes zelf.'])+`<div class="btns"><a class="btn-woz" href="https://www.overstroomik.nl/?adres=${encodeURIComponent(String(adr.postcode||'').replace(/\s/g,'')+' '+(adr.huisnummer||''))}" target="_blank" rel="noopener">Controleer op overstroomik.nl ↗</a></div>`;
+    { const o=D.overstroming; if(o&&o.score!=null){ const sc=Math.round(o.score), kl=sc>=7?'groen':sc>=5?'geel':'rood';
+        ovBlok=punt([kl,'Overstromingsrisico: '+(sc>=7?'laag':sc>=5?'matig':'verhoogd')+' · '+sc+'/10',(o.basisTekst||'')+((o.corr||[]).filter(c=>c.effect).length?' Correcties: '+o.corr.filter(c=>c.effect).map(c=>c.label+' ('+(c.effect>0?'+':'')+c.effect+')').join(', ')+'.':'')+' Bron: '+(o.bron||'regioprofiel')+'. Dit is een schatting voor de regio en de hoogteligging, geen waterdiepte op dit adres. De opbouw staat bij B, Klimaatrisico\'s.'])+ovBlok; } }
     const keaB=br.kea?`<h3>Klimaateffectatlas — locatiewaarden <span class="sig groen" style="font-size:11px;vertical-align:middle">live</span></h3><div class="grid2">${Object.values(K.kea).map(v=>stat(v.label,esc(String(v.waarde)))).join('')}</div><p class="small">Publieke WMS-lagen van klimaateffectatlas.nl (RIVM/PBL), laagnamen op basis van PDOK sept 2026. Als een laag geen waarde retourneert, wordt het regioprofiel gebruikt (<span class="sig geel">regioprofiel</span>).</p>`:'<p class="small"><span class="sig geel">regioprofiel</span> Geen rasterwaarden ontvangen; postcodegebied-gemiddelde gebruikt. Controleer laagnamen via <a href=\'https://service.pdok.nl/rivm/klimaateffectatlas/wms/v1_0?SERVICE=WMS&REQUEST=GetCapabilities\' target=\'_blank\' rel=\'noopener\'>PDOK WMS Capabilities ↗</a>.</p>';
     // waterschap + gemeente
     const wsn=prof.ws, ws=wsn&&WS[wsn];
@@ -4112,7 +4114,7 @@ document.addEventListener('input',e=>{
 });
 
 bronReset();
-const MODEL_VERSIE = '2.51.2'; const MODEL_DATUM = '2026-12-01';
+const MODEL_VERSIE = '2.51.3'; const MODEL_DATUM = '2026-12-01';
 function maakDeelLink(adres, vraagprijs, status, datum) {
   const p=new URLSearchParams(); if(adres) p.set('q',adres); if(vraagprijs) p.set('vp',String(Math.round(vraagprijs))); if(status) p.set('st',status); if(datum) p.set('dt',datum);
   return location.pathname+'#'+p.toString(); }
