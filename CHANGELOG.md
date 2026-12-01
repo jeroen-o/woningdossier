@@ -2,6 +2,27 @@
 
 Ontstaan uit de oorspronkelijke README (28 november 2026). Nieuwste versie bovenaan. De huidige werking staat in [README.md](README.md); constanten van het waardemodel staan in `INDIC` in `index.html`.
 
+### 2.38.0 – Bouwgeschiedenis en rustiger dossier
+- Nieuw blok 05c: gepubliceerde vergunningen, meldingen en bekendmakingen op het adres (KOOP, Officiële bekendmakingen, SRU, rechtstreeks uit de browser), als tijdlijn met link. Alleen titels met letterlijk straat, huisnummer en woonplaats. Indicatief en niet noodzakelijk volledig.
+- Geen woonfunctie (bv. kantoor): geen waarde-indicatie en geen invulstap; duidelijke melding bovenaan.
+- Kenmerkentegels: zes zichtbaar, de rest onder "Meer kenmerken".
+- Eén hoofdkleur: knoppen en tabs navy; oranje alleen als accent. Actieknoppen: "Rapport afdrukken" primair, de rest secundair.
+- Samenvattingen alleen waar ze iets uit het dossier zeggen; de algemene zin staat in de uitleg bij de i-knop.
+- Risico's en Zon over volle breedte (Zon in twee kolommen); Funda-kaart netter.
+- Sprongmenu bovenaan het dossier en blokken in- en uitklappen door op de kop te klikken (niet bij afdrukken).
+
+### 2.38.0 – Bouwgeschiedenis en rustiger dossier
+- Nieuw blok 05c: gepubliceerde vergunningen, meldingen en bekendmakingen op het adres (KOOP, Officiële bekendmakingen, SRU, rechtstreeks uit de browser), als tijdlijn met link. Alleen titels met letterlijk straat, huisnummer en woonplaats. Indicatief en niet noodzakelijk volledig.
+- Geen woonfunctie (bv. kantoor): geen waarde-indicatie en geen invulstap; duidelijke melding bovenaan.
+- Kenmerkentegels: zes zichtbaar, de rest onder "Meer kenmerken".
+- Eén hoofdkleur: knoppen en tabs navy; oranje alleen als accent. Actieknoppen: "Rapport afdrukken" primair, de rest secundair.
+- Samenvattingen alleen waar ze iets uit het dossier zeggen; de algemene zin staat in de uitleg bij de i-knop.
+- Risico's en Zon over volle breedte (Zon in twee kolommen); Funda-kaart netter.
+- Sprongmenu bovenaan het dossier en blokken in- en uitklappen door op de kop te klikken (niet bij afdrukken).
+
+### 2.37.0 – Luchtfoto met kadastrale grenzen
+- Brede luchtfoto (circa 300 m breed) met de perceelgrenzen van de kadastrale kaart erover, het adres gemarkeerd en een adreslabel, bovenaan het dossier (PDOK / Kadaster).
+
 ### 2.36.0 – MijnHuiszaken in de verkoopstrategie
 - Kaart "Hoeveel mensen willen jouw huis kopen?" met link naar MijnHuiszaken (Nobel financieel advies), met vermelding dat het een externe dienst van een financieel adviesbedrijf is. Niet in de afdruk. Laat de tekst en de vermelding van de samenwerking juridisch en door compliance controleren.
 
