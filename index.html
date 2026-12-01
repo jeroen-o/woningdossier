@@ -184,7 +184,7 @@
   .leen-meer summary{cursor:pointer;font-weight:600;color:var(--primary-2);padding:6px 0;min-height:24px}
   .alleen-rapport{display:none!important}
   .pane-kop{font-size:24px;margin:34px 0 14px;padding-top:18px;border-top:2px solid var(--line);scroll-margin-top:64px}[data-pane="fund"],[data-pane="klim"]{scroll-margin-top:64px}
-  .wft-voet{margin:26px 0 0}
+  .wft-voet{margin:26px 0 0}.bron-onder{margin-top:26px}
   @media print{.wft-voet{display:none!important}}
   #strat .panel.sec table{width:100%;max-width:100%}#strat .panel.sec td,#strat .panel.sec th{overflow-wrap:anywhere;min-width:0}
   @media(max-width:600px){#strat .panel.sec td .sig,#strat .panel.sec td .tag{white-space:normal}}
@@ -3425,6 +3425,7 @@ function rapportAfdrukken(i,tabOverride){
   const srcVelden=[...src.querySelectorAll('input,select')], kloonVelden=[...c.querySelectorAll('input,select')];
   kloonVelden.forEach((el,k)=>{ const o=srcVelden[k]; const v=o.tagName==='SELECT'?(o.options[o.selectedIndex]||{}).text:o.value;
     const div=document.createElement('div'); div.className='printval'; div.textContent=v||'–'; el.replaceWith(div); });
+  if(src.id==='dw-'+i){ const bn=$('bron-'+i), dp=c.querySelector('[data-pane="dossier"]'); if(bn&&dp) dp.appendChild(bn.cloneNode(true)); }
   c.querySelectorAll('.dicht').forEach(x=>x.classList.remove('dicht'));
   c.querySelectorAll('.sec-acties,.gevel,.dtabs,.strat-head .printbtn,.gevel-link,.woz-knop,.fc-corr,.plak-in,.noembed,script').forEach(x=>x.remove());
   const advies=tab==='advies'||tab==='adviesKort';
@@ -3764,6 +3765,8 @@ function renderResult(){
     <div class="panel" id="verkoop-${i}"><div class="strat-head"><h2>Verkoopstrategie</h2><button class="printbtn" data-print="${i}" data-tab="verkoop">Rapport afdrukken</button></div><div class="btabs" role="tablist"><button type="button" role="tab" data-biedtab="verkoop" data-scope="verkoop" data-i="${i}" aria-selected="true">Verkoopstrategie</button><button type="button" role="tab" data-biedtab="data" data-scope="verkoop" data-i="${i}" aria-selected="false">Aangepaste woningdata</button></div><div data-pane="verkoop">${verkoopHtml(d,i)}</div><div class="btab-data nodruk" data-pane="verkoopData" hidden></div></div></div>`).join('')+(dossiers.length?`<div class="notice wft-voet"><b>Geen advies in de zin van de Wft.</b> Het funderingscijfer is algemene informatie uit openbare registers, geen advies over een financieel product en geen officieel funderingsrapport. Gebruik je dit in een adviesgesprek, leg dan vast dat het een indicatie uit publieke bronnen is en dat funderingsonderzoek nodig is voordat er financiële conclusies aan worden verbonden.</div>`:'');
   const o0=op&&op.querySelector('#oType option[value=""]'); if(o0){ const dn=dossiers.length&&dossiers[0]._typeAuto&&dossiers[0]._typeAuto.naam; o0.textContent=dn||'— Automatisch —'; }
   if(op){ const slot=document.querySelector('#bied-0 .btab-data'); if(dossiers.length&&slot){ slot.appendChild(op); op.classList.remove('hidden'); } else op.classList.add('hidden'); }
+  // Bronnen onderaan de pagina, net boven de Wft-melding (in het rapport blijven ze bij het dossier)
+  dossiers.forEach((d,i)=>{ const bn=document.querySelector('#dw-'+i+' [data-pane="dossier"]>[data-nr="09"]'), wft=document.querySelector('#strat .wft-voet'); if(bn&&wft){ bn.id='bron-'+i; bn.classList.add('bron-onder'); wft.before(bn); } });
 }
 
 /* ============ adres uit een Funda-link ============ */
@@ -4099,7 +4102,7 @@ document.addEventListener('input',e=>{
 });
 
 bronReset();
-const MODEL_VERSIE = '2.50.4'; const MODEL_DATUM = '2026-12-01';
+const MODEL_VERSIE = '2.50.5'; const MODEL_DATUM = '2026-12-01';
 function maakDeelLink(adres, vraagprijs, status, datum) {
   const p=new URLSearchParams(); if(adres) p.set('q',adres); if(vraagprijs) p.set('vp',String(Math.round(vraagprijs))); if(status) p.set('st',status); if(datum) p.set('dt',datum);
   return location.pathname+'#'+p.toString(); }
