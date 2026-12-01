@@ -513,6 +513,8 @@
   .laad-balk i{display:block;height:100%;width:2%;border-radius:99px;background:linear-gradient(90deg,var(--primary-2),var(--accent));background-size:200% 100%;animation:laadglans 1.6s linear infinite;transition:width .8s ease}
   @keyframes laadglans{to{background-position:-200% 0}}
   .zandloper{width:78px;height:98px;flex:none}
+  .laad-mini{display:flex;gap:14px;align-items:center;margin:14px 0 0;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}.laad-mini.hidden{display:none}
+  .laad-mini .zandloper{width:40px;height:50px}.laad-mini>div{flex:1;min-width:0}.laad-mini b{display:block;color:var(--primary);font-size:14px;margin-bottom:6px}.laad-mini .laad-balk{margin:0 0 6px}
   .zl-flip{transform-origin:32px 40px;animation:zlflip 6s ease-in-out infinite}
   .zl-top,.zl-bot{transform-box:fill-box;transform-origin:50% 100%}
   .zl-top{animation:zltop 6s linear infinite}
@@ -650,10 +652,10 @@
 <main id="inhoud" tabindex="-1">
   <div id="advBalk" class="adv-balk hidden"></div>
   <div class="panel zoekpanel">
-    <div class="zoek">
-      <input type="text" id="q" aria-label="Adres met huisnummer of Funda-link" placeholder="Adres met huisnummer of Funda-link" autocomplete="off">
+    <form class="zoek" id="zoekForm" action="#" novalidate>
+      <input type="text" id="q" aria-label="Adres met huisnummer of Funda-link" placeholder="Adres met huisnummer of Funda-link" autocomplete="off" enterkeyhint="go">
       <button type="button" class="sec-btn" id="btnCheck" title="Controleert het adres in de PDOK Locatieserver en bouwt daarna direct het dossier op">Check adres</button>
-    </div>
+    </form>
     <p class="hint" id="qHint">Vul een adres met huisnummer in, of plak een Funda-link — het adres wordt uit de link gelezen.</p>
     <div class="btns" style="margin-top:6px">
       <button class="link" id="btnVoorbeeld">Voorbeeld bekijken</button>
@@ -663,6 +665,7 @@
       <button id="btnGo">Analyseren</button>
       <button class="sec-btn" id="btnNieuw" type="button">Nieuwe analyse</button>
     </div>
+    <div id="laadMini" class="laad-mini hidden" role="status" aria-live="polite"><span class="lm-zl" aria-hidden="true"></span><div><b>Even geduld: we raadplegen alle registers</b><div class="laad-balk"><i id="laadBalk2"></i></div><span class="small" id="laadMelding2">Adres opzoeken…</span></div></div>
 
     <div class="msg" id="msg"></div>
   </div>
@@ -1954,7 +1957,7 @@ const SECINFO={
 function sectie(nr,titel,sub,kleur,inhoud,id){
   const inf=SECINFO[nr], sm=SAMEN[nr]||'';
   const iid='si-'+String(nr).replace(/\W/g,'')+(id||'')+'-'+(++_secTeller);
-  const startDicht=/^03 /.test(nr)||/^07 \//.test(nr)||nr==='H / Bronnen'||nr==='E / Waterschap en gemeente';
+  const startDicht=/^03 /.test(nr)||/^07 \//.test(nr)||nr==='H / Bronnen'||nr==='E / Waterschap en gemeente'||nr==='F / Berekening';
   return `<div class="panel sec ${kleur}${startDicht?' dicht':''}" data-nr="${esc(String(nr).split(' ')[0])}" ${id?`id="${id}"`:''}><div class="kop"><div><span class="num-eye">${nr}</span><h2><button type="button" class="kop-knop" aria-expanded="${startDicht?'false':'true'}">${esc(titel)}</button></h2>${sub?`<p class="sub">${esc(sub)}</p>`:''}</div><span class="sec-acties">${inf?`<button type="button" class="sec-i" aria-expanded="false" aria-controls="${iid}" aria-label="Uitleg: wat doet het blok ${esc(titel)}" title="Wat doet dit blok?">i</button>`:''}<button type="button" class="sec-actie" data-secdeel="1" aria-label="Deel ${esc(titel)}" title="Delen">Deel</button><button type="button" class="sec-actie" data-secprint="1" aria-label="Print ${esc(titel)}" title="Printen">Print</button></span></div>${sm?`<div class="sec-samen"><b>Samenvatting</b> ${esc(sm)}</div>`:''}${inf?`<div class="sec-uitleg" id="${iid}" hidden><b>Wat doet dit blok?</b> ${esc(inf[0]+' '+inf[1])}</div>`:''}${inhoud}</div>`;
 }
 function stat(l,v){ return v==null||v==='–'?'':`<div class="stat"><span>${esc(l)}</span><span>${v}</span></div>`; }
@@ -3811,7 +3814,8 @@ $('q').oninput=()=>{ const el=$('qHint'), v=$('q').value.trim(); el.className='h
   if(!v){ el.textContent=HINT_STD; return; }
   if(isFundaUrl(v)){ try{ const a=adresUitUrl(v); el.className='hint herkend'; el.textContent=`Herkend uit de link: ${a.straat} ${a.huisnummer}${a.toevoeging?' '+a.toevoeging:''}, ${a.plaats} (${a.soort}, Funda-ID ${a.id})`; } catch(e){ el.textContent='Nog geen adres herkend in deze link.'; } }
   else el.textContent=/\d/.test(v)?'Adres wordt opgezocht in de PDOK Locatieserver.':'Voeg een huisnummer toe.'; };
-$('q').onkeydown=e=>{ if(e.key==='Enter') $('btnGo').click(); };
+$('zoekForm').addEventListener('submit',e=>{ e.preventDefault(); const q=$('q'); if(q) q.blur(); $('btnGo').click(); });
+$('q').addEventListener('keydown',e=>{ if((e.key==='Enter'||e.keyCode===13)&&!e.isComposing){ e.preventDefault(); $('q').blur(); $('btnGo').click(); } });
 $('btnCheck').onclick=async()=>{
   const el=$('qHint'), v=$('q').value.trim(), btn=$('btnCheck');
   if(!v){ el.className='hint'; el.textContent='Vul eerst een adres of Funda-link in.'; $('q').focus(); return; }
@@ -4007,8 +4011,8 @@ function laadStart(){
   if(laadTimer) clearInterval(laadTimer);
   const stap=()=>{ const sec=(Date.now()-t0)/1000, gedaan=document.querySelectorAll('#bronnen span.ok,#bronnen span.fail').length, totaal=Math.max(1,Object.keys(BRONNEN).length);
     const pct=Math.min(95,Math.max(92*(1-Math.exp(-sec/22)),gedaan/totaal*95));
-    balk.style.width=Math.max(3,pct).toFixed(0)+'%'; const bar=balk.parentElement; if(bar) bar.setAttribute('aria-valuenow',pct.toFixed(0));
-    if(melding){ melding.textContent=LAAD_BERICHTEN[Math.min(i,LAAD_BERICHTEN.length-1)]+(gedaan?' ('+gedaan+' van '+totaal+' bronnen klaar)':''); }
+    balk.style.width=Math.max(3,pct).toFixed(0)+'%'; { const b2=$('laadBalk2'); if(b2) b2.style.width=balk.style.width; } const bar=balk.parentElement; if(bar) bar.setAttribute('aria-valuenow',pct.toFixed(0));
+    if(melding){ melding.textContent=LAAD_BERICHTEN[Math.min(i,LAAD_BERICHTEN.length-1)]+(gedaan?' ('+gedaan+' van '+totaal+' bronnen klaar)':''); const m2=$('laadMelding2'); if(m2) m2.textContent=melding.textContent; }
     if(sec>0 && Math.floor(sec/4)>i) i=Math.floor(sec/4); };
   balk.style.width='3%'; stap(); laadTimer=setInterval(stap,700);
 }
@@ -4016,7 +4020,12 @@ function laadStop(){ if(laadTimer){ clearInterval(laadTimer); laadTimer=null; } 
 async function run(input, btn){
   const wd0=$('watDoet'); if(wd0) wd0.classList.add('hidden');   // uitleg meteen weg zodra er geanalyseerd wordt
   const m=$('msg'); m.className='msg busy'; m.textContent='Registers bevragen…'; btn.disabled=true; $('btnGo').disabled=true;
-  bronReset(); $('skelet').classList.remove('hidden'); $('skelet').scrollIntoView({behavior:'smooth',block:'start'}); laadStart();
+  bronReset(); $('skelet').classList.remove('hidden');
+  { const mini=$('laadMini'); if(mini){ const zl=mini.querySelector('.lm-zl'); if(zl&&!zl.firstChild){ const sv=$('skelet').querySelector('.zandloper'); if(sv) zl.appendChild(sv.cloneNode(true)); } mini.classList.remove('hidden'); } }
+  // Lader in beeld: eerst vloeiend, en als dat niet lukt (sommige telefoons) direct
+  try{ $('skelet').scrollIntoView({behavior:'smooth',block:'start'}); }catch(e){}
+  setTimeout(()=>{ const sk=$('skelet'); if(sk&&!sk.classList.contains('hidden')){ const r=sk.getBoundingClientRect(); if(r.top>window.innerHeight*0.6||r.bottom<0) sk.scrollIntoView({behavior:'auto',block:'start'}); } },700);
+  laadStart();
   try{
     const d=await bouwDossier(input);
     dossiers.length=0; dossiers.push(d);
@@ -4027,7 +4036,7 @@ async function run(input, btn){
     try{ history.replaceState(null,'','#q='+encodeURIComponent(input.q)); }catch(e){}
     setTimeout(()=>{ const el=$('dossier-0'); if(el) el.scrollIntoView({behavior:'smooth',block:'start'}); },50);
   }catch(e){ m.className='msg err'; m.textContent=e.message; }
-  finally{ laadStop(); btn.disabled=false; $('btnGo').disabled=false; $('skelet').classList.add('hidden'); }
+  finally{ laadStop(); btn.disabled=false; $('btnGo').disabled=false; $('skelet').classList.add('hidden'); const mini=$('laadMini'); if(mini) mini.classList.add('hidden'); }
 }
 
 function biedTab(i,t,scroll,sc){
@@ -4120,7 +4129,7 @@ document.addEventListener('input',e=>{
 });
 
 bronReset();
-const MODEL_VERSIE = '2.51.7'; const MODEL_DATUM = '2026-12-01';
+const MODEL_VERSIE = '2.51.9'; const MODEL_DATUM = '2026-12-01';
 function maakDeelLink(adres, vraagprijs, status, datum) {
   const p=new URLSearchParams(); if(adres) p.set('q',adres); if(vraagprijs) p.set('vp',String(Math.round(vraagprijs))); if(status) p.set('st',status); if(datum) p.set('dt',datum);
   return location.pathname+'#'+p.toString(); }
