@@ -1577,6 +1577,13 @@ function render(d, idx){
   const bronBlok=`<p class="small" style="margin-top:0"><b>${nOk} van ${bronLijst.length}</b> bronnen leverden bij deze opvraag een eigen waarde. De rest is een schatting of niet beschikbaar; dat is hieronder te zien en weegt mee in de bandbreedte.</p>
     ${bronLijst.map(([n,sv,u,url])=>`<div class="bronrij"><span class="sig ${sv==='ok'?'groen':sv==='schat'?'geel':'grijs'}">${sv==='ok'?'opgehaald':sv==='schat'?'schatting':'niet beschikbaar'}</span><span><a href="${esc(url)}" target="_blank" rel="noopener">${esc(n)}</a> · <span class="small">${esc(u)}</span></span></div>`).join('')}
     <p class="small" style="margin-bottom:0">Stand op het moment van opvragen (${esc(new Date(d.gemaakt).toLocaleString('nl-NL'))}). Alle bronnen zijn openbaar; PandWise combineert ze zonder tussenserver.</p>`;
+  /* --- risico's op deze plek --- */
+  const plekRijen=[]; try{
+    if(d.fundering){ const sc=Fund.bereken(d.fundering).score; plekRijen.push(['Funderingsrisico (paalrot)',sc.cijfer>=7?'laag':sc.cijfer>=5?'matig':'verhoogd',sc.cijfer>=7?'groen':sc.cijfer>=5?'':'rood',sc.cijfer+'/10 · '+sc.titel]); }
+    const ov=d.klimaat&&d.klimaat.ovik; if(ov&&ov.max!=null&&!isNaN(parseFloat(ov.max))){ const m=parseFloat(ov.max); plekRijen.push(['Overstroming (maximale waterdiepte)',m>0.5?'meer dan 50 cm':m>0?'tot 50 cm':'geen',m>0.5?'rood':m>0?'':'groen','overstroomik.nl']); }
+    const mo=d.fundering&&d.fundering.monument; plekRijen.push(['Rijksmonument',mo===null?'niet gecontroleerd':mo&&mo.gevonden?'ja, op of naast dit adres':'nee',mo&&mo.gevonden?'rood':'', 'RCE']);
+  }catch(e){}
+  const plekBlok=plekRijen.length?plekRijen.map(x=>`<div class="stat"><span>${esc(x[0])}</span><b${x[2]==='groen'?' style="color:#0a7a3a"':x[2]==='rood'?' style="color:#b3261e"':''}>${esc(x[1])}</b></div>`).join('')+`<p class="small" style="margin-bottom:0">Samenvatting van de funderings-, water- en monumentcheck hieronder en in de tabbladen. Indicatie op basis van open data (bouwjaar, bodem, RVO, RCE), geen bouwkundig oordeel. Een bouwkundige keuring of funderingsonderzoek geeft zekerheid. Verzakking en verschilzetting zijn niet opgenomen: daarvoor is geen open landelijke bron beschikbaar.</p>`:'';
   /* --- zon en ligging --- */
   const zonBlok=zonSectie(r.adres,idx);
   /* --- checklist bezichtiging --- */
@@ -1654,6 +1661,7 @@ function render(d, idx){
     + sectie('05 / Object','Perceel en pand','Ligging, kadastrale aanduiding en BAG-registratie','',registersBlok)
     + sectie('06 / Buurt','Buurt en omgeving','CBS-buurtcijfers en bouwjaren van omliggende panden','paars',buurtBlok)
     + sectie('07 / Verduurzamen','Energielabel en verduurzamingsmogelijkheden','Algemene verwijzingen, geen advies','groen',duurzaamBlok)
+    + (plekBlok?sectie('05b / De plek',"Risico's op deze plek",'Fundering, overstroming en monumentstatus in één oogopslag','paars',plekBlok):'')
     + (zonBlok?sectie('06b / Zon en ligging','Zon en ligging','Zonnebaan over de luchtfoto, berekend uit de plek en de datum','geel',zonBlok):'')
     + sectie('08 / Checklist','Checklist voor de bezichtiging','Aangepast aan dit dossier','blauw',checkBlok)
     + sectie('09 / Bronnen','Bronnen en status','Wat is opgehaald en wat is geschat','',bronBlok)
@@ -3600,7 +3608,7 @@ document.addEventListener('input',e=>{
 });
 
 bronReset();
-const MODEL_VERSIE = '2.31.0'; const MODEL_DATUM = '2026-12-01';
+const MODEL_VERSIE = '2.32.0'; const MODEL_DATUM = '2026-12-01';
 function maakDeelLink(adres, vraagprijs, status, datum) {
   const p=new URLSearchParams(); if(adres) p.set('q',adres); if(vraagprijs) p.set('vp',String(Math.round(vraagprijs))); if(status) p.set('st',status); if(datum) p.set('dt',datum);
   return location.pathname+'#'+p.toString(); }
