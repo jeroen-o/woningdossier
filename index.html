@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PandWise – gratis woningcheck: waarde, fundering, klimaat</title>
-<meta name="description" content="Gratis woningcheck op open data: indicatieve woningwaarde, funderingscijfer, klimaatrisico, geluid en energielabel per adres. Geen taxatie, geen account.">
+<meta name="description" content="Gratis woningcheck per adres op open data: indicatieve waarde, funderings- en klimaatrisico, buurt, vergunningen in de omgeving en energielabel. Geen taxatie.">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
 <link rel="alternate" hreflang="nl" href="https://pandwise.nl/">
 <link rel="alternate" type="text/plain" href="/llms.txt" title="Samenvatting voor taalmodellen">
@@ -28,6 +28,8 @@
   "browserRequirements": "Vereist JavaScript",
   "inLanguage": "nl-NL",
   "isAccessibleForFree": true,
+  "dateModified": "2026-12-01",
+  "image": "https://pandwise.nl/og-image.jpg?v=3",
   "offers": {
    "@type": "Offer",
    "price": "0",
@@ -40,6 +42,12 @@
    "Klimaatcijfer: overstroming, hitte, wateroverlast en droogte",
    "Geluidsbelasting (RIVM) en gebouwhoogte (3D BAG)",
    "Energielabel geschat uit het bouwjaar volgens het Bouwbesluit",
+   "Luchtfoto met kadastrale grenzen en zonnebaan per seizoen",
+   "Windstoten en klimaat per maand van het dichtstbijzijnde KNMI-station",
+   "Buurtcijfers van het CBS, leefbaarheid en geschatte energiekosten",
+   "Vergunningen, aanvragen en meldingen binnen 2,5 km uit de officiële bekendmakingen",
+   "Bied- en verkoopstrategie met biedbrief en verkoopbrief zonder bedrag",
+   "Rapport afdrukken en elk blok delen via WhatsApp of e-mail",
    "Adviseursrapport en insluiten op de eigen website"
   ]
  },
@@ -125,22 +133,24 @@
 </script>
 <meta name="theme-color" content="#003057">
 <link rel="canonical" href="https://pandwise.nl/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23003057'/%3E%3Cpath d='M10 31 32 11l22 20v21H10z' fill='%23E5A138'/%3E%3Cpath d='M27 52V38h10v14z' fill='%23003057'/%3E%3C/svg%3E">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="PandWise">
 <meta property="og:locale" content="nl_NL">
 <meta property="og:url" content="https://pandwise.nl/">
-<meta property="og:title" content="PandWise – gratis woningcheck: waarde, fundering, klimaat">
-<meta property="og:description" content="Fundering, klimaat, geluid en een herleidbare waarde-indicatie. Gratis, zonder account, op open data. Indicatief, geen taxatie.">
-<meta property="og:image" content="https://pandwise.nl/og-image.jpg?v=2">
+<meta property="og:title" content="PandWise – weet wat er achter de gevel zit">
+<meta property="og:description" content="Vul een adres in en lees het hele dossier: indicatieve waarde, fundering, klimaat, buurt en vergunningen in de omgeving. Gratis, zonder account. Indicatie, geen taxatie.">
+<meta property="og:image" content="https://pandwise.nl/og-image.jpg?v=3">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="PandWise: weet wat er achter de gevel zit. Gratis woningcheck met funderingscijfer, klimaatcijfer en waarde-indicatie (voorbeeldkaart).">
+<meta property="og:image:alt" content="PandWise: weet wat er achter de gevel zit. Gratis woningcheck met waarde-indicatie, fundering, klimaat, buurt en vergunningen (fictief voorbeeld).">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="PandWise – gratis woningcheck: waarde, fundering, klimaat">
-<meta name="twitter:description" content="Fundering, klimaat, geluid en een herleidbare waarde-indicatie. Gratis, zonder account, op open data.">
-<meta name="twitter:image" content="https://pandwise.nl/og-image.jpg?v=2">
+<meta name="twitter:title" content="PandWise – weet wat er achter de gevel zit">
+<meta name="twitter:description" content="Vul een adres in en lees het hele dossier: indicatieve waarde, fundering, klimaat, buurt en vergunningen in de omgeving. Gratis, zonder account. Indicatie, geen taxatie.">
+<meta name="twitter:image" content="https://pandwise.nl/og-image.jpg?v=3">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -189,6 +199,7 @@
   @media print{.wft-voet{display:none!important}}
   #strat .panel.sec table{width:100%;max-width:100%}#strat .panel.sec td,#strat .panel.sec th{overflow-wrap:anywhere;min-width:0}
   @media(max-width:600px){#strat .panel.sec td .sig,#strat .panel.sec td .tag{white-space:normal}}
+  html,body{overflow-x:clip}
   .skip{position:absolute;left:8px;top:-60px;z-index:100;background:var(--primary);color:#fff;padding:10px 16px;border-radius:8px;font-weight:700;text-decoration:none}
   .skip:focus{top:8px}
   .sec .kop>div{min-width:0;flex:1 1 200px}.sec .kop h2{overflow-wrap:anywhere}
@@ -1972,7 +1983,7 @@ const SECINFO={
 function sectie(nr,titel,sub,kleur,inhoud,id){
   const inf=SECINFO[nr], sm=SAMEN[nr]||'';
   const iid='si-'+String(nr).replace(/\W/g,'')+(id||'')+'-'+(++_secTeller);
-  const startDicht=/^03 /.test(nr)||/^07 \//.test(nr)||/^09 \//.test(nr)||nr==='H / Bronnen'||nr==='E / Waterschap en gemeente'||nr==='F / Berekening'||nr==="B / Risico's"||nr==='C / Context';
+  const startDicht=/^03 /.test(nr)||/^07 \//.test(nr)||/^09 \//.test(nr)||nr==='H / Bronnen'||nr==='E / Waterschap en gemeente'||nr==='F / Berekening'||nr==="B / Risico's"||nr==='C / Context'||nr==='D / Overstroming';
   return `<div class="panel sec ${kleur}${startDicht?' dicht':''}" data-nr="${esc(String(nr).split(' ')[0])}" ${id?`id="${id}"`:''}><div class="kop"><div><span class="num-eye">${nr}</span><h2><button type="button" class="kop-knop" aria-expanded="${startDicht?'false':'true'}">${esc(titel)}</button></h2>${sub?`<p class="sub">${esc(sub)}</p>`:''}</div><span class="sec-acties">${inf?`<button type="button" class="sec-i" aria-expanded="false" aria-controls="${iid}" aria-label="Uitleg: wat doet het blok ${esc(titel)}" title="Wat doet dit blok?">i</button>`:''}<button type="button" class="sec-actie" data-secdeel="1" aria-label="Deel ${esc(titel)}" title="Delen">Deel</button><button type="button" class="sec-actie" data-secprint="1" aria-label="Print ${esc(titel)}" title="Printen">Print</button></span></div>${sm?`<div class="sec-samen"><b>Samenvatting</b> ${esc(sm)}</div>`:''}${inf?`<div class="sec-uitleg" id="${iid}" hidden><b>Wat doet dit blok?</b> ${esc(inf[0]+' '+inf[1])}</div>`:''}${inhoud}</div>`;
 }
 function stat(l,v){ return v==null||v==='–'?'':`<div class="stat"><span>${esc(l)}</span><span>${v}</span></div>`; }
@@ -4182,7 +4193,7 @@ document.addEventListener('input',e=>{
 });
 
 bronReset();
-const MODEL_VERSIE = '2.53.0'; const MODEL_DATUM = '2026-12-01';
+const MODEL_VERSIE = '2.54.0'; const MODEL_DATUM = '2026-12-01';
 function maakDeelLink(adres, vraagprijs, status, datum) {
   const p=new URLSearchParams(); if(adres) p.set('q',adres); if(vraagprijs) p.set('vp',String(Math.round(vraagprijs))); if(status) p.set('st',status); if(datum) p.set('dt',datum);
   return location.pathname+'#'+p.toString(); }

@@ -12,11 +12,17 @@ Taal: Nederlands. Prijs: gratis, geen account, geen cookies.
 - Geluidsbelasting (RIVM), bouwlagen en gebouwhoogte (3D BAG).
 - Energielabel: geregistreerd, zelf ingevuld of geschat uit het bouwjaar aan de hand van de energie-eisen van het Bouwbesluit per periode (EPC-eisen en eerdere isolatie-eisen).
 - Signalen: afwijkingen tussen advertentie en registers (oppervlakte, perceel, bouwjaar) en trefwoorden in geplakte advertentieteksten.
+- Luchtfoto met kadastrale grenzen (inzoomen mogelijk) en de baan van de zon over de woning per seizoen en per uur.
+- Wind en weer: aantal dagen met zware windstoten en het klimaat per maand (temperatuur, neerslag, zonuren) van het dichtstbijzijnde KNMI-station.
+- Buurt: bewoners, woningen, voorzieningen, scholen, leefbaarheid, geregistreerde criminaliteit en energieverbruik met geschatte kosten per maand.
+- Wat gebeurt er in de buurt: vergunningen, aanvragen, sloop en meldingen binnen 2,5 km uit de officiële bekendmakingen (KOOP), op een kaart, en de publicaties op het adres zelf.
+- Verduurzamen: energielabel, regelingen en de normbedragen uit de leennormen per energielabel (energiebesparende voorzieningen en extra leenruimte). Normbedragen, geen advies.
+- Bied- en verkoopstrategie: onderhandelingspunten, doorrekeningen, voorbehouden, documenten en een biedbrief en verkoopbrief zonder bedrag.
 - Bezichtigingschecklist, adviseursrapport en kort rapport (print naar PDF); elk blok is los te delen of te printen.
 - Voor adviseurs: eigen bedrijfsnaam, adres, e-mail, telefoon en logo in het rapport en een iframe-code om PandWise op de eigen website in te sluiten (parameters: embed, q, auto, adviseur, kantoor, adres, email, tel, web, kvk, logo).
 
 ## Bronnen
-BAG en BRK (Kadaster), CBS Wijken en Buurten en prijsindex, PDOK, RIVM, Leefbaarometer (BZK), RVO, 3D BAG (TU Delft) en de WOZ-gegevens die de gebruiker zelf invult of plakt. Per dossier staat bij "Bronnen en status" welke bron is opgehaald en welke is geschat.
+BAG en BRK (Kadaster), CBS Wijken en Buurten, prijsindex en energietarieven, PDOK, RIVM, KNMI (daggegevens), KOOP (officiële bekendmakingen), Leefbaarometer (BZK), RVO, 3D BAG (TU Delft) en de WOZ-gegevens die de gebruiker zelf invult of plakt. Per dossier staat bij "Bronnen en status" welke bron is opgehaald en welke is geschat.
 
 ## Beperkingen
 - Geen taxatie of waardebepaling (NRVT/NWWI), geen advies in de zin van de Wft, niet bedoeld voor hypotheekaanvragen, financiering of een bod.
