@@ -2,6 +2,9 @@
 
 Ontstaan uit de oorspronkelijke README (28 november 2026). Nieuwste versie bovenaan. De huidige werking staat in [README.md](README.md); constanten van het waardemodel staan in `INDIC` in `index.html`.
 
+### 2.34.2 – Blok 04b verwijderd
+- Het blok "Historie en aanbod" (plakvelden voor verkoophistorie en buuraanbod) is uit het dossier gehaald.
+
 ### 2.34.1 – Scroll naar de indicatieve woningwaarde
 - Na "Toon indicatieve woningwaarde" scrollt de pagina naar het blok met de indicatieve woningwaarde.
 

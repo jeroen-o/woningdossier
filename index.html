@@ -1459,7 +1459,6 @@ const SECINFO={
  '02 / Vergelijking':['Jouw aangepaste cijfers naast de registers.','Oppervlakte, perceel en bouwjaar uit de advertentie of je eigen invoer naast de officiële registratie (BAG en BRK). Afwijkingen kunnen een verbouwing, een andere meetwijze of een fout in de advertentie zijn.'],
  '03 / Indicatie':['Een rekenkundige waarde-indicatie met bandbreedte, geen taxatie.','Gebaseerd op de gemiddelde WOZ-waarde per m² in de buurt, doorgerekend naar dit object met correcties voor maat, staat, label, fundering en type. De correcties zijn aannames en niet gekalibreerd; het is geen taxatie, geen waardebepaling en geen financieel advies.'],
  '04 / WOZ en markt':['Marktstatus en officiële WOZ-waarden.','Laat zien of de woning te koop of verkocht is en welke WOZ-waarden zijn vastgesteld per peildatum. De WOZ-waarde is een belastingwaarde en niet gelijk aan de marktwaarde.'],
- '04b / Historie en aanbod':['Eerdere verkopen en vergelijkbare woningen.','Plak tekst van een openbare bron; PandWise leest data, prijzen en m² uit en zet ze naast elkaar. Er worden geen gegevens opgeslagen.'],
  '05 / Object':['Ligging, perceel en pand zoals geregistreerd.','Gegevens uit de Basisregistratie Adressen en Gebouwen (BAG) en de Kadastrale kaart (BRK): bouwjaar, oppervlakte, gebruiksdoel, perceelgrootte en kadastrale aanduiding.'],
  '05b / De plek':['Funderings-, water- en monumentrisico in één oogopslag.','Een samenvatting van de funderingscheck (bouwjaar, bodem, RVO-aandachtsgebied), de overstromingsdiepte en de rijksmonumentstatus. Indicatie op open data; een bouwkundige keuring of funderingsonderzoek geeft zekerheid.'],
  '06 / Buurt':['Wie en wat er in de buurt woont en zit.','CBS-cijfers over bewoners, woningvoorraad, voorzieningen en energie, aangevuld met leefbaarheid (Leefbaarometer) en criminaliteit in de gemeente. Buurtgemiddelden zeggen niets zeker over deze ene woning.'],
@@ -1703,7 +1702,6 @@ function render(d, idx){
     + (d.heeftAdvertentie?sectie('02 / Vergelijking','Aangepaste gegevens tegenover registers','Oppervlakte, perceel en bouwjaar naast BAG en BRK','blauw',vergelijk+geld):'')
     + (indicBlok?sectie('03 / Indicatie','Indicatie op basis van buurt en staat','Gemiddelde WOZ per m² in de buurt, doorgerekend naar dit object, met bandbreedte naar staat','geel',indicBlok):'')
     + sectie('04 / WOZ en markt','Marktstatus en WOZ-waarde','Te koop of verkocht via Funda, en vastgestelde WOZ-waarden per peildatum','geel',wozBlok(d,idx),`woz-${idx}`)
-    + sectie('04b / Historie en aanbod','Verkoophistorie en woningen in de buurt','Plak tekst van een openbare bron; de tool leest data, prijzen en m² uit','blauw',histAanbodBlok(d,idx),`ha-${idx}`)
     + sectie('05 / Object','Perceel en pand','Ligging, kadastrale aanduiding en BAG-registratie','',registersBlok)
     + (plekBlok?sectie('05b / De plek',"Risico's op deze plek",'Fundering, overstroming en monumentstatus in één oogopslag','paars',plekBlok):'')
     + sectie('06 / Buurt','Buurt en omgeving','CBS-buurtcijfers en bouwjaren van omliggende panden','paars',buurtBlok)
@@ -2159,21 +2157,6 @@ function aanbodHtml(d){
   const a=aanbodAnalyse(d,r);
   return `${a.mediaanPpm2?punt([a.tov==null?'grijs':Math.abs(a.tov)>15?'geel':'groen','Vraagprijzen per m² in de buurt',`${a.n} woningen herkend; mediaan ${eur(a.mediaanPpm2)} per m² (${eur(a.min)} tot ${eur(a.max)}).${a.ons?` De indicatie voor dit pand komt neer op ${eur(a.ons.ppm2)} per m², ${pct(a.tov)} ten opzichte van de mediaan.`:''} Vraagprijzen zijn geen transactieprijzen; de uiteindelijke prijs kan hoger of lager liggen.`]):`<p class="small">${a.n} woningen herkend, maar zonder woonoppervlakte kan geen prijs per m² worden berekend.</p>`}
     <table style="margin-top:10px"><tr><th>Adres</th><th>Postcode en plaats</th><th class="num">Vraagprijs</th><th class="num">Wonen</th><th class="num">Per m²</th></tr>${r.map(x=>`<tr><td>${esc(x.adres)}</td><td>${esc(x.plaats||'–')}</td><td class="num">${eur(x.prijs)}${x.kk?' <span class="small">'+esc(x.kk)+'</span>':''}</td><td class="num">${x.m2?m2(x.m2):'–'}</td><td class="num">${x.ppm2?eur(x.ppm2):'–'}</td></tr>`).join('')}</table>`;
-}
-function histAanbodBlok(d,idx){
-  return `<div data-strat data-i="${idx}">
-    <h3 style="margin-top:0">Verkoophistorie: heeft de woning de afgelopen 5 jaar te koop gestaan?</h3>
-    <p class="small">Kopieer de historie of kenmerken van de woning van Funda (of een andere openbare bron) en plak die hier. De tool leest data, status en prijzen uit en bewaart niets. Er is geen open bron voor deze historie; de Kadaster-koopsom is betaald.</p>
-    <div class="plak-in"><textarea id="ph-${idx}" rows="4" placeholder="Bijv. Aangeboden sinds 12 maart 2024 / Vraagprijs € 450.000 k.k. / Verkocht op 3 mei 2022 …"></textarea>
-    <div class="btns" style="margin-top:8px"><button type="button" class="sec-btn" data-plak="hist" data-i="${idx}">Historie uitlezen</button></div></div>
-    <div id="hr-${idx}">${histHtml(d)}</div>
-    <h3>Woningen in de buurt die te koop staan</h3>
-    <p class="small">Zoek het aanbod in de buurt op Funda of Pararius (knop hierboven), kopieer de lijst met resultaten en plak die hier. PandWise zet ze in een tabel met prijs per m² en vergelijkt met de indicatie voor dit pand.</p>
-    <div class="plak-in"><textarea id="pa-${idx}" rows="5" placeholder="Plak hier de zoekresultaten: adres, postcode, vraagprijs (€) en woonoppervlakte (m²) per woning"></textarea>
-    <div class="btns" style="margin-top:8px"><button type="button" class="sec-btn" data-plak="aanbod" data-i="${idx}">Aanbod uitlezen</button></div></div>
-    <div id="ar-${idx}">${aanbodHtml(d)}</div>
-    <div class="notice" style="margin:12px 0 0"><b>Privacy en gebruik.</b> Historie, WOZ-waarde en adressen van woningen zijn gegevens van bewoners. Gebruik ze alleen voor het doel van je klant, bewaar ze niet buiten het dossier en deel het rapport alleen met direct betrokkenen. De tool slaat niets op. Een vraagprijs is geen waarde en geen taxatie.</div>
-  </div>`;
 }
 function wozPlakHtml(idx){
   return `<div class="plak-in" style="margin:0 0 14px"><label for="pw-${idx}">WOZ-tabel plakken uit het WOZ-waardeloket (optioneel)</label>
@@ -3656,7 +3639,7 @@ document.addEventListener('input',e=>{
 });
 
 bronReset();
-const MODEL_VERSIE = '2.34.1'; const MODEL_DATUM = '2026-12-01';
+const MODEL_VERSIE = '2.34.2'; const MODEL_DATUM = '2026-12-01';
 function maakDeelLink(adres, vraagprijs, status, datum) {
   const p=new URLSearchParams(); if(adres) p.set('q',adres); if(vraagprijs) p.set('vp',String(Math.round(vraagprijs))); if(status) p.set('st',status); if(datum) p.set('dt',datum);
   return location.pathname+'#'+p.toString(); }
