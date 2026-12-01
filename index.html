@@ -3909,6 +3909,8 @@ $('btnUpdate').onclick=async()=>{
   const el=$('dossier-0'); if(el) el.scrollIntoView({behavior:'smooth',block:'start'});
 };
 $('btnNieuw').onclick=()=>{
+  // het invulblok staat tijdens een dossier in de biedstrategie; eerst terugzetten, anders verdwijnt het bij het leegmaken
+  { const op=$('opties'); if(op&&$('optiesHome')) $('optiesHome').appendChild(op); }
   laatsteZoek=null; wisOpties();
   $('oStatus').value=''; $('oPrijsdatum').value=''; $('oPlak').value=''; delete $('oPlak').dataset.label; $('plakMsg').textContent='';
   dossiers.length=0; if($('opties')) $('opties').classList.add('hidden'); if($('watDoet')) $('watDoet').classList.remove('hidden');
@@ -4100,7 +4102,7 @@ async function run(input, btn){
     try{ history.replaceState(null,'','#q='+encodeURIComponent(input.q)); }catch(e){}
     setTimeout(()=>{ const el=$('dossier-0'); if(el) el.scrollIntoView({behavior:'smooth',block:'start'}); },50);
   }catch(e){ m.className='msg err'; m.textContent=e.message; }
-  finally{ laadStop(); btn.disabled=false; $('btnGo').disabled=false; $('skelet').classList.add('hidden'); const mini=$('laadMini'); if(mini) mini.classList.add('hidden'); }
+  finally{ laadStop(); btn.disabled=false; $('btnGo').disabled=false; $('skelet').classList.add('hidden'); const mini=$('laadMini'); if(mini) mini.classList.add('hidden'); const qh=$('qHint'); if(qh&&/Dossier wordt opgebouwd…$/.test(qh.textContent)) qh.textContent=qh.textContent.replace(/\s*Dossier wordt opgebouwd…$/,''); }
 }
 
 function biedTab(i,t,scroll,sc){
@@ -4193,7 +4195,7 @@ document.addEventListener('input',e=>{
 });
 
 bronReset();
-const MODEL_VERSIE = '2.54.0'; const MODEL_DATUM = '2026-12-01';
+const MODEL_VERSIE = '2.54.2'; const MODEL_DATUM = '2026-12-01';
 function maakDeelLink(adres, vraagprijs, status, datum) {
   const p=new URLSearchParams(); if(adres) p.set('q',adres); if(vraagprijs) p.set('vp',String(Math.round(vraagprijs))); if(status) p.set('st',status); if(datum) p.set('dt',datum);
   return location.pathname+'#'+p.toString(); }
