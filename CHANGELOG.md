@@ -2,6 +2,9 @@
 
 Ontstaan uit de oorspronkelijke README (28 november 2026). Nieuwste versie bovenaan. De huidige werking staat in [README.md](README.md); constanten van het waardemodel staan in `INDIC` in `index.html`.
 
+### 2.41.0 – Funda-aanbod samengevoegd met Marktstatus en WOZ
+- De losse kaart "Zoek je een woning in …" is samengevoegd met het blok Marktstatus en WOZ-waarde. De zes links (zoek op Funda, aanbod op Funda, Kadaster koopsominformatie, WOZ-waardeloket, BAG Viewer, Kadastralekaart.com) staan in twee rijen van drie (twee per rij op tablet, één op een smalle telefoon).
+
 ### 2.40.0 – Inzoomen in de luchtfoto
 - Luchtfoto met kadastrale grenzen: knoppen + en − (zes zoomniveaus van circa 80 m tot 2,4 km breed) en een knop voor een groot venster met dezelfde zoombediening. Meldingen worden als "Melding" getoond, niet als verleende vergunning.
 

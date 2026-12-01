@@ -195,6 +195,9 @@
   .tijdlijn li{position:relative;padding:0 0 14px 16px;display:flex;flex-direction:column;gap:3px}
   .tijdlijn li::before{content:"";position:absolute;left:-22px;top:6px;width:10px;height:10px;border-radius:50%;background:var(--info)}
   .tl-soort{align-self:flex-start;font-size:12px;font-weight:700;color:var(--primary);background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:2px 10px}
+  .knoppen6{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 18px}
+  .knoppen6 .btn-woz{text-align:center;padding:12px 10px;font-size:14px;width:auto;display:flex;align-items:center;justify-content:center;min-height:52px}
+  @media(max-width:700px){.knoppen6{grid-template-columns:1fr 1fr}}@media(max-width:420px){.knoppen6{grid-template-columns:1fr}}
   .lucht-hero{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:10px;box-shadow:var(--shadow)}
   .lh-kaart{position:relative;border-radius:10px;overflow:hidden;background:#dde;aspect-ratio:1000/420}
   .lh-kaart img{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover}
@@ -226,6 +229,10 @@
     .zon{display:grid;grid-template-columns:minmax(0,520px) minmax(0,1fr);gap:0 24px;align-items:start}
     .zon .zon-kaart{grid-column:1;grid-row:1/span 5;margin:0}
     .zon>:not(.zon-kaart){grid-column:2;max-width:none}
+    .zon .zon-knoppen{max-width:none;margin:0 0 12px}
+    .zon .zon-knoppen.btns{margin-top:0}
+    .zon input[type=range]{width:100%;margin:4px 0 0}
+    .zon .zon-stat{grid-template-columns:1fr;gap:0;margin:6px 0 12px}
   }
   @media print{[data-pane="dossier"]{display:block!important}}
   .num-eye{display:inline-block;font-family:var(--head);font-size:11px;font-weight:700;letter-spacing:.14em;color:var(--primary);background:var(--bg);padding:3px 9px;border-radius:6px;margin-bottom:6px}
@@ -534,7 +541,9 @@
   @media(max-width:600px){.dtabs .printbtn{margin:8px 0 4px;width:100%}}
   .zon-kaart{position:relative;max-width:520px;margin:0 auto 8px;border-radius:10px;overflow:hidden;background:#dde}
   .zon-kaart img{display:block;width:100%;height:auto}.zon-kaart .zon-svg{position:absolute;inset:0;width:100%;height:100%}
-  .zon-knoppen{max-width:520px;margin:0 auto 8px}.zon-stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 18px;margin:8px 0}
+  .zon-knoppen{max-width:520px;margin:0 auto 8px}
+  .zon-stat .stat b{white-space:nowrap;text-align:right}
+  .zon-stat .stat span{color:var(--muted)}.zon-stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 18px;margin:8px 0}
   .zon [data-zs][aria-pressed=true]{background:var(--blauw,#1b4f9c);color:#fff}
   @media print{.zon-knoppen{display:none!important}}
   @media print{header,.zoekpanel,.btns,.del{display:none!important} .panel{box-shadow:none;break-inside:avoid}}
@@ -1898,12 +1907,10 @@ function render(d, idx){
   return `<div class="dwrap" id="dw-${idx}">` + hero
     + `<div data-pane="dossier"${tab!=='dossier'?' hidden':''}>`
     + luchtHero(d)
-    + (()=>{ const pl=(r.adres&&r.adres.woonplaats)||''; if(!pl) return ''; const u='https://www.funda.nl/zoeken/koop?selected_area='+encodeURIComponent('["'+pl.toLowerCase().replace(/\s+/g,'-')+'"]');
-        return `<div class="aanbod-kaart"><div><b>Zoek je een woning in ${esc(pl)}?</b><p>Bekijk het actuele aanbod in de buurt op Funda, met foto's en vraagprijzen. Vergelijk het met de indicatie hieronder.</p><a class="btn-woz" href="${esc(u)}" target="_blank" rel="noopener">Bekijk het aanbod op Funda ↗</a><p class="small" style="margin:8px 0 0">Een gewone link; PandWise heeft geen samenwerking met Funda en ontvangt geen vergoeding.</p></div></div>`; })()
     + sectie('01 / Signalen','Signalen voor het dossier','Wat afwijkt, wat aandacht vraagt en wat in orde is',kleurSec,sig)
     + (d.heeftAdvertentie?sectie('02 / Vergelijking','Aangepaste gegevens tegenover registers','Oppervlakte, perceel en bouwjaar naast BAG en BRK','blauw',vergelijk+geld):'')
     + (indicBlok?sectie('03 / Indicatie','Indicatie op basis van buurt en staat','Gemiddelde WOZ per m² in de buurt, doorgerekend naar dit object, met bandbreedte naar staat','geel',indicBlok):'')
-    + sectie('04 / WOZ en markt','Marktstatus en WOZ-waarde','Te koop of verkocht via Funda, en vastgestelde WOZ-waarden per peildatum','geel',wozBlok(d,idx),`woz-${idx}`)
+    + sectie('04 / WOZ en markt','Marktstatus en WOZ-waarde','Aanbod en status op Funda, en vastgestelde WOZ-waarden per peildatum','geel',wozBlok(d,idx),`woz-${idx}`)
     + sectie('05 / Object','Perceel en pand','Ligging, kadastrale aanduiding en BAG-registratie','',registersBlok)
     + sectie('06 / Buurt','Buurt en omgeving','CBS-buurtcijfers en bouwjaren van omliggende panden','paars',buurtBlok)
     + bekSectie
@@ -2375,14 +2382,21 @@ function wozBlok(d,idx){
   const status = w.bron==='register'
     ? `<p class="small">Reeks automatisch opgehaald uit het WOZ-waardeloket (${w.reeks.length} peildata${w.wozobjectnummer?' · WOZ-objectnummer '+esc(w.wozobjectnummer):''}).</p>`
     : '';
-  const knoppen=`<div class="btns" style="margin:0 0 14px">${loket?`<a class="btn-woz" href="${esc(loket)}" target="_blank" rel="noopener">Open WOZ-waardeloket ↗</a>`:''}${bagv?`<a class="btn-woz" style="background:var(--primary);color:#fff" href="${esc(bagv)}" target="_blank" rel="noopener">Open BAG Viewer ↗</a>`:''}</div>`;
   const zoek=[adr.straat,adr.huis_nlt||adr.huisnummer,adr.woonplaats].filter(Boolean).join(' ');
-  const markt=zoek?`<h3 style="margin-top:0">Marktstatus — te koop of verkocht?</h3><p class="small">Funda heeft geen open API en blokkeert automatische bevraging; werkelijke koopsommen zitten alleen in de betaalde Kadaster-koopsominformatie. De knoppen openen een zoekopdracht waarin de titel van het Funda-resultaat de status toont (te koop, verkocht, te huur). Vul een gevonden vraagprijs zelf in bij de woningdata onder het dossier.</p><div class="btns" style="margin:0 0 18px">
-    <a class="btn-woz" href="https://duckduckgo.com/?q=${encodeURIComponent('site:funda.nl '+zoek)}" target="_blank" rel="noopener">Zoek op Funda (te koop / verkocht) ↗</a>
-    <a class="btn-woz" href="https://www.funda.nl/zoeken/koop?selected_area=${encodeURIComponent('["'+String(adr.woonplaats||'').toLowerCase().replace(/\s+/g,'-')+'"]')}" target="_blank" rel="noopener">Funda-aanbod ${esc(adr.woonplaats||'')} ↗</a>
-    <a class="btn-woz" style="background:var(--primary);color:#fff" href="https://www.kadaster.nl/producten/woning/koopsominformatie" target="_blank" rel="noopener">Kadaster koopsominformatie (betaald) ↗</a></div>`:'';
+  const pl=String(adr.woonplaats||'');
+  const L=(href,txt,cls)=>href?`<a class="btn-woz${cls?' '+cls:''}" href="${esc(href)}" target="_blank" rel="noopener">${txt} ↗</a>`:'';
+  const kk='https://www.kadastralekaart.com/adres/'+encodeURIComponent((adr.weergavenaam||'').replace(/,.*/,''));
+  const sixer=[
+    zoek?L('https://duckduckgo.com/?q='+encodeURIComponent('site:funda.nl '+zoek),'Zoek op Funda (te koop / verkocht)'):'',
+    pl?L('https://www.funda.nl/zoeken/koop?selected_area='+encodeURIComponent('["'+pl.toLowerCase().replace(/\s+/g,'-')+'"]'),'Bekijk het aanbod op Funda'+(pl?' in '+esc(pl):'')):'',
+    L('https://www.kadaster.nl/producten/woning/koopsominformatie','Kadaster koopsominformatie (betaald)'),
+    L(loket,'Open WOZ-waardeloket'),
+    L(bagv,'Open BAG Viewer'),
+    adr.weergavenaam?L(kk,'Kadastralekaart.com'):''
+  ].filter(Boolean).join('');
+  const markt=`<h3 style="margin-top:0">Marktstatus en aanbod</h3><p class="small">Funda heeft geen open API en blokkeert automatische bevraging; werkelijke koopsommen zitten alleen in de betaalde Kadaster-koopsominformatie. De knoppen openen een zoekopdracht waarin de titel van het Funda-resultaat de status toont (te koop, verkocht, te huur), het actuele aanbod in de woonplaats en de registers. Vul een gevonden vraagprijs zelf in bij de woningdata onder het dossier. De links zijn gewone links: PandWise heeft geen samenwerking met Funda en ontvangt geen vergoeding.</p><div class="knoppen6">${sixer}</div>`;
   const heeft=!!wozBereken(d);
-  return `<div class="nodruk">${markt}</div>`+status+`<div class="nodruk">${knoppen}</div>`+wozPlakHtml(idx)+(heeft?`<h3 style="margin-top:0">Ontwikkeling en verhouding</h3><div id="wo-${idx}">${wozUit(d)}</div>`:`<div id="wo-${idx}"></div>`)+`
+  return `<div class="nodruk">${markt}</div>`+status+wozPlakHtml(idx)+(heeft?`<h3 style="margin-top:0">Ontwikkeling en verhouding</h3><div id="wo-${idx}">${wozUit(d)}</div>`:`<div id="wo-${idx}"></div>`)+`
     <div class="notice" style="margin:14px 0 0"><b>WOZ is een fiscale waarde, geen marktwaarde.</b> De WOZ-waarde wordt door de gemeente vastgesteld naar de waardepeildatum 1 januari van het jaar vóór het belastingjaar en loopt dus ruim een jaar achter op de markt. De indexering naar het laatste CBS-kwartaal is een rekenkundige benadering op regioniveau. Dit is geen taxatie of waardebepaling in de zin van NRVT/NWWI en geen onderbouwing voor financiering, bod of advies. Bron: WOZ-waardeloket (Kadaster/Waarderingskamer) en CBS.</div>`;
 }
 /* ============ rapport afdrukken ============ */
@@ -3769,7 +3783,7 @@ document.querySelector('main').addEventListener('click',e=>{
     if(pk.dataset.plak==='woz'){ const w=parseWozTekst(($('pw-'+i)||{}).value), n=Object.keys(w).length, m=$('pwm-'+i);
       if(!n){ if(m) m.textContent='Niets herkend. Plak de tabel met peildatum en WOZ-waarde.'; return; }
       d.woz=d.woz||{bron:'handmatig',reeks:[]}; d.woz.handmatig=d.woz.handmatig||{}; Object.entries(w).forEach(([j,v])=>{ d.woz.handmatig[j]=v; });
-      const sec=$('woz-'+i); if(sec) sec.outerHTML=sectie('04 / WOZ en markt','Marktstatus en WOZ-waarde','Te koop of verkocht via Funda, en vastgestelde WOZ-waarden per peildatum','geel',wozBlok(d,i),`woz-${i}`);
+      const sec=$('woz-'+i); if(sec) sec.outerHTML=sectie('04 / WOZ en markt','Marktstatus en WOZ-waarde','Aanbod en status op Funda, en vastgestelde WOZ-waarden per peildatum','geel',wozBlok(d,i),`woz-${i}`);
       const io=$('io-'+i); if(io) io.innerHTML=indicUit(d); const ik=$('ik-'+i); if(ik) ik.innerHTML=indicKpi(d);
       const m2e=$('pwm-'+i); if(m2e) m2e.textContent=n+' WOZ-waarde'+(n===1?'':'n')+' overgenomen. Controleer ze in de tabel; ze zijn handmatig en niet geverifieerd.'; return; }
     if(pk.dataset.plak==='hist'){ d.hist=parseHistorieTekst(($('ph-'+i)||{}).value); const el=$('hr-'+i); if(el) el.innerHTML=histHtml(d); return; }
@@ -3804,7 +3818,7 @@ document.querySelector('main').addEventListener('click',e=>{
     d.klimaat.labelOverride= kl ? ($('kclbl-'+i).value||null) : null;
     const w=$('dw-'+i); w.querySelector('[data-pane="klim"]').innerHTML=Klim.uit(d,i); const kk=$('kk-'+i); if(kk) kk.outerHTML=Klim.kpi(d,i); verversIndicatie(d,i); return; }
   const wr=e.target.closest('[data-woz-reset]');
-  if(wr){ const i=+wr.dataset.wozReset, d=dossiers[i]; if(d&&d.woz){ d.woz.handmatig={}; const sec=$('woz-'+i); if(sec) sec.outerHTML=sectie('04 / WOZ en markt','Marktstatus en WOZ-waarde','Te koop of verkocht via Funda, en vastgestelde WOZ-waarden per peildatum','geel',wozBlok(d,i),`woz-${i}`); } return; }
+  if(wr){ const i=+wr.dataset.wozReset, d=dossiers[i]; if(d&&d.woz){ d.woz.handmatig={}; const sec=$('woz-'+i); if(sec) sec.outerHTML=sectie('04 / WOZ en markt','Marktstatus en WOZ-waarde','Aanbod en status op Funda, en vastgestelde WOZ-waarden per peildatum','geel',wozBlok(d,i),`woz-${i}`); } return; }
   const gt=e.target.closest('[data-gotab]');
   const b=gt||e.target.closest('.dtabs button[data-tab]'); if(!b) return;
   const i=+(gt?gt.dataset.i:b.closest('.dtabs').dataset.i), t=gt?gt.dataset.gotab:b.dataset.tab; dossiers[i].tab=t;
@@ -3847,7 +3861,7 @@ document.addEventListener('input',e=>{
 });
 
 bronReset();
-const MODEL_VERSIE = '2.40.0'; const MODEL_DATUM = '2026-12-01';
+const MODEL_VERSIE = '2.41.1'; const MODEL_DATUM = '2026-12-01';
 function maakDeelLink(adres, vraagprijs, status, datum) {
   const p=new URLSearchParams(); if(adres) p.set('q',adres); if(vraagprijs) p.set('vp',String(Math.round(vraagprijs))); if(status) p.set('st',status); if(datum) p.set('dt',datum);
   return location.pathname+'#'+p.toString(); }
