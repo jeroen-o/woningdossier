@@ -209,6 +209,8 @@
   .kpi-meer-paneel .kpi b{font-size:20px}
   .kpi-meer-paneel{grid-column:1/-1}.kpi-meer-paneel .kpis{margin:0}
   .bp-kaart{display:block;width:100%;max-width:none;height:auto;border-radius:12px;margin:0 0 12px;border:1px solid var(--line)}
+  .km-tabel td,.km-tabel th{padding:7px 8px}.km-balk{display:inline-block;width:min(90px,34%);height:8px;background:var(--bg);border-radius:99px;vertical-align:middle;margin-right:8px;overflow:hidden}.km-balk i{display:block;height:100%;border-radius:99px}.km-w{white-space:nowrap;font-size:13px}
+  @media(max-width:560px){.km-balk{display:none}.km-tabel td,.km-tabel th{padding:6px 4px;font-size:13px}}
   .bp-wrap{position:relative}.bp-wrap .bp-kaart{margin:0}.bp-wrap{margin:0 0 12px}
   .bp-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px}.bp-tabs button{padding:7px 14px;font-size:14px}
   .bp-tabs button[aria-pressed=true]{background:var(--primary);color:#fff}.bp-n{background:var(--bg);color:var(--primary);border-radius:99px;padding:0 7px;margin-left:4px;font-size:12px}
@@ -1153,6 +1155,40 @@ async function knmiWind(a){
   }
   return null;
 }
+async function knmiKlimaat(a){
+  if(!a||a.lat==null||a.lon==null) return null;
+  const R=Math.PI/180, afst=([la,lo])=>Math.hypot((la-a.lat)*111.32,(lo-a.lon)*111.32*Math.cos(a.lat*R));
+  const dichtbij=Object.entries(KNMI_STN).map(([c,v])=>({code:c,naam:v[2],km:afst(v)})).sort((p,q)=>p.km-q.km).slice(0,5);
+  const eindJ=new Date().getFullYear()-1, startJ=eindJ-9;   // tien volledige kalenderjaren
+  for(const st of dichtbij){
+    try{
+      const r=await fetch('https://www.daggegevens.knmi.nl/klimatologie/daggegevens?stns='+st.code+'&vars=TX:TN:RH:SQ&start='+startJ+'0101&end='+eindJ+'1231&fmt=json',{signal:AbortSignal.timeout(20000)});
+      if(!r.ok) continue; const j=await r.json(); if(!Array.isArray(j)) continue;
+      const ok=v=>v!=null&&v!=='';
+      const M=Array.from({length:12},()=>({tx:0,ntx:0,tn:0,ntn:0,rh:0,nrh:0,sq:0,nsq:0}));
+      j.forEach(x=>{ const mi=+String(x.date||'').slice(5,7)-1; if(!(mi>=0&&mi<12)) return; const m=M[mi];
+        if(ok(x.TX)){ m.tx+=+x.TX/10; m.ntx++; } if(ok(x.TN)){ m.tn+=+x.TN/10; m.ntn++; }
+        if(ok(x.RH)){ m.rh+=Math.max(0,+x.RH)/10; m.nrh++; } if(ok(x.SQ)){ m.sq+=Math.max(0,+x.SQ)/10; m.nsq++; } });
+      if(M.some(m=>m.ntx<200||m.nrh<200||m.nsq<200)) continue;   // onvolledige reeks: volgende station
+      const dagenIn=[31,28.25,31,30,31,30,31,31,30,31,30,31];
+      const maanden=M.map((m,i)=>({max:m.tx/m.ntx, min:m.tn/m.ntn, regen:m.rh/m.nrh*dagenIn[i], zon:m.sq/m.nsq*dagenIn[i]}));
+      return {station:st.naam, km:st.km, van:startJ, tot:eindJ, maanden};
+    }catch(e){}
+  }
+  return null;
+}
+function klimaatMaandBlok(k){
+  if(!k) return '<p class="small" style="margin:0">De KNMI-gegevens konden bij deze opvraag niet worden opgehaald.</p>';
+  const nm=['Januari','Februari','Maart','April','Mei','Juni','Juli','Augustus','September','Oktober','November','December'], M=k.maanden;
+  const mxR=Math.max(...M.map(m=>m.regen)), mxZ=Math.max(...M.map(m=>m.zon));
+  const balk=(v,mx,kl)=>`<span class="km-balk"><i style="width:${(v/mx*100).toFixed(0)}%;background:${kl}"></i></span>`;
+  const top=(f,hoog=true)=>M.map((m,i)=>[f(m),i]).sort((p,q)=>hoog?q[0]-p[0]:p[0]-q[0])[0][1];
+  const jr=M.reduce((t,m)=>t+m.regen,0), jz=M.reduce((t,m)=>t+m.zon,0);
+  return `<p style="margin-top:0">Warmste maand: <b>${nm[top(m=>m.max)].toLowerCase()}</b> (gemiddeld ${num(M[top(m=>m.max)].max,1)} °C overdag). Koudste: <b>${nm[top(m=>m.min,false)].toLowerCase()}</b> (gemiddeld ${num(M[top(m=>m.min,false)].min,1)} °C 's nachts). Natste: <b>${nm[top(m=>m.regen)].toLowerCase()}</b>. Zonnigste: <b>${nm[top(m=>m.zon)].toLowerCase()}</b>. Per jaar circa ${num(jr,0)} mm neerslag en ${num(jz,0)} zonuren.</p>
+    <div class="tabwrap"><table class="km-tabel"><tr><th>Maand</th><th class="num">Max. °C</th><th class="num">Min. °C</th><th>Neerslag</th><th>Zon</th></tr>
+    ${M.map((m,i)=>`<tr><td class="k">${nm[i]}</td><td class="num">${num(m.max,1)}</td><td class="num">${num(m.min,1)}</td><td>${balk(m.regen,mxR,'#2F6FB5')}<span class="km-w">${num(m.regen,0)} mm</span></td><td>${balk(m.zon,mxZ,'#E5A138')}<span class="km-w">${num(m.zon,0)} uur</span></td></tr>`).join('')}</table></div>
+    <p class="small" style="margin-bottom:0">Gemiddelden per maand over ${k.van}–${k.tot} (tien kalenderjaren) van KNMI-station ${esc(k.station)}, ${num(k.km,0)} km van het adres: gemiddelde maximum- en minimumtemperatuur per dag, neerslag en zonuren per maand. Het is een stationsmeting; de situatie op het adres kan afwijken, bijvoorbeeld aan de kust of in de stad. Geen voorspelling.</p>`;
+}
 /* ============ bekendmakingen (KOOP / Officiële bekendmakingen) ============ */
 async function bekendmakingen(a){
   if(!a||!a.straat||!a.huisnummer||!a.woonplaats) return null;
@@ -1347,7 +1383,7 @@ function sprongInit(root){
     if(p.querySelector('.sprong')) return;
     const dw=p.closest('.dwrap'), ix=dw?dw.id.replace('dw-',''):'0';
     const secs=[...p.querySelectorAll(':scope>.panel.sec[data-nr]')]; if(secs.length<4) return;
-    const kort={'01':'Signalen','02':'Vergelijking','03':'Indicatie','04':'WOZ en markt','05':'Object','05c':'Bouwgeschiedenis','05d':'In de buurt','05b':'De plek','06':'Buurt','06b':'Zon','07':'Verduurzamen','07b':'VvE','08':'Checklist','09':'Bronnen'};
+    const kort={'01':'Signalen','02':'Vergelijking','03':'Indicatie','04':'WOZ en markt','05':'Object','05c':'Bouwgeschiedenis','05d':'In de buurt','05b':'De plek','06':'Buurt','06b':'Zon','06c':'Klimaat','07':'Verduurzamen','07b':'VvE','08':'Checklist','09':'Bronnen'};
     const nav=document.createElement('nav'); nav.className='sprong'; nav.setAttribute('aria-label','Spring naar een onderdeel');
     secs.forEach(sc=>{ const n=sc.dataset.nr; if(!sc.id) sc.id='sec-'+n+'-'+ix; const a=document.createElement('a'); a.href='#'+sc.id; a.textContent=kort[n]||n; a.addEventListener('click',e=>{ e.preventDefault(); sc.classList.remove('dicht'); sc.scrollIntoView({behavior:'smooth',block:'start'}); }); nav.appendChild(a); });
     p.insertBefore(nav,p.firstChild);
@@ -1515,10 +1551,11 @@ async function bouwDossier(input){
     try{ d.streetview=await streetviewCamera(pt); }catch(e){ d.streetview=null; }
     if(!d.streetview) d.streetview={lat:pt.lat, lon:pt.lon, heading:null};
   })();
+  const pKlm=(async()=>{ try{ d.registers.klimaatMaand=await knmiKlimaat(d.registers.adres); }catch(e){ d.registers.klimaatMaand=null; } })();
   const pWind=(async()=>{ try{ d.registers.wind=await knmiWind(d.registers.adres); }catch(e){ d.registers.wind=null; } })();
   const pBekB=(async()=>{ try{ d.registers.buurtPubs=await bekendmakingenBuurt(d.registers.adres); }catch(e){ d.registers.buurtPubs=null; } })();
   const pBek=(async()=>{ try{ d.registers.bekendmakingen=await bekendmakingen(d.registers.adres); }catch(e){ d.registers.bekendmakingen=null; } })();
-  await Promise.all([pVbo,pBrk,pCbs,pOmg,pSv,pIdx,pFund,pWoz,pKlim,pGeluid,pLbm,pMis,pBek,pBekB,pWind]);
+  await Promise.all([pVbo,pBrk,pCbs,pOmg,pSv,pIdx,pFund,pWoz,pKlim,pGeluid,pLbm,pMis,pBek,pBekB,pWind,pKlm]);
   if(d._fundRaw){
     try{ d.fundering=Fund.samenstellen(d._fundRaw,d); const sc=Fund.bereken(d.fundering).score; bronStatus('fund','ok',sc.cijfer+'/10 · '+sc.titel); }
     catch(e){ d.fouten.push('Funderingscijfer: '+e.message); bronStatus('fund','fail','fout'); }
@@ -1835,6 +1872,7 @@ const SECINFO={
  '05c / Bouwgeschiedenis':['Vergunningen en meldingen die op dit adres zijn gepubliceerd.','De officiële bekendmakingen (KOOP) bevatten besluiten van gemeenten, zoals omgevingsvergunningen en meldingen. PandWise zoekt op straat, huisnummer en woonplaats in de titel. Niet alles wordt gepubliceerd, dus het overzicht kan onvolledig zijn.'],
  '05b / De plek':['Funderings-, water- en monumentrisico in één oogopslag.','Een samenvatting van de funderingscheck (bouwjaar, bodem, RVO-aandachtsgebied), de overstromingsdiepte en de rijksmonumentstatus. Indicatie op open data; een bouwkundige keuring of funderingsonderzoek geeft zekerheid.'],
  '06 / Buurt':['Wie en wat er in de buurt woont en zit.','CBS-cijfers over bewoners, woningvoorraad, voorzieningen en energie, aangevuld met leefbaarheid (Leefbaarometer) en criminaliteit in de gemeente. Buurtgemiddelden zeggen niets zeker over deze ene woning.'],
+ '06c / Klimaat per maand':['Het gemiddelde weer per maand in deze regio.','De cijfers komen uit de daggegevens van het KNMI voor het dichtstbijzijnde weerstation met een volledige reeks, gemiddeld over tien kalenderjaren. Het is geen meting op het adres en geen voorspelling.'],
  '06b / Zon en ligging':['Zonnebaan over de luchtfoto.','De baan van de zon wordt in je browser berekend uit de coördinaten en de datum. Schaduw van bomen, buren en het eigen gebouw is niet meegenomen en de gevelrichting staat niet in de registers; controleer dat ter plaatse.'],
  '07 / Verduurzamen':['Energielabel en mogelijkheden om te verduurzamen.','Algemene verwijzingen en regelingen. Het label is geregistreerd (EP-Online) of geschat uit het bouwjaar. Geen advies over kosten of terugverdientijd.'],
  '07b / VvE':['Bij een appartement ben je lid van de VvE.','Het Meerjarenonderhoudsplan (MJOP) en de reserves bepalen of er later extra bijdragen komen. Vraag de stukken vóór je bod op. Algemene informatie, geen juridisch advies.'],
@@ -1957,6 +1995,7 @@ function render(d, idx){
   const kl=d.klimaat||{}, fu=d.fundering||{}, st=(ok,schat)=>ok?'ok':(schat?'schat':'nee');
   const bronLijst=[
     ['PDOK Locatieserver','ok','Adres en coördinaten','https://api.pdok.nl'],
+    ['KNMI daggegevens (klimaat per maand)',st(!!r.klimaatMaand),r.klimaatMaand?'Station '+r.klimaatMaand.station+', '+num(r.klimaatMaand.km,0)+' km':'Niet beschikbaar','https://www.daggegevens.knmi.nl/klimatologie/daggegevens'],
     ['KNMI daggegevens (wind)',st(!!r.wind),r.wind?'Station '+r.wind.station+', '+num(r.wind.km,0)+' km':'Niet beschikbaar','https://www.daggegevens.knmi.nl/klimatologie/daggegevens'],
     ['KOOP bekendmakingen in de buurt',st(!!(r.buurtPubs&&r.buurtPubs.lijst)),r.buurtPubs&&r.buurtPubs.lijst?r.buurtPubs.lijst.length+' publicaties binnen 2,5 km':'Niet geraadpleegd','https://zoek.officielebekendmakingen.nl/'],
     ['KOOP Officiële bekendmakingen',st(Array.isArray(r.bekendmakingen)),Array.isArray(r.bekendmakingen)?r.bekendmakingen.length+' bekendmaking(en) op dit adres':'Niet geraadpleegd','https://zoek.officielebekendmakingen.nl/'],
@@ -2091,6 +2130,7 @@ function render(d, idx){
     + luchtHero(d)
     + sectie('05 / Object','Perceel en pand','Ligging, kadastrale aanduiding en BAG-registratie','',registersBlok)
     + (zonBlok?sectie('06b / Zon en ligging','Zon en ligging','Zonnebaan over de luchtfoto, berekend uit de plek en de datum','geel',zonBlok):'')
+    + sectie('06c / Klimaat per maand','Klimaat per maand','Temperatuur, neerslag en zon volgens het dichtstbijzijnde KNMI-station','geel',klimaatMaandBlok(r.klimaatMaand))
     + sectie('01 / Signalen','Signalen voor het dossier','Wat afwijkt, wat aandacht vraagt en wat in orde is',kleurSec,sig)
     + (d.heeftAdvertentie?sectie('02 / Vergelijking','Aangepaste gegevens tegenover registers','Oppervlakte, perceel en bouwjaar naast BAG en BRK','blauw',vergelijk+geld):'')
     + (indicBlok?sectie('03 / Indicatie','Indicatie op basis van buurt en staat','Gemiddelde WOZ per m² in de buurt, doorgerekend naar dit object, met bandbreedte naar staat','geel',indicBlok):'')
@@ -4040,7 +4080,7 @@ document.addEventListener('input',e=>{
 });
 
 bronReset();
-const MODEL_VERSIE = '2.46.0'; const MODEL_DATUM = '2026-12-01';
+const MODEL_VERSIE = '2.47.0'; const MODEL_DATUM = '2026-12-01';
 function maakDeelLink(adres, vraagprijs, status, datum) {
   const p=new URLSearchParams(); if(adres) p.set('q',adres); if(vraagprijs) p.set('vp',String(Math.round(vraagprijs))); if(status) p.set('st',status); if(datum) p.set('dt',datum);
   return location.pathname+'#'+p.toString(); }
