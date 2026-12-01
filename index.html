@@ -317,8 +317,8 @@
   .fc-corr button{padding:9px 16px}
   @media(max-width:560px){.fc-cijfer{width:88px;height:88px;font-size:44px}}
   .woz-knop{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;border-left:5px solid var(--accent)}
-  .btn-woz{display:inline-block;background:#fff;border:2px solid var(--primary-2);color:var(--primary);font-weight:700;font-size:16px;padding:14px 24px;border-radius:8px;text-decoration:none;box-shadow:0 3px 10px rgba(229,161,56,.4)}
-  .btn-woz:hover{background:#D9912A}
+  .btn-woz{display:inline-block;background:#fff;border:2px solid var(--primary-2);color:var(--primary);font-weight:700;font-size:16px;padding:14px 24px;border-radius:8px;text-decoration:none;box-shadow:0 1px 4px rgba(0,48,87,.12)}
+  .btn-woz:hover{background:var(--bg);border-color:var(--primary)}
   @media(max-width:560px){.btn-woz{width:100%;text-align:center}}
   .kpi b.ind-kop{white-space:normal}
   .ind-kop{display:block;font-size:30px;color:var(--primary);line-height:1.15;margin:2px 0}
@@ -1699,7 +1699,7 @@ const SECINFO={
 function sectie(nr,titel,sub,kleur,inhoud,id){
   const inf=SECINFO[nr], sm=SAMEN[nr]||'';
   const iid='si-'+String(nr).replace(/\W/g,'')+(id||'');
-  return `<div class="panel sec ${kleur}" data-nr="${esc(String(nr).split(' ')[0])}" ${id?`id="${id}"`:''}><div class="kop"><div><span class="num-eye">${nr}</span><h2>${esc(titel)}</h2><p class="sub">${esc(sub)}</p></div>${inf?`<button type="button" class="sec-i" aria-expanded="false" aria-controls="${iid}" aria-label="Uitleg bij ${esc(titel)}" title="Uitleg">i</button>`:''}</div>${sm?`<div class="sec-samen"><b>Samenvatting</b> ${esc(sm)}</div>`:''}${inf?`<div class="sec-uitleg" id="${iid}" hidden><b>Uitleg</b> ${esc(inf[0]+' '+inf[1])}</div>`:''}${inhoud}</div>`;
+  return `<div class="panel sec ${kleur}" data-nr="${esc(String(nr).split(' ')[0])}" ${id?`id="${id}"`:''}><div class="kop"><div><span class="num-eye">${nr}</span><h2>${esc(titel)}</h2>${sub?`<p class="sub">${esc(sub)}</p>`:''}</div>${inf?`<button type="button" class="sec-i" aria-expanded="false" aria-controls="${iid}" aria-label="Uitleg bij ${esc(titel)}" title="Uitleg">i</button>`:''}</div>${sm?`<div class="sec-samen"><b>Samenvatting</b> ${esc(sm)}</div>`:''}${inf?`<div class="sec-uitleg" id="${iid}" hidden><b>Uitleg</b> ${esc(inf[0]+' '+inf[1])}</div>`:''}${inhoud}</div>`;
 }
 function stat(l,v){ return v==null||v==='–'?'':`<div class="stat"><span>${esc(l)}</span><span>${v}</span></div>`; }
 function meterRow(l,p){ return p==null?'':`<div style="margin:8px 0"><div style="display:flex;justify-content:space-between;font-size:13px"><span>${esc(l)}</span><b>${pctPlain(p)}</b></div><div class="meter"><i style="width:${Math.min(100,p)}%"></i></div></div>`; }
@@ -1940,7 +1940,7 @@ function render(d, idx){
     + sectie('01 / Signalen','Signalen voor het dossier','Wat afwijkt, wat aandacht vraagt en wat in orde is',kleurSec,sig)
     + (d.heeftAdvertentie?sectie('02 / Vergelijking','Aangepaste gegevens tegenover registers','Oppervlakte, perceel en bouwjaar naast BAG en BRK','blauw',vergelijk+geld):'')
     + (indicBlok?sectie('03 / Indicatie','Indicatie op basis van buurt en staat','Gemiddelde WOZ per m² in de buurt, doorgerekend naar dit object, met bandbreedte naar staat','geel',indicBlok):'')
-    + sectie('04 / WOZ en markt','Marktstatus en WOZ-waarde','Aanbod en status op Funda, en vastgestelde WOZ-waarden per peildatum','geel',wozBlok(d,idx),`woz-${idx}`)
+    + sectie('04 / WOZ en markt','Marktstatus en WOZ-waarde','','geel',wozBlok(d,idx),`woz-${idx}`)
     + sectie('05 / Object','Perceel en pand','Ligging, kadastrale aanduiding en BAG-registratie','',registersBlok)
     + (zonBlok?sectie('06b / Zon en ligging','Zon en ligging','Zonnebaan over de luchtfoto, berekend uit de plek en de datum','geel',zonBlok):'')
     + bekSectie
@@ -2424,7 +2424,7 @@ function wozBlok(d,idx){
     L(bagv,'Open BAG Viewer'),
     adr.weergavenaam?L(kk,'Kadastralekaart.com'):''
   ].filter(Boolean).join('');
-  const markt=`<h3 style="margin-top:0">Marktstatus en aanbod</h3><p class="small">Funda heeft geen open API en blokkeert automatische bevraging; werkelijke koopsommen zitten alleen in de betaalde Kadaster-koopsominformatie. De knoppen openen een zoekopdracht waarin de titel van het Funda-resultaat de status toont (te koop, verkocht, te huur), het actuele aanbod in de woonplaats en de registers. Vul een gevonden vraagprijs zelf in bij de woningdata onder het dossier. De links zijn gewone links: PandWise heeft geen samenwerking met Funda en ontvangt geen vergoeding.</p><div class="knoppen6">${sixer}</div>`;
+  const markt=`<div class="knoppen6">${sixer}</div>`;
   const heeft=!!wozBereken(d);
   return `<div class="nodruk">${markt}</div>`+status+wozPlakHtml(idx)+(heeft?`<h3 style="margin-top:0">Ontwikkeling en verhouding</h3><div id="wo-${idx}">${wozUit(d)}</div>`:`<div id="wo-${idx}"></div>`)+`
     <div class="notice" style="margin:14px 0 0"><b>WOZ is een fiscale waarde, geen marktwaarde.</b> De WOZ-waarde wordt door de gemeente vastgesteld naar de waardepeildatum 1 januari van het jaar vóór het belastingjaar en loopt dus ruim een jaar achter op de markt. De indexering naar het laatste CBS-kwartaal is een rekenkundige benadering op regioniveau. Dit is geen taxatie of waardebepaling in de zin van NRVT/NWWI en geen onderbouwing voor financiering, bod of advies. Bron: WOZ-waardeloket (Kadaster/Waarderingskamer) en CBS.</div>`;
@@ -3813,7 +3813,7 @@ document.querySelector('main').addEventListener('click',e=>{
     if(pk.dataset.plak==='woz'){ const w=parseWozTekst(($('pw-'+i)||{}).value), n=Object.keys(w).length, m=$('pwm-'+i);
       if(!n){ if(m) m.textContent='Niets herkend. Plak de tabel met peildatum en WOZ-waarde.'; return; }
       d.woz=d.woz||{bron:'handmatig',reeks:[]}; d.woz.handmatig=d.woz.handmatig||{}; Object.entries(w).forEach(([j,v])=>{ d.woz.handmatig[j]=v; });
-      const sec=$('woz-'+i); if(sec) sec.outerHTML=sectie('04 / WOZ en markt','Marktstatus en WOZ-waarde','Aanbod en status op Funda, en vastgestelde WOZ-waarden per peildatum','geel',wozBlok(d,i),`woz-${i}`);
+      const sec=$('woz-'+i); if(sec) sec.outerHTML=sectie('04 / WOZ en markt','Marktstatus en WOZ-waarde','','geel',wozBlok(d,i),`woz-${i}`);
       const io=$('io-'+i); if(io) io.innerHTML=indicUit(d); const ik=$('ik-'+i); if(ik) ik.innerHTML=indicKpi(d);
       const m2e=$('pwm-'+i); if(m2e) m2e.textContent=n+' WOZ-waarde'+(n===1?'':'n')+' overgenomen. Controleer ze in de tabel; ze zijn handmatig en niet geverifieerd.'; return; }
     if(pk.dataset.plak==='hist'){ d.hist=parseHistorieTekst(($('ph-'+i)||{}).value); const el=$('hr-'+i); if(el) el.innerHTML=histHtml(d); return; }
@@ -3848,7 +3848,7 @@ document.querySelector('main').addEventListener('click',e=>{
     d.klimaat.labelOverride= kl ? ($('kclbl-'+i).value||null) : null;
     const w=$('dw-'+i); w.querySelector('[data-pane="klim"]').innerHTML=Klim.uit(d,i); const kk=$('kk-'+i); if(kk) kk.outerHTML=Klim.kpi(d,i); verversIndicatie(d,i); return; }
   const wr=e.target.closest('[data-woz-reset]');
-  if(wr){ const i=+wr.dataset.wozReset, d=dossiers[i]; if(d&&d.woz){ d.woz.handmatig={}; const sec=$('woz-'+i); if(sec) sec.outerHTML=sectie('04 / WOZ en markt','Marktstatus en WOZ-waarde','Aanbod en status op Funda, en vastgestelde WOZ-waarden per peildatum','geel',wozBlok(d,i),`woz-${i}`); } return; }
+  if(wr){ const i=+wr.dataset.wozReset, d=dossiers[i]; if(d&&d.woz){ d.woz.handmatig={}; const sec=$('woz-'+i); if(sec) sec.outerHTML=sectie('04 / WOZ en markt','Marktstatus en WOZ-waarde','','geel',wozBlok(d,i),`woz-${i}`); } return; }
   const gt=e.target.closest('[data-gotab]');
   const b=gt||e.target.closest('.dtabs button[data-tab]'); if(!b) return;
   const i=+(gt?gt.dataset.i:b.closest('.dtabs').dataset.i), t=gt?gt.dataset.gotab:b.dataset.tab; dossiers[i].tab=t;
@@ -3891,7 +3891,7 @@ document.addEventListener('input',e=>{
 });
 
 bronReset();
-const MODEL_VERSIE = '2.42.1'; const MODEL_DATUM = '2026-12-01';
+const MODEL_VERSIE = '2.42.2'; const MODEL_DATUM = '2026-12-01';
 function maakDeelLink(adres, vraagprijs, status, datum) {
   const p=new URLSearchParams(); if(adres) p.set('q',adres); if(vraagprijs) p.set('vp',String(Math.round(vraagprijs))); if(status) p.set('st',status); if(datum) p.set('dt',datum);
   return location.pathname+'#'+p.toString(); }
