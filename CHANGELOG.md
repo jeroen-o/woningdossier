@@ -2,6 +2,12 @@
 
 Ontstaan uit de oorspronkelijke README (28 november 2026). Nieuwste versie bovenaan. De huidige werking staat in [README.md](README.md); constanten van het waardemodel staan in `INDIC` in `index.html`.
 
+### 2.40.0 – Inzoomen in de luchtfoto
+- Luchtfoto met kadastrale grenzen: knoppen + en − (zes zoomniveaus van circa 80 m tot 2,4 km breed) en een knop voor een groot venster met dezelfde zoombediening. Meldingen worden als "Melding" getoond, niet als verleende vergunning.
+
+### 2.39.0 – Wat gebeurt er in mijn buurt?
+- Nieuw blok 05d: omgevingsvergunningen en aanvragen binnen 2 km volgens de officiële bekendmakingen (KOOP, SRU, rechtstreeks uit de browser; de publicaties dragen zelf een locatiepunt, dus geen geocoding). Mini-kaart met genummerde punten, filters (alles, vergunningen, aanvragen, sloop), lijst op afstand en uitleg per status. Status en afstand zijn afgeleid uit titel en locatiepunt: indicatief. Gebaseerd op de laatste 300 publicaties van de gemeente; niet alles wordt gepubliceerd.
+
 ### 2.38.0 – Bouwgeschiedenis en rustiger dossier
 - Nieuw blok 05c: gepubliceerde vergunningen, meldingen en bekendmakingen op het adres (KOOP, Officiële bekendmakingen, SRU, rechtstreeks uit de browser), als tijdlijn met link. Alleen titels met letterlijk straat, huisnummer en woonplaats. Indicatief en niet noodzakelijk volledig.
 - Geen woonfunctie (bv. kantoor): geen waarde-indicatie en geen invulstap; duidelijke melding bovenaan.

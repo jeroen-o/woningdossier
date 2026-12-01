@@ -181,6 +181,16 @@
   .panel.sec{border-left:1px solid var(--line);border-top:4px solid var(--primary);border-radius:16px;padding:22px 24px 20px}
   .sec.groen{border-top-color:var(--ok);border-left-color:var(--line)} .sec.geel{border-top-color:var(--accent);border-left-color:var(--line)} .sec.rood{border-top-color:var(--err);border-left-color:var(--line)} .sec.blauw{border-top-color:var(--info);border-left-color:var(--line)} .sec.paars{border-top-color:#6B4EBA;border-left-color:var(--line)}
   .kpi-meer{margin:6px 0 4px}.kpi-meer summary{cursor:pointer;font-weight:700;color:var(--primary-2);padding:6px 2px}
+  .bp-kaart{display:block;width:100%;max-width:640px;height:auto;border-radius:12px;margin:0 0 12px}
+  .bp-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px}.bp-tabs button{padding:7px 14px;font-size:14px}
+  .bp-tabs button[aria-pressed=true]{background:var(--primary);color:#fff}.bp-n{background:var(--bg);color:var(--primary);border-radius:99px;padding:0 7px;margin-left:4px;font-size:12px}
+  .bp-tabs button[aria-pressed=true] .bp-n{background:rgba(255,255,255,.25);color:#fff}
+  .bp-lijst{list-style:none;margin:0;padding:0}.bp-lijst li{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid #EEF2F6}.bp-lijst li[hidden]{display:none}
+  .bp-lijst li>div{display:flex;flex-direction:column;gap:2px;min-width:0}.bp-lijst b{font-size:14px;font-weight:600;overflow-wrap:anywhere}.bp-cat{font-weight:700}
+  .bp-nr{flex:none;width:22px;height:22px;border-radius:50%;color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:1px}
+  .bp-meer summary{cursor:pointer;font-weight:700;color:var(--primary-2);padding:8px 2px}
+  .bp-uitleg{border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:14px 0 10px;font-size:14px}.bp-uitleg ul{list-style:none;margin:8px 0 0;padding:0}.bp-uitleg li{padding:3px 0}
+  .bp-stip{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px}
   .tijdlijn{list-style:none;margin:0;padding:0 0 0 14px;border-left:2px solid var(--line)}
   .tijdlijn li{position:relative;padding:0 0 14px 16px;display:flex;flex-direction:column;gap:3px}
   .tijdlijn li::before{content:"";position:absolute;left:-22px;top:6px;width:10px;height:10px;border-radius:50%;background:var(--info)}
@@ -190,7 +200,16 @@
   .lh-kaart img{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover}
   .lh-punt{position:absolute;left:50%;top:50%;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:var(--err);border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.4)}
   .lh-label{position:absolute;left:12px;bottom:12px;background:rgba(0,48,87,.92);color:#fff;font-weight:700;font-size:13px;padding:8px 14px;border-radius:99px}
-  @media print{.lucht-hero{break-inside:avoid}}
+  .lh-zoom{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:6px}
+  .lh-zoom button{width:38px;height:38px;padding:0;font-size:22px;line-height:1;background:#fff;color:var(--primary);border:2px solid var(--primary-2);border-radius:8px;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+  .lh-zoom button:disabled{opacity:.4}
+  .lh-dlg{width:min(96vw,1100px);max-height:94vh;padding:0;border:0;border-radius:16px;overflow:auto}
+  .lh-dlg::backdrop{background:rgba(0,20,40,.65)}
+  .lh-dlgkop{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;flex-wrap:wrap}.lh-dlgkop span{display:flex;gap:8px}
+  .lh-dlgkop button{padding:8px 14px}
+  .lh-dlgkaart{position:relative;aspect-ratio:1400/900;background:#dde}
+  .lh-dlgkaart img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  @media print{.lucht-hero{break-inside:avoid}.lh-zoom{display:none!important}}
   .aanbod-kaart{background:var(--bg);border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:16px;padding:18px 22px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}
   .aanbod-kaart b{font-family:var(--head);font-size:18px;color:var(--primary)} .aanbod-kaart p{margin:4px 0 12px;color:var(--muted);font-size:14px;max-width:60ch} .aanbod-kaart .small{max-width:30ch;color:var(--muted)}
   @media print{.aanbod-kaart{display:none!important}}
@@ -1072,6 +1091,60 @@ async function bekendmakingen(a){
   lijst.sort((p,q)=>String(q.datum).localeCompare(String(p.datum)));
   return lijst;
 }
+/* ============ bekendmakingen in de buurt (KOOP) ============ */
+const BUURT_CAT={sloop:['Sloop','#B3261E'],verleend:['Vergunning verleend','#2E6B4B'],aanvraag:['Aanvraag ingediend','#E8710A'],melding:['Melding','#2F6FB5'],overig:['Bekendmaking','#5B4BDB']};
+function bekCat(t){
+  if(/\bsloop|slopen|asbest/i.test(t)) return 'sloop';
+  if(/melding/i.test(t)&&!/vergunning/i.test(t)) return 'melding';
+  if(/verleend|verlenen|geaccepteerd|toegestaan|besluit/i.test(t)&&!/aanvraag|ontwerp|verlenging beslistermijn/i.test(t)) return 'verleend';
+  if(/aanvraag|ontvangen|verlenging beslistermijn|ontwerp|ingediend/i.test(t)) return 'aanvraag';
+  if(/melding/i.test(t)) return 'melding';
+  return 'overig';
+}
+async function bekendmakingenBuurt(a){
+  if(!a||a.lat==null||a.lon==null||!a.gemeente) return null;
+  const q='dt.creator="'+String(a.gemeente).replace(/"/g,'')+'" and dt.type="omgevingsvergunning"';
+  const haal=async start=>{
+    const u='https://repository.overheid.nl/sru?version=1.2&operation=searchRetrieve&x-connection=oep&maximumRecords=100&startRecord='+start+'&sortKeys='+encodeURIComponent('dt.modified,,0')+'&query='+encodeURIComponent(q);
+    const r=await fetch(u,{signal:AbortSignal.timeout(15000)}); if(!r.ok) throw new Error('HTTP '+r.status);
+    return new DOMParser().parseFromString(await r.text(),'application/xml');
+  };
+  const docs=await Promise.all([1,101,201].map(st=>haal(st).catch(()=>null))); if(!docs.some(Boolean)) throw new Error('geen antwoord');
+  const NS='http://purl.org/dc/terms/', R=Math.PI/180, uit=[], gezien=new Set(); let bekeken=0;
+  docs.filter(Boolean).forEach(x=>[...x.getElementsByTagNameNS('http://docs.oasis-open.org/ns/search-ws/sruResponse','record')].forEach(rec=>{
+    const g=(n)=>{ const e=rec.getElementsByTagNameNS(NS,n)[0]; return e?e.textContent.trim():''; };
+    const id=g('identifier'); if(!id||gezien.has(id)) return; gezien.add(id); bekeken++;
+    const lp=[...rec.getElementsByTagName('*')].find(e=>e.localName==='locatiepunt'); if(!lp) return;
+    const m=lp.textContent.trim().split(/\s+/).map(Number); if(m.length<2||isNaN(m[0])||isNaN(m[1])) return;
+    const dLat=(m[0]-a.lat)*111320, dLon=(m[1]-a.lon)*111320*Math.cos(a.lat*R), afstand=Math.hypot(dLat,dLon);
+    if(afstand>2000) return;
+    const hv=rec.getElementsByTagNameNS(NS,'hasVersion')[0], url=(hv&&hv.getAttribute('resourceIdentifier'))||'';
+    if(!/^https:\/\/zoek\.officielebekendmakingen\.nl\//.test(url)) return;
+    const titel=g('title'); uit.push({id,titel,datum:g('modified')||g('date'),url,afstand,dx:dLon,dy:dLat,cat:bekCat(titel)});
+  }));
+  uit.sort((p,q)=>p.afstand-q.afstand);
+  return {lijst:uit,bekeken,gemeente:a.gemeente};
+}
+function buurtPubBlok(bp){
+  if(bp===null||bp===undefined) return '<p class="small" style="margin:0">De bekendmakingen in de buurt konden bij deze opvraag niet worden geraadpleegd. Zoek handmatig op <a href="https://zoek.officielebekendmakingen.nl/" target="_blank" rel="noopener">officielebekendmakingen.nl</a>.</p>';
+  const L=bp.lijst, tel=c=>L.filter(e=>c.includes(e.cat)).length;
+  const datNl=v=>{ const m=String(v||'').match(/^(\d{4})-(\d\d)-(\d\d)/); return m?m[3]+'-'+m[2]+'-'+m[1]:String(v||''); };
+  const afs=m=>m<1000?Math.round(m/10)*10+' m':(m/1000).toLocaleString('nl-NL',{maximumFractionDigits:1})+' km';
+  const W=640,H=300,cx=W/2,cy=H/2,Rr=140;
+  const pts=L.slice(0,40).map((e,i)=>{ const f=Rr/2000; return `<g><circle cx="${(cx+e.dx*f).toFixed(1)}" cy="${(cy-e.dy*f).toFixed(1)}" r="9" fill="${BUURT_CAT[e.cat][1]}" stroke="#fff" stroke-width="2"/><text x="${(cx+e.dx*f).toFixed(1)}" y="${(cy-e.dy*f+3.5).toFixed(1)}" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">${i+1}</text></g>`; }).join('');
+  const kaart=`<svg class="bp-kaart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Bekendmakingen binnen 2 km rond het adres"><rect width="${W}" height="${H}" fill="#EEF3F8"/><circle cx="${cx}" cy="${cy}" r="${Rr}" fill="none" stroke="#9FB3C8" stroke-dasharray="4 5"/><circle cx="${cx}" cy="${cy}" r="${Rr/2}" fill="none" stroke="#C5D2DF" stroke-dasharray="3 5"/><text x="${cx+Rr/2+4}" y="${cy-4}" font-size="10" fill="#5B6773">1 km</text><text x="${cx+Rr+4}" y="${cy-4}" font-size="10" fill="#5B6773">2 km</text>${pts}<circle cx="${cx}" cy="${cy}" r="7" fill="#fff" stroke="#003057" stroke-width="3"/></svg>`;
+  const item=(e,i)=>`<li data-cat="${e.cat}"><span class="bp-nr" style="background:${BUURT_CAT[e.cat][1]}">${i+1}</span><div><b>${esc(e.titel)}</b><span class="small"><span class="bp-cat" style="color:${BUURT_CAT[e.cat][1]}">${BUURT_CAT[e.cat][0]}</span> · ${esc(afs(e.afstand))} · ${esc(datNl(e.datum))} · <a href="${esc(e.url)}" target="_blank" rel="noopener">Bekijk ↗</a></span></div></li>`;
+  const tabs=[['alle','Alles',L.length],['verleend','Vergunningen',tel(['verleend'])],['aanvraag','Aanvragen',tel(['aanvraag'])],['sloop','Sloop',tel(['sloop'])]];
+  const kop=L.length?`<div class="bp-tabs" role="tablist">${tabs.map(([k,l,n],i)=>`<button type="button" class="sec-btn" data-bp="${k}" aria-pressed="${i===0}">${l} <span class="bp-n">${n}</span></button>`).join('')}</div>`:'';
+  const lijst=L.length?`<ol class="bp-lijst">${L.slice(0,10).map(item).join('')}</ol>${L.length>10?`<details class="bp-meer"><summary>Meer bekijken (${L.length-10})</summary><ol class="bp-lijst" start="11">${L.slice(10,60).map((e,i)=>item(e,i+10)).join('')}</ol></details>`:''}`:`<p style="margin:10px 0 0">Geen recente omgevingsvergunningen binnen 2 km gevonden in de laatste ${bp.bekeken} publicaties van de gemeente.</p>`;
+  return `${L.length?kaart:''}${kop}${lijst}
+    <div class="bp-uitleg"><b>Wat betekent elke status?</b><ul>
+      <li><span class="bp-stip" style="background:${BUURT_CAT.verleend[1]}"></span><b>Vergunning verleend:</b> de gemeente heeft de bouw-, verbouw- of sloopactiviteit goedgekeurd.</li>
+      <li><span class="bp-stip" style="background:${BUURT_CAT.aanvraag[1]}"></span><b>Aanvraag ingediend:</b> gepubliceerd maar nog niet beslist; belanghebbenden kunnen vaak nog zienswijzen indienen.</li>
+      <li><span class="bp-stip" style="background:${BUURT_CAT.sloop[1]}"></span><b>Sloop:</b> het (deels) slopen van een bouwwerk is aangevraagd of vergund.</li>
+      <li><span class="bp-stip" style="background:${BUURT_CAT.melding[1]}"></span><b>Melding:</b> een melding of gemeld voornemen, geen vergunning.</li></ul></div>
+    <p class="small" style="margin-bottom:0">Bron: KOOP, Officiële bekendmakingen (${bp.bekeken} recente omgevingsvergunning-publicaties van gemeente ${esc(bp.gemeente)} bekeken). De afstand volgt uit het locatiepunt in de publicatie en is een benadering. De status is afgeleid uit de titel, dus indicatief; lees de publicatie voor de details. Niet elke vergunning wordt gepubliceerd. De publicaties noemen adressen van omwonenden; gebruik ze alleen voor je eigen oriëntatie.</p>`;
+}
 /* ============ energie per maand en zonnebaan ============ */
 function energieMaand(b,t){
   if(!b||!t) return null; const n=x=>(x==null||isNaN(x))?0:+x;
@@ -1149,13 +1222,15 @@ function sprongInit(root){
     if(p.querySelector('.sprong')) return;
     const dw=p.closest('.dwrap'), ix=dw?dw.id.replace('dw-',''):'0';
     const secs=[...p.querySelectorAll(':scope>.panel.sec[data-nr]')]; if(secs.length<4) return;
-    const kort={'01':'Signalen','02':'Vergelijking','03':'Indicatie','04':'WOZ en markt','05':'Object','05c':'Bouwgeschiedenis','05b':'De plek','06':'Buurt','06b':'Zon','07':'Verduurzamen','07b':'VvE','08':'Checklist','09':'Bronnen'};
+    const kort={'01':'Signalen','02':'Vergelijking','03':'Indicatie','04':'WOZ en markt','05':'Object','05c':'Bouwgeschiedenis','05d':'In de buurt','05b':'De plek','06':'Buurt','06b':'Zon','07':'Verduurzamen','07b':'VvE','08':'Checklist','09':'Bronnen'};
     const nav=document.createElement('nav'); nav.className='sprong'; nav.setAttribute('aria-label','Spring naar een onderdeel');
     secs.forEach(sc=>{ const n=sc.dataset.nr; if(!sc.id) sc.id='sec-'+n+'-'+ix; const a=document.createElement('a'); a.href='#'+sc.id; a.textContent=kort[n]||n; a.addEventListener('click',e=>{ e.preventDefault(); sc.classList.remove('dicht'); sc.scrollIntoView({behavior:'smooth',block:'start'}); }); nav.appendChild(a); });
     p.insertBefore(nav,p.firstChild);
   });
 }
-document.addEventListener('click',e=>{ const h=e.target.closest&&e.target.closest('.panel.sec .kop h2'); if(h) h.closest('.panel.sec').classList.toggle('dicht'); });
+document.addEventListener('click',e=>{ const zb=e.target.closest&&e.target.closest('[data-lhz]'); if(zb){ const h=zb.closest('.lucht-hero'); if(zb.dataset.lhz==='pop') luchtPopup(h); else luchtZoom(h,zb.dataset.lhz==='+'?-1:1); return; }
+  const bt=e.target.closest&&e.target.closest('[data-bp]'); if(bt){ const sc=bt.closest('.panel.sec'), k=bt.dataset.bp; sc.querySelectorAll('[data-bp]').forEach(x=>x.setAttribute('aria-pressed',String(x===bt))); sc.querySelectorAll('.bp-lijst li').forEach(li=>{ li.hidden=!(k==='alle'||li.dataset.cat===k); }); if(k!=='alle'){ const m=sc.querySelector('.bp-meer'); if(m) m.open=true; } return; }
+  const h=e.target.closest&&e.target.closest('.panel.sec .kop h2'); if(h) h.closest('.panel.sec').classList.toggle('dicht'); });
 function zonInit(root){ (root||document).querySelectorAll('.zon').forEach(zonTeken); }
 
 /* ============ dossier opbouwen ============ */
@@ -1265,8 +1340,9 @@ async function bouwDossier(input){
     try{ d.streetview=await streetviewCamera(pt); }catch(e){ d.streetview=null; }
     if(!d.streetview) d.streetview={lat:pt.lat, lon:pt.lon, heading:null};
   })();
+  const pBekB=(async()=>{ try{ d.registers.buurtPubs=await bekendmakingenBuurt(d.registers.adres); }catch(e){ d.registers.buurtPubs=null; } })();
   const pBek=(async()=>{ try{ d.registers.bekendmakingen=await bekendmakingen(d.registers.adres); }catch(e){ d.registers.bekendmakingen=null; } })();
-  await Promise.all([pVbo,pBrk,pCbs,pOmg,pSv,pIdx,pFund,pWoz,pKlim,pGeluid,pLbm,pMis,pBek]);
+  await Promise.all([pVbo,pBrk,pCbs,pOmg,pSv,pIdx,pFund,pWoz,pKlim,pGeluid,pLbm,pMis,pBek,pBekB]);
   if(d._fundRaw){
     try{ d.fundering=Fund.samenstellen(d._fundRaw,d); const sc=Fund.bereken(d.fundering).score; bronStatus('fund','ok',sc.cijfer+'/10 · '+sc.titel); }
     catch(e){ d.fouten.push('Funderingscijfer: '+e.message); bronStatus('fund','fail','fout'); }
@@ -1520,14 +1596,34 @@ function svgOverlay(d, bb, W, H){
     ${mp?`<circle class="mk" cx="${mp[0]}" cy="${mp[1]}" r="6"/>`:''}
   </svg>`;
 }
+function luchtUrls(lat,lon,hw,W,H){
+  const cos=Math.cos(lat*Math.PI/180), hh=hw*H/W, dLon=hw/(111320*cos), dLat=hh/110574;
+  const bb=[lat-dLat,lon-dLon,lat+dLat,lon+dLon].map(x=>x.toFixed(7)).join(',');
+  return {lucht:`${LUCHT}?service=WMS&version=1.3.0&request=GetMap&layers=Actueel_orthoHR&styles=&crs=EPSG:4326&bbox=${bb}&width=${W}&height=${H}&format=image/jpeg`,
+          kad:`${KADWMS}?service=WMS&version=1.3.0&request=GetMap&layers=Kadastralekaart&styles=&crs=EPSG:4326&bbox=${bb}&width=${W}&height=${H}&format=image/png&transparent=true`};
+}
+const LH_ZOOM=[40,75,150,300,600,1200];
 function luchtHero(d){
   const a=d.registers.adres; if(!a||a.lat==null||a.lon==null) return '';
-  const W=1000,H=420, cos=Math.cos(a.lat*Math.PI/180), hw=150, hh=hw*H/W;
-  const dLon=hw/(111320*cos), dLat=hh/110574;
-  const bb=[a.lat-dLat,a.lon-dLon,a.lat+dLat,a.lon+dLon].map(x=>x.toFixed(7)).join(',');
-  const lucht=`${LUCHT}?service=WMS&version=1.3.0&request=GetMap&layers=Actueel_orthoHR&styles=&crs=EPSG:4326&bbox=${bb}&width=${W}&height=${H}&format=image/jpeg`;
-  const kad=`${KADWMS}?service=WMS&version=1.3.0&request=GetMap&layers=Kadastralekaart&styles=&crs=EPSG:4326&bbox=${bb}&width=${W}&height=${H}&format=image/png&transparent=true`;
-  return `<div class="lucht-hero"><div class="lh-kaart"><img src="${lucht}" alt="Luchtfoto van de omgeving van ${esc(a.weergavenaam||'het adres')}" loading="lazy" width="${W}" height="${H}"><img class="lh-kad" src="${kad}" alt="" loading="lazy" width="${W}" height="${H}"><span class="lh-punt" aria-hidden="true"></span><span class="lh-label">${esc([a.straat,a.huis_nlt||a.huisnummer].filter(Boolean).join(' '))} · ${esc(a.postcode||'')}</span></div><p class="small" style="margin:6px 4px 0">Luchtfoto en kadastrale kaart (perceelgrenzen): PDOK / Kadaster. Indicatief; er kunnen geen maten aan worden ontleend.</p></div>`;
+  const W=1000,H=420, u=luchtUrls(a.lat,a.lon,150,W,H);
+  return `<div class="lucht-hero" data-lat="${a.lat}" data-lon="${a.lon}" data-z="2"><div class="lh-kaart"><img class="lh-foto" src="${u.lucht}" alt="Luchtfoto van de omgeving van ${esc(a.weergavenaam||'het adres')}" loading="lazy" width="${W}" height="${H}"><img class="lh-kad" src="${u.kad}" alt="" loading="lazy" width="${W}" height="${H}"><span class="lh-punt" aria-hidden="true"></span><span class="lh-label">${esc([a.straat,a.huis_nlt||a.huisnummer].filter(Boolean).join(' '))} · ${esc(a.postcode||'')}</span><div class="lh-zoom"><button type="button" data-lhz="+" aria-label="Inzoomen" title="Inzoomen">+</button><button type="button" data-lhz="-" aria-label="Uitzoomen" title="Uitzoomen">−</button><button type="button" data-lhz="pop" aria-label="Vergroot in een venster" title="Vergroot in een venster">⤢</button></div></div><p class="small" style="margin:6px 4px 0">Luchtfoto en kadastrale kaart (perceelgrenzen): PDOK / Kadaster. Indicatief; er kunnen geen maten aan worden ontleend. Gebruik + en − om in of uit te zoomen, of ⤢ voor een groot venster.</p></div>`;
+}
+function luchtZoom(h,delta){
+  const z=Math.max(0,Math.min(LH_ZOOM.length-1,(+h.dataset.z)+delta)); h.dataset.z=z;
+  const u=luchtUrls(+h.dataset.lat,+h.dataset.lon,LH_ZOOM[z],1000,420);
+  h.querySelector('.lh-foto').src=u.lucht; h.querySelector('.lh-kad').src=u.kad;
+  h.querySelector('[data-lhz="+"]').disabled=z===0; h.querySelector('[data-lhz="-"]').disabled=z===LH_ZOOM.length-1;
+}
+function luchtPopup(h){
+  let dlg=document.getElementById('lhDlg');
+  if(!dlg){ dlg=document.createElement('dialog'); dlg.id='lhDlg'; dlg.className='lh-dlg'; document.body.appendChild(dlg); dlg.addEventListener('click',e=>{ if(e.target===dlg||e.target.closest('[data-lhclose]')) dlg.close(); else{ const b=e.target.closest('[data-lhp]'); if(b) luchtPopTeken(dlg,+b.dataset.lhp); } }); }
+  dlg.dataset.lat=h.dataset.lat; dlg.dataset.lon=h.dataset.lon; dlg.dataset.z=h.dataset.z; luchtPopTeken(dlg,0);
+  if(!dlg.open) dlg.showModal();
+}
+function luchtPopTeken(dlg,delta){
+  const z=Math.max(0,Math.min(LH_ZOOM.length-1,(+dlg.dataset.z)+delta)); dlg.dataset.z=z;
+  const W=1400,H=900, u=luchtUrls(+dlg.dataset.lat,+dlg.dataset.lon,LH_ZOOM[z],W,H);
+  dlg.innerHTML=`<div class="lh-dlgkop"><b>Luchtfoto met kadastrale grenzen</b><span><button type="button" data-lhp="-1" ${z===0?'disabled':''} aria-label="Inzoomen">+</button><button type="button" data-lhp="1" ${z===LH_ZOOM.length-1?'disabled':''} aria-label="Uitzoomen">−</button><button type="button" data-lhclose="1">Sluiten</button></span></div><div class="lh-dlgkaart"><img src="${u.lucht}" alt="Luchtfoto"><img class="lh-kad" src="${u.kad}" alt=""><span class="lh-punt" aria-hidden="true"></span></div><p class="small" style="margin:6px 12px 10px">PDOK / Kadaster. Indicatief; er kunnen geen maten aan worden ontleend. Zoomen werkt via + en −; "+" dichterbij, "−" verder weg.</p>`;
 }
 function kaartBlok(d){
   const W=900,H=600; const a=d.registers.adres; if(!a.lon) return '';
@@ -1552,6 +1648,7 @@ const SECINFO={
  '03 / Indicatie':['Een rekenkundige waarde-indicatie met bandbreedte, geen taxatie.','Gebaseerd op de gemiddelde WOZ-waarde per m² in de buurt, doorgerekend naar dit object met correcties voor maat, staat, label, fundering en type. De correcties zijn aannames en niet gekalibreerd; het is geen taxatie, geen waardebepaling en geen financieel advies.'],
  '04 / WOZ en markt':['Marktstatus en officiële WOZ-waarden.','Laat zien of de woning te koop of verkocht is en welke WOZ-waarden zijn vastgesteld per peildatum. De WOZ-waarde is een belastingwaarde en niet gelijk aan de marktwaarde.'],
  '05 / Object':['Ligging, perceel en pand zoals geregistreerd.','Gegevens uit de Basisregistratie Adressen en Gebouwen (BAG) en de Kadastrale kaart (BRK): bouwjaar, oppervlakte, gebruiksdoel, perceelgrootte en kadastrale aanduiding.'],
+ '05d / Wat gebeurt er in de buurt':['Omgevingsvergunningen en aanvragen binnen 2 km.','Uit de officiële bekendmakingen (KOOP) haalt PandWise de recente omgevingsvergunningen van de gemeente die binnen 2 km van het adres liggen. De status is afgeleid uit de titel en de afstand uit het locatiepunt; beide zijn indicatief.'],
  '05c / Bouwgeschiedenis':['Vergunningen en meldingen die op dit adres zijn gepubliceerd.','De officiële bekendmakingen (KOOP) bevatten besluiten van gemeenten, zoals omgevingsvergunningen en meldingen. PandWise zoekt op straat, huisnummer en woonplaats in de titel. Niet alles wordt gepubliceerd, dus het overzicht kan onvolledig zijn.'],
  '05b / De plek':['Funderings-, water- en monumentrisico in één oogopslag.','Een samenvatting van de funderingscheck (bouwjaar, bodem, RVO-aandachtsgebied), de overstromingsdiepte en de rijksmonumentstatus. Indicatie op open data; een bouwkundige keuring of funderingsonderzoek geeft zekerheid.'],
  '06 / Buurt':['Wie en wat er in de buurt woont en zit.','CBS-cijfers over bewoners, woningvoorraad, voorzieningen en energie, aangevuld met leefbaarheid (Leefbaarometer) en criminaliteit in de gemeente. Buurtgemiddelden zeggen niets zeker over deze ene woning.'],
@@ -1673,6 +1770,7 @@ function render(d, idx){
   const kl=d.klimaat||{}, fu=d.fundering||{}, st=(ok,schat)=>ok?'ok':(schat?'schat':'nee');
   const bronLijst=[
     ['PDOK Locatieserver','ok','Adres en coördinaten','https://api.pdok.nl'],
+    ['KOOP bekendmakingen in de buurt',st(!!(r.buurtPubs&&r.buurtPubs.lijst)),r.buurtPubs&&r.buurtPubs.lijst?r.buurtPubs.lijst.length+' publicaties binnen 2 km':'Niet geraadpleegd','https://zoek.officielebekendmakingen.nl/'],
     ['KOOP Officiële bekendmakingen',st(Array.isArray(r.bekendmakingen)),Array.isArray(r.bekendmakingen)?r.bekendmakingen.length+' bekendmaking(en) op dit adres':'Niet geraadpleegd','https://zoek.officielebekendmakingen.nl/'],
     ['BAG verblijfsobject en pand (Kadaster)',st(!!r.verblijfsobject&&!!r.pand),'Oppervlakte, bouwjaar, gebruiksdoel','https://www.kadaster.nl/zakelijk/registraties/basisregistraties/bag'],
     ['BRK kadastrale kaart (Kadaster)',st(!!r.perceel),'Perceel en kadastrale aanduiding','https://www.kadaster.nl/zakelijk/registraties/basisregistraties/brk'],
@@ -1809,6 +1907,7 @@ function render(d, idx){
     + sectie('05 / Object','Perceel en pand','Ligging, kadastrale aanduiding en BAG-registratie','',registersBlok)
     + sectie('06 / Buurt','Buurt en omgeving','CBS-buurtcijfers en bouwjaren van omliggende panden','paars',buurtBlok)
     + bekSectie
+    + sectie('05d / Wat gebeurt er in de buurt','Wat gebeurt er in mijn buurt?','Vergunningen en aanvragen binnen 2 km volgens de officiële bekendmakingen','blauw',buurtPubBlok(r.buurtPubs))
     + (plekBlok?sectie('05b / De plek',"Risico's op deze plek",'Fundering, overstroming en monumentstatus in één oogopslag','paars',plekBlok):'')
     + (zonBlok?sectie('06b / Zon en ligging','Zon en ligging','Zonnebaan over de luchtfoto, berekend uit de plek en de datum','geel',zonBlok):'')
     + sectie('07 / Verduurzamen','Energielabel en verduurzamingsmogelijkheden','Algemene verwijzingen, geen advies','groen',duurzaamBlok)
@@ -3748,7 +3847,7 @@ document.addEventListener('input',e=>{
 });
 
 bronReset();
-const MODEL_VERSIE = '2.38.0'; const MODEL_DATUM = '2026-12-01';
+const MODEL_VERSIE = '2.40.0'; const MODEL_DATUM = '2026-12-01';
 function maakDeelLink(adres, vraagprijs, status, datum) {
   const p=new URLSearchParams(); if(adres) p.set('q',adres); if(vraagprijs) p.set('vp',String(Math.round(vraagprijs))); if(status) p.set('st',status); if(datum) p.set('dt',datum);
   return location.pathname+'#'+p.toString(); }
