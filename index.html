@@ -661,7 +661,7 @@
 
     <div class="btns actie" style="margin-top:12px">
       <button id="btnGo">Analyseren</button>
-      <button class="sec-btn" id="btnNieuw" type="button">Nieuwe berekening</button>
+      <button class="sec-btn" id="btnNieuw" type="button">Nieuwe analyse</button>
     </div>
 
     <div class="msg" id="msg"></div>
@@ -4112,7 +4112,7 @@ document.addEventListener('input',e=>{
 });
 
 bronReset();
-const MODEL_VERSIE = '2.51.0'; const MODEL_DATUM = '2026-12-01';
+const MODEL_VERSIE = '2.51.1'; const MODEL_DATUM = '2026-12-01';
 function maakDeelLink(adres, vraagprijs, status, datum) {
   const p=new URLSearchParams(); if(adres) p.set('q',adres); if(vraagprijs) p.set('vp',String(Math.round(vraagprijs))); if(status) p.set('st',status); if(datum) p.set('dt',datum);
   return location.pathname+'#'+p.toString(); }
