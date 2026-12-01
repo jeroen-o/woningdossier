@@ -2,6 +2,12 @@
 
 Ontstaan uit de oorspronkelijke README (28 november 2026). Nieuwste versie bovenaan. De huidige werking staat in [README.md](README.md); constanten van het waardemodel staan in `INDIC` in `index.html`.
 
+### 2.33.0 – VvE en MJOP bij appartementen
+- Nieuw blok 07b bij appartementen: wat een MJOP is, waarom het ertoe doet (extra bijdragen, bijdrage, spaarplicht sinds 2018, waardebehoud) en welke vier VvE-stukken je opvraagt. Checklistpunt verwijst ernaar. Juridische claim (spaarplicht 0,5% herbouwwaarde of MJOP) is algemeen geformuleerd; laat de tekst juridisch controleren.
+
+### 2.32.0 – Risico's op deze plek
+- Nieuw blok 05b met funderingsrisico, overstroming (indien overstroomik.nl data levert) en rijksmonument in één oogopslag. Verzakking/verschilzetting en labelverdeling van buren niet opgenomen (geen open bron / EP-Online-sleutel); leenruimte door label bewust niet gebouwd (financieel advies).
+
 ### 2.31.0 – Zon en ligging, energiekosten per maand, extra bezichtigingstips
 - Nieuw blok "Zon en ligging": zonnebaan over de PDOK-luchtfoto (noord boven) met keuze zomer/lente-herfst/winter en tijdschuif; zonshoogte, opkomst/ondergang, middagzon en daglicht. Berekend in de browser uit coördinaten en datum (astronomische formules, geen externe bron). Schaduw van bomen en buren en de gevelrichting zijn niet meegenomen.
 - Buurt: geschatte energiekosten per maand (buurtgemiddeld gas en stroom × gemiddeld CBS-tarief, tabel 85592NED, variabel contract incl. btw; schatting, geen offerte) en het percentage woningen met zonnepanelen (CBS). Gas en stroom gebruiken nu ook de velden `gemiddeldAardgasverbruik` en `gemiddeldeElektriciteitslevering`, omdat de totaalvelden vaak ontbreken.
