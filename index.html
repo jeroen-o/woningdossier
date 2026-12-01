@@ -1412,12 +1412,18 @@ function hernummer(){
     blokken.forEach((sc,k)=>{ const eye=sc.querySelector('.kop .num-eye'); if(!eye) return; const naam=(eye.dataset.naam||(eye.dataset.naam=eye.textContent.replace(/^[^/]*\/\s*/,'').trim())); const t=String(k+1).padStart(2,'0')+' / '+naam; if(eye.textContent!==t) eye.textContent=t; });
   });
 }
+function plaatsAanbevelingen(i){
+  const dw=document.getElementById('dw-'+i); if(!dw) return;
+  dw.querySelectorAll('.aanb-verplaatst').forEach(x=>x.remove());
+  const bron=dw.querySelector('[data-pane="klim"] .panel.sec[data-nr="G"]'), sig=dw.querySelector('[data-pane="dossier"]>.panel.sec[data-nr="01"]');
+  if(bron&&sig){ bron.classList.add('aanb-verplaatst'); sig.after(bron); }
+}
 function sprongInit(root){
   (root||document).querySelectorAll('[data-pane="dossier"]').forEach(p=>{
     if(p.querySelector('.sprong')) return;
     const dw=p.closest('.dwrap'), ix=dw?dw.id.replace('dw-',''):'0';
     const secs=[...p.querySelectorAll(':scope>.panel.sec[data-nr]')]; if(secs.length<4) return;
-    const kort={'01':'Signalen','02':'Vergelijking','03':'Indicatie','04':'WOZ en markt','05':'Object','05c':'Bouwgeschiedenis','05d':'In de buurt','05b':'De plek','06':'Buurt','06b':'Zon','06c':'Klimaat','07':'Verduurzamen','07b':'VvE','08':'Checklist','09':'Bronnen'};
+    const kort={'01':'Signalen','02':'Vergelijking','03':'Indicatie','04':'WOZ en markt','05':'Object','05c':'Bouwgeschiedenis','05d':'In de buurt','05b':'De plek','06':'Buurt','06b':'Zon','06c':'Klimaat','07':'Verduurzamen','07b':'VvE','08':'Checklist','09':'Bronnen','G':'Aanbevelingen'};
     const nav=document.createElement('nav'); nav.className='sprong'; nav.setAttribute('aria-label','Spring naar een onderdeel');
     [...p.children].forEach(el=>{
       if(el.matches('.panel.sec[data-nr]')){ const sc=el, n=sc.dataset.nr; if(!sc.id) sc.id='sec-'+n+'-'+ix; const a=document.createElement('a'); a.href='#'+sc.id; a.textContent=kort[n]||n; a.addEventListener('click',e=>{ e.preventDefault(); sc.classList.remove('dicht'); const kb=sc.querySelector('.kop-knop'); if(kb){ kb.setAttribute('aria-expanded','true'); kb.focus({preventScroll:true}); } sc.scrollIntoView({behavior:'smooth',block:'start'}); }); nav.appendChild(a); }
@@ -1948,7 +1954,7 @@ const SECINFO={
 function sectie(nr,titel,sub,kleur,inhoud,id){
   const inf=SECINFO[nr], sm=SAMEN[nr]||'';
   const iid='si-'+String(nr).replace(/\W/g,'')+(id||'')+'-'+(++_secTeller);
-  const startDicht=/^03 /.test(nr)||nr==='H / Bronnen'||nr==='E / Waterschap en gemeente';
+  const startDicht=/^03 /.test(nr)||/^07 \//.test(nr)||nr==='H / Bronnen'||nr==='E / Waterschap en gemeente';
   return `<div class="panel sec ${kleur}${startDicht?' dicht':''}" data-nr="${esc(String(nr).split(' ')[0])}" ${id?`id="${id}"`:''}><div class="kop"><div><span class="num-eye">${nr}</span><h2><button type="button" class="kop-knop" aria-expanded="${startDicht?'false':'true'}">${esc(titel)}</button></h2>${sub?`<p class="sub">${esc(sub)}</p>`:''}</div><span class="sec-acties">${inf?`<button type="button" class="sec-i" aria-expanded="false" aria-controls="${iid}" aria-label="Uitleg: wat doet het blok ${esc(titel)}" title="Wat doet dit blok?">i</button>`:''}<button type="button" class="sec-actie" data-secdeel="1" aria-label="Deel ${esc(titel)}" title="Delen">Deel</button><button type="button" class="sec-actie" data-secprint="1" aria-label="Print ${esc(titel)}" title="Printen">Print</button></span></div>${sm?`<div class="sec-samen"><b>Samenvatting</b> ${esc(sm)}</div>`:''}${inf?`<div class="sec-uitleg" id="${iid}" hidden><b>Wat doet dit blok?</b> ${esc(inf[0]+' '+inf[1])}</div>`:''}${inhoud}</div>`;
 }
 function stat(l,v){ return v==null||v==='–'?'':`<div class="stat"><span>${esc(l)}</span><span>${v}</span></div>`; }
@@ -3769,7 +3775,7 @@ function renderResult(){
   const op=$('opties'); if(op&&$('optiesHome')) $('optiesHome').appendChild(op);
   const wd=$('watDoet'); if(wd) wd.classList.toggle('hidden',!!dossiers.length);
   $('result').innerHTML=dossiers.map(render).join('');
-  zonInit($('result')); sprongInit($('result'));
+  zonInit($('result')); dossiers.forEach((d,i)=>plaatsAanbevelingen(i)); sprongInit($('result'));
   if(window.__naarIndic){ window.__naarIndic=false; const ik=$('ik-0'); if(ik) setTimeout(()=>ik.scrollIntoView({behavior:'smooth',block:'start'}),60); }
   $('strat').innerHTML=dossiers.map((d,i)=>`<div class="dwrap" id="sw-${i}">
     <div class="panel" id="bied-${i}"><div class="strat-head"><h2>Biedstrategie</h2><button class="printbtn" data-print="${i}" data-tab="bied">Rapport afdrukken</button></div><div class="btabs" role="tablist"><button type="button" role="tab" data-biedtab="bied" data-scope="bied" data-i="${i}" aria-selected="true">Biedstrategie</button><button type="button" role="tab" data-biedtab="data" data-scope="bied" data-i="${i}" aria-selected="false">Aangepaste woningdata</button></div><div data-pane="bied">${biedHtml(d,i)}</div><div class="btab-data nodruk" data-pane="biedData" hidden></div></div>
@@ -4074,7 +4080,7 @@ document.querySelector('main').addEventListener('click',e=>{
   const kl=e.target.closest('[data-klim-label]'), kr=e.target.closest('[data-klim-label-reset]');
   if(kl||kr){ const i=+(kl||kr).dataset[kl?'klimLabel':'klimLabelReset'], d=dossiers[i]; if(!d||!d.klimaat) return;
     d.klimaat.labelOverride= kl ? ($('kclbl-'+i).value||null) : null;
-    const w=$('dw-'+i); w.querySelector('[data-pane="klim"] .pane-in').innerHTML=Klim.uit(d,i); const kk=$('kk-'+i); if(kk) kk.outerHTML=Klim.kpi(d,i); verversIndicatie(d,i); return; }
+    const w=$('dw-'+i); w.querySelector('[data-pane="klim"] .pane-in').innerHTML=Klim.uit(d,i); plaatsAanbevelingen(i); hernummer(); const kk=$('kk-'+i); if(kk) kk.outerHTML=Klim.kpi(d,i); verversIndicatie(d,i); return; }
   const wr=e.target.closest('[data-woz-reset]');
   if(wr){ const i=+wr.dataset.wozReset, d=dossiers[i]; if(d&&d.woz){ d.woz.handmatig={}; const sec=$('woz-'+i); if(sec) sec.outerHTML=wozSectie(d,i); } return; }
   const gt=e.target.closest('[data-gotab]'); if(!gt) return;
@@ -4114,7 +4120,7 @@ document.addEventListener('input',e=>{
 });
 
 bronReset();
-const MODEL_VERSIE = '2.51.6'; const MODEL_DATUM = '2026-12-01';
+const MODEL_VERSIE = '2.51.7'; const MODEL_DATUM = '2026-12-01';
 function maakDeelLink(adres, vraagprijs, status, datum) {
   const p=new URLSearchParams(); if(adres) p.set('q',adres); if(vraagprijs) p.set('vp',String(Math.round(vraagprijs))); if(status) p.set('st',status); if(datum) p.set('dt',datum);
   return location.pathname+'#'+p.toString(); }
