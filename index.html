@@ -2102,6 +2102,7 @@ function verkoopHtml(d,idx){
   return strategieDisclaimer('verkoop')
     + sectie('A / Positionering','Positionering','Vraagprijs rekenkundig naast de registers','blauw',positie+'<div class="nodruk" style="display:flex;justify-content:flex-end;margin-top:10px"><button type="button" data-naar-opties="verkoop">Gegevens aanpassen</button></div>')
     + sectie('B / Waarde-indicatie','Vraagprijs naast de indicatieve bandbreedte','Waar ligt de vraagprijs ten opzichte van de rekenkundige indicatie?','blauw',waardeBlok(d,'verkoop',idx))
+    + `<div class="aanbod-kaart nodruk"><div><b>Hoeveel mensen willen jouw huis kopen?</b><p>Weet je hoeveel mensen in jouw regio actief zoeken naar een woning zoals die van jou? Bij MijnHuiszaken van Nobel financieel advies krijg je dat inzicht gratis, en je kunt er een account aanmaken.</p><a class="btn-woz" href="https://mijnhuiszaken.nl/?api_key=59c9ae33-e983-4cb6-996d-7e232cdb3737" target="_blank" rel="noopener sponsored">Naar MijnHuiszaken ↗</a></div><span class="small">Externe dienst van Nobel financieel advies, een financieel adviesbedrijf. Als je een account aanmaakt, deel je gegevens met dat bedrijf en kun je e-mails en contact krijgen. PandWise levert geen financieel advies.</span></div>`
     + sectie('C / Mededelingsplicht','Mededelingsplicht en aandachtspunten','Wat kopers gaan vragen, op basis van de registers','geel',meld.map(punt).join(''))
     + sectie('D / Documenten','Documenten klaarzetten','Afgestemd op dit object','groen',docTabel)
     + sectie('E / Verkoopmethode','Verkoopmethode','Neutraal overzicht van de gangbare methoden','',methodes)
@@ -3660,7 +3661,7 @@ document.addEventListener('input',e=>{
 });
 
 bronReset();
-const MODEL_VERSIE = '2.35.0'; const MODEL_DATUM = '2026-12-01';
+const MODEL_VERSIE = '2.36.0'; const MODEL_DATUM = '2026-12-01';
 function maakDeelLink(adres, vraagprijs, status, datum) {
   const p=new URLSearchParams(); if(adres) p.set('q',adres); if(vraagprijs) p.set('vp',String(Math.round(vraagprijs))); if(status) p.set('st',status); if(datum) p.set('dt',datum);
   return location.pathname+'#'+p.toString(); }
