@@ -12,7 +12,7 @@ Taal: Nederlands. Prijs: gratis, geen account, geen cookies.
 - Geluidsbelasting (RIVM), bouwlagen en gebouwhoogte (3D BAG).
 - Energielabel: geregistreerd, zelf ingevuld of geschat uit het bouwjaar aan de hand van de energie-eisen van het Bouwbesluit per periode (EPC-eisen en eerdere isolatie-eisen).
 - Signalen: afwijkingen tussen advertentie en registers (oppervlakte, perceel, bouwjaar) en trefwoorden in geplakte advertentieteksten.
-- Bezichtigingschecklist, adviseursrapport en kort rapport (print naar PDF), en tot drie adressen vergelijken.
+- Bezichtigingschecklist, adviseursrapport en kort rapport (print naar PDF); elk blok is los te delen of te printen.
 - Voor adviseurs: eigen bedrijfsnaam, adres, e-mail, telefoon en logo in het rapport en een iframe-code om PandWise op de eigen website in te sluiten (parameters: embed, q, auto, adviseur, kantoor, adres, email, tel, web, kvk, logo).
 
 ## Bronnen
