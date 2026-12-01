@@ -194,7 +194,7 @@
   .ss-punten ul{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:5px}.ss-punten li{font-size:14px;display:flex;gap:8px;align-items:flex-start}
   .ss-stip{flex:none;width:10px;height:10px;border-radius:50%;margin-top:6px}.ss-stip.rood{background:var(--err)}.ss-stip.geel{background:var(--accent)}
   .kpi-meer{margin:6px 0 4px}.kpi-meer summary{cursor:pointer;font-weight:700;color:var(--primary-2);padding:6px 2px}
-  .bp-kaart{display:block;width:100%;max-width:640px;height:auto;border-radius:12px;margin:0 0 12px}
+  .bp-kaart{display:block;width:100%;max-width:none;height:auto;border-radius:12px;margin:0 0 12px}
   .bp-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px}.bp-tabs button{padding:7px 14px;font-size:14px}
   .bp-tabs button[aria-pressed=true]{background:var(--primary);color:#fff}.bp-n{background:var(--bg);color:var(--primary);border-radius:99px;padding:0 7px;margin-left:4px;font-size:12px}
   .bp-tabs button[aria-pressed=true] .bp-n{background:rgba(255,255,255,.25);color:#fff}
@@ -1152,7 +1152,7 @@ function buurtPubBlok(bp){
   const L=bp.lijst, tel=c=>L.filter(e=>c.includes(e.cat)).length;
   const datNl=v=>{ const m=String(v||'').match(/^(\d{4})-(\d\d)-(\d\d)/); return m?m[3]+'-'+m[2]+'-'+m[1]:String(v||''); };
   const afs=m=>m<1000?Math.round(m/10)*10+' m':(m/1000).toLocaleString('nl-NL',{maximumFractionDigits:1})+' km';
-  const W=640,H=300,cx=W/2,cy=H/2,Rr=140;
+  const W=1000,H=380,cx=W/2,cy=H/2,Rr=170;
   const pts=L.slice(0,40).map((e,i)=>{ const f=Rr/2000; return `<g><circle cx="${(cx+e.dx*f).toFixed(1)}" cy="${(cy-e.dy*f).toFixed(1)}" r="9" fill="${BUURT_CAT[e.cat][1]}" stroke="#fff" stroke-width="2"/><text x="${(cx+e.dx*f).toFixed(1)}" y="${(cy-e.dy*f+3.5).toFixed(1)}" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">${i+1}</text></g>`; }).join('');
   const kaart=`<svg class="bp-kaart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Bekendmakingen binnen 2 km rond het adres"><rect width="${W}" height="${H}" fill="#EEF3F8"/><circle cx="${cx}" cy="${cy}" r="${Rr}" fill="none" stroke="#9FB3C8" stroke-dasharray="4 5"/><circle cx="${cx}" cy="${cy}" r="${Rr/2}" fill="none" stroke="#C5D2DF" stroke-dasharray="3 5"/><text x="${cx+Rr/2+4}" y="${cy-4}" font-size="10" fill="#5B6773">1 km</text><text x="${cx+Rr+4}" y="${cy-4}" font-size="10" fill="#5B6773">2 km</text>${pts}<circle cx="${cx}" cy="${cy}" r="7" fill="#fff" stroke="#003057" stroke-width="3"/></svg>`;
   const item=(e,i)=>`<li data-cat="${e.cat}"><span class="bp-nr" style="background:${BUURT_CAT[e.cat][1]}">${i+1}</span><div><b>${esc(e.titel)}</b><span class="small"><span class="bp-cat" style="color:${BUURT_CAT[e.cat][1]}">${BUURT_CAT[e.cat][0]}</span> · ${esc(afs(e.afstand))} · ${esc(datNl(e.datum))} · <a href="${esc(e.url)}" target="_blank" rel="noopener">Bekijk ↗</a></span></div></li>`;
@@ -3896,7 +3896,7 @@ document.addEventListener('input',e=>{
 });
 
 bronReset();
-const MODEL_VERSIE = '2.42.4'; const MODEL_DATUM = '2026-12-01';
+const MODEL_VERSIE = '2.42.5'; const MODEL_DATUM = '2026-12-01';
 function maakDeelLink(adres, vraagprijs, status, datum) {
   const p=new URLSearchParams(); if(adres) p.set('q',adres); if(vraagprijs) p.set('vp',String(Math.round(vraagprijs))); if(status) p.set('st',status); if(datum) p.set('dt',datum);
   return location.pathname+'#'+p.toString(); }
