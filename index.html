@@ -2426,8 +2426,7 @@ function wozBlok(d,idx){
   ].filter(Boolean).join('');
   const markt=`<div class="knoppen6">${sixer}</div>`;
   const heeft=!!wozBereken(d);
-  return `<div class="nodruk">${markt}</div>`+status+wozPlakHtml(idx)+(heeft?`<h3 style="margin-top:0">Ontwikkeling en verhouding</h3><div id="wo-${idx}">${wozUit(d)}</div>`:`<div id="wo-${idx}"></div>`)+`
-    <div class="notice" style="margin:14px 0 0"><b>WOZ is een fiscale waarde, geen marktwaarde.</b> De WOZ-waarde wordt door de gemeente vastgesteld naar de waardepeildatum 1 januari van het jaar vóór het belastingjaar en loopt dus ruim een jaar achter op de markt. De indexering naar het laatste CBS-kwartaal is een rekenkundige benadering op regioniveau. Dit is geen taxatie of waardebepaling in de zin van NRVT/NWWI en geen onderbouwing voor financiering, bod of advies. Bron: WOZ-waardeloket (Kadaster/Waarderingskamer) en CBS.</div>`;
+  return `<div class="nodruk">${markt}</div>`+status+(heeft?`<h3 style="margin-top:0">Ontwikkeling en verhouding</h3><div id="wo-${idx}">${wozUit(d)}</div>`:`<div id="wo-${idx}"></div>`);
 }
 /* ============ rapport afdrukken ============ */
 /* ============ funderingscijfer (overgenomen uit Funderingscijfer.nl) ============ */
@@ -3891,7 +3890,7 @@ document.addEventListener('input',e=>{
 });
 
 bronReset();
-const MODEL_VERSIE = '2.42.2'; const MODEL_DATUM = '2026-12-01';
+const MODEL_VERSIE = '2.42.3'; const MODEL_DATUM = '2026-12-01';
 function maakDeelLink(adres, vraagprijs, status, datum) {
   const p=new URLSearchParams(); if(adres) p.set('q',adres); if(vraagprijs) p.set('vp',String(Math.round(vraagprijs))); if(status) p.set('st',status); if(datum) p.set('dt',datum);
   return location.pathname+'#'+p.toString(); }
