@@ -510,6 +510,17 @@
   .dact{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto;align-items:center}
   .dtabs .dact .printbtn{margin-left:0}
   .dact .printbtn:not(:first-child){background:#fff;color:var(--primary);border:1px solid var(--primary-2)}
+  @media(max-width:700px){
+    .tabwrap:has(>.indtabel){overflow-x:visible}
+    .indtabel,.indtabel tbody{display:block;width:100%}
+    .indtabel tr{display:flex;flex-wrap:wrap;gap:3px 14px;padding:11px 0;border-bottom:1px solid var(--line)}
+    .indtabel tr:first-child th:first-child{display:none}
+    .indtabel th{flex:1 1 0;min-width:0;white-space:normal;text-align:left!important;padding:0;font-size:11px;background:none;border:0}
+    .indtabel td{border:0!important;padding:0!important;min-width:0}
+    .indtabel td.k{flex:1 1 100%;width:auto!important;font-weight:600;color:var(--text);font-size:14px;line-height:1.4}
+    .indtabel td:not(.k){flex:1 1 0;text-align:left!important;white-space:normal!important;font-weight:700;color:var(--primary);font-size:15px;overflow-wrap:anywhere}
+    .indtabel td.small:not(.k){font-size:13px;font-weight:600}
+  }
   @media(max-width:600px){
     .dtabs{gap:10px}
     .dtabs .dact{display:contents}
@@ -3940,7 +3951,7 @@ document.addEventListener('input',e=>{
 });
 
 bronReset();
-const MODEL_VERSIE = '2.44.2'; const MODEL_DATUM = '2026-12-01';
+const MODEL_VERSIE = '2.44.3'; const MODEL_DATUM = '2026-12-01';
 function maakDeelLink(adres, vraagprijs, status, datum) {
   const p=new URLSearchParams(); if(adres) p.set('q',adres); if(vraagprijs) p.set('vp',String(Math.round(vraagprijs))); if(status) p.set('st',status); if(datum) p.set('dt',datum);
   return location.pathname+'#'+p.toString(); }
