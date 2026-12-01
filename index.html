@@ -3295,7 +3295,9 @@ const Klim = (()=>{
     const ctxBlok=`<p class="small" style="margin-top:0">Een energielabel is een woningeigenschap en bergingspotentieel een maatregel; beide zeggen niets over de blootstelling aan klimaatrisico's en tellen daarom niet mee.</p><div class="grid2">${DIMS_CTX.map(x=>dimKaart(x,C[x.id],true)).join('')}</div>
       ${lblTabel}`;
     const tijd=`<div class="tabwrap"><table><tr><th>Dimensie</th><th class="num">Nu</th><th class="num">2030</th><th class="num">2050</th></tr>${DIMS.map(x=>{const s0=scores[x.id],s30=clamp(Math.round((s0+KNMI[x.id].d30)*10)/10,1,10),s50=clamp(Math.round((s0+KNMI[x.id].d50)*10)/10,1,10);const cel=v=>`<td class="num"><b style="color:${KL(v)}">${num(v,1)}</b></td>`;return `<tr><td>${x.name}</td>${cel(s0)}${cel(s30)}${cel(s50)}</tr>`;}).join('')}</table></div><p class="small">Richting-indicatie op basis van de KNMI'23-klimaatscenario's (W+, peildatum oktober 2023), zonder aanvullende maatregelen. Geen voorspelling voor dit specifieke adres.</p>`;
-    const profielBlok=`<div class="grid2"><div>${radar(scores)}</div><div><h3 style="margin-top:0">Ontwikkeling 2030 / 2050</h3>${tijd}</div></div>`;
+    const wi=d.registers&&d.registers.wind;
+    const windBlok=wi?(()=>{ const m=String(wi.maxDatum||'').match(/^(\d{4})-(\d\d)-(\d\d)/), dn=m?m[3]+'-'+m[2]+'-'+m[1]:''; return `<h3>Wind en storm <span class="small" style="font-weight:400">(telt niet mee in het cijfer)</span></h3>${stat('Dagen per jaar met zware windstoten (75 km/u of meer)','gemiddeld '+num(wi.zwaarPerJaar,0))}${stat('Dagen met zeer zware windstoten (100 km/u of meer), '+wi.van+'–'+wi.tot,num(wi.zeerZwaar,0))}${stat('Zwaarste windstoot',num(wi.maxKmu,0)+' km/u'+(dn?' op '+dn:''))}<p class="small" style="margin-bottom:0">Metingen van KNMI-station ${esc(wi.station)}, ${num(wi.km,0)} km van het adres, over ${wi.van}–${wi.tot}. Het is een stationsmeting: ze geldt niet voor dit adres en zegt niets over dit dak, over schade of over verzekerbaarheid. Daarom telt wind niet mee in het klimaatcijfer.</p>`; })():'';
+    const profielBlok=`<div class="grid2"><div>${radar(scores)}</div><div><h3 style="margin-top:0">Ontwikkeling 2030 / 2050</h3>${tijd}</div></div>${windBlok}`;
     // overstroming detail
     let ovBlok='';
     if(K.ovik){ const mx=parseFloat(K.ovik.max||K.ovik.midden||0), f=v=>v?num(parseFloat(v),2)+' m':'–';
@@ -4195,7 +4197,7 @@ document.addEventListener('input',e=>{
 });
 
 bronReset();
-const MODEL_VERSIE = '2.54.2'; const MODEL_DATUM = '2026-12-01';
+const MODEL_VERSIE = '2.54.3'; const MODEL_DATUM = '2026-12-01';
 function maakDeelLink(adres, vraagprijs, status, datum) {
   const p=new URLSearchParams(); if(adres) p.set('q',adres); if(vraagprijs) p.set('vp',String(Math.round(vraagprijs))); if(status) p.set('st',status); if(datum) p.set('dt',datum);
   return location.pathname+'#'+p.toString(); }
