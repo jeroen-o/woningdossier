@@ -2221,11 +2221,11 @@ function render(d, idx){
     + `<div data-pane="fund" id="pane-fund-${idx}"><h2 class="pane-kop">Funderingscijfer</h2><div class="pane-in">${Fund.uit(d,idx)}</div></div>`
     + sectie('06c / Klimaat per maand','Klimaat per maand','Temperatuur, neerslag en zon volgens het dichtstbijzijnde KNMI-station','geel',klimaatMaandBlok(r.klimaatMaand))
     + `<div data-pane="klim" id="pane-klim-${idx}"><h2 class="pane-kop">Klimaatcijfer</h2><div class="pane-in">${Klim.uit(d,idx)}</div></div>`
+    + (plekBlok?sectie('05b / De plek',"Risico's op deze plek",'Fundering, overstroming, wind en monumentstatus in één oogopslag','paars',plekBlok):'')
     + sectie('01 / Signalen','Signalen voor het dossier','Wat afwijkt, wat aandacht vraagt en wat in orde is',kleurSec,sig)
     + (indicBlok?sectie('03 / Indicatie','Indicatie op basis van buurt en staat','Gemiddelde WOZ per m² in de buurt, doorgerekend naar dit object, met bandbreedte naar staat','geel',indicBlok):'')
     + wozSectie(d,idx)
     + bekSectie
-    + (plekBlok?sectie('05b / De plek',"Risico's op deze plek",'Fundering, overstroming, wind en monumentstatus in één oogopslag','paars',plekBlok):'')
     + sectie('06 / Buurt','Buurt en omgeving','CBS-buurtcijfers en bouwjaren van omliggende panden','paars',buurtBlok)
     + sectie('05d / Wat gebeurt er in de buurt','Wat gebeurt er in mijn buurt?','Vergunningen, aanvragen en meldingen binnen 2,5 km volgens de officiële bekendmakingen','blauw',buurtPubBlok(r.buurtPubs))
     + sectie('07 / Verduurzamen','Energielabel en verduurzamingsmogelijkheden','Algemene verwijzingen, geen advies','groen',duurzaamBlok)
@@ -4114,7 +4114,7 @@ document.addEventListener('input',e=>{
 });
 
 bronReset();
-const MODEL_VERSIE = '2.51.3'; const MODEL_DATUM = '2026-12-01';
+const MODEL_VERSIE = '2.51.4'; const MODEL_DATUM = '2026-12-01';
 function maakDeelLink(adres, vraagprijs, status, datum) {
   const p=new URLSearchParams(); if(adres) p.set('q',adres); if(vraagprijs) p.set('vp',String(Math.round(vraagprijs))); if(status) p.set('st',status); if(datum) p.set('dt',datum);
   return location.pathname+'#'+p.toString(); }
