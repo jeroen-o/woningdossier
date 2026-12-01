@@ -172,9 +172,11 @@
   .sec .kop{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;padding-bottom:12px;border-bottom:1px dashed var(--line);margin-bottom:14px}
   .sec .kop .sub{color:var(--muted);font-size:13px;margin:0}
   .sec-i{flex:none;width:28px;height:28px;border-radius:50%;border:2px solid var(--info,#1b4f9c);background:#fff;color:var(--info,#1b4f9c);font:italic 700 15px/1 Georgia,serif;cursor:pointer;padding:0}
+  .sec-i-s{width:22px;height:22px;font-size:13px;vertical-align:middle;margin-left:6px}
+  .sec-uitleg h3:first-child{margin-top:0}
   .sec-i[aria-expanded=true]{background:var(--info,#1b4f9c);color:#fff}
   .sec-samen{background:var(--bg);border-radius:8px;padding:9px 12px;margin:0 0 12px;font-size:14px}
-  .sec-samen b,.sec-uitleg b{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--primary);margin-bottom:2px}
+  .sec-samen>b:first-child,.sec-uitleg>b:first-child{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--primary);margin-bottom:2px}
   .sec-uitleg{border:1px solid var(--line);border-left:4px solid var(--info,#1b4f9c);border-radius:8px;padding:9px 12px;margin:0 0 12px;font-size:13.5px;color:var(--muted)}
   @media print{.sec-i,.sec-uitleg{display:none!important}}
   /* kaartontwerp: ronde kaarten, kleuraccent bovenin, tegels en twee kolommen op breed scherm */
@@ -1704,6 +1706,10 @@ function sectie(nr,titel,sub,kleur,inhoud,id){
 function stat(l,v){ return v==null||v==='–'?'':`<div class="stat"><span>${esc(l)}</span><span>${v}</span></div>`; }
 function meterRow(l,p){ return p==null?'':`<div style="margin:8px 0"><div style="display:flex;justify-content:space-between;font-size:13px"><span>${esc(l)}</span><b>${pctPlain(p)}</b></div><div class="meter"><i style="width:${Math.min(100,p)}%"></i></div></div>`; }
 
+function leefbaarDetail(r){
+  const lbd=r.leefbaar;
+  return lbd?`<h3>Leefbaarheid (Leefbaarometer ${lbd.jaar})</h3><p class="small" style="margin-top:0">Totaalscore: <b>${esc(lbd.label)}</b> (klasse ${lbd.klasse} van 9, ${esc(lbd.schaal)}). Een statistische voorspelling uit omgevingskenmerken van het Ministerie van BZK, geen oordeel over de situatie ter plekke. ${leefbaarLink(r.adres)?`<a href="${esc(leefbaarLink(r.adres))}" target="_blank" rel="noopener">Bekijk de kaart ↗</a>`:''}</p><div class="tabwrap"><table><tr><th>Dimensie</th><th>Bijdrage aan de score (t.o.v. het landelijk gemiddelde)</th></tr>${lbd.dims.map(x=>`<tr><td class="k">${esc(x.naam)}</td><td>${x.kl>=1&&x.kl<=9?esc(LBM_DIM_KLASSEN[x.kl-1]):'–'}</td></tr>`).join('')}</table></div>`:'';
+}
 function render(d, idx){
   const r=d.registers, a=d.advertentie, an=d.analyse||{}, f=d.funda;
   const vbo=r.verblijfsobject||{}, pand=r.pand||{}, perc=r.perceel||{}, adr=r.adres||{}, b=r.buurt, omg=r.omgeving;
@@ -1714,7 +1720,7 @@ function render(d, idx){
     ${groen?`<span class="pill groen"><i></i>${groen} in orde</span>`:''}
     ${!rood&&!geel&&!groen?`<span class="pill grijs"><i></i>Alleen registers — geen aangepaste woningdata</span>`:''}
   </div>`;
-  const sig=d.signalen.map(s=>`<div class="dossier ${s.niveau}"><p><span class="sig ${s.niveau}">${s.niveau==='rood'?'Signaal':s.niveau==='geel'?'Aandachtspunt':s.niveau==='groen'?'In orde':'Info'}</span> <b>${esc(s.titel)}</b></p><p class="small">${esc(s.tekst)}</p></div>`).join('');
+  const sig=d.signalen.map(s=>`<div class="dossier ${s.niveau}"><p><span class="sig ${s.niveau}">${s.niveau==='rood'?'Signaal':s.niveau==='geel'?'Aandachtspunt':s.niveau==='groen'?'In orde':'Info'}</span> <b>${esc(s.titel)}</b>${/^Leefbaarheid:/.test(s.titel)&&leefbaarDetail(r)?` <button type="button" class="sec-i sec-i-s" aria-expanded="false" aria-controls="lb-${idx}" aria-label="Meer over de Leefbaarometer" title="Meer over de Leefbaarometer">i</button>`:''}</p><p class="small">${esc(s.tekst)}</p>${/^Leefbaarheid:/.test(s.titel)&&leefbaarDetail(r)?`<div class="sec-uitleg" id="lb-${idx}" hidden>${leefbaarDetail(r)}</div>`:''}</div>`).join('');
   const kleurSec = rood?'rood':geel?'geel':groen?'groen':'blauw';
 
   /* --- vergelijking --- */
@@ -1772,10 +1778,10 @@ function render(d, idx){
 
   /* --- buurt --- */
   const lbd=r.leefbaar;
-  const lbBlok=lbd?`<h3>Leefbaarheid (Leefbaarometer ${lbd.jaar})</h3><p class="small" style="margin-top:0">Totaalscore: <b>${esc(lbd.label)}</b> (klasse ${lbd.klasse} van 9, ${esc(lbd.schaal)}). Een statistische voorspelling uit omgevingskenmerken van het Ministerie van BZK, geen oordeel over de situatie ter plekke. ${leefbaarLink(r.adres)?`<a href="${esc(leefbaarLink(r.adres))}" target="_blank" rel="noopener">Bekijk de kaart ↗</a>`:''}</p><div class="tabwrap"><table><tr><th>Dimensie</th><th>Bijdrage aan de score (t.o.v. het landelijk gemiddelde)</th></tr>${lbd.dims.map(x=>`<tr><td class="k">${esc(x.naam)}</td><td>${x.kl>=1&&x.kl<=9?esc(LBM_DIM_KLASSEN[x.kl-1]):'–'}</td></tr>`).join('')}</table></div>`:'';
+  const lbBlok=leefbaarDetail(r);
   const mi=r.misdrijven;
   const misBlok=mi?`<h3>Geregistreerde criminaliteit in de gemeente (CBS, ${esc(mi.jaar)})</h3><div class="tabwrap"><table><tr><th>Soort misdrijf</th><th class="num">Gemeente per 1.000 inw.</th><th class="num">Nederland per 1.000 inw.</th></tr>${mi.rij.map(x=>`<tr><td class="k">${esc(x.naam)}</td><td class="num">${x.gem!=null?num(x.gem,1):'–'}</td><td class="num">${x.nl!=null?num(x.nl,1):'–'}</td></tr>`).join('')}</table></div><p class="small">Cijfers voor de hele gemeente (politieregistraties). Het CBS publiceert ze niet per buurt; ze zeggen niets over deze straat. De dimensie Overlast en onveiligheid van de Leefbaarometer is wel locatiespecifiek.</p>`:'';
-  let buurtBlok='<p class="small">CBS-buurtgegevens niet beschikbaar voor dit adres.</p>'+lbBlok+misBlok;
+  let buurtBlok='<p class="small">CBS-buurtgegevens niet beschikbaar voor dit adres.</p>'+misBlok;
   if(b){
     buurtBlok=`<div class="row3">
       <div><h3 style="margin-top:0">Bewoners</h3>
@@ -1791,7 +1797,7 @@ function render(d, idx){
         ${b.onderwijs&&(b.onderwijs.basis.n1!=null||b.onderwijs.basis.n3!=null)?`<h3>Scholen en opvang in de omgeving (gem. aantal, CBS)</h3>${stat('Basisscholen binnen 1 / 3 / 5 km',[b.onderwijs.basis.n1,b.onderwijs.basis.n3,b.onderwijs.basis.n5].map(v=>v!=null?num(v,1):'–').join(' / '))}${stat('Voortgezet onderwijs binnen 3 / 5 / 10 km',[b.onderwijs.vo.n3,b.onderwijs.vo.n5,b.onderwijs.vo.n10].map(v=>v!=null?num(v,1):'–').join(' / '))}${stat('Buitenschoolse opvang binnen 1 / 3 / 5 km',[b.onderwijs.bso.n1,b.onderwijs.bso.n3,b.onderwijs.bso.n5].map(v=>v!=null?num(v,1):'–').join(' / '))}`:''}
         ${b.gas||b.elektra?`<h3>Energie (buurtgemiddelde)</h3>${stat('Gasverbruik',b.gas?num(b.gas)+' m³/jaar':null)}${stat('Elektriciteit',b.elektra?num(b.elektra)+' kWh/jaar':null)}${energieRegel(b,r.tarief)}`:''}${b.zonnestroom!=null?stat('Woningen met zonnepanelen',pctPlain(b.zonnestroom)):''}</div>
     </div>
-    ${lbBlok}${misBlok}
+    ${misBlok}
     `;
   }
 
@@ -3890,7 +3896,7 @@ document.addEventListener('input',e=>{
 });
 
 bronReset();
-const MODEL_VERSIE = '2.42.3'; const MODEL_DATUM = '2026-12-01';
+const MODEL_VERSIE = '2.42.4'; const MODEL_DATUM = '2026-12-01';
 function maakDeelLink(adres, vraagprijs, status, datum) {
   const p=new URLSearchParams(); if(adres) p.set('q',adres); if(vraagprijs) p.set('vp',String(Math.round(vraagprijs))); if(status) p.set('st',status); if(datum) p.set('dt',datum);
   return location.pathname+'#'+p.toString(); }
