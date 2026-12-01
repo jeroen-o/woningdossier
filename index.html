@@ -1529,7 +1529,7 @@ function secPrint(sec){
   k.classList.remove('dicht'); k.querySelectorAll('.sec-acties,.lh-zoom,.lees-meer,.sprong,.nodruk').forEach(x=>x.remove()); k.querySelectorAll('[hidden]').forEach(x=>x.removeAttribute('hidden'));
   const css=[...document.querySelectorAll('style')].map(st=>st.textContent).join('\n');
   const w=window.open('','_blank'); if(!w){ toonMsg('Sta pop-ups toe om te printen.'); return; }
-  w.document.write(`<!doctype html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(titel)} – PandWise</title><style>${css}
+  w.document.write(`<!doctype html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(titel)} - ${esc(adres)} - ${new Date().toLocaleDateString('nl-NL',{day:'2-digit',month:'2-digit',year:'numeric'})}</title><style>${css}
     body{background:#fff;padding:18px;max-width:900px;margin:0 auto}.pkop{margin:0 0 12px}.pknop{margin:0 0 14px;display:flex;gap:8px}.panel.sec{box-shadow:none}
     @media print{.pknop{display:none!important}body{padding:0}}</style></head><body>
     <div class="pknop"><button onclick="window.print()">Afdrukken / opslaan als PDF</button><button class="sec-btn" onclick="window.close()">Sluiten</button></div>
@@ -3533,7 +3533,7 @@ function rapportAfdrukken(i,tabOverride){
   const adres=(d.registers.adres&&d.registers.adres.weergavenaam)||'';
   const datum=new Date().toLocaleDateString('nl-NL',{day:'numeric',month:'long',year:'numeric'});
   win.document.open();
-  win.document.write(`<!DOCTYPE html><html lang="nl"><head><meta charset="utf-8"><title>${esc(titels[tab])} — ${esc(adres)}</title>
+  win.document.write(`<!DOCTYPE html><html lang="nl"><head><meta charset="utf-8"><title>${esc(titels[tab])} - ${esc(adres)} - ${esc(new Date().toLocaleDateString('nl-NL',{day:'2-digit',month:'2-digit',year:'numeric'}))}</title>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>${css}
   @page{size:A4;margin:14mm 12mm}
@@ -3616,6 +3616,8 @@ function rapportAfdrukken(i,tabOverride){
 </main>
 <script>
   (function(){ var imgs=[].slice.call(document.images), n=imgs.length, klaar=false;
+    // al zelf op Afdrukken geklikt? dan niet nog een keer automatisch het afdrukvenster openen
+    window.addEventListener('beforeprint',function(){ klaar=true; });
     function go(){ if(klaar) return; klaar=true; setTimeout(function(){ window.focus(); window.print(); },300); }
     if(!n) return go();
     imgs.forEach(function(im){ if(im.complete) { if(--n<=0) go(); } else { im.onload=im.onerror=function(){ if(--n<=0) go(); }; } });
@@ -4233,7 +4235,7 @@ document.addEventListener('input',e=>{
 });
 
 bronReset();
-const MODEL_VERSIE = '2.54.5'; const MODEL_DATUM = '2026-12-01';
+const MODEL_VERSIE = '2.54.6'; const MODEL_DATUM = '2026-12-01';
 function maakDeelLink(adres, vraagprijs, status, datum) {
   const p=new URLSearchParams(); if(adres) p.set('q',adres); if(vraagprijs) p.set('vp',String(Math.round(vraagprijs))); if(status) p.set('st',status); if(datum) p.set('dt',datum);
   return location.pathname+'#'+p.toString(); }
