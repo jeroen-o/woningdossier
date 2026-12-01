@@ -1133,6 +1133,26 @@ async function cbsBuurt(pt){
   };
 }
 
+/* ============ wind: KNMI-daggegevens van het dichtstbijzijnde landstation ============ */
+const KNMI_STN={215:[52.141,4.437,'Voorschoten'],225:[52.463,4.555,'IJmuiden'],235:[52.928,4.781,'De Kooy'],240:[52.318,4.790,'Schiphol'],242:[53.241,4.921,'Vlieland'],248:[52.634,5.174,'Wijdenes'],249:[52.644,4.979,'Berkhout'],251:[53.392,5.346,'Hoorn (Terschelling)'],258:[52.649,5.401,'Houtribdijk'],260:[52.100,5.180,'De Bilt'],267:[52.898,5.384,'Stavoren'],269:[52.458,5.520,'Lelystad'],270:[53.224,5.752,'Leeuwarden'],273:[52.703,5.888,'Marknesse'],275:[52.056,5.873,'Deelen'],277:[53.413,6.200,'Lauwersoog'],278:[52.435,6.259,'Heino'],279:[52.750,6.574,'Hoogeveen'],280:[53.125,6.585,'Eelde'],283:[52.069,6.657,'Hupsel'],286:[53.196,7.150,'Nieuw Beerta'],290:[52.274,6.891,'Twenthe'],308:[51.381,3.379,'Cadzand'],310:[51.442,3.596,'Vlissingen'],319:[51.226,3.861,'Westdorpe'],323:[51.527,3.884,'Wilhelminadorp'],330:[51.992,4.122,'Hoek van Holland'],340:[51.449,4.342,'Woensdrecht'],343:[51.893,4.313,'Rotterdam Geulhaven'],344:[51.962,4.447,'Rotterdam'],348:[51.970,4.926,'Cabauw'],350:[51.566,4.936,'Gilze-Rijen'],356:[51.859,5.146,'Herwijnen'],370:[51.451,5.377,'Eindhoven'],375:[51.659,5.707,'Volkel'],377:[51.198,5.763,'Ell'],380:[50.906,5.762,'Maastricht'],392:[51.487,6.056,'Horst']};
+async function knmiWind(a){
+  if(!a||a.lat==null||a.lon==null) return null;
+  const R=Math.PI/180, afst=([la,lo])=>Math.hypot((la-a.lat)*111.32,(lo-a.lon)*111.32*Math.cos(a.lat*R));
+  const dichtbij=Object.entries(KNMI_STN).map(([c,v])=>({code:c,naam:v[2],km:afst(v)})).sort((p,q)=>p.km-q.km).slice(0,3);
+  const nu=new Date(), eindJ=nu.getFullYear()-1, startJ=eindJ-4;   // vijf volledige kalenderjaren
+  for(const st of dichtbij){
+    try{
+      const r=await fetch('https://www.daggegevens.knmi.nl/klimatologie/daggegevens?stns='+st.code+'&vars=FXX&start='+startJ+'0101&end='+eindJ+'1231&fmt=json',{signal:AbortSignal.timeout(15000)});
+      if(!r.ok) continue; const j=await r.json(); const dagen=(Array.isArray(j)?j:[]).filter(x=>x.FXX!=null&&x.FXX!=='');
+      if(dagen.length<365*4) continue;   // te weinig metingen: volgende station
+      let zwaar=0, zeerZwaar=0, max=0, maxD='';
+      dagen.forEach(x=>{ const ms=+x.FXX/10; if(ms>=20.8) zwaar++; if(ms>=27.8) zeerZwaar++; if(ms>max){ max=ms; maxD=String(x.date||'').slice(0,10); } });
+      const jaren=dagen.length/365.25;
+      return {station:st.naam, km:st.km, van:startJ, tot:eindJ, dagen:dagen.length, zwaarPerJaar:zwaar/jaren, zeerZwaar, maxKmu:max*3.6, maxDatum:maxD};
+    }catch(e){}
+  }
+  return null;
+}
 /* ============ bekendmakingen (KOOP / Officiële bekendmakingen) ============ */
 async function bekendmakingen(a){
   if(!a||!a.straat||!a.huisnummer||!a.woonplaats) return null;
@@ -1495,9 +1515,10 @@ async function bouwDossier(input){
     try{ d.streetview=await streetviewCamera(pt); }catch(e){ d.streetview=null; }
     if(!d.streetview) d.streetview={lat:pt.lat, lon:pt.lon, heading:null};
   })();
+  const pWind=(async()=>{ try{ d.registers.wind=await knmiWind(d.registers.adres); }catch(e){ d.registers.wind=null; } })();
   const pBekB=(async()=>{ try{ d.registers.buurtPubs=await bekendmakingenBuurt(d.registers.adres); }catch(e){ d.registers.buurtPubs=null; } })();
   const pBek=(async()=>{ try{ d.registers.bekendmakingen=await bekendmakingen(d.registers.adres); }catch(e){ d.registers.bekendmakingen=null; } })();
-  await Promise.all([pVbo,pBrk,pCbs,pOmg,pSv,pIdx,pFund,pWoz,pKlim,pGeluid,pLbm,pMis,pBek,pBekB]);
+  await Promise.all([pVbo,pBrk,pCbs,pOmg,pSv,pIdx,pFund,pWoz,pKlim,pGeluid,pLbm,pMis,pBek,pBekB,pWind]);
   if(d._fundRaw){
     try{ d.fundering=Fund.samenstellen(d._fundRaw,d); const sc=Fund.bereken(d.fundering).score; bronStatus('fund','ok',sc.cijfer+'/10 · '+sc.titel); }
     catch(e){ d.fouten.push('Funderingscijfer: '+e.message); bronStatus('fund','fail','fout'); }
@@ -1936,6 +1957,7 @@ function render(d, idx){
   const kl=d.klimaat||{}, fu=d.fundering||{}, st=(ok,schat)=>ok?'ok':(schat?'schat':'nee');
   const bronLijst=[
     ['PDOK Locatieserver','ok','Adres en coördinaten','https://api.pdok.nl'],
+    ['KNMI daggegevens (wind)',st(!!r.wind),r.wind?'Station '+r.wind.station+', '+num(r.wind.km,0)+' km':'Niet beschikbaar','https://www.daggegevens.knmi.nl/klimatologie/daggegevens'],
     ['KOOP bekendmakingen in de buurt',st(!!(r.buurtPubs&&r.buurtPubs.lijst)),r.buurtPubs&&r.buurtPubs.lijst?r.buurtPubs.lijst.length+' publicaties binnen 2,5 km':'Niet geraadpleegd','https://zoek.officielebekendmakingen.nl/'],
     ['KOOP Officiële bekendmakingen',st(Array.isArray(r.bekendmakingen)),Array.isArray(r.bekendmakingen)?r.bekendmakingen.length+' bekendmaking(en) op dit adres':'Niet geraadpleegd','https://zoek.officielebekendmakingen.nl/'],
     ['BAG verblijfsobject en pand (Kadaster)',st(!!r.verblijfsobject&&!!r.pand),'Oppervlakte, bouwjaar, gebruiksdoel','https://www.kadaster.nl/zakelijk/registraties/basisregistraties/bag'],
@@ -1972,9 +1994,10 @@ function render(d, idx){
     if(d.fundering){ const sc=Fund.bereken(d.fundering).score; plekRijen.push(['Funderingsrisico (paalrot)',sc.cijfer>=7?'laag':sc.cijfer>=5?'matig':'verhoogd',sc.cijfer>=7?'groen':sc.cijfer>=5?'':'rood',sc.cijfer+'/10 · '+sc.titel]); }
     const ov=d.klimaat&&d.klimaat.ovik; if(ov&&ov.max!=null&&!isNaN(parseFloat(ov.max))){ const m=parseFloat(ov.max); plekRijen.push(['Overstroming (maximale waterdiepte)',m>0.5?'meer dan 50 cm':m>0?'tot 50 cm':'geen',m>0.5?'rood':m>0?'':'groen','overstroomik.nl']); }
     else if(d.fundering&&d.klimaat){ try{ const o=Klim.bereken(d).D.overstroming; if(o&&o.score!=null){ const sc=Math.round(o.score); plekRijen.push(['Overstromingsrisico (schatting voor de regio)',(sc>=7?'laag':sc>=5?'matig':'verhoogd')+' · '+sc+'/10',sc>=7?'groen':sc>=5?'':'rood','regioprofiel']); } }catch(e){} }
+    const wi=r.wind; if(wi){ const dn=v=>{ const m=String(v||'').match(/^(\d{4})-(\d\d)-(\d\d)/); return m?m[3]+'-'+m[2]+'-'+m[1]:''; }; plekRijen.push(['Wind (KNMI-station '+wi.station+', '+num(wi.km,0)+' km)','gemiddeld '+num(wi.zwaarPerJaar,0)+' dagen per jaar met zware windstoten','','zwaarste windstoot '+num(wi.maxKmu,0)+' km/u'+(dn(wi.maxDatum)?' op '+dn(wi.maxDatum):'')+' · '+wi.van+'–'+wi.tot]); }
     const mo=d.fundering&&d.fundering.monument; plekRijen.push(['Rijksmonument',mo===null?'niet gecontroleerd':mo&&mo.gevonden?'ja, op of naast dit adres':'nee',mo&&mo.gevonden?'rood':'', 'RCE']);
   }catch(e){}
-  const plekBlok=plekRijen.length?plekRijen.map(x=>`<div class="stat"><span>${esc(x[0])}</span><b${x[2]==='groen'?' style="color:#0a7a3a"':x[2]==='rood'?' style="color:#b3261e"':''}>${esc(x[1])}</b></div>`).join('')+`<p class="small" style="margin-bottom:0">Samenvatting van de funderings-, water- en monumentcheck hieronder en in de tabbladen. Indicatie op basis van open data (bouwjaar, bodem, RVO, RCE), geen bouwkundig oordeel. Een bouwkundige keuring of funderingsonderzoek geeft zekerheid. Het overstromingsrisico is een schatting uit het regioprofiel en de hoogteligging (zie het tabblad Klimaatcijfer), geen waterdiepte op dit adres; controleer die op <a href="https://www.overstroomik.nl" target="_blank" rel="noopener">overstroomik.nl</a>. Verzakking en verschilzetting zijn niet opgenomen: daarvoor is geen open landelijke bron beschikbaar.</p>`:'';
+  const plekBlok=plekRijen.length?plekRijen.map(x=>`<div class="stat"><span>${esc(x[0])}${/^Wind/.test(x[0])&&x[3]?`<br><span class="small">${esc(x[3])}</span>`:''}</span><b${x[2]==='groen'?' style="color:#0a7a3a"':x[2]==='rood'?' style="color:#b3261e"':''}>${esc(x[1])}</b></div>`).join('')+`<p class="small" style="margin-bottom:0">Samenvatting van de funderings-, water- en monumentcheck hieronder en in de tabbladen. Indicatie op basis van open data (bouwjaar, bodem, RVO, RCE), geen bouwkundig oordeel. Een bouwkundige keuring of funderingsonderzoek geeft zekerheid. Het overstromingsrisico is een schatting uit het regioprofiel en de hoogteligging (zie het tabblad Klimaatcijfer), geen waterdiepte op dit adres; controleer die op <a href="https://www.overstroomik.nl" target="_blank" rel="noopener">overstroomik.nl</a>. De windcijfers zijn metingen op het dichtstbijzijnde KNMI-landstation over vijf kalenderjaren (zware windstoten: 75 km/u of meer); ze gelden niet voor dit adres en zeggen niets over dit dak of over schade. Verzakking en verschilzetting zijn niet opgenomen: daarvoor is geen open landelijke bron beschikbaar.</p>`:'';
   /* --- zon en ligging --- */
   const zonBlok=zonSectie(r.adres,idx);
   /* --- checklist bezichtiging --- */
@@ -2073,7 +2096,7 @@ function render(d, idx){
     + (indicBlok?sectie('03 / Indicatie','Indicatie op basis van buurt en staat','Gemiddelde WOZ per m² in de buurt, doorgerekend naar dit object, met bandbreedte naar staat','geel',indicBlok):'')
     + sectie('04 / WOZ en markt','Marktstatus en WOZ-waarde','','geel',wozBlok(d,idx),`woz-${idx}`)
     + bekSectie
-    + (plekBlok?sectie('05b / De plek',"Risico's op deze plek",'Fundering, overstroming en monumentstatus in één oogopslag','paars',plekBlok):'')
+    + (plekBlok?sectie('05b / De plek',"Risico's op deze plek",'Fundering, overstroming, wind en monumentstatus in één oogopslag','paars',plekBlok):'')
     + sectie('06 / Buurt','Buurt en omgeving','CBS-buurtcijfers en bouwjaren van omliggende panden','paars',buurtBlok)
     + sectie('05d / Wat gebeurt er in de buurt','Wat gebeurt er in mijn buurt?','Vergunningen, aanvragen en meldingen binnen 2,5 km volgens de officiële bekendmakingen','blauw',buurtPubBlok(r.buurtPubs))
     + sectie('07 / Verduurzamen','Energielabel en verduurzamingsmogelijkheden','Algemene verwijzingen, geen advies','groen',duurzaamBlok)
@@ -4017,7 +4040,7 @@ document.addEventListener('input',e=>{
 });
 
 bronReset();
-const MODEL_VERSIE = '2.45.0'; const MODEL_DATUM = '2026-12-01';
+const MODEL_VERSIE = '2.46.0'; const MODEL_DATUM = '2026-12-01';
 function maakDeelLink(adres, vraagprijs, status, datum) {
   const p=new URLSearchParams(); if(adres) p.set('q',adres); if(vraagprijs) p.set('vp',String(Math.round(vraagprijs))); if(status) p.set('st',status); if(datum) p.set('dt',datum);
   return location.pathname+'#'+p.toString(); }
