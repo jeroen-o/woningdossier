@@ -61,3 +61,15 @@ Ja. De gratis PandWise-extensie voor Chrome, Edge, Brave en Firefox voegt op een
 
 ## Contact
 Bedrijfsgegevens staan nog niet op de site.
+
+### Welke vergunningen en bouwplannen in de buurt laat PandWise zien?
+PandWise haalt uit de officiële bekendmakingen (KOOP) de publicaties in het Gemeenteblad van de afgelopen twaalf maanden die binnen 2,5 km van het adres liggen: omgevingsvergunningen, aanvragen, sloop en meldingen. Ze staan op een kaart en in een lijst op afstand. Ook zie je wat er op het adres zelf is gepubliceerd. De status is afgeleid uit de titel en dus indicatief; niet alles wordt gepubliceerd.
+
+### Laat PandWise ook wind, zon en het weer per maand zien?
+Ja. PandWise toont de baan van de zon over de luchtfoto per seizoen en per uur, het aantal dagen per jaar met zware windstoten en het gemiddelde weer per maand (temperatuur, neerslag en zonuren). De wind- en weercijfers komen van het dichtstbijzijnde KNMI-station; het zijn stationsmetingen en geen metingen op het adres. Wind telt niet mee in het klimaatcijfer.
+
+### Telt een losse garagebox of parkeerplaats mee in de indicatie?
+Nee. PandWise rekent met het verblijfsobject en de percelen die bij het adres horen. Een losse parkeerplaats, garagebox of berging met een eigen kadastraal nummer of eigen adres zit niet in de gegevens en niet in de indicatie. Hoort die bij de koop, tel de waarde er dan zelf bij en controleer de kadastrale aanduidingen in de koopakte.
+
+### Kan ik het dossier printen of delen?
+Ja. Je kunt het hele rapport, een adviseursrapport of een kort rapport afdrukken of opslaan als pdf. Elk blok is ook los te delen via WhatsApp, e-mail of als gekopieerde tekst, en los te printen. PandWise slaat het dossier niet op; je deelt alleen wat je zelf verstuurt.
