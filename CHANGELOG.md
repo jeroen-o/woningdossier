@@ -2,6 +2,12 @@
 
 Ontstaan uit de oorspronkelijke README (28 november 2026). Nieuwste versie bovenaan. De huidige werking staat in [README.md](README.md); constanten van het waardemodel staan in `INDIC` in `index.html`.
 
+### 2.34.1 – Scroll naar de indicatieve woningwaarde
+- Na "Toon indicatieve woningwaarde" scrollt de pagina naar het blok met de indicatieve woningwaarde.
+
+### 2.34.0 – Blokken met samenvatting, uitleg en i-knop
+- Elk dossierblok heeft nu een korte samenvatting (deels berekend, bv. aantal signalen, buurt, bronnen), een uitleg die opent met de i-knop, en de volgorde van de blokken is logischer (05b na 05, 06b na 06). Uitleg en knop worden niet geprint.
+
 ### 2.33.0 – VvE en MJOP bij appartementen
 - Nieuw blok 07b bij appartementen: wat een MJOP is, waarom het ertoe doet (extra bijdragen, bijdrage, spaarplicht sinds 2018, waardebehoud) en welke vier VvE-stukken je opvraagt. Checklistpunt verwijst ernaar. Juridische claim (spaarplicht 0,5% herbouwwaarde of MJOP) is algemeen geformuleerd; laat de tekst juridisch controleren.
 

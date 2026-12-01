@@ -171,6 +171,12 @@
   .sec.groen{border-left-color:var(--ok)} .sec.geel{border-left-color:var(--accent)} .sec.rood{border-left-color:var(--err)} .sec.blauw{border-left-color:var(--info)} .sec.paars{border-left-color:#6B4EBA}
   .sec .kop{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;padding-bottom:12px;border-bottom:1px dashed var(--line);margin-bottom:14px}
   .sec .kop .sub{color:var(--muted);font-size:13px;margin:0}
+  .sec-i{flex:none;width:28px;height:28px;border-radius:50%;border:2px solid var(--info,#1b4f9c);background:#fff;color:var(--info,#1b4f9c);font:italic 700 15px/1 Georgia,serif;cursor:pointer;padding:0}
+  .sec-i[aria-expanded=true]{background:var(--info,#1b4f9c);color:#fff}
+  .sec-samen{background:var(--bg);border-radius:8px;padding:9px 12px;margin:0 0 12px;font-size:14px}
+  .sec-samen b,.sec-uitleg b{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--primary);margin-bottom:2px}
+  .sec-uitleg{border:1px solid var(--line);border-left:4px solid var(--info,#1b4f9c);border-radius:8px;padding:9px 12px;margin:0 0 12px;font-size:13.5px;color:var(--muted)}
+  @media print{.sec-i,.sec-uitleg{display:none!important}}
   .num-eye{display:inline-block;font-family:var(--head);font-size:11px;font-weight:700;letter-spacing:.14em;color:var(--primary);background:var(--bg);padding:3px 9px;border-radius:6px;margin-bottom:6px}
   .row{display:grid;grid-template-columns:1fr 1fr;gap:18px}
   .row3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
@@ -1066,7 +1072,7 @@ function zonSectie(a,idx){
     <div class="zon-stat"></div>
     <p class="small" style="margin-bottom:0">De zonnebaan wordt berekend uit de coördinaten van het adres en de datum (astronomische formules, geen externe bron). <b>Schaduw van bomen, buren en het eigen gebouw is niet meegenomen.</b> De windrichting van de gevel en tuin staat niet in de registers; controleer die ter plaatse. Luchtfoto: PDOK.</p></div>`;
 }
-document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('.zon [data-zs]'); if(!b) return; const z=b.closest('.zon'); z.dataset.s=b.dataset.zs; zonTeken(z); });
+document.addEventListener('click',e=>{ const i=e.target.closest&&e.target.closest('.sec-i'); if(i){ const u=document.getElementById(i.getAttribute('aria-controls')); if(u){ const open=u.hidden; u.hidden=!open; i.setAttribute('aria-expanded',String(open)); } return; } const b=e.target.closest&&e.target.closest('.zon [data-zs]'); if(!b) return; const z=b.closest('.zon'); z.dataset.s=b.dataset.zs; zonTeken(z); });
 document.addEventListener('input',e=>{ if(e.target.closest&&e.target.matches&&e.target.matches('.zon input[type=range]')) zonTeken(e.target.closest('.zon')); });
 function zonInit(root){ (root||document).querySelectorAll('.zon').forEach(zonTeken); }
 
@@ -1447,7 +1453,27 @@ function kaartBlok(d){
 
 /* ============ weergave ============ */
 function kv(o){ const r=Object.entries(o).filter(([,v])=>v!=null&&v!=='').map(([k,v])=>`<tr><td class="k">${esc(k)}</td><td>${esc(v)}</td></tr>`).join(''); return r?`<table>${r}</table>`:'<p class="small">Niet beschikbaar.</p>'; }
-function sectie(nr,titel,sub,kleur,inhoud,id){ return `<div class="panel sec ${kleur}" ${id?`id="${id}"`:''}><div class="kop"><div><span class="num-eye">${nr}</span><h2>${esc(titel)}</h2><p class="sub">${esc(sub)}</p></div></div>${inhoud}</div>`; }
+let SAMEN={};
+const SECINFO={
+ '01 / Signalen':['Wat afwijkt tussen de aangepaste gegevens en de registers, en wat aandacht vraagt.','PandWise vergelijkt wat je invulde of wat in de advertentie staat met BAG, BRK en andere registers en zet de uitkomst als signaal (rood), aandachtspunt (geel) of in orde (groen). Het zijn aanleidingen om te vragen of te controleren, geen oordeel.'],
+ '02 / Vergelijking':['Jouw aangepaste cijfers naast de registers.','Oppervlakte, perceel en bouwjaar uit de advertentie of je eigen invoer naast de officiële registratie (BAG en BRK). Afwijkingen kunnen een verbouwing, een andere meetwijze of een fout in de advertentie zijn.'],
+ '03 / Indicatie':['Een rekenkundige waarde-indicatie met bandbreedte, geen taxatie.','Gebaseerd op de gemiddelde WOZ-waarde per m² in de buurt, doorgerekend naar dit object met correcties voor maat, staat, label, fundering en type. De correcties zijn aannames en niet gekalibreerd; het is geen taxatie, geen waardebepaling en geen financieel advies.'],
+ '04 / WOZ en markt':['Marktstatus en officiële WOZ-waarden.','Laat zien of de woning te koop of verkocht is en welke WOZ-waarden zijn vastgesteld per peildatum. De WOZ-waarde is een belastingwaarde en niet gelijk aan de marktwaarde.'],
+ '04b / Historie en aanbod':['Eerdere verkopen en vergelijkbare woningen.','Plak tekst van een openbare bron; PandWise leest data, prijzen en m² uit en zet ze naast elkaar. Er worden geen gegevens opgeslagen.'],
+ '05 / Object':['Ligging, perceel en pand zoals geregistreerd.','Gegevens uit de Basisregistratie Adressen en Gebouwen (BAG) en de Kadastrale kaart (BRK): bouwjaar, oppervlakte, gebruiksdoel, perceelgrootte en kadastrale aanduiding.'],
+ '05b / De plek':['Funderings-, water- en monumentrisico in één oogopslag.','Een samenvatting van de funderingscheck (bouwjaar, bodem, RVO-aandachtsgebied), de overstromingsdiepte en de rijksmonumentstatus. Indicatie op open data; een bouwkundige keuring of funderingsonderzoek geeft zekerheid.'],
+ '06 / Buurt':['Wie en wat er in de buurt woont en zit.','CBS-cijfers over bewoners, woningvoorraad, voorzieningen en energie, aangevuld met leefbaarheid (Leefbaarometer) en criminaliteit in de gemeente. Buurtgemiddelden zeggen niets zeker over deze ene woning.'],
+ '06b / Zon en ligging':['Zonnebaan over de luchtfoto.','De baan van de zon wordt in je browser berekend uit de coördinaten en de datum. Schaduw van bomen, buren en het eigen gebouw is niet meegenomen en de gevelrichting staat niet in de registers; controleer dat ter plaatse.'],
+ '07 / Verduurzamen':['Energielabel en mogelijkheden om te verduurzamen.','Algemene verwijzingen en regelingen. Het label is geregistreerd (EP-Online) of geschat uit het bouwjaar. Geen advies over kosten of terugverdientijd.'],
+ '07b / VvE':['Bij een appartement ben je lid van de VvE.','Het Meerjarenonderhoudsplan (MJOP) en de reserves bepalen of er later extra bijdragen komen. Vraag de stukken vóór je bod op. Algemene informatie, geen juridisch advies.'],
+ '08 / Checklist':['Wat je let op bij de bezichtiging.','Een algemene lijst, aangepast aan bouwjaar, woningtype en signalen in dit dossier. Geen bouwkundig of juridisch advies.'],
+ '09 / Bronnen':['Waar de gegevens vandaan komen.','Per bron is te zien of er een eigen waarde is opgehaald of dat het een schatting is. Schattingen vergroten de bandbreedte van de indicatie.']
+};
+function sectie(nr,titel,sub,kleur,inhoud,id){
+  const inf=SECINFO[nr], sm=SAMEN[nr]||(inf&&inf[0])||'';
+  const iid='si-'+String(nr).replace(/\W/g,'')+(id||'');
+  return `<div class="panel sec ${kleur}" ${id?`id="${id}"`:''}><div class="kop"><div><span class="num-eye">${nr}</span><h2>${esc(titel)}</h2><p class="sub">${esc(sub)}</p></div>${inf?`<button type="button" class="sec-i" aria-expanded="false" aria-controls="${iid}" aria-label="Uitleg bij ${esc(titel)}" title="Uitleg">i</button>`:''}</div>${sm?`<div class="sec-samen"><b>Samenvatting</b> ${esc(sm)}</div>`:''}${inf?`<div class="sec-uitleg" id="${iid}" hidden><b>Uitleg</b> ${esc(inf[1])}</div>`:''}${inhoud}</div>`;
+}
 function stat(l,v){ return v==null||v==='–'?'':`<div class="stat"><span>${esc(l)}</span><span>${v}</span></div>`; }
 function meterRow(l,p){ return p==null?'':`<div style="margin:8px 0"><div style="display:flex;justify-content:space-between;font-size:13px"><span>${esc(l)}</span><b>${pctPlain(p)}</b></div><div class="meter"><i style="width:${Math.min(100,p)}%"></i></div></div>`; }
 
@@ -1664,6 +1690,13 @@ function render(d, idx){
     <div class="dtabs" role="tablist" data-i="${idx}">${[['dossier','Dossier'],['fund','Funderingscijfer'],['klim','Klimaatcijfer']].map(([k,l])=>`<button role="tab" data-tab="${k}" aria-selected="${tab===k}">${l}</button>`).join('')}${duurzaamLink(adr)?`<a class="tab-link" href="${esc(duurzaamLink(adr))}" target="_blank" rel="noopener">Bekijk duurzaamheidsprofiel ↗</a>`:''}${leefbaarLink(adr)?`<a class="tab-link" href="${esc(leefbaarLink(adr))}" target="_blank" rel="noopener">Bekijk leefbaarheid ↗</a>`:''}<span class="dact"><button class="printbtn" data-print="${idx}" title="Drukt het rapport van het geopende tabblad af">Rapport afdrukken</button><button class="printbtn" data-print="${idx}" data-tab="advies" title="Volledig adviseursrapport met voorblad en samenvatting">Adviseursrapport</button><button class="printbtn" data-print="${idx}" data-tab="adviesKort" title="Kort rapport: voorblad, samenvatting, signalen, indicatie en checklist">Kort rapport</button><button class="printbtn" data-vergelijk="${idx}" title="Voeg dit adres toe aan de vergelijking (maximaal 3)">+ Vergelijk</button><button class="printbtn" data-deel="${idx}">Deel link</button></span></div>
   </div>`;
 
+  try{ SAMEN={
+    '01 / Signalen':rood+(rood===1?' signaal':' signalen')+', '+geel+(geel===1?' aandachtspunt':' aandachtspunten')+' en '+groen+' in orde.',
+    '05b / De plek':plekRijen.map(x=>x[0].replace(/ \(.*\)/,'')+': '+x[1]).join(' · '),
+    '06 / Buurt':b?(b.buurt||'Buurt')+': '+num(b.inwoners)+' inwoners'+(b.koop!=null?', '+pctPlain(b.koop)+' koopwoningen':'')+'.':'',
+    '08 / Checklist':vinkItems.length+' punten voor tijdens de bezichtiging.',
+    '09 / Bronnen':nOk+' van '+bronLijst.length+' bronnen leverden een eigen waarde.'
+  }; }catch(e){ SAMEN={}; }
   return `<div class="dwrap" id="dw-${idx}">` + hero
     + `<div data-pane="dossier"${tab!=='dossier'?' hidden':''}>`
     + sectie('01 / Signalen','Signalen voor het dossier','Wat afwijkt, wat aandacht vraagt en wat in orde is',kleurSec,sig)
@@ -1672,10 +1705,10 @@ function render(d, idx){
     + sectie('04 / WOZ en markt','Marktstatus en WOZ-waarde','Te koop of verkocht via Funda, en vastgestelde WOZ-waarden per peildatum','geel',wozBlok(d,idx),`woz-${idx}`)
     + sectie('04b / Historie en aanbod','Verkoophistorie en woningen in de buurt','Plak tekst van een openbare bron; de tool leest data, prijzen en m² uit','blauw',histAanbodBlok(d,idx),`ha-${idx}`)
     + sectie('05 / Object','Perceel en pand','Ligging, kadastrale aanduiding en BAG-registratie','',registersBlok)
-    + sectie('06 / Buurt','Buurt en omgeving','CBS-buurtcijfers en bouwjaren van omliggende panden','paars',buurtBlok)
-    + sectie('07 / Verduurzamen','Energielabel en verduurzamingsmogelijkheden','Algemene verwijzingen, geen advies','groen',duurzaamBlok)
     + (plekBlok?sectie('05b / De plek',"Risico's op deze plek",'Fundering, overstroming en monumentstatus in één oogopslag','paars',plekBlok):'')
+    + sectie('06 / Buurt','Buurt en omgeving','CBS-buurtcijfers en bouwjaren van omliggende panden','paars',buurtBlok)
     + (zonBlok?sectie('06b / Zon en ligging','Zon en ligging','Zonnebaan over de luchtfoto, berekend uit de plek en de datum','geel',zonBlok):'')
+    + sectie('07 / Verduurzamen','Energielabel en verduurzamingsmogelijkheden','Algemene verwijzingen, geen advies','groen',duurzaamBlok)
     + (vveBlok?sectie('07b / VvE','Appartement: vraag naar het Meerjarenonderhoudsplan','Meerjarenonderhoudsplan, reserves en de stukken die je opvraagt','geel',vveBlok):'')
     + sectie('08 / Checklist','Checklist voor de bezichtiging','Aangepast aan dit dossier','blauw',checkBlok)
     + sectie('09 / Bronnen','Bronnen en status','Wat is opgehaald en wat is geschat','',bronBlok)
@@ -3267,6 +3300,7 @@ function renderResult(){
   const wd=$('watDoet'); if(wd) wd.classList.toggle('hidden',!!dossiers.length);
   $('result').innerHTML=dossiers.map(render).join('');
   zonInit($('result'));
+  if(window.__naarIndic){ window.__naarIndic=false; const ik=$('ik-0'); if(ik) setTimeout(()=>ik.scrollIntoView({behavior:'smooth',block:'start'}),60); }
   $('strat').innerHTML=dossiers.map((d,i)=>`<div class="dwrap" id="sw-${i}">
     <div class="panel" id="bied-${i}"><div class="strat-head"><h2>Biedstrategie</h2><button class="printbtn" data-print="${i}" data-tab="bied">Rapport afdrukken</button></div><div class="btabs" role="tablist"><button type="button" role="tab" data-biedtab="bied" data-scope="bied" data-i="${i}" aria-selected="true">Biedstrategie</button><button type="button" role="tab" data-biedtab="data" data-scope="bied" data-i="${i}" aria-selected="false">Aangepaste woningdata</button></div><div data-pane="bied">${biedHtml(d,i)}</div><div class="btab-data nodruk" data-pane="biedData" hidden></div></div>
     <div class="panel" id="verkoop-${i}"><div class="strat-head"><h2>Verkoopstrategie</h2><button class="printbtn" data-print="${i}" data-tab="verkoop">Rapport afdrukken</button></div><div class="btabs" role="tablist"><button type="button" role="tab" data-biedtab="verkoop" data-scope="verkoop" data-i="${i}" aria-selected="true">Verkoopstrategie</button><button type="button" role="tab" data-biedtab="data" data-scope="verkoop" data-i="${i}" aria-selected="false">Aangepaste woningdata</button></div><div data-pane="verkoop">${verkoopHtml(d,i)}</div><div class="btab-data nodruk" data-pane="verkoopData" hidden></div></div></div>`).join('');
@@ -3538,7 +3572,7 @@ document.querySelector('main').addEventListener('click',e=>{
     if(d.klimaat){ d.klimaat.labelOverride=v('stlbl')||null; if(v('stlbl')&&$('oPlak')) delete $('oPlak').dataset.label; }
     const wv=nlNum(v('stwoz')), wj=parseInt(v('stwozj'),10);
     if(wv>0&&wj>=1995&&wj<=new Date().getFullYear()+1){ d.woz=d.woz||{bron:'handmatig',reeks:[]}; d.woz.handmatig=d.woz.handmatig||{}; d.woz.handmatig[wj]=wv; }
-    d.indicBevestigd=true; $('btnUpdate').click(); return; }
+    d.indicBevestigd=true; window.__naarIndic=true; $('btnUpdate').click(); return; }
   const pk=e.target.closest('[data-plak]');
   if(pk){ const i=+pk.dataset.i, d=dossiers[i]; if(!d) return;
     if(pk.dataset.plak==='woz'){ const w=parseWozTekst(($('pw-'+i)||{}).value), n=Object.keys(w).length, m=$('pwm-'+i);
@@ -3622,7 +3656,7 @@ document.addEventListener('input',e=>{
 });
 
 bronReset();
-const MODEL_VERSIE = '2.33.0'; const MODEL_DATUM = '2026-12-01';
+const MODEL_VERSIE = '2.34.1'; const MODEL_DATUM = '2026-12-01';
 function maakDeelLink(adres, vraagprijs, status, datum) {
   const p=new URLSearchParams(); if(adres) p.set('q',adres); if(vraagprijs) p.set('vp',String(Math.round(vraagprijs))); if(status) p.set('st',status); if(datum) p.set('dt',datum);
   return location.pathname+'#'+p.toString(); }
