@@ -3300,6 +3300,7 @@ function renderResult(){
   const wd=$('watDoet'); if(wd) wd.classList.toggle('hidden',!!dossiers.length);
   $('result').innerHTML=dossiers.map(render).join('');
   zonInit($('result'));
+  if(window.__naarIndic){ window.__naarIndic=false; const ik=$('ik-0'); if(ik) setTimeout(()=>ik.scrollIntoView({behavior:'smooth',block:'start'}),60); }
   $('strat').innerHTML=dossiers.map((d,i)=>`<div class="dwrap" id="sw-${i}">
     <div class="panel" id="bied-${i}"><div class="strat-head"><h2>Biedstrategie</h2><button class="printbtn" data-print="${i}" data-tab="bied">Rapport afdrukken</button></div><div class="btabs" role="tablist"><button type="button" role="tab" data-biedtab="bied" data-scope="bied" data-i="${i}" aria-selected="true">Biedstrategie</button><button type="button" role="tab" data-biedtab="data" data-scope="bied" data-i="${i}" aria-selected="false">Aangepaste woningdata</button></div><div data-pane="bied">${biedHtml(d,i)}</div><div class="btab-data nodruk" data-pane="biedData" hidden></div></div>
     <div class="panel" id="verkoop-${i}"><div class="strat-head"><h2>Verkoopstrategie</h2><button class="printbtn" data-print="${i}" data-tab="verkoop">Rapport afdrukken</button></div><div class="btabs" role="tablist"><button type="button" role="tab" data-biedtab="verkoop" data-scope="verkoop" data-i="${i}" aria-selected="true">Verkoopstrategie</button><button type="button" role="tab" data-biedtab="data" data-scope="verkoop" data-i="${i}" aria-selected="false">Aangepaste woningdata</button></div><div data-pane="verkoop">${verkoopHtml(d,i)}</div><div class="btab-data nodruk" data-pane="verkoopData" hidden></div></div></div>`).join('');
@@ -3571,7 +3572,7 @@ document.querySelector('main').addEventListener('click',e=>{
     if(d.klimaat){ d.klimaat.labelOverride=v('stlbl')||null; if(v('stlbl')&&$('oPlak')) delete $('oPlak').dataset.label; }
     const wv=nlNum(v('stwoz')), wj=parseInt(v('stwozj'),10);
     if(wv>0&&wj>=1995&&wj<=new Date().getFullYear()+1){ d.woz=d.woz||{bron:'handmatig',reeks:[]}; d.woz.handmatig=d.woz.handmatig||{}; d.woz.handmatig[wj]=wv; }
-    d.indicBevestigd=true; $('btnUpdate').click(); return; }
+    d.indicBevestigd=true; window.__naarIndic=true; $('btnUpdate').click(); return; }
   const pk=e.target.closest('[data-plak]');
   if(pk){ const i=+pk.dataset.i, d=dossiers[i]; if(!d) return;
     if(pk.dataset.plak==='woz'){ const w=parseWozTekst(($('pw-'+i)||{}).value), n=Object.keys(w).length, m=$('pwm-'+i);
@@ -3655,7 +3656,7 @@ document.addEventListener('input',e=>{
 });
 
 bronReset();
-const MODEL_VERSIE = '2.34.0'; const MODEL_DATUM = '2026-12-01';
+const MODEL_VERSIE = '2.34.1'; const MODEL_DATUM = '2026-12-01';
 function maakDeelLink(adres, vraagprijs, status, datum) {
   const p=new URLSearchParams(); if(adres) p.set('q',adres); if(vraagprijs) p.set('vp',String(Math.round(vraagprijs))); if(status) p.set('st',status); if(datum) p.set('dt',datum);
   return location.pathname+'#'+p.toString(); }
