@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PandWise – gratis woningcheck: waarde, fundering, klimaat</title>
-<meta name="description" content="Gratis woningcheck op open data: indicatieve woningwaarde, funderingscijfer, klimaatrisico, geluid en energielabel per adres. Geen taxatie, geen account.">
+<meta name="description" content="Gratis woningcheck per adres op open data: indicatieve waarde, funderings- en klimaatrisico, buurt, vergunningen in de omgeving en energielabel. Geen taxatie.">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
 <link rel="alternate" hreflang="nl" href="https://pandwise.nl/">
 <link rel="alternate" type="text/plain" href="/llms.txt" title="Samenvatting voor taalmodellen">
@@ -28,6 +28,8 @@
   "browserRequirements": "Vereist JavaScript",
   "inLanguage": "nl-NL",
   "isAccessibleForFree": true,
+  "dateModified": "2026-12-01",
+  "image": "https://pandwise.nl/og-image.jpg?v=3",
   "offers": {
    "@type": "Offer",
    "price": "0",
@@ -40,6 +42,12 @@
    "Klimaatcijfer: overstroming, hitte, wateroverlast en droogte",
    "Geluidsbelasting (RIVM) en gebouwhoogte (3D BAG)",
    "Energielabel geschat uit het bouwjaar volgens het Bouwbesluit",
+   "Luchtfoto met kadastrale grenzen en zonnebaan per seizoen",
+   "Windstoten en klimaat per maand van het dichtstbijzijnde KNMI-station",
+   "Buurtcijfers van het CBS, leefbaarheid en geschatte energiekosten",
+   "Vergunningen, aanvragen en meldingen binnen 2,5 km uit de officiële bekendmakingen",
+   "Bied- en verkoopstrategie met biedbrief en verkoopbrief zonder bedrag",
+   "Rapport afdrukken en elk blok delen via WhatsApp of e-mail",
    "Adviseursrapport en insluiten op de eigen website"
   ]
  },
@@ -125,22 +133,24 @@
 </script>
 <meta name="theme-color" content="#003057">
 <link rel="canonical" href="https://pandwise.nl/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23003057'/%3E%3Cpath d='M10 31 32 11l22 20v21H10z' fill='%23E5A138'/%3E%3Cpath d='M27 52V38h10v14z' fill='%23003057'/%3E%3C/svg%3E">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="PandWise">
 <meta property="og:locale" content="nl_NL">
 <meta property="og:url" content="https://pandwise.nl/">
-<meta property="og:title" content="PandWise – gratis woningcheck: waarde, fundering, klimaat">
-<meta property="og:description" content="Fundering, klimaat, geluid en een herleidbare waarde-indicatie. Gratis, zonder account, op open data. Indicatief, geen taxatie.">
-<meta property="og:image" content="https://pandwise.nl/og-image.jpg?v=2">
+<meta property="og:title" content="PandWise – weet wat er achter de gevel zit">
+<meta property="og:description" content="Vul een adres in en lees het hele dossier: indicatieve waarde, fundering, klimaat, buurt en vergunningen in de omgeving. Gratis, zonder account. Indicatie, geen taxatie.">
+<meta property="og:image" content="https://pandwise.nl/og-image.jpg?v=3">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="PandWise: weet wat er achter de gevel zit. Gratis woningcheck met funderingscijfer, klimaatcijfer en waarde-indicatie (voorbeeldkaart).">
+<meta property="og:image:alt" content="PandWise: weet wat er achter de gevel zit. Gratis woningcheck met waarde-indicatie, fundering, klimaat, buurt en vergunningen (fictief voorbeeld).">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="PandWise – gratis woningcheck: waarde, fundering, klimaat">
-<meta name="twitter:description" content="Fundering, klimaat, geluid en een herleidbare waarde-indicatie. Gratis, zonder account, op open data.">
-<meta name="twitter:image" content="https://pandwise.nl/og-image.jpg?v=2">
+<meta name="twitter:title" content="PandWise – weet wat er achter de gevel zit">
+<meta name="twitter:description" content="Vul een adres in en lees het hele dossier: indicatieve waarde, fundering, klimaat, buurt en vergunningen in de omgeving. Gratis, zonder account. Indicatie, geen taxatie.">
+<meta name="twitter:image" content="https://pandwise.nl/og-image.jpg?v=3">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -189,9 +199,14 @@
   @media print{.wft-voet{display:none!important}}
   #strat .panel.sec table{width:100%;max-width:100%}#strat .panel.sec td,#strat .panel.sec th{overflow-wrap:anywhere;min-width:0}
   @media(max-width:600px){#strat .panel.sec td .sig,#strat .panel.sec td .tag{white-space:normal}}
+  html,body{overflow-x:clip}
   .skip{position:absolute;left:8px;top:-60px;z-index:100;background:var(--primary);color:#fff;padding:10px 16px;border-radius:8px;font-weight:700;text-decoration:none}
   .skip:focus{top:8px}
-  .kop-knop{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;text-align:left;cursor:pointer;box-shadow:none;letter-spacing:inherit;border-radius:4px}
+  .sec .kop>div{min-width:0;flex:1 1 200px}.sec .kop h2{overflow-wrap:anywhere}
+  .voet-kop{font-size:inherit;margin:0 0 8px}
+  summary{min-height:24px}input[type=checkbox],input[type=radio]{width:20px;height:20px;margin:2px;flex:none}
+  .tabwrap:focus-visible{outline:3px solid rgba(229,161,56,.9);outline-offset:2px}
+  .kop-knop{white-space:normal;overflow-wrap:anywhere;font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;text-align:left;cursor:pointer;box-shadow:none;letter-spacing:inherit;border-radius:4px}
   .kop-knop:hover{box-shadow:none}
   a:focus-visible,summary:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid rgba(229,161,56,.9);outline-offset:2px}
   button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid rgba(229,161,56,.9);outline-offset:2px}
@@ -411,6 +426,7 @@
   th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
   th{color:var(--primary);font-weight:700;background:var(--bg);font-size:12px;letter-spacing:.04em;text-transform:uppercase}
   td.k{width:38%;color:var(--muted)}
+  th.k{width:38%;color:var(--muted);background:none;font-weight:400;font-size:inherit;letter-spacing:0;text-transform:none;text-align:left}
   .num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
   tr.tot td{font-weight:700;background:#FAFBFC}
   .grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 30px}
@@ -567,6 +583,14 @@
   .dtabs.panel .dt-tabs>*{font-size:15px}
   @media(max-width:900px){.dt-links{grid-template-columns:repeat(2,minmax(0,1fr))}.dtabs.panel .dt-act{grid-template-columns:repeat(2,minmax(0,1fr))}}
   @media(max-width:600px){.dt-tabs,.dt-links,.dtabs.panel .dt-act{grid-template-columns:1fr}.dtabs.panel .dt-rij>*{min-height:56px}}
+  .hero-act{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 0 4px}
+  .hero-act .printbtn{display:flex;align-items:center;justify-content:center;text-align:center;min-height:48px;margin:0;padding:8px 10px;font-size:14px;line-height:1.25;font-weight:700;border:2px solid var(--primary-2);border-radius:8px;background:#fff;color:var(--primary)}
+  .hero-act .printbtn:first-child{background:var(--primary);color:#fff;border-color:var(--primary)}
+  .hero-act .printbtn:hover{background:var(--bg);box-shadow:none}.hero-act .printbtn:first-child:hover{background:var(--primary-2)}
+  @media(max-width:900px){.hero-act{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:600px){.hero-act{grid-template-columns:1fr}.hero-act .printbtn{min-height:56px}}
+  @media print{.hero-act{display:none!important}}
+  input[type=checkbox],input[type=radio]{width:24px;height:24px}
   .dlinks{flex:1 1 100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
   .dlinks .tab-link{text-align:center;padding:11px 10px;font-size:14px;display:flex;align-items:center;justify-content:center}
   @media(max-width:900px) and (min-width:601px){.dlinks{grid-template-columns:1fr 1fr}}
@@ -595,7 +619,7 @@
   .bronrij .sig{flex:none}
   .voet{background:linear-gradient(135deg,#003057 0%,#0A4A80 100%);color:#D6E4F2;margin-top:10px;border-top:4px solid var(--accent)}
   .voet-wrap{max-width:1180px;margin:0 auto;padding:34px 24px 22px;display:grid;grid-template-columns:1.5fr 1fr 1.1fr 1.3fr;gap:30px}
-  .voet-kol h4{font-family:var(--head);font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#fff;margin:0 0 10px}
+  .voet-kol h4,.voet-kol .voet-kop{font-family:var(--head);font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#fff;margin:0 0 10px}
   .voet-kol a{display:block;color:#D6E4F2;text-decoration:none;font-size:14px;padding:3px 0}
   .voet-kol a:hover,.voet-kol a:focus-visible{color:#fff;text-decoration:underline;outline:none}
   .voet-kol p{margin:0 0 8px;font-size:13.5px;line-height:1.55}
@@ -656,7 +680,7 @@
       <input type="text" id="q" aria-label="Adres met huisnummer of Funda-link" placeholder="Adres met huisnummer of Funda-link" autocomplete="off" enterkeyhint="go">
       <button type="button" class="sec-btn" id="btnCheck" title="Controleert het adres in de PDOK Locatieserver en bouwt daarna direct het dossier op">Check adres</button>
     </form>
-    <p class="hint" id="qHint">Vul een adres met huisnummer in, of plak een Funda-link — het adres wordt uit de link gelezen.</p>
+    <p class="hint" id="qHint" aria-live="polite">Vul een adres met huisnummer in, of plak een Funda-link — het adres wordt uit de link gelezen.</p>
     <div class="btns" style="margin-top:6px">
       <button class="link" id="btnVoorbeeld">Voorbeeld bekijken</button>
     </div>
@@ -667,7 +691,7 @@
     </div>
     <div id="laadMini" class="laad-mini hidden" role="status" aria-live="polite"><span class="lm-zl" aria-hidden="true"></span><div><b>Even geduld: we raadplegen alle registers</b><div class="laad-balk"><i id="laadBalk2"></i></div><span class="small" id="laadMelding2">Adres opzoeken…</span></div></div>
 
-    <div class="msg" id="msg"></div>
+    <div class="msg" id="msg" role="status" aria-live="polite"></div>
   </div>
 
   <section class="panel watdoet noembed" id="watDoet" aria-labelledby="watDoetKop">
@@ -776,7 +800,7 @@
       <p class="voet-klein" id="bedrijfsregel"></p>
     </div>
     <div class="voet-kol">
-      <h4>Menu</h4>
+      <h3 class="voet-kop">Menu</h3>
       <a href="#" id="voetHome">Home</a>
       <a href="#" data-open-adviseur>Voor adviseurs</a>
       <a href="#" data-open-over>Over ons</a>
@@ -785,7 +809,7 @@
       <a href="extensie.html">Browserextensie voor Funda</a>
     </div>
     <div class="voet-kol">
-      <h4>Bronnen</h4>
+      <h3 class="voet-kop">Bronnen</h3>
       <a href="https://www.kadaster.nl/zakelijk/registraties/basisregistraties/bag" target="_blank" rel="noopener">BAG en BRK (Kadaster)</a>
       <a href="https://www.pdok.nl" target="_blank" rel="noopener">PDOK</a>
       <a href="https://www.cbs.nl" target="_blank" rel="noopener">CBS</a>
@@ -794,7 +818,7 @@
       <a href="https://www.wozwaardeloket.nl" target="_blank" rel="noopener">WOZ-waardeloket</a>
     </div>
     <div class="voet-kol">
-      <h4>Waarom gratis?</h4>
+      <h3 class="voet-kop">Waarom gratis?</h3>
       <p>Zonder account en zonder cookies. De tool draait in je browser, haalt openbare gegevens bij de bron op en slaat niets op.</p>
     </div>
   </div>
@@ -1302,7 +1326,7 @@ function buurtPubBlok(bp){
   const L=bp.lijst, tel=c=>L.filter(e=>c.includes(e.cat)).length;
   const datNl=v=>{ const m=String(v||'').match(/^(\d{4})-(\d\d)-(\d\d)/); return m?m[3]+'-'+m[2]+'-'+m[1]:String(v||''); };
   const afs=m=>m<1000?Math.round(m/10)*10+' m':(m/1000).toLocaleString('nl-NL',{maximumFractionDigits:1})+' km';
-  const item=(e,i)=>`<li data-cat="${e.cat}"><span class="bp-nr" style="background:${BUURT_CAT[e.cat][1]}">${i+1}</span><div><b>${esc(e.titel)}</b><span class="small"><span class="bp-cat" style="color:${BUURT_CAT[e.cat][1]}">${BUURT_CAT[e.cat][0]}</span> · ${esc(afs(e.afstand))} · ${esc(datNl(e.datum))} · <a href="${esc(e.url)}" target="_blank" rel="noopener">Bekijk ↗</a></span></div></li>`;
+  const item=(e,i)=>`<li data-cat="${e.cat}"><span class="bp-nr" style="background:${BUURT_CAT[e.cat][1]}">${i+1}</span><div><b>${esc(e.titel)}</b><span class="small"><span class="bp-cat" style="color:${BUURT_CAT[e.cat][1]}">${BUURT_CAT[e.cat][0]}</span> · ${esc(afs(e.afstand))} · ${esc(datNl(e.datum))} · <a href="${esc(e.url)}" target="_blank" rel="noopener" aria-label="Bekijk publicatie: ${esc(e.titel.slice(0,90))}">Bekijk ↗</a></span></div></li>`;
   const tabs=[['alle','Alles',L.length],['verleend','Vergunningen',tel(['verleend'])],['aanvraag','Aanvragen',tel(['aanvraag'])],['sloop','Sloop',tel(['sloop'])],['melding','Meldingen',tel(['melding'])],['overig','Overig',tel(['overig'])]];
   const kop=L.length?`<div class="bp-tabs" role="tablist">${tabs.map(([k,l,n],i)=>`<button type="button" class="sec-btn" data-bp="${k}" aria-pressed="${i===0}">${l} <span class="bp-n">${n}</span></button>`).join('')}</div>`:'';
   const lijst=L.length?`<ol class="bp-lijst">${L.slice(0,10).map(item).join('')}</ol>${L.length>10?`<details class="bp-meer"><summary>Meer bekijken (${L.length-10})</summary><ol class="bp-lijst" start="11">${L.slice(10,200).map((e,i)=>item(e,i+10)).join('')}</ol></details>`:''}`:`<p style="margin:10px 0 0">Geen publicaties met een locatie binnen 2,5 km gevonden in de ${bp.bekeken} bekeken publicaties van de gemeente.</p>`;
@@ -1405,6 +1429,8 @@ function a11yLabels(root){
     if(!tekst) tekst=el.getAttribute('placeholder')||el.title||el.name||'Invoerveld';
     el.setAttribute('aria-label',tekst.slice(0,120));
   });
+  (root||document).querySelectorAll('svg:not([role]):not([aria-hidden]):not([aria-label])').forEach(sv=>sv.setAttribute('aria-hidden','true'));
+  (root||document).querySelectorAll('.tabwrap').forEach(t=>{ if(t.scrollWidth>t.clientWidth+2){ if(!t.hasAttribute('tabindex')){ t.tabIndex=0; t.setAttribute('role','region'); t.setAttribute('aria-label','Tabel; schuif zijwaarts voor meer kolommen'); } } else if(t.getAttribute('role')==='region'){ t.removeAttribute('tabindex'); t.removeAttribute('role'); t.removeAttribute('aria-label'); } });
 }
 let _a11yT=null;
 function a11yBewaak(){ ['result','strat'].forEach(id=>{ const n=document.getElementById(id); if(n) new MutationObserver(()=>{ clearTimeout(_a11yT); _a11yT=setTimeout(()=>{ a11yLabels(document); hernummer(); },150); }).observe(n,{childList:true,subtree:true}); }); a11yLabels(document); }
@@ -1454,7 +1480,7 @@ function secDeel(sec){
   const {titel,adres,link}=secInfo(sec); let tekst=secTekst(sec); if(tekst.length>1800) tekst=tekst.slice(0,1800).replace(/\s+\S*$/,'')+' …';
   const kop=titel+(adres?' – '+adres:''), bericht=kop+'\n\n'+tekst+'\n\nVia PandWise (indicatie op open data, geen taxatie of advies): '+link;
   let dlg=document.getElementById('deelDlg');
-  if(!dlg){ dlg=document.createElement('dialog'); dlg.id='deelDlg'; dlg.className='deel-dlg'; document.body.appendChild(dlg); dlg.addEventListener('click',ev=>{ if(ev.target===dlg||ev.target.closest('[data-deelsluit]')) dlg.close(); }); }
+  if(!dlg){ dlg=document.createElement('dialog'); dlg.id='deelDlg'; dlg.className='deel-dlg'; dlg.setAttribute('aria-label','Deel dit blok'); document.body.appendChild(dlg); dlg.addEventListener('click',ev=>{ if(ev.target===dlg||ev.target.closest('[data-deelsluit]')) dlg.close(); }); }
   dlg.innerHTML=`<h3>Deel dit blok</h3><p class="small" style="margin:0">${esc(kop)}</p><div class="deel-knoppen">
     <a class="hoofd" href="https://wa.me/?text=${encodeURIComponent(bericht)}" target="_blank" rel="noopener">WhatsApp</a>
     <a href="mailto:?subject=${encodeURIComponent(kop)}&body=${encodeURIComponent(bericht)}">E-mail</a>
@@ -1875,7 +1901,7 @@ function luchtZoom(h,delta){
 }
 function luchtPopup(h){
   let dlg=document.getElementById('lhDlg');
-  if(!dlg){ dlg=document.createElement('dialog'); dlg.id='lhDlg'; dlg.className='lh-dlg'; document.body.appendChild(dlg); dlg.addEventListener('click',e=>{ if(e.target===dlg||e.target.closest('[data-lhclose]')) dlg.close(); else{ const b=e.target.closest('[data-lhp]'); if(b) luchtPopTeken(dlg,+b.dataset.lhp); } }); }
+  if(!dlg){ dlg=document.createElement('dialog'); dlg.id='lhDlg'; dlg.className='lh-dlg'; dlg.setAttribute('aria-label','Luchtfoto met kadastrale grenzen, vergroot'); document.body.appendChild(dlg); dlg.addEventListener('click',e=>{ if(e.target===dlg||e.target.closest('[data-lhclose]')) dlg.close(); else{ const b=e.target.closest('[data-lhp]'); if(b) luchtPopTeken(dlg,+b.dataset.lhp); } }); }
   dlg.dataset.lat=h.dataset.lat; dlg.dataset.lon=h.dataset.lon; dlg.dataset.z=h.dataset.z; luchtPopTeken(dlg,0);
   if(!dlg.open) dlg.showModal();
 }
@@ -1900,13 +1926,13 @@ function kaartBlok(d){
 
 /* ============ weergave ============ */
 function kvMeer(o,n){
-  const rijen=Object.entries(o).filter(([,v])=>v!=null&&v!=='').map(([k,v])=>`<tr><td class="k">${esc(k)}</td><td>${esc(v)}</td></tr>`);
+  const rijen=Object.entries(o).filter(([,v])=>v!=null&&v!=='').map(([k,v])=>`<tr><th scope="row" class="k">${esc(k)}</th><td>${esc(v)}</td></tr>`);
   if(!rijen.length) return '<p class="small">Niet beschikbaar.</p>';
   const kop=rijen.slice(0,n).join(''), rest=rijen.slice(n).join('');
   return `<table>${kop}${rest?`<tbody class="kv-rest" hidden>${rest}</tbody>`:''}</table>`;
 }
 const LEES_MEER=' <button type="button" class="lees-meer" aria-expanded="false">Lees meer ›</button>';
-function kv(o){ const r=Object.entries(o).filter(([,v])=>v!=null&&v!=='').map(([k,v])=>`<tr><td class="k">${esc(k)}</td><td>${esc(v)}</td></tr>`).join(''); return r?`<table>${r}</table>`:'<p class="small">Niet beschikbaar.</p>'; }
+function kv(o){ const r=Object.entries(o).filter(([,v])=>v!=null&&v!=='').map(([k,v])=>`<tr><th scope="row" class="k">${esc(k)}</th><td>${esc(v)}</td></tr>`).join(''); return r?`<table>${r}</table>`:'<p class="small">Niet beschikbaar.</p>'; }
 let SAMEN={}; let _secTeller=0;
 const SECINFO={
  'A / Uitgangspositie':['Wat je invulde naast wat de registers zeggen.','Het startpunt voor een bod: vraagprijs, eventueel bod, oppervlakte, bouwjaar en de buurtcijfers op een rij. De registers zijn leidend; jouw invoer staat ernaast.'],
@@ -1957,7 +1983,7 @@ const SECINFO={
 function sectie(nr,titel,sub,kleur,inhoud,id){
   const inf=SECINFO[nr], sm=SAMEN[nr]||'';
   const iid='si-'+String(nr).replace(/\W/g,'')+(id||'')+'-'+(++_secTeller);
-  const startDicht=/^03 /.test(nr)||/^07 \//.test(nr)||/^09 \//.test(nr)||nr==='H / Bronnen'||nr==='E / Waterschap en gemeente'||nr==='F / Berekening';
+  const startDicht=/^03 /.test(nr)||/^07 \//.test(nr)||/^09 \//.test(nr)||nr==='H / Bronnen'||nr==='E / Waterschap en gemeente'||nr==='F / Berekening'||nr==="B / Risico's"||nr==='C / Context'||nr==='D / Overstroming';
   return `<div class="panel sec ${kleur}${startDicht?' dicht':''}" data-nr="${esc(String(nr).split(' ')[0])}" ${id?`id="${id}"`:''}><div class="kop"><div><span class="num-eye">${nr}</span><h2><button type="button" class="kop-knop" aria-expanded="${startDicht?'false':'true'}">${esc(titel)}</button></h2>${sub?`<p class="sub">${esc(sub)}</p>`:''}</div><span class="sec-acties">${inf?`<button type="button" class="sec-i" aria-expanded="false" aria-controls="${iid}" aria-label="Uitleg: wat doet het blok ${esc(titel)}" title="Wat doet dit blok?">i</button>`:''}<button type="button" class="sec-actie" data-secdeel="1" aria-label="Deel ${esc(titel)}" title="Delen">Deel</button><button type="button" class="sec-actie" data-secprint="1" aria-label="Print ${esc(titel)}" title="Printen">Print</button></span></div>${sm?`<div class="sec-samen"><b>Samenvatting</b> ${esc(sm)}</div>`:''}${inf?`<div class="sec-uitleg" id="${iid}" hidden><b>Wat doet dit blok?</b> ${esc(inf[0]+' '+inf[1])}</div>`:''}${inhoud}</div>`;
 }
 function stat(l,v){ return v==null||v==='–'?'':`<div class="stat"><span>${esc(l)}</span><span>${v}</span></div>`; }
@@ -2102,7 +2128,7 @@ function render(d, idx){
   const bek=r.bekendmakingen;
   const datNl=v=>{ const m=String(v||'').match(/^(\d{4})-(\d\d)-(\d\d)/); return m?m[3]+'-'+m[2]+'-'+m[1]:String(v||''); };
   const bekBlok=bek===null||bek===undefined?'<p class="small" style="margin:0">De officiële bekendmakingen konden bij deze opvraag niet worden geraadpleegd. Zoek handmatig op <a href="https://zoek.officielebekendmakingen.nl/" target="_blank" rel="noopener">officielebekendmakingen.nl</a>.</p>'
-    :bek.length?`<ul class="tijdlijn">${bek.slice(0,12).map(e=>`<li><span class="tl-soort">${esc(e.soort||'Bekendmaking')}</span><b>${esc(e.titel)}</b><span class="small">${esc(datNl(e.datum))}${e.gemeente?' · '+esc(e.gemeente):''} · <a href="${esc(e.url)}" target="_blank" rel="noopener">Bekijk bekendmaking ↗</a></span></li>`).join('')}</ul>${bek.length>12?`<p class="small">Nog ${bek.length-12} bekendmakingen; zoek ze op officielebekendmakingen.nl.</p>`:''}`
+    :bek.length?`<ul class="tijdlijn">${bek.slice(0,12).map(e=>`<li><span class="tl-soort">${esc(e.soort||'Bekendmaking')}</span><b>${esc(e.titel)}</b><span class="small">${esc(datNl(e.datum))}${e.gemeente?' · '+esc(e.gemeente):''} · <a href="${esc(e.url)}" target="_blank" rel="noopener" aria-label="Bekijk bekendmaking: ${esc(e.titel.slice(0,90))}">Bekijk bekendmaking ↗</a></span></li>`).join('')}</ul>${bek.length>12?`<p class="small">Nog ${bek.length-12} bekendmakingen; zoek ze op officielebekendmakingen.nl.</p>`:''}`
     :'<p style="margin:0">Geen bekendmakingen gevonden op dit adres in de officiële bekendmakingen (KOOP).</p>';
   const bekSectie=sectie('05c / Bouwgeschiedenis','Bouwgeschiedenis van deze woning','Gepubliceerde vergunningen en meldingen op dit adres','blauw',bekBlok+'<p class="small" style="margin-bottom:0">Bron: KOOP, Officiële bekendmakingen. Dit overzicht is indicatief en niet noodzakelijk volledig: niet elke vergunning of melding wordt gepubliceerd en de zoekterm moet letterlijk in de titel staan. Vraag de verkoper om vergunningen van verbouwingen.</p>');
   /* --- risico's op deze plek --- */
@@ -2204,6 +2230,7 @@ function render(d, idx){
       ${Klim.kpi(d,idx)}
       <div class="kpi kpi-ind" id="ik-${idx}">${indicKpi(d)}</div>
     </div>
+    <div class="hero-act nodruk"><button class="printbtn" data-print="${idx}" title="Drukt het dossier met funderingscijfer en klimaatcijfer af">Rapport afdrukken</button><button class="printbtn" data-print="${idx}" data-tab="advies" title="Volledig adviseursrapport met voorblad en samenvatting">Adviseursrapport</button><button class="printbtn" data-print="${idx}" data-tab="adviesKort" title="Kort rapport: voorblad, samenvatting, signalen, indicatie en checklist">Kort rapport</button><button class="printbtn" data-deel="${idx}">Deel link</button></div>
     ${advChips.length?`<div class="chip-facts">${advChips.map(c=>`<span>${esc(c)}</span>`).join('')}</div>`:''}
   </div>`;
 
@@ -2218,7 +2245,6 @@ function render(d, idx){
     return !!((a.wonen&&vbo.oppervlakte&&Math.round(a.wonen+(a.overigInpandig||0))!==Math.round(vbo.oppervlakte))||(a.overigInpandig>0)||(a.perceel&&rp&&Math.round(a.perceel)!==Math.round(rp))||(a.bouwjaar&&pand.bouwjaar&&+a.bouwjaar!==+pand.bouwjaar)); }catch(e){ return false; } })();
   const knopBlok=`<div class="panel dtabs" data-i="${idx}">
       <div class="dt-rij dt-links">${duurzaamLink(adr)?`<a class="tab-link" href="${esc(duurzaamLink(adr))}" target="_blank" rel="noopener">Bekijk duurzaamheidsprofiel ↗</a>`:''}${leefbaarLink(adr)?`<a class="tab-link" href="${esc(leefbaarLink(adr))}" target="_blank" rel="noopener">Bekijk leefbaarheid ↗</a>`:''}${marktKnoppen(adr,'tab-link')}</div>
-      <div class="dt-rij dt-act dact"><button class="printbtn" data-print="${idx}" title="Drukt het dossier met funderingscijfer en klimaatcijfer af">Rapport afdrukken</button><button class="printbtn" data-print="${idx}" data-tab="advies" title="Volledig adviseursrapport met voorblad en samenvatting">Adviseursrapport</button><button class="printbtn" data-print="${idx}" data-tab="adviesKort" title="Kort rapport: voorblad, samenvatting, signalen, indicatie en checklist">Kort rapport</button><button class="printbtn" data-deel="${idx}">Deel link</button></div>
     </div>`;
   return `<div class="dwrap" id="dw-${idx}">` + hero
     + `<div data-pane="dossier">`
@@ -2872,7 +2898,7 @@ const Fund = (()=>{
     const gC=gwO?gwO.correctie:0, gU=gwO?gwO.kop:'Geen grondwaterdata beschikbaar';
     const berekend=Math.max(2,Math.min(8,basis+bC+nC+rC+gC)), ovr=(cijferOverride>=2&&cijferOverride<=8)?Math.round(cijferOverride):null, cijfer=ovr||berekend;
     const labels={8:'A',7:'A/B',6:'B',5:'B/C',4:'C/D',3:'D',2:'D/E'};
-    const INFO={8:['Uitstekend','Zeer lage kans op funderingsproblemen. Het pand heeft vrijwel zeker een betonpaalfundering. Funderingsonderzoek is doorgaans niet nodig.'],
+    const INFO={8:['Uitstekend','Zeer lage kans op funderingsproblemen. Het pand heeft vrijwel zeker een betonpaalfundering. Funderingsonderzoek is doorgaans niet nodig. Bespreek dit met de makelaar en/of bouwkundige.'],
       7:['Goed','Lage kans op funderingsproblemen. Bouwjaar, bodem en omgeving geven geen aanleiding tot zorg.'],
       6:['Voldoende','Beperkt risico. Het pand stamt uit een periode waarin houten palen voorkwamen. Let bij aankoop op zichtbare signalen zoals scheuren of klemmende deuren.'],
       5:['Matig','Matig risico. Bouwjaar en/of bodemtype vragen aandacht. Laat de fundering meenemen in een bouwkundige keuring.'],
@@ -3458,6 +3484,12 @@ function rapportAfdrukken(i,tabOverride){
     if(leeg('wo')){ const sc=c.querySelector('#woz-'+i); if(sc) sc.remove(); }
     if(!d.indicBevestigd) c.querySelectorAll('.kpi-ind').forEach(x=>x.remove());
     c.querySelectorAll('.nodruk,.btabs,.kpi-ind button,button.link').forEach(x=>x.remove()); }
+  // publicaties in de buurt: in het rapport alleen de tien dichtstbijzijnde
+  c.querySelectorAll('.bp-meer').forEach(m=>{ const n=m.querySelectorAll('li').length; const p=document.createElement('p'); p.className='small'; p.textContent='En nog '+n+' publicaties binnen 2,5 km. De volledige lijst staat in het dossier op pandwise.nl.'; m.replaceWith(p); });
+  c.querySelectorAll('.bp-lijst li[hidden]').forEach(x=>x.removeAttribute('hidden'));
+  c.querySelectorAll('.sprong,.lh-zoom,.lees-meer,.bp-tabs,.zon-knoppen,.sec-i').forEach(x=>x.remove());
+  c.querySelectorAll('.kv-rest[hidden]').forEach(x=>x.removeAttribute('hidden'));
+  c.querySelectorAll('.kop-knop').forEach(k=>{ const sp=document.createElement('span'); sp.textContent=k.textContent; k.replaceWith(sp); });
   c.querySelectorAll('details').forEach(x=>x.setAttribute('open',''));
   c.querySelectorAll('[id]').forEach(x=>x.removeAttribute('id'));
   const css=[...document.querySelectorAll('style')].map(x=>x.textContent).join('\n');
@@ -3474,7 +3506,39 @@ function rapportAfdrukken(i,tabOverride){
   .panel{box-shadow:none;border-color:#D5DCE3;padding:14px 16px;margin-bottom:12px}
   .panel.sec{break-inside:auto}
   .kop,.kop *{break-inside:avoid!important} .kop{break-after:avoid-page} .panel.sec .kop+*{break-before:avoid-page}
-  .indtabel td.k{width:58%} .indtabel td.num{white-space:nowrap}
+  /* rekentabel: altijd als gewone tabel, ook op A4-breedte */
+  .tabwrap{overflow:visible!important}
+  .indtabel{display:table!important;width:100%!important;table-layout:fixed!important;border-collapse:collapse}
+  .indtabel tbody{display:table-row-group!important;width:auto!important}
+  .indtabel tr{display:table-row!important;padding:0!important}
+  .indtabel th,.indtabel td{display:table-cell!important;padding:5px 8px!important;font-size:11px!important;line-height:1.35!important;white-space:normal!important;overflow-wrap:anywhere;border-bottom:1px solid var(--line)!important;vertical-align:top}
+  .indtabel th{font-size:10px!important;text-align:right!important;background:var(--bg)!important}
+  .indtabel tr:first-child th:first-child{display:table-cell!important;text-align:left!important}
+  .indtabel td.k{width:54%!important;font-weight:500!important;color:var(--text)!important;font-size:11px!important}
+  .indtabel td:not(.k){text-align:right!important;font-weight:600!important;color:var(--primary)!important}
+  /* opmaak rapport */
+  .sec .kop h2::after{display:none!important} .sec .kop h2{cursor:default}
+  .alleen-rapport{display:block!important}
+  .pane-kop{break-before:page;break-after:avoid;font-size:22px!important;margin:0 0 12px!important;padding:0 0 8px!important;border-top:0!important;border-bottom:3px solid var(--accent)}
+  [data-pane="dossier"]{display:block!important} [data-pane="dossier"]>[data-pane]{border-bottom:0!important}
+  [data-pane="klim"]+.panel.sec,[data-pane="fund"]+.panel.sec{break-before:page}
+  .panel.sec{border-top-width:3px!important;border-radius:10px!important}
+  .num-eye{font-size:9.5px!important;padding:2px 7px!important;margin-bottom:3px!important}
+  .sec .kop{margin-bottom:8px!important} .sec .kop .sub{font-size:11px!important}
+  .sec-samen{padding:7px 10px!important;margin-bottom:8px!important;font-size:12px!important}
+  .zon{display:grid!important;grid-template-columns:250px minmax(0,1fr)!important;gap:0 18px!important;align-items:start}
+  .zon .zon-kaart{grid-column:1!important;grid-row:1/span 4!important;margin:0!important;max-width:250px!important}
+  .zon>:not(.zon-kaart){grid-column:2!important;max-width:none!important}
+  .zon .zon-stat{grid-template-columns:1fr!important;margin:0 0 8px!important}
+  .lucht-hero{padding:6px!important;box-shadow:none!important;margin-bottom:12px} .lh-kaart{aspect-ratio:1000/330!important}
+  .buurt-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important} .bcard{padding:9px 12px 6px!important;break-inside:avoid} .bcard h3{min-height:0!important;font-size:13px!important} .bcard .stat{font-size:11.5px!important;padding:5px 0!important}
+  .stat{padding:5px 0!important;font-size:12px!important}
+  .bp-kaart{max-height:300px;object-fit:cover} .bp-lijst li{padding:5px 0!important;break-inside:avoid} .bp-lijst b{font-size:11.5px!important} .bp-uitleg{break-inside:avoid;padding:8px 12px!important;font-size:11.5px!important}
+  .km-tabel td,.km-tabel th{padding:4px 8px!important;font-size:11.5px!important}
+  .samen-strook{box-shadow:none!important;padding:12px 14px!important;break-inside:avoid} .ss-tegels{grid-template-columns:repeat(4,minmax(0,1fr))!important} .ss-tegel b{font-size:19px!important}
+  .tijdlijn li{break-inside:avoid} .leen-vak{break-inside:avoid}
+  table{font-size:11.5px} td,th{padding:5px 8px}
+  .notice{break-inside:avoid;font-size:11.5px}
   .grid2{grid-template-columns:1fr!important} .reg2{grid-template-columns:1fr 1fr!important;gap:0 24px!important}
   .panel.sec:has(.fc-top){break-inside:avoid!important}
   .row{grid-template-columns:1fr 1fr!important}
@@ -4129,7 +4193,7 @@ document.addEventListener('input',e=>{
 });
 
 bronReset();
-const MODEL_VERSIE = '2.51.10'; const MODEL_DATUM = '2026-12-01';
+const MODEL_VERSIE = '2.54.0'; const MODEL_DATUM = '2026-12-01';
 function maakDeelLink(adres, vraagprijs, status, datum) {
   const p=new URLSearchParams(); if(adres) p.set('q',adres); if(vraagprijs) p.set('vp',String(Math.round(vraagprijs))); if(status) p.set('st',status); if(datum) p.set('dt',datum);
   return location.pathname+'#'+p.toString(); }
