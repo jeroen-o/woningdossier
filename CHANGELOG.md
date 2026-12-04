@@ -2,6 +2,16 @@
 
 Ontstaan uit de oorspronkelijke README (28 november 2026). Nieuwste versie bovenaan. De huidige werking staat in [README.md](README.md); constanten van het waardemodel staan in `INDIC` in `index.html`.
 
+### 2.59.0 – Fotodossier: bewaren en hervatten, documenten, meterstanden, verklaring en markeren
+- Dossier bewaren als bestand en later weer inladen om verder te gaan (verkleinde foto's en alle antwoorden; niets op een server).
+- Per onderdeel: jaar van plaatsing, laatste onderhoud en documenten (factuur, garantiebewijs, onderhoudscontract, keuringsrapport) met naam en controlecode.
+- Meterstanden voor stroom, gas, water en stadsverwarming, met het tijdstip van invullen.
+- Verklaring met naam, rol en een handtekening op het scherm (eigen verklaring, geen gekwalificeerde handtekening).
+- Markeer op foto: pijl, cirkel of vrije lijn; het origineel en de controlecode blijven ongewijzigd.
+
+### 2.58.4 – Fotodossier: vaste installaties en voorzieningen
+- Alarminstallatie en achttien andere onderdelen erbij (onder meer airco, laadpaal, thuisbatterij, inbouwapparatuur, zonwering, traplift, septic tank), met de vermelding dat de lijst niets zegt over opstal- of inboedeldekking.
+
 ### 2.41.0 – Funda-aanbod samengevoegd met Marktstatus en WOZ
 - De losse kaart "Zoek je een woning in …" is samengevoegd met het blok Marktstatus en WOZ-waarde. De zes links (zoek op Funda, aanbod op Funda, Kadaster koopsominformatie, WOZ-waardeloket, BAG Viewer, Kadastralekaart.com) staan in twee rijen van drie (twee per rij op tablet, één op een smalle telefoon).
 
