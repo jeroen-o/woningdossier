@@ -2200,7 +2200,7 @@ function render(d, idx){
     'Controleer de buurt: parkeren, voorzieningen, bouwplannen en de staat van de openbare ruimte.',
     'Vraag de verkoopgeschiedenis en reden van verkoop; controleer ontbindende voorwaarden en de koopakte met een makelaar of notaris.'
   ];
-  const checkBlok=`<ul class="vink">${vinkItems.map(x=>'<li>'+esc(x)+'</li>').join('')}</ul><p class="small" style="margin-bottom:0">Algemene checklist, aangepast aan bouwjaar, woningtype en signalen in dit dossier. Geen bouwkundig of juridisch advies.</p>`;
+  const checkBlok=`<ul class="vink">${vinkItems.map(x=>'<li>'+esc(x)+'</li>').join('')}</ul><p style="margin:12px 0 6px"><a class="btn-woz" href="fotos.html#pc=${encodeURIComponent(String((r.adres&&r.adres.postcode)||'').replace(/\s/g,''))}&hn=${encodeURIComponent(String((r.adres&&r.adres.huisnummer)||''))}&tv=${encodeURIComponent(String((r.adres&&r.adres.huis_nlt)||'').replace(String((r.adres&&r.adres.huisnummer)||''),'').trim())}" target="_blank" rel="noopener">Maak een fotodossier van deze woning ↗</a></p><p class="small" style="margin:0 0 8px">Opent in een nieuw tabblad. Je legt de woning vast in foto's, met tijdstip en locatie; de foto's blijven op je eigen toestel.</p><p class="small" style="margin-bottom:0">Algemene checklist, aangepast aan bouwjaar, woningtype en signalen in dit dossier. Geen bouwkundig of juridisch advies.</p>`;
   const vveBlok=appC?`<p style="margin-top:0">Bij een appartement word je automatisch lid van de Vereniging van Eigenaars (VvE). Samen met de andere eigenaren ben je verantwoordelijk voor het onderhoud van de gemeenschappelijke delen, zoals dak, gevel, fundering en eventueel de lift. <b>Vraag daarom vóór je bod naar het Meerjarenonderhoudsplan (MJOP) en de reserves.</b></p>
     <h3>Wat is een MJOP?</h3><p>Een overzicht, meestal opgesteld door een bouwkundig adviseur, van het groot onderhoud van de komende 10 tot 25 jaar: wat, wanneer en tegen welke geschatte kosten. Denk aan schilderwerk, dak, lift, voegwerk en kozijnen.</p>
     <h3>Waarom is dit belangrijk?</h3><ul class="vink">
@@ -4237,7 +4237,7 @@ document.addEventListener('input',e=>{
 });
 
 bronReset();
-const MODEL_VERSIE = '2.54.7'; const MODEL_DATUM = '2026-12-01';
+const MODEL_VERSIE = '2.55.0'; const MODEL_DATUM = '2026-12-01';
 function maakDeelLink(adres, vraagprijs, status, datum) {
   const p=new URLSearchParams(); if(adres) p.set('q',adres); if(vraagprijs) p.set('vp',String(Math.round(vraagprijs))); if(status) p.set('st',status); if(datum) p.set('dt',datum);
   return location.pathname+'#'+p.toString(); }
