@@ -297,6 +297,17 @@ tr.tot td{font-weight:700;font-size:14px;color:#003057;border-top:2px solid #003
 .hash{font-family:monospace;font-size:9px;color:#5B6773} p{margin:0 0 6px} .let{background:#FFF6E5;border-left:4px solid #E5A138;border-radius:6px;padding:7px 10px;margin:6px 0;break-inside:avoid}
 @media screen and (max-width:600px){.kern{grid-template-columns:repeat(2,minmax(0,1fr))}.fb{grid-template-columns:1fr}table{display:block;overflow-x:auto}}
 @media print{.np{display:none!important} body{padding:0}}`;
+const schoonTekst=(v,n)=>typeof v==='string'?v.slice(0,n):'', schoonDatum=v=>{ const d=new Date(v); return v&&!isNaN(d)?d:null; }, schoonGetal=(v,a,b)=>Math.max(a,Math.min(b,+v||0));
+const schoonFotos=ff=>(Array.isArray(ff)?ff:[]).slice(0,200).map(f=>({id:++TELLER,naam:schoonTekst(f&&f.naam,160)||'bestand',grootte:+(f&&f.grootte)||0,gewijzigd:schoonDatum(f&&f.gewijzigd),toegevoegd:schoonDatum(f&&f.toegevoegd)||new Date(0),hash:/^[0-9a-f]{64}$/.test(f&&f.hash)?f.hash:'',url:typeof(f&&f.url)==='string'&&f.url.length<4e6&&/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(f.url)?f.url:null}));
+const veldEls=()=>[...document.querySelectorAll('main input,main select,main textarea')].filter(el=>el.type!=='file'&&!el.closest('[data-los]'));
+const veldKey=el=>el.type==='radio'?(el.name?'r:'+el.name+':'+el.value:''):el.id;
+function veldenLees(){ const o={}; veldEls().forEach(el=>{ const k=veldKey(el); if(k) o[k]=(el.type==='checkbox'||el.type==='radio')?el.checked:el.value; }); return o; }
+function veldenZet(o){ if(!o||typeof o!=='object') return; veldEls().forEach(el=>{ const k=veldKey(el); if(!k||!Object.prototype.hasOwnProperty.call(o,k)) return; const v=o[k]; if(el.type==='checkbox'||el.type==='radio') el.checked=v===true; else if(el.tagName==='SELECT'){ if([...el.options].some(x=>x.value===v)) el.value=v; } else if(typeof v==='string') el.value=v.slice(0,el.maxLength>0?el.maxLength:2000); }); }
+function bewaarInit(o){ $('btnBewaar').addEventListener('click',()=>download(o.bestand+'-'+new Date().toISOString().slice(0,10)+'.json',JSON.stringify({soort:o.soort,versie:1,opgeslagen:new Date().toISOString(),velden:veldenLees(),...o.data()}),'application/json'));
+  $('laadBestand').addEventListener('change',async e=>{ const b=e.target.files[0]; e.target.value=''; if(!b) return; const el=$('laadMelding'); el.hidden=false; el.className='melding'; el.textContent='Bestand inladen…';
+    try{ const d=JSON.parse(await b.text()); if(!d||d.soort!==o.soort) throw new Error('soort'); if(o.vol()&&!confirm('Wat nu is ingevuld wordt vervangen door het bestand. Doorgaan?')){ el.hidden=true; return; }
+      veldenZet(d.velden); await o.zet(d); el.className='melding ok'; el.textContent='Bestand ingeladen (bewaard op '+fmtDatum(schoonDatum(d.opgeslagen))+'). Je kunt verder waar je was gebleven.';
+    }catch(x){ el.className='melding fout'; el.textContent=x instanceof SyntaxError||x.message==='soort'?'Dit bestand is niet op deze pagina bewaard.':'Het bestand kon niet worden ingeladen.'; } }); }
 let RF=[];
 const bijl=ff=>(ff||[]).filter(f=>!f.url).map(f=>`<br><span class="hash">Bijlage: ${esc(f.naam)} · SHA-256 ${esc((f.hash||'').slice(0,32))}</span>`).join('');
 const nFotos=ll=>ll.reduce((a,l)=>a+(l||[]).length,0);
