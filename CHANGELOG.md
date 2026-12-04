@@ -2,6 +2,10 @@
 
 Ontstaan uit de oorspronkelijke README (28 november 2026). Nieuwste versie bovenaan. De huidige werking staat in [README.md](README.md); constanten van het waardemodel staan in `INDIC` in `index.html`.
 
+### 2.71.0 – Onderhoudsplan: hoeveel reserveren
+- Uitleg hoeveel je reserveert voor onderhoud: vuistregel 1 tot 2% van de woningwaarde per jaar afhankelijk van de staat van onderhoud, met voorbeeld, wat het hoger of lager maakt en hoe je het aanpakt.
+- Keuze voor de staat van onderhoud; de uitkomst en het rapport vergelijken het plan met de vuistregel per maand.
+
 ### 2.70.0 – Jaarkalender onderhoud met agenda-export
 - Nieuwe pagina kalender.html (alleen in de footer): terugkerende klussen per maand, afgestemd op wat er in huis is, afvinken, verplaatsen, eigen klussen, en een agenda-bestand (.ics) met herhalende afspraken en herinnering; pdf, CSV en bewaren als bestand.
 - Onderhoudsplan (mjop.html): gepland onderhoud als afspraken naar de agenda (.ics); verwijzing naar de jaarkalender.
