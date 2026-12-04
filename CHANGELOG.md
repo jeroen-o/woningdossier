@@ -2,6 +2,12 @@
 
 Ontstaan uit de oorspronkelijke README (28 november 2026). Nieuwste versie bovenaan. De huidige werking staat in [README.md](README.md); constanten van het waardemodel staan in `INDIC` in `index.html`.
 
+### 2.67.0 – Vindbaarheid van de hulppagina's (SEO en GEO)
+- Alle zeven hulppagina's: titel met het zoekwoord vooraan, Open Graph- en Twitter-tags, hreflang, verwijzing naar llms.txt en gestructureerde gegevens (WebApplication, BreadcrumbList, FAQPage).
+- Zichtbaar blok Veelgestelde vragen op elke hulppagina, gelijk aan de gestructureerde gegevens.
+- Hoofdpagina: vraag over de andere hulpmiddelen met links, hasPart in de gestructureerde gegevens.
+- llms.txt: lijst van hulpmiddelen met links en de veelgestelde vragen per hulpmiddel; sitemap bijgewerkt.
+
 ### 2.66.0 – Naam, datum en tijd in de bestandsnaam
 - Bewaarde bestanden, CSV-lijsten en de pdf-titel van alle hulppagina's en het fotodossier krijgen de ingevulde naam (of het adres), de datum en de tijd in de bestandsnaam, bijvoorbeeld schademelding-Jan-Jansen-2026-12-04-2124.json.
 
