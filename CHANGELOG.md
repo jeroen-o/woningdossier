@@ -2,6 +2,13 @@
 
 Ontstaan uit de oorspronkelijke README (28 november 2026). Nieuwste versie bovenaan. De huidige werking staat in [README.md](README.md); constanten van het waardemodel staan in `INDIC` in `index.html`.
 
+### 2.64.0 – Rapporten van de hulppagina's
+- Nieuwe rapportopmaak voor inboedel, herbouw, schade, dagwaarde, boedelbeschrijving en inboedel vastleggen: kopband, kerncijfers bovenaan, genummerde foto's in de tabellen en een fotobijlage met grote foto's, bestandsgegevens en volledige controlecode, paginanummers.
+- Herbouwwaarde: foto's van de woning toevoegen; adres en BAG-gegevens en de waarschuwingen staan in het rapport.
+- Dagwaarde: foto's en bonnen per voorwerp.
+- Inboedelwaarde: totaal per ruimte en de polisgrenzen in het rapport; bonnen die geen foto zijn staan als bijlage vermeld.
+- Fotodossier: dezelfde kopband en paginanummers, grotere foto's.
+
 ### 2.63.0 – Inboedel vastleggen
 - Nieuwe pagina vastleggen.html (alleen in de footer): inboedellijst regel voor regel met artikel, kenmerk, ruimte, aantal, aankoopmaand en -jaar, prijs per stuk, staat, vaste waarde en opmerking; gegroepeerd per ruimte, foto's en bonnen per regel, bewerken en kopiëren, pdf, CSV en bewaren als bestand.
 
