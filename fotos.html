@@ -93,7 +93,7 @@
       <li>Vul de postcode en het huisnummer in. PandWise zoekt het adres op.</li>
       <li>Maak of kies per onderdeel een foto. Sta toe dat je toestel zijn locatie deelt; dat is de plek van het uploaden.</li>
       <li>PandWise leest uit elke foto wanneer en waar die is genomen en vergelijkt dat met het adres.</li>
-      <li>Sla het fotodossier op als pdf en deel het met je adviseur of makelaar.</li>
+      <li>Sla het fotodossier op als pdf en deel het met je adviseur of makelaar. Met deze foto's kan die de staat van de woning beoordelen.</li>
     </ol>
     <p class="small" style="margin:10px 0 0"><b>De foto's blijven op je eigen toestel.</b> Er wordt niets naar PandWise of een server gestuurd en er wordt niets bewaard: sluit je dit tabblad, dan is alles weg. Alleen de postcode en het huisnummer gaan naar de adresdienst van de overheid (PDOK) om het adres op te zoeken.</p>
   </section>
@@ -116,7 +116,7 @@
 
   <section class="panel" aria-labelledby="fotoKop">
     <h2 id="fotoKop">2. De foto's</h2>
-    <p class="sub">Maak de foto's bij voorkeur nu, op het adres. Je kunt per onderdeel meer foto's toevoegen.</p>
+    <p class="sub">Maak de foto's bij voorkeur nu, op het adres. Je kunt per onderdeel meer foto's toevoegen. Fotografeer ook wat niet in orde is: vochtplekken, scheuren, roest of houtrot.</p>
     <div class="teller" aria-live="polite">
       <div><span>Foto's</span><b id="tAantal">0</b></div>
       <div><span>Op het adres</span><b id="tOp">0</b></div>
@@ -153,9 +153,9 @@ const OP_ADRES=75, IN_BUURT=300;   // meter; gps is binnenshuis vaak tientallen 
 /* ---------- toestand (alleen in het geheugen) ---------- */
 const S={adres:null, toestel:null, slots:[], fotos:[], teller:0};
 const GROEPEN=[
- ['Buitenkant',[['voorkant','Voorkant van de woning','De hele voorgevel, vanaf de straat'],['voordeur','Voordeur','Met het huisnummer in beeld als dat kan'],['achterkant','Achterkant','De achtergevel en de tuin of het balkon'],['zijkant-l','Zijkant links','Alleen als de woning een vrije zijgevel heeft',true],['zijkant-r','Zijkant rechts','Alleen als de woning een vrije zijgevel heeft',true],['dak','Dak','Dakbedekking, dakkapel, schoorsteen'],['dakgoot','Dakgoot','Zo dichtbij als veilig kan'],['regenpijp','Regenpijp','Ook de aansluiting op de grond']]],
+ ['Buitenkant',[['voorkant','Voorkant van de woning','De hele voorgevel, vanaf de straat'],['voordeur','Voordeur','Met het huisnummer in beeld als dat kan'],['achterkant','Achterkant','De achtergevel en de tuin of het balkon'],['zijkant-l','Zijkant links','Alleen als de woning een vrije zijgevel heeft',true],['zijkant-r','Zijkant rechts','Alleen als de woning een vrije zijgevel heeft',true],['dak','Dak','Dakbedekking, dakkapel, schoorsteen'],['dakgoot','Dakgoot','Zo dichtbij als veilig kan'],['regenpijp','Regenpijp','Ook de aansluiting op de grond'],['tuin','Tuin','Overzicht, erfafscheiding en bestrating',true],['tuinhuis','Tuinhuis','Buitenkant en binnenkant',true],['garage','Garage','Buitenkant, binnenkant, vloer en dak',true],['schuur','Schuur of berging','Buitenkant en binnenkant',true]]],
  ['Meters en installaties',[['meterkast','Meterkast','De hele kast, met de groepen leesbaar'],['watermeter','Watermeter','Met de meterstand leesbaar'],['gasmeter','Gasmeter','Met de meterstand leesbaar',true],['cv','Cv-ketel of warmtepomp','Met het typeplaatje als dat kan',true]]],
- ['Binnen',[['woonkamer','Woonkamer',''],['keuken','Keuken',''],['badkamer','Badkamer',''],['toilet','Toilet','',true],['slaapkamer-1','Slaapkamer 1',''],['slaapkamer-2','Slaapkamer 2','',true]]]
+ ['Binnen',[['woonkamer','Woonkamer','Overzicht, vloer, plafond en kozijnen'],['keuken','Keuken','Overzicht, aanrecht, apparatuur en kraan'],['badkamer','Badkamer','Overzicht, tegelwerk, kitnaden en afvoer'],['badkamer-2','Tweede badkamer','',true],['toilet','Toilet','Ook de vloer en de aansluiting',true],['toilet-2','Tweede toilet','',true],['slaapkamer-1','Slaapkamer 1',''],['slaapkamer-2','Slaapkamer 2','',true],['kruipruimte','Kruipruimte','Door het luik: bodem, leidingen, balken en vocht',true]]]
 ];
 GROEPEN.forEach(([g,items])=>items.forEach(([id,naam,hint,optie])=>S.slots.push({id,naam,hint:hint||'',groep:g,optie:!!optie})));
 
