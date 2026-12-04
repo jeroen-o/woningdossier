@@ -67,6 +67,7 @@
   details.groep[open]>summary::after{transform:rotate(45deg)}
   .groep-naam{font-family:var(--head);font-weight:800;font-size:17px;color:var(--primary)}.groep-stand{font-size:13px;color:var(--muted)}
   details.groep>summary:focus-visible{outline:3px solid rgba(229,161,56,.95);outline-offset:2px;border-radius:8px}
+  .waarom{margin-top:14px;border:1px solid #F3DDB0;border-left:4px solid var(--accent);border-radius:12px;padding:12px 14px;background:var(--warn-bg)}.waarom h3{font-size:16px;margin:0 0 4px}.waarom ul{margin:0 0 8px;padding-left:20px}.waarom li{margin:3px 0}.waarom p{margin:0;font-size:14.5px}
   .handleiding{margin-top:12px;border:1px solid var(--line);border-radius:12px;padding:0 14px;background:var(--bg)}
   .handleiding>summary{cursor:pointer;font-weight:700;color:var(--primary);min-height:48px;display:flex;align-items:center}
   .handleiding h3{font-size:15px;margin:14px 0 4px}.handleiding ul{margin:0 0 6px;padding-left:20px}.handleiding li{margin:3px 0;font-size:14.5px}.handleiding[open]{padding-bottom:12px}
@@ -123,6 +124,11 @@
       <li>Sla het fotodossier op als pdf en deel het met je adviseur of makelaar. Met deze foto's kan die de staat van de woning beoordelen.</li>
     </ol>
     <p class="small" style="margin:10px 0 0"><b>De foto's blijven op je eigen toestel.</b> Er wordt niets naar PandWise of een server gestuurd en er wordt niets bewaard: sluit je dit tabblad, dan is alles weg. Alleen de postcode en het huisnummer gaan naar de adresdienst van de overheid (PDOK) om het adres op te zoeken.</p>
+    <div class="waarom">
+      <h3>Waarom een eigen woningdossier?</h3>
+      <ul><li><b>Bij verkoop</b> laat je zien in welke staat de woning was en wat je hebt gemeld.</li><li><b>Bij schade</b> kun je je verzekeraar laten zien hoe de woning er op dat moment uitzag.</li></ul>
+      <p><b>Vul het eerlijk en volledig in.</b> Blijkt later bij schade dat foto's niet kloppen, of dat bijvoorbeeld een lekkage al eerder bestond en niet is gemeld, dan kan dat leiden tot een beperkte dekking of tot aansprakelijkheid. Of iets gedekt is, bepaalt je verzekeraar aan de hand van de polisvoorwaarden.</p>
+    </div>
     <details class="handleiding" id="handleiding">
       <summary>Handleiding: stap voor stap</summary>
       <h3>Voordat je begint</h3>
@@ -177,7 +183,7 @@
 
   <section class="panel" aria-labelledby="staatKop">
     <h2 id="staatKop">3. De staat van de woning</h2>
-    <p class="sub">Jouw eigen indruk als bewoner of koper. Sla over wat je niet weet; het is geen keuring.</p>
+    <p class="sub">Jouw eigen indruk als bewoner of koper. Sla over wat je niet weet; het is geen keuring. Meld gebreken die je kent: een gebrek dat later bekend blijkt te zijn geweest en niet is gemeld, kan gevolgen hebben voor de dekking of voor je aansprakelijkheid.</p>
     <h3>Staat per onderdeel</h3>
     <p class="small" style="margin:2px 0 8px">Fundering, kruipruimte, vloeren, muren, metsel- en voegwerk, dak, goten, schoorstenen, kozijnen en schilderwerk.</p>
     <div id="staatBouw" class="vragen"></div>
@@ -467,7 +473,7 @@ function rapport(){
       <div><span>Tijdstip in de foto</span><b>${klaar.filter(f=>f.genomen).length} van ${klaar.length}</b></div><div><span>Onderdelen zonder foto</span><b>${ontbreekt.length?esc(ontbreekt.join(', ')):'geen'}</b></div></div>
     ${staatHtml}
     ${groepen}
-    <p class="voet"><b>Toelichting.</b> De staat per onderdeel, de bevindingen over installaties en de gebreken zijn de eigen opgave van degene die dit dossier heeft ingevuld; het is geen oordeel van een bouwkundige en geen volledige opgave van gebreken. "Op het adres" betekent binnen ${OP_ADRES} meter van de coördinaat van het adres (of binnen de opgegeven onnauwkeurigheid van de gps als die groter is); "in de buurt" tot ${IN_BUURT} meter. Bij een foto die live in de pagina is genomen, zijn het tijdstip en de locatie op dat moment door het toestel vastgelegd; die foto kan niet eerder of elders zijn gemaakt, tenzij de klok of de locatie van het toestel zelf is gemanipuleerd. Bij een gekozen bestand komen het tijdstip en de locatie uit de gegevens die de camera in het bestand opslaat; de tijd en de locatie van de upload komen uit het toestel waarmee is geüpload. Deze gegevens kunnen ontbreken, onnauwkeurig zijn of zijn aangepast, en veel telefoons verwijderen de locatie uit een foto bij het kiezen uit de galerij. De controlecode (SHA-256) hoort bij het oorspronkelijke bestand: wie dat bestand heeft, kan nagaan dat het niet is gewijzigd. Dit fotodossier is een hulpmiddel en geen bewijs, geen bouwkundige keuring en geen taxatie. De foto's zijn niet door PandWise opgeslagen. Adresgegevens: PDOK Locatieserver.</p>
+    <p class="voet"><b>Toelichting.</b> De staat per onderdeel, de bevindingen over installaties en de gebreken zijn de eigen opgave van degene die dit dossier heeft ingevuld; het is geen oordeel van een bouwkundige en geen volledige opgave van gebreken. Blijkt later dat foto's of opgaven niet kloppen, of dat een gebrek al eerder bestond en niet is gemeld, dan kan dat leiden tot een beperkte dekking of tot aansprakelijkheid; of iets gedekt is, bepaalt de verzekeraar aan de hand van de polisvoorwaarden. "Op het adres" betekent binnen ${OP_ADRES} meter van de coördinaat van het adres (of binnen de opgegeven onnauwkeurigheid van de gps als die groter is); "in de buurt" tot ${IN_BUURT} meter. Bij een foto die live in de pagina is genomen, zijn het tijdstip en de locatie op dat moment door het toestel vastgelegd; die foto kan niet eerder of elders zijn gemaakt, tenzij de klok of de locatie van het toestel zelf is gemanipuleerd. Bij een gekozen bestand komen het tijdstip en de locatie uit de gegevens die de camera in het bestand opslaat; de tijd en de locatie van de upload komen uit het toestel waarmee is geüpload. Deze gegevens kunnen ontbreken, onnauwkeurig zijn of zijn aangepast, en veel telefoons verwijderen de locatie uit een foto bij het kiezen uit de galerij. De controlecode (SHA-256) hoort bij het oorspronkelijke bestand: wie dat bestand heeft, kan nagaan dat het niet is gewijzigd. Dit fotodossier is een hulpmiddel en geen bewijs, geen bouwkundige keuring en geen taxatie. De foto's zijn niet door PandWise opgeslagen. Adresgegevens: PDOK Locatieserver.</p>
     </body></html>`);
   w.document.close();
 }
