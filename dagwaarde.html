@@ -195,7 +195,7 @@
       <div class="rij2" id="wieRij" hidden><div><label for="iWie">Gaat naar</label><select id="iWie"></select></div><div></div></div>
       <button type="submit" class="sec">Voeg toe</button>
     </form>
-    <div id="items"></div>
+    <div id="items" data-los></div>
     <div id="uit" role="status" aria-live="polite"></div>
   </section>
 
@@ -211,7 +211,11 @@
     <div class="acties">
       <button type="button" id="btnRapport" disabled>Overzicht afdrukken / opslaan als PDF</button>
       <button type="button" class="sec" id="btnCsv" disabled>Download lijst (CSV)</button>
+      <button type="button" class="sec" id="btnBewaar">Bewaar als bestand</button>
+      <label class="knop sec kies"><span>Laad een bewaard bestand</span><input type="file" id="laadBestand" accept=".json,application/json" aria-label="Laad een eerder bewaard bestand"></label>
     </div>
+    <div id="laadMelding" class="melding" role="status" aria-live="polite" hidden></div>
+    <p class="small" style="margin:10px 0 0">Met <b>Bewaar als bestand</b> zet je alles wat je hebt ingevuld, met de foto's, in één bestand op je eigen toestel. Laad het later weer in om verder te gaan. Het bestand bevat persoonlijke gegevens; deel het alleen met wie het nodig heeft.</p>
     <details class="handleiding"><summary>Begrippen: welke waarde is wat?</summary>
       <ul><li><b>Aankoopwaarde</b>: wat er op de aankoopdatum voor is betaald.</li><li><b>Nieuwwaarde</b>: wat het nu kost om een nieuw voorwerp van dezelfde soort en kwaliteit te kopen.</li><li><b>Dagwaarde</b>: de nieuwwaarde min de waardevermindering door ouderdom en slijtage, op de peildatum.</li><li><b>Marktwaarde</b>: wat het voorwerp bij verkoop op de vrije markt zou opbrengen, bijvoorbeeld tweedehands. Die kan lager zijn dan de berekende dagwaarde.</li><li><b>Restwaarde</b>: wat een voorwerp aan het einde van zijn levensduur nog waard is.</li><li><b>Liquidatiewaarde</b>: de opbrengst bij gedwongen of snelle verkoop; meestal lager dan de marktwaarde.</li><li><b>Peildatum</b>: de dag waarop de waarde geldt, bijvoorbeeld de dag van de schade, het overlijden of het uit elkaar gaan.</li></ul>
     </details>
@@ -273,6 +277,17 @@ tr.tot td{font-weight:700;font-size:14px;color:#003057;border-top:2px solid #003
 .hash{font-family:monospace;font-size:9px;color:#5B6773} p{margin:0 0 6px} .let{background:#FFF6E5;border-left:4px solid #E5A138;border-radius:6px;padding:7px 10px;margin:6px 0;break-inside:avoid}
 @media screen and (max-width:600px){.kern{grid-template-columns:repeat(2,minmax(0,1fr))}.fb{grid-template-columns:1fr}table{display:block;overflow-x:auto}}
 @media print{.np{display:none!important} body{padding:0}}`;
+const schoonTekst=(v,n)=>typeof v==='string'?v.slice(0,n):'', schoonDatum=v=>{ const d=new Date(v); return v&&!isNaN(d)?d:null; }, schoonGetal=(v,a,b)=>Math.max(a,Math.min(b,+v||0));
+const schoonFotos=ff=>(Array.isArray(ff)?ff:[]).slice(0,200).map(f=>({id:++TELLER,naam:schoonTekst(f&&f.naam,160)||'bestand',grootte:+(f&&f.grootte)||0,gewijzigd:schoonDatum(f&&f.gewijzigd),toegevoegd:schoonDatum(f&&f.toegevoegd)||new Date(0),hash:/^[0-9a-f]{64}$/.test(f&&f.hash)?f.hash:'',url:typeof(f&&f.url)==='string'&&f.url.length<4e6&&/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(f.url)?f.url:null}));
+const veldEls=()=>[...document.querySelectorAll('main input,main select,main textarea')].filter(el=>el.type!=='file'&&!el.closest('[data-los]'));
+const veldKey=el=>el.type==='radio'?(el.name?'r:'+el.name+':'+el.value:''):el.id;
+function veldenLees(){ const o={}; veldEls().forEach(el=>{ const k=veldKey(el); if(k) o[k]=(el.type==='checkbox'||el.type==='radio')?el.checked:el.value; }); return o; }
+function veldenZet(o){ if(!o||typeof o!=='object') return; veldEls().forEach(el=>{ const k=veldKey(el); if(!k||!Object.prototype.hasOwnProperty.call(o,k)) return; const v=o[k]; if(el.type==='checkbox'||el.type==='radio') el.checked=v===true; else if(el.tagName==='SELECT'){ if([...el.options].some(x=>x.value===v)) el.value=v; } else if(typeof v==='string') el.value=v.slice(0,el.maxLength>0?el.maxLength:2000); }); }
+function bewaarInit(o){ $('btnBewaar').addEventListener('click',()=>download(o.bestand+'-'+new Date().toISOString().slice(0,10)+'.json',JSON.stringify({soort:o.soort,versie:1,opgeslagen:new Date().toISOString(),velden:veldenLees(),...o.data()}),'application/json'));
+  $('laadBestand').addEventListener('change',async e=>{ const b=e.target.files[0]; e.target.value=''; if(!b) return; const el=$('laadMelding'); el.hidden=false; el.className='melding'; el.textContent='Bestand inladen…';
+    try{ const d=JSON.parse(await b.text()); if(!d||d.soort!==o.soort) throw new Error('soort'); if(o.vol()&&!confirm('Wat nu is ingevuld wordt vervangen door het bestand. Doorgaan?')){ el.hidden=true; return; }
+      veldenZet(d.velden); await o.zet(d); el.className='melding ok'; el.textContent='Bestand ingeladen (bewaard op '+fmtDatum(schoonDatum(d.opgeslagen))+'). Je kunt verder waar je was gebleven.';
+    }catch(x){ el.className='melding fout'; el.textContent=x instanceof SyntaxError||x.message==='soort'?'Dit bestand is niet op deze pagina bewaard.':'Het bestand kon niet worden ingeladen.'; } }); }
 let RF=[];
 const bijl=ff=>(ff||[]).filter(f=>!f.url).map(f=>`<br><span class="hash">Bijlage: ${esc(f.naam)} · SHA-256 ${esc((f.hash||'').slice(0,32))}</span>`).join('');
 const nFotos=ll=>ll.reduce((a,l)=>a+(l||[]).length,0);
@@ -329,6 +344,7 @@ document.querySelector('main').addEventListener('click',e=>{ const fw=e.target.c
 document.querySelector('main').addEventListener('change',async e=>{ if(e.target.type==='file'&&e.target.dataset.ifoto){ const files=[...e.target.files], it=S.items.find(x=>x.id===+e.target.dataset.ifoto); e.target.value=''; if(it){ for(const f of files) it.fotos.push(await leesBestand(f)); teken(); } return; } const w=e.target.closest('[data-wie]'); if(w){ const i=S.items.find(x=>x.id===+w.dataset.wie); if(i){ i.wie=w.value; teken(); } return; }
   if(e.target.id==='dDoel'){ const t=TIPS[e.target.value], el=$('doelTips'); el.hidden=!t; el.innerHTML=t?t.map(x=>`<li>${x}</li>`).join(''):''; teken(); } else if(e.target.id==='dPeil'||e.target.id==='naamA'||e.target.id==='naamB') teken(); });
 $('btnRapport').addEventListener('click',rapport); $('btnCsv').addEventListener('click',csv);
+bewaarInit({soort:'pandwise-dagwaarde',bestand:'dagwaarde',vol:()=>S.items.length>0,data:()=>({items:S.items}),zet:async d=>{ const nu=new Date().getFullYear(); S.items=(Array.isArray(d.items)?d.items:[]).slice(0,2000).map(i=>({id:++TELLER,fotos:schoonFotos(i&&i.fotos),oms:schoonTekst(i&&i.oms,120)||'Voorwerp',jaar:Math.round(schoonGetal(i&&i.jaar,1900,nu)),aankoop:Math.round(schoonGetal(i&&i.aankoop,0,1e9)),nieuw:Math.round(schoonGetal(i&&i.nieuw,0,1e9)),pct:schoonGetal(i&&i.pct,0,100),onder:schoonGetal(i&&i.onder,0,100),geen:!!(i&&i.geen),wie:['A','B'].includes(i&&i.wie)?i.wie:''})); const t=TIPS[$('dDoel').value], el=$('doelTips'); el.hidden=!t; el.innerHTML=t?t.map(x=>`<li>${x}</li>`).join(''):''; await cpiLaad(); teken(); }});
 window.addEventListener('beforeunload',e=>{ if(S.items.length){ e.preventDefault(); e.returnValue=''; } });
 teken();
 })();

@@ -2,6 +2,9 @@
 
 Ontstaan uit de oorspronkelijke README (28 november 2026). Nieuwste versie bovenaan. De huidige werking staat in [README.md](README.md); constanten van het waardemodel staan in `INDIC` in `index.html`.
 
+### 2.65.0 – Bewaar als bestand op alle hulppagina's
+- Herbouwwaarde, schade melden en dagwaarde hebben nu ook Bewaar als bestand en Laad een bewaard bestand: alle ingevulde velden, lijsten en foto's in één bestand op het eigen toestel, met controle van de inhoud bij het inladen.
+
 ### 2.64.0 – Rapporten van de hulppagina's
 - Nieuwe rapportopmaak voor inboedel, herbouw, schade, dagwaarde, boedelbeschrijving en inboedel vastleggen: kopband, kerncijfers bovenaan, genummerde foto's in de tabellen en een fotobijlage met grote foto's, bestandsgegevens en volledige controlecode, paginanummers.
 - Herbouwwaarde: foto's van de woning toevoegen; adres en BAG-gegevens en de waarschuwingen staan in het rapport.

@@ -212,7 +212,7 @@
       <ul><li><b>Nieuwwaarde</b> is wat het kost om hetzelfde nu nieuw te kopen. De meeste inboedelverzekeringen gaan daarvan uit.</li><li><b>Dagwaarde</b> is de nieuwwaarde min een bedrag voor ouderdom en slijtage. Verzekeraars vergoeden vaak de dagwaarde bij oudere spullen, bijvoorbeeld als iets vlak voor de schade minder dan ongeveer 40% van de nieuwwaarde waard was, en bij bepaalde soorten zoals fietsen of brommers.</li><li>Voor die afschrijving gebruikt elke verzekeraar eigen afschrijvingslijsten per soort voorwerp. Wij rekenen die niet voor je uit: vul het aankoopjaar en het aankoopbedrag in, dan kan de verzekeraar dat doen.</li><li>Bij schade aan de woning zelf gaat het meestal om de herstelkosten; een offerte van een vakman is dan het uitgangspunt.</li></ul>
     </details>
     <p class="small" style="margin:0 0 10px">Wil je de dagwaarde van een voorwerp uitrekenen? Gebruik de <a href="dagwaarde.html">rekenhulp dagwaarde</a>.</p>
-    <div id="zaken"></div>
+    <div id="zaken" data-los></div>
     <div id="zaakUit" role="status" aria-live="polite"></div>
   </section>
 
@@ -237,7 +237,11 @@
     <div class="acties" style="margin-top:12px">
       <button type="button" id="btnRapport">Schadeformulier afdrukken / opslaan als PDF</button>
       <button type="button" class="sec" id="btnKopie">Kopieer de tekst voor een e-mail</button>
+      <button type="button" class="sec" id="btnBewaar">Bewaar als bestand</button>
+      <label class="knop sec kies"><span>Laad een bewaard bestand</span><input type="file" id="laadBestand" accept=".json,application/json" aria-label="Laad een eerder bewaard bestand"></label>
     </div>
+    <div id="laadMelding" class="melding" role="status" aria-live="polite" hidden></div>
+    <p class="small" style="margin:10px 0 0">Met <b>Bewaar als bestand</b> zet je alles wat je hebt ingevuld, met de foto's, in één bestand op je eigen toestel. Laad het later weer in om verder te gaan. Het bestand bevat persoonlijke gegevens; deel het alleen met wie het nodig heeft.</p>
     <div id="kopieMelding" class="melding" role="status" aria-live="polite" hidden></div>
     <p class="small" style="margin:12px 0 0"><b>Wat dit wel en niet is.</b> Dit is een hulpmiddel om je melding voor te bereiden, geen schademelding bij een verzekeraar en geen oordeel over dekking of vergoeding. Schadebedragen zijn je eigen schatting. Bewaar beschadigde spullen, bonnen en offertes tot de schade is afgehandeld. Het formulier bevat persoonlijke gegevens; deel het alleen met je verzekeraar of adviseur.</p>
   </section>
@@ -297,6 +301,17 @@ tr.tot td{font-weight:700;font-size:14px;color:#003057;border-top:2px solid #003
 .hash{font-family:monospace;font-size:9px;color:#5B6773} p{margin:0 0 6px} .let{background:#FFF6E5;border-left:4px solid #E5A138;border-radius:6px;padding:7px 10px;margin:6px 0;break-inside:avoid}
 @media screen and (max-width:600px){.kern{grid-template-columns:repeat(2,minmax(0,1fr))}.fb{grid-template-columns:1fr}table{display:block;overflow-x:auto}}
 @media print{.np{display:none!important} body{padding:0}}`;
+const schoonTekst=(v,n)=>typeof v==='string'?v.slice(0,n):'', schoonDatum=v=>{ const d=new Date(v); return v&&!isNaN(d)?d:null; }, schoonGetal=(v,a,b)=>Math.max(a,Math.min(b,+v||0));
+const schoonFotos=ff=>(Array.isArray(ff)?ff:[]).slice(0,200).map(f=>({id:++TELLER,naam:schoonTekst(f&&f.naam,160)||'bestand',grootte:+(f&&f.grootte)||0,gewijzigd:schoonDatum(f&&f.gewijzigd),toegevoegd:schoonDatum(f&&f.toegevoegd)||new Date(0),hash:/^[0-9a-f]{64}$/.test(f&&f.hash)?f.hash:'',url:typeof(f&&f.url)==='string'&&f.url.length<4e6&&/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(f.url)?f.url:null}));
+const veldEls=()=>[...document.querySelectorAll('main input,main select,main textarea')].filter(el=>el.type!=='file'&&!el.closest('[data-los]'));
+const veldKey=el=>el.type==='radio'?(el.name?'r:'+el.name+':'+el.value:''):el.id;
+function veldenLees(){ const o={}; veldEls().forEach(el=>{ const k=veldKey(el); if(k) o[k]=(el.type==='checkbox'||el.type==='radio')?el.checked:el.value; }); return o; }
+function veldenZet(o){ if(!o||typeof o!=='object') return; veldEls().forEach(el=>{ const k=veldKey(el); if(!k||!Object.prototype.hasOwnProperty.call(o,k)) return; const v=o[k]; if(el.type==='checkbox'||el.type==='radio') el.checked=v===true; else if(el.tagName==='SELECT'){ if([...el.options].some(x=>x.value===v)) el.value=v; } else if(typeof v==='string') el.value=v.slice(0,el.maxLength>0?el.maxLength:2000); }); }
+function bewaarInit(o){ $('btnBewaar').addEventListener('click',()=>download(o.bestand+'-'+new Date().toISOString().slice(0,10)+'.json',JSON.stringify({soort:o.soort,versie:1,opgeslagen:new Date().toISOString(),velden:veldenLees(),...o.data()}),'application/json'));
+  $('laadBestand').addEventListener('change',async e=>{ const b=e.target.files[0]; e.target.value=''; if(!b) return; const el=$('laadMelding'); el.hidden=false; el.className='melding'; el.textContent='Bestand inladen…';
+    try{ const d=JSON.parse(await b.text()); if(!d||d.soort!==o.soort) throw new Error('soort'); if(o.vol()&&!confirm('Wat nu is ingevuld wordt vervangen door het bestand. Doorgaan?')){ el.hidden=true; return; }
+      veldenZet(d.velden); await o.zet(d); el.className='melding ok'; el.textContent='Bestand ingeladen (bewaard op '+fmtDatum(schoonDatum(d.opgeslagen))+'). Je kunt verder waar je was gebleven.';
+    }catch(x){ el.className='melding fout'; el.textContent=x instanceof SyntaxError||x.message==='soort'?'Dit bestand is niet op deze pagina bewaard.':'Het bestand kon niet worden ingeladen.'; } }); }
 let RF=[];
 const bijl=ff=>(ff||[]).filter(f=>!f.url).map(f=>`<br><span class="hash">Bijlage: ${esc(f.naam)} · SHA-256 ${esc((f.hash||'').slice(0,32))}</span>`).join('');
 const nFotos=ll=>ll.reduce((a,l)=>a+(l||[]).length,0);
@@ -351,6 +366,7 @@ document.querySelector('main').addEventListener('click',e=>{ const w=e.target.cl
   const zw=e.target.closest('[data-zaakweg]'); if(zw){ S.zaken=S.zaken.filter(z=>z.id!==+zw.dataset.zaakweg); teken(); } });
 $('zaakForm').addEventListener('submit',e=>{ e.preventDefault(); const oms=v('zOms'); if(!oms){ $('zOms').focus(); return; } S.zaken.push({id:++TELLER,oms,soort:$('zSoort').value,jaar:v('zJaar').replace(/\D/g,'').slice(0,4),aankoop:heel(v('zAankoop')),schade:heel(v('zSchade')),herstel:$('zHerstel').value,fotos:[]}); ['zOms','zJaar','zAankoop','zSchade'].forEach(id=>$(id).value=''); teken(); $('zOms').focus(); });
 $('btnRapport').addEventListener('click',rapport); $('btnKopie').addEventListener('click',kopieer);
+bewaarInit({soort:'pandwise-schade',bestand:'schademelding',vol:()=>S.fotos.length>0||S.zaken.length>0||!!v('sToedracht'),data:()=>({fotos:S.fotos,zaken:S.zaken}),zet:d=>{ const kies=(id,w)=>[...$(id).options].some(o=>o.value===w)?w:$(id).options[0].value; S.fotos=schoonFotos(d.fotos); S.zaken=(Array.isArray(d.zaken)?d.zaken:[]).slice(0,500).map(z=>({id:++TELLER,oms:schoonTekst(z&&z.oms,120)||'Voorwerp',soort:kies('zSoort',z&&z.soort),jaar:schoonTekst(z&&z.jaar,4).replace(/\D/g,''),aankoop:Math.round(schoonGetal(z&&z.aankoop,0,1e9)),schade:Math.round(schoonGetal(z&&z.schade,0,1e9)),herstel:kies('zHerstel',z&&z.herstel),fotos:schoonFotos(z&&z.fotos)})); $('sOorzaak').dispatchEvent(new Event('change',{bubbles:true})); teken(); }});
 window.addEventListener('beforeunload',e=>{ if(S.fotos.length||S.zaken.length||v('sToedracht')){ e.preventDefault(); e.returnValue=''; } });
 teken();
 })();
