@@ -2,6 +2,10 @@
 
 Ontstaan uit de oorspronkelijke README (28 november 2026). Nieuwste versie bovenaan. De huidige werking staat in [README.md](README.md); constanten van het waardemodel staan in `INDIC` in `index.html`.
 
+### 2.61.0 – Dagwaarde op een eigen pagina
+- Nieuwe pagina dagwaarde.html (alleen in de footer): lijst van voorwerpen met peildatum, indexering met de CBS-prijsindex of eigen nieuwwaarde, afschrijving per jaar met ondergrens, niet afschrijven voor kunst en antiek, verdeling tussen twee personen met verrekening, pdf en CSV.
+- De rekenhulp dagwaarde is van schade.html verhuisd naar deze pagina; schade.html verwijst ernaar.
+
 ### 2.60.2 – Schade melden: rekenhulp dagwaarde
 - Dagwaarde door indexering en afschrijving: aankoopbedrag geïndexeerd met de consumentenprijsindex van het CBS (of eigen nieuwwaarde), min de afschrijving per jaar uit de lijst van de eigen verzekeraar; met toets aan de gangbare 40%-grens.
 
