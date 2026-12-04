@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PandWise – inboedel vastleggen: lijst met foto's, aankoopdatum en prijs</title>
+<meta name="description" content="Leg je inboedel vast in één lijst: artikel, kenmerk, ruimte, aantal, aankoopdatum, prijs, staat en foto's. Voor verzekering, taxatie, erfenis of echtscheiding. Er wordt niets verstuurd.">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#003057">
+<link rel="canonical" href="https://pandwise.nl/vastleggen.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --primary:#003057; --primary-2:#0A4A80; --accent:#E5A138; --bg:#F3F6F9; --text:#1F2933; --muted:#5B6773;
+    --line:#DDE4EB; --white:#fff; --ok:#1E7B3A; --warn:#7A4A00; --err:#B3261E; --info:#2F6FB5;
+    --ok-bg:#EAF6EE; --warn-bg:#FFF6E5; --err-bg:#FCEEEC; --grijs-bg:#EEF1F4;
+    --head:'Plus Jakarta Sans',system-ui,sans-serif; --body:'DM Sans',system-ui,sans-serif;
+    --shadow:0 1px 2px rgba(0,48,87,.06),0 6px 20px rgba(0,48,87,.06);
+  }
+  *{box-sizing:border-box}
+  html,body{overflow-x:clip}
+  body{margin:0;font-family:var(--body);font-size:16px;line-height:1.5;color:var(--text);background:var(--bg)}
+  .skip{position:absolute;left:8px;top:-60px;z-index:100;background:var(--primary);color:#fff;padding:10px 16px;border-radius:8px;font-weight:700;text-decoration:none}
+  .skip:focus{top:8px}
+  header{background:linear-gradient(135deg,#0A4A80,#003057);color:#fff;padding:22px 20px}
+  header .wrap{max-width:980px;margin:0 auto;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:flex-end}
+  header h1{font-family:var(--head);font-size:26px;font-weight:800;margin:0;line-height:1.15}
+  header h1 span{color:var(--accent)}
+  header p{margin:4px 0 0;font-size:14px;color:#D6E4F2}
+  header a{color:#fff;font-weight:600;font-size:14px}
+  main{max-width:980px;margin:0 auto;padding:20px 16px 60px}
+  .panel{background:var(--white);border:1px solid var(--line);border-top:4px solid var(--primary);border-radius:16px;padding:20px 22px;margin-bottom:18px;box-shadow:var(--shadow)}
+  .panel.geel{border-top-color:var(--accent)} .panel.groen{border-top-color:var(--ok)}
+  h2{font-family:var(--head);font-size:20px;color:var(--primary);margin:0 0 4px}
+  h3{font-family:var(--head);font-size:16px;color:var(--primary);margin:0}
+  .sub{color:var(--muted);font-size:14px;margin:0 0 14px}
+  .small{font-size:13px;color:var(--muted)}
+  label{display:block;font-weight:600;font-size:13px;color:var(--primary);margin-bottom:5px}
+  input[type=text]{width:100%;font:inherit;padding:11px 13px;border:1px solid #8A97A5;border-radius:8px;background:#fff;color:var(--text);min-height:46px}
+  button,.knop{font:inherit;font-weight:700;padding:11px 18px;min-height:46px;border-radius:8px;border:2px solid var(--primary);background:var(--primary);color:#fff;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;text-align:center}
+  button.sec,.knop.sec{background:#fff;color:var(--primary);border-color:var(--primary-2)}
+  button:disabled{opacity:.5;cursor:not-allowed}
+  button.link{background:none;border:0;color:var(--primary-2);text-decoration:underline;padding:4px 6px;min-height:28px;font-weight:600;font-size:13px}
+  a:focus-visible,button:focus-visible,input:focus-visible,.knop:focus-within{outline:3px solid rgba(229,161,56,.95);outline-offset:2px}
+  .adres-rij{display:grid;grid-template-columns:1.2fr 1fr 1fr auto;gap:12px;align-items:end}
+  @media(max-width:700px){.adres-rij{grid-template-columns:1fr 1fr}.adres-rij button{grid-column:1/-1}}
+  .melding{margin:12px 0 0;padding:10px 14px;border-radius:10px;font-size:14px;border:1px solid var(--line);background:var(--grijs-bg)}
+  .melding.ok{background:var(--ok-bg);border-color:#BFE0C8;color:#14522A} .melding.fout{background:var(--err-bg);border-color:#F1C6C1;color:#7E1A14} .melding.let{background:var(--warn-bg);border-color:#F3DDB0;color:#5E3900}
+  .teller{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 4px}
+  @media(max-width:700px){.teller{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  .teller div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+  .teller span{display:block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .teller b{font-family:var(--head);font-size:24px;color:var(--primary)}
+  .groep-kop{font-family:var(--head);font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:22px 0 8px}
+  .slot{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px;background:#fff}
+  .slot-kop{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between}
+  .slot-kop p{margin:2px 0 0;font-size:13px;color:var(--muted)}
+  .slot-kop>div{flex:1 1 220px;min-width:0}
+  details.groep{margin-top:16px;border:1px solid var(--line);border-radius:14px;background:var(--bg);padding:0 12px 4px}
+  details.groep>summary{cursor:pointer;list-style:none;display:flex;flex-wrap:wrap;gap:4px 12px;justify-content:space-between;align-items:center;min-height:52px;padding:8px 2px}
+  details.groep>summary::-webkit-details-marker{display:none}
+  details.groep>summary::after{content:"";width:9px;height:9px;border-right:2px solid var(--primary);border-bottom:2px solid var(--primary);transform:rotate(-45deg);margin-left:auto;transition:transform .15s}
+  details.groep[open]>summary::after{transform:rotate(45deg)}
+  .groep-naam{font-family:var(--head);font-weight:800;font-size:17px;color:var(--primary)}.groep-stand{font-size:13px;color:var(--muted)}
+  details.groep>summary:focus-visible{outline:3px solid rgba(229,161,56,.95);outline-offset:2px;border-radius:8px}
+  .waarom{margin-top:14px;border:1px solid #F3DDB0;border-left:4px solid var(--accent);border-radius:12px;padding:12px 14px;background:var(--warn-bg)}.waarom h3{font-size:16px;margin:0 0 4px}.waarom ul{margin:0 0 8px;padding-left:20px}.waarom li{margin:3px 0}.waarom p{margin:0;font-size:14.5px}
+  .handleiding{margin-top:12px;border:1px solid var(--line);border-radius:12px;padding:0 14px;background:var(--bg)}
+  .handleiding>summary{cursor:pointer;font-weight:700;color:var(--primary);min-height:48px;display:flex;align-items:center}
+  .handleiding h3{font-size:15px;margin:14px 0 4px}.handleiding ul{margin:0 0 6px;padding-left:20px}.handleiding li{margin:3px 0;font-size:14.5px}.handleiding[open]{padding-bottom:12px}
+  select{width:100%;font:inherit;padding:10px 12px;border:1px solid #8A97A5;border-radius:8px;background:#fff;color:var(--text);min-height:46px}
+  .vragen{display:grid;gap:8px}
+  .vraag{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,1.6fr);gap:8px 12px;align-items:end;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff}
+  .vraag .vnaam{font-weight:700;color:var(--primary);align-self:center}.vraag .vnaam span{display:block;font-weight:400;font-size:13px;color:var(--muted)}
+  @media(max-width:700px){.vraag{grid-template-columns:1fr}}
+  .gebrek-form{display:grid;grid-template-columns:1fr 1.4fr;gap:10px 12px;align-items:end;border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--bg)}
+  .gebrek-form .breed{grid-column:1/-1}.gebrek-form button{grid-column:1/-1;justify-self:start}
+  @media(max-width:600px){.gebrek-form{grid-template-columns:1fr}.gebrek-form button{justify-self:stretch}}
+  #gebreken{margin-top:10px}
+  #nogTeDoen{margin:10px 0 0}#nogTeDoen a{color:inherit;font-weight:600;display:inline-block;min-height:24px;line-height:24px}.slot{scroll-margin-top:12px}
+  .slot-knoppen{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch}.slot-knoppen>*{min-height:50px}
+  @media(max-width:520px){.slot-knoppen{width:100%}.slot-knoppen>*{flex:1 1 100%}}
+  .link-a{font-size:13px;font-weight:600;color:var(--primary-2);display:inline-block;min-height:28px;line-height:28px;padding:0 6px}
+  .cam-dlg{width:min(96vw,720px);max-height:96vh;border:0;border-radius:16px;padding:14px;overflow:auto}.cam-dlg::backdrop{background:rgba(0,20,40,.75)}
+  .cam-kop{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+  .cam-dlg video{display:block;width:100%;max-height:58vh;background:#000;border-radius:10px;object-fit:contain}
+  .cam-acties{display:flex;align-items:center;gap:12px;margin-top:10px}.cam-acties button{flex:1 1 auto;min-height:56px;font-size:17px}
+  .kies{position:relative;overflow:hidden}
+  .kies input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:0}
+  .badge{display:inline-block;font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px;line-height:1.4}
+  .badge.groen{background:var(--ok-bg);color:#14522A} .badge.geel{background:var(--warn-bg);color:#5E3900} .badge.rood{background:var(--err-bg);color:#7E1A14} .badge.grijs{background:var(--grijs-bg);color:#3D4854}
+  .fotos{display:grid;gap:10px;margin-top:10px}
+  .foto{display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px;border-top:1px solid var(--line);padding-top:10px}
+  @media(max-width:520px){.foto{grid-template-columns:84px minmax(0,1fr)}}
+  .foto img,.foto .geenbeeld{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px;background:var(--bg);border:1px solid var(--line)}
+  .foto .geenbeeld{display:flex;align-items:center;justify-content:center;text-align:center;font-size:11px;color:var(--muted);padding:6px}
+  .foto dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 10px;font-size:13px}
+  .foto dt{color:var(--muted)} .foto dd{margin:0;overflow-wrap:anywhere}
+  .foto .naam{font-weight:700;font-size:14px;overflow-wrap:anywhere;margin:0 0 4px}
+  .foto .badges{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 6px}
+  .acties{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+  .stappen{margin:0;padding-left:20px} .stappen li{margin:3px 0}
+  .info{margin-top:8px;border-top:1px dashed var(--line);padding-top:2px}
+  .info>summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--primary-2);min-height:36px;display:flex;align-items:center;gap:8px}
+  .info>summary:focus-visible{outline:3px solid rgba(229,161,56,.95);outline-offset:2px;border-radius:6px}
+  .info-rij{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px;margin:6px 0 8px;align-items:end}
+  @media(max-width:520px){.info-rij{grid-template-columns:1fr}}
+  .docs{list-style:none;margin:4px 0 6px;padding:0;font-size:13px}.docs li{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:center;border-top:1px solid var(--line);padding:4px 0;overflow-wrap:anywhere}.docs code{font-size:11px;color:var(--muted)}
+  .meters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px}
+  @media(max-width:600px){.meters{grid-template-columns:1fr}}
+  .meters>div{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff}.meters .small{display:block;margin-top:4px;min-height:18px}
+  .verkl{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff;margin:0 0 14px}
+  .verkl h3{margin:0 0 8px}
+  .vink{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:14.5px;color:var(--text);margin:10px 0}.vink input{width:24px;height:24px;flex:0 0 24px;margin:1px 0 0;accent-color:var(--primary)}
+  #sig{display:block;width:100%;max-width:520px;height:auto;aspect-ratio:3/1;border:1px dashed #8A97A5;border-radius:10px;background:#fff;touch-action:none;cursor:crosshair}
+  .mk-dlg{width:min(96vw,860px);max-height:96vh;border:0;border-radius:16px;padding:14px;overflow:auto}.mk-dlg::backdrop{background:rgba(0,20,40,.75)}
+  .mk-balk{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}.mk-balk button{min-height:44px;padding:8px 14px}
+  #mkCanvas{display:block;max-width:100%;max-height:62vh;margin:0 auto;border-radius:10px;touch-action:none;cursor:crosshair;background:#000}
+  footer{max-width:980px;margin:0 auto;padding:0 16px 40px;font-size:13px;color:var(--muted)}
+  @media print{header,.acties,.kies,button{display:none!important}}
+  [hidden]{display:none!important}
+  input[type=date],input[type=time],input[type=email],input[type=tel],textarea{width:100%;font:inherit;padding:11px 13px;border:1px solid #8A97A5;border-radius:8px;background:#fff;color:var(--text);min-height:46px}
+  textarea{min-height:96px;resize:vertical}
+  textarea:focus-visible,select:focus-visible{outline:3px solid rgba(229,161,56,.95);outline-offset:2px}
+  .rij2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:12px;align-items:end}
+  .rij3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:12px;align-items:end}
+  .rij4{display:grid;grid-template-columns:2fr 1.4fr .8fr 1fr auto;gap:10px;align-items:end}
+  .rij4.laag{grid-template-columns:1.6fr 1fr 1fr 1fr auto;margin-bottom:8px}.rij4.zaak{grid-template-columns:1fr 1fr 1fr 1.2fr auto}.rij4.pers{grid-template-columns:2fr 1fr auto;margin-bottom:8px}.rij6{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-bottom:12px;align-items:end}.rij6 .b2{grid-column:span 2}.rij6 .b3{grid-column:span 3}.rij6 .b4{grid-column:span 4}
+  @media(max-width:760px){.rij6{grid-template-columns:repeat(2,minmax(0,1fr))}.rij6 .b3,.rij6 .b4{grid-column:1/-1}}
+  @media(max-width:760px){.rij2,.rij3,.rij4,.rij4.laag,.rij4.zaak{grid-template-columns:1fr}.rij4.pers{grid-template-columns:1fr 90px;}.rij4.pers>:nth-child(3){grid-column:1/-1}.rij4.laag{border-bottom:1px solid var(--line);padding-bottom:10px}}
+  .uit{margin-top:14px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
+  .uit table{width:100%;border-collapse:collapse;font-size:15px}.uit td,.uit th{padding:9px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  .uit td:last-child,.uit th:last-child{text-align:right;white-space:nowrap}.uit tr:last-child td{border-bottom:0}
+  .uit tr.tot td{font-family:var(--head);font-weight:800;font-size:19px;color:var(--primary);background:var(--bg)}
+  .thumbs{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.thumb{position:relative;width:92px}
+  .thumb img,.thumb .doc{width:92px;height:92px;object-fit:cover;border-radius:8px;border:1px solid var(--line);background:var(--bg);display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--muted);text-align:center;padding:4px;overflow-wrap:anywhere}
+  .thumb button{position:absolute;top:-6px;right:-6px;min-height:28px;width:28px;height:28px;padding:0;border-radius:50%;font-size:16px;line-height:1;background:#fff;color:var(--err);border:1px solid var(--line)}
+  .item-kop{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:space-between;align-items:baseline}.item-kop b{color:var(--primary)}
+  .add{border:1px dashed #8A97A5;border-radius:12px;padding:12px;background:#fff;margin:6px 0 10px}
+  .tips{margin:12px 0 0;padding:12px 14px 12px 34px;border:1px solid #F3DDB0;border-left:4px solid var(--accent);border-radius:12px;background:var(--warn-bg);font-size:14.5px}.tips li{margin:3px 0}
+  .keuze{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0 0 12px;border:0;padding:0}.keuze legend{font-weight:600;font-size:13px;color:var(--primary);margin-bottom:5px;padding:0}
+  .keuze label{display:flex;gap:8px;align-items:center;font-weight:400;font-size:15px;color:var(--text);margin:0;min-height:32px}.keuze input{width:24px;height:24px;flex:0 0 24px;accent-color:var(--primary);margin:0}
+  header a{display:inline-block;min-height:24px;line-height:24px}
+  .voetnav{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:6px}.voetnav a{color:var(--primary-2);font-weight:600}
+</style>
+</head>
+<body>
+<a class="skip" href="#inhoud">Ga naar de inhoud</a>
+<header><div class="wrap">
+  <div><h1>Pand<span>Wise</span> inboedel vastleggen</h1><p>Eén lijst van alles wat er staat, met foto's en aankoopgegevens</p></div>
+  <a href="/">← Terug naar PandWise</a>
+</div></header>
+<main id="inhoud" tabindex="-1">
+  <section class="panel geel" aria-labelledby="hoeKop">
+    <h2 id="hoeKop">Leg je inboedel vast, regel voor regel</h2>
+    <p class="sub">Eén lijst van alles wat er staat: wat het is, waar het staat, wanneer en voor hoeveel het is gekocht, in welke staat het is, met een foto erbij.</p>
+    <ol class="stappen">
+      <li>Vul bovenaan in voor wie en per wanneer de lijst is.</li>
+      <li>Loop ruimte voor ruimte door het huis en voeg elk voorwerp toe.</li>
+      <li>Bewaar de lijst als pdf en als bestand, zodat je later verder kunt.</li>
+    </ol>
+    <div class="waarom">
+      <h3>Waar gebruik je de lijst voor?</h3>
+      <p>Als basis voor een taxateur, voor je verzekeraar na schade of inbraak, bij een erfenis of echtscheiding, of gewoon voor je eigen administratie. De lijst legt vast wat er is en wat het heeft gekost; hij zegt niets over wat het nu waard is. Daarvoor zijn de pagina's <a href="dagwaarde.html">Dagwaarde</a>, <a href="inboedel.html">Inboedelwaarde</a> en <a href="boedeltaxatie.html">Boedelbeschrijving</a>. Er wordt niets verstuurd; alles blijft op je eigen toestel.</p>
+    </div>
+    <details class="handleiding"><summary>Tips bij het invullen</summary>
+      <ul><li><b>Sets</b> zoals zes eetkamerstoelen: één regel, aantal 6, met de prijs per stuk.</li><li><b>Verzamelposten</b> zoals servies, bestek, pannen, glaswerk, boeken, kleding en decoratie: één regel per post, aantal 1, met één totaalbedrag en een gemiddeld aankoopjaar.</li><li><b>Aankoopdatum of prijs vergeten?</b> Vul een eerlijke schatting in en zet in de opmerking dat het een schatting is.</li><li><b>Kunst, antiek, sieraden en verzamelingen</b>: vul een vaste waarde in als je die kent, bijvoorbeeld uit een taxatie, en bewaar het bewijs.</li><li><b>Kenmerk</b>: merk, type, materiaal, kleur en bijzonderheden zoals een beschadiging. Fotografeer ook het typeplaatje en de bon.</li><li>Een volledig ingericht huis komt al snel op vijftig tot honderd regels. Doe het per ruimte en bewaar tussendoor.</li></ul>
+    </details>
+  </section>
+
+  <section class="panel" aria-labelledby="algKop">
+    <h2 id="algKop">1. Voor wie en per wanneer</h2>
+    <div class="rij3">
+      <div><label for="aNaam">Naam</label><input type="text" id="aNaam" maxlength="80" autocomplete="name" placeholder="Bijvoorbeeld je eigen naam of de erven van …"></div>
+      <div><label for="aAdres">Adres van de inboedel</label><input type="text" id="aAdres" maxlength="120" autocomplete="street-address" placeholder="Straat, huisnummer, postcode en plaats"></div>
+      <div><label for="aDoel">Doel</label><select id="aDoel"><option>Eigen administratie</option><option>Verzekering of schade</option><option>Nalatenschap</option><option>Echtscheiding of verdeling</option><option>Taxatie</option><option>Verhuizing of ontruiming</option></select></div>
+      <div><label for="aPeil">Peildatum</label><input type="date" id="aPeil"></div>
+    </div>
+  </section>
+
+  <section class="panel" aria-labelledby="lijstKop">
+    <h2 id="lijstKop">2. De voorwerpen</h2>
+    <form class="add" id="itemForm" novalidate>
+      <h3 id="formKop" style="margin:0 0 10px">Voorwerp toevoegen</h3>
+      <div class="rij6">
+        <div class="b2"><label for="iArtikel">Artikel</label><input type="text" id="iArtikel" list="artikelen" maxlength="60" placeholder="Bijvoorbeeld bank, koelkast, fiets"></div>
+        <div class="b2"><label for="iKenmerk">Kenmerk</label><input type="text" id="iKenmerk" maxlength="100" placeholder="Merk, type, materiaal, kleur"></div>
+        <div class="b2"><label for="iLocatie">Ruimte</label><input type="text" id="iLocatie" list="ruimtes" maxlength="40" placeholder="Bijvoorbeeld woonkamer"></div>
+        <div><label for="iAantal">Aantal</label><input type="text" id="iAantal" inputmode="numeric" maxlength="3" value="1"></div>
+        <div><label for="iMaand">Aankoopmaand</label><select id="iMaand"><option value="">Weet ik niet</option></select></div>
+        <div><label for="iJaar">Aankoopjaar</label><input type="text" id="iJaar" inputmode="numeric" maxlength="4" placeholder="2020"></div>
+        <div><label for="iPrijs">Prijs per stuk (€)</label><input type="text" class="euro" id="iPrijs" inputmode="numeric" maxlength="9"></div>
+        <div class="b2"><label for="iStaat">Staat</label><select id="iStaat"><option>Normaal gebruikt</option><option>Nieuw of als nieuw</option><option>Goed</option><option>Matig</option><option>Slecht of defect</option></select></div>
+        <div class="b2"><label for="iVast">Vaste waarde (€), als je die kent</label><input type="text" class="euro" id="iVast" inputmode="numeric" maxlength="9" placeholder="Kunst, antiek, sieraden"></div>
+        <div class="b4"><label for="iOpm">Opmerking</label><input type="text" id="iOpm" maxlength="200" placeholder="Bijvoorbeeld prijs geschat, gekregen, beschadiging links"></div>
+      </div>
+      <div class="acties"><button type="submit" class="sec" id="btnVoeg">Voeg toe</button><button type="button" class="link" id="btnAnnuleer" hidden>Annuleer het bewerken</button></div>
+      <datalist id="artikelen"></datalist><datalist id="ruimtes"></datalist>
+    </form>
+    <div class="teller" aria-live="polite">
+      <div><span>Regels</span><b id="tRegels">0</b></div>
+      <div><span>Stuks</span><b id="tStuks">0</b></div>
+      <div><span>Foto's en bonnen</span><b id="tFotos">0</b></div>
+      <div><span>Totaal aankoop</span><b id="tAankoop">€ 0</b></div>
+    </div>
+    <div id="items" style="margin-top:12px"></div>
+    <div id="uit" role="status" aria-live="polite"></div>
+  </section>
+
+  <section class="panel groen" aria-labelledby="klaarKop">
+    <h2 id="klaarKop">3. Bewaren</h2>
+    <p class="sub">Bewaar de lijst buiten je huis, bijvoorbeeld in je mail of in de cloud. Na brand of inbraak heb je hem nodig.</p>
+    <div class="acties">
+      <button type="button" id="btnRapport" disabled>Lijst afdrukken / opslaan als PDF</button>
+      <button type="button" class="sec" id="btnBewaar">Bewaar als bestand</button>
+      <label class="knop sec kies"><span>Laad een bewaard bestand</span><input type="file" id="laadBestand" accept=".json,application/json" aria-label="Laad een eerder bewaarde inboedellijst"></label>
+      <button type="button" class="sec" id="btnCsv" disabled>Download lijst (CSV)</button>
+    </div>
+    <div id="laadMelding" class="melding" role="status" aria-live="polite" hidden></div>
+    <p class="small" style="margin:12px 0 0"><b>Wat dit wel en niet is.</b> Een eigen opgave van wat er is en wat het heeft gekost. Geen taxatie, geen bewijs van eigendom en geen oordeel over een waarde of een vergoeding. Bij elke foto leggen we het tijdstip van toevoegen, de datum van het bestand en een controlecode vast. Een bewaard bestand bevat persoonlijke gegevens; deel het alleen met wie het nodig heeft.</p>
+  </section>
+</main>
+<footer>PandWise · <a href="/">pandwise.nl</a> · Er wordt niets naar PandWise of een server gestuurd; alles blijft op je eigen toestel.
+  <nav class="voetnav" aria-label="Andere hulpmiddelen"><a href="fotos.html">Fotodossier</a><a href="vastleggen.html">Inboedel vastleggen</a><a href="inboedel.html">Inboedelwaarde</a><a href="herbouw.html">Herbouwwaarde</a><a href="schade.html">Schade melden</a><a href="dagwaarde.html">Dagwaarde</a><a href="boedeltaxatie.html">Boedelbeschrijving</a></nav></footer>
+<script>
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const eur=n=>'€ '+Math.round(n||0).toLocaleString('nl-NL');
+const heel=s=>+String(s==null?'':s).replace(/\D/g,'')||0;
+const dec=s=>{ const v=parseFloat(String(s==null?'':s).trim().replace(/\s/g,'').replace(',','.')); return Number.isFinite(v)&&v>0?v:0; };
+const fmtDatum=d=>d?d.toLocaleString('nl-NL',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}):'onbekend';
+const fmtGrootte=b=>b>1048576?(b/1048576).toLocaleString('nl-NL',{maximumFractionDigits:1})+' MB':Math.max(1,Math.round(b/1024)).toLocaleString('nl-NL')+' kB';
+let TELLER=0;
+document.addEventListener('input',e=>{ const i=e.target; if(i.classList&&i.classList.contains('euro')){ const d=i.value.replace(/\D/g,'').replace(/^0+(?=\d)/,''); i.value=d?(+d).toLocaleString('nl-NL'):''; } },true);
+async function sha256(file){ try{ const h=await crypto.subtle.digest('SHA-256',await file.arrayBuffer()); return [...new Uint8Array(h)].map(b=>b.toString(16).padStart(2,'0')).join(''); }catch(e){ return ''; } }
+async function verklein(file){ try{ const bmp=await createImageBitmap(file,{imageOrientation:'from-image'}); const k=Math.min(1,900/Math.max(bmp.width,bmp.height)); const c=document.createElement('canvas'); c.width=Math.round(bmp.width*k); c.height=Math.round(bmp.height*k); c.getContext('2d').drawImage(bmp,0,0,c.width,c.height); if(bmp.close) bmp.close(); return c.toDataURL('image/jpeg',0.76); }catch(e){ return null; } }
+async function leesBestand(file){ const beeld=/^image\//.test(file.type)||/\.(jpe?g|heic|heif|png|webp)$/i.test(file.name); const [hash,url]=await Promise.all([sha256(file),beeld?verklein(file):null]); return {id:++TELLER, naam:file.name||'bestand', grootte:file.size, gewijzigd:file.lastModified?new Date(file.lastModified):null, toegevoegd:new Date(), hash, url}; }
+function download(naam,inhoud,type){ const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([inhoud],{type})); a.download=naam; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),4000); }
+async function bagZoek(){
+  const pc=$('pc').value.toUpperCase().replace(/\s+/g,''), hn=$('hn').value.replace(/\D/g,''), tv=$('tv').value.trim().toLowerCase().replace(/[^a-z0-9]/g,'');
+  if(!/^\d{4}[A-Z]{2}$/.test(pc)||!hn) throw new Error('Vul een postcode in als 1234 AB en een huisnummer.');
+  const get=async(u,h)=>{ const r=await fetch(u,{headers:h||{},signal:AbortSignal.timeout(12000)}); if(!r.ok) throw new Error('De gegevens konden niet worden opgehaald. Probeer het later opnieuw.'); return r.json(); };
+  const docs=((await get('https://api.pdok.nl/bzk/locatieserver/search/v3_1/free?q='+encodeURIComponent('postcode:'+pc+' AND huisnummer:'+hn)+'&fq=type:adres&rows=50&fl=weergavenaam,adresseerbaarobject_id,huisletter,huisnummertoevoeging')).response||{}).docs||[];
+  if(!docs.length) throw new Error('Dit adres is niet gevonden. Controleer de postcode en het huisnummer.');
+  const toev=d=>((d.huisletter||'')+(d.huisnummertoevoeging||'')).toLowerCase().replace(/[^a-z0-9]/g,''); let d=docs.find(x=>toev(x)===tv);
+  if(!d){ if(tv||docs.length>1) throw new Error((tv?'Het huisnummer bestaat, maar niet met deze toevoeging.':'Er zijn meer adressen met dit huisnummer; vul de toevoeging in.')+' Bekend: '+docs.map(x=>toev(x)||'(geen)').slice(0,12).join(', ')+'.'); d=docs[0]; }
+  const uit={naam:d.weergavenaam, opp:null, bouwjaar:null, nVbo:null, volume:null, scheiding:null, dak:null};
+  if(!/^\d{16}$/.test(d.adresseerbaarobject_id||'')) return uit;
+  const BAG='https://api.pdok.nl/kadaster/bag/ogc/v2/collections';
+  const vbo=((await get(BAG+'/verblijfsobject/items?identificatie='+d.adresseerbaarobject_id+'&f=json')).features||[])[0]; if(!vbo) return uit;
+  uit.opp=+vbo.properties.oppervlakte||null;
+  const href=[].concat(vbo.properties['pand.href']||[])[0];
+  if(href&&/^https:\/\/api\.pdok\.nl\/kadaster\/bag\/ogc\/v2\/collections\/pand\/items\/[\w-]+$/.test(href)){ try{ const p=(await get(href+'?f=json')).properties||{}; uit.bouwjaar=+p.bouwjaar||null; uit.nVbo=+p.aantal_verblijfsobjecten||null;
+    if(/^\d{16}$/.test(p.identificatie||'')){ try{ const j=await get('https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.'+p.identificatie,{Accept:'application/json'}); const A={}; Object.values((j.feature||j).CityObjects||{}).forEach(o=>Object.assign(A,o.attributes||{}));
+      uit.volume=+A.b3_volume_lod22||null; uit.scheiding=A.b3_opp_scheidingsmuur!=null?+A.b3_opp_scheidingsmuur:null; uit.dak=A.b3_dak_type||null; }catch(e){} } }catch(e){} }
+  return uit;
+}
+function adresInit(naGevonden){ $('adresForm').addEventListener('submit',async e=>{ e.preventDefault(); const el=$('adresMelding'), kn=$('btnAdres'); el.className='melding'; el.textContent='Gegevens opzoeken…'; kn.disabled=true;
+  try{ const u=await bagZoek(); el.className='melding ok'; el.innerHTML=naGevonden(u); }catch(err){ el.className='melding fout'; el.textContent=err.name==='TimeoutError'?'De dienst reageert niet. Probeer het opnieuw.':err.message; } finally{ kn.disabled=false; } }); }
+const thumbHtml=(f,soort)=>`<div class="thumb">${f.url?`<img src="${f.url}" alt="${esc(f.naam)}">`:`<div class="doc">${esc(f.naam)}</div>`}<button type="button" data-weg="${soort}:${f.id}" aria-label="Verwijder ${esc(f.naam)}">×</button></div>`;
+const kiesHtml=(attr,tekst,label)=>`<label class="knop sec kies"><span>${tekst}</span><input type="file" accept="image/*,application/pdf" multiple ${attr} aria-label="${esc(label)}"></label>`;
+const RCSS=`@page{size:A4;margin:14mm 12mm} *{box-sizing:border-box} body{font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:1.45;color:#1F2933;margin:0 auto;padding:18px;max-width:900px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+h1{font-size:22px;color:#003057;margin:0} h2{font-size:15px;color:#003057;border-bottom:2px solid #E5A138;padding-bottom:4px;margin:20px 0 8px;break-after:avoid} h3{font-size:13px;color:#003057;margin:12px 0 4px;break-after:avoid}
+.kop{display:flex;justify-content:space-between;gap:12px;align-items:flex-end;border-bottom:3px solid #E5A138;padding-bottom:8px;margin-bottom:12px} .kop p{margin:2px 0 0;color:#5B6773}
+table{border-collapse:collapse;width:100%;margin:0 0 6px} th{text-align:left;color:#003057;border-bottom:1px solid #DDE4EB;padding:4px 8px 4px 0} td{border-bottom:1px solid #EEF2F6;padding:4px 8px 4px 0;vertical-align:top;overflow-wrap:anywhere} td.r,th.r{text-align:right;white-space:nowrap;padding-right:0}
+tr.tot td{font-weight:700;font-size:14px;color:#003057;border-top:2px solid #003057}
+.ft{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}.ft figure{margin:0;width:150px;break-inside:avoid}.ft img{width:150px;height:112px;object-fit:cover;border-radius:6px;border:1px solid #DDE4EB;display:block}.ft figcaption{font-size:8.5px;color:#5B6773;overflow-wrap:anywhere}
+.voet{margin-top:14px;border-top:1px solid #DDE4EB;padding-top:8px;color:#5B6773;font-size:10.5px} .np{margin:0 0 12px;display:flex;gap:8px} .np button{font:inherit;font-weight:700;padding:10px 16px;border-radius:8px;border:2px solid #003057;background:#003057;color:#fff;cursor:pointer}
+.hash{font-family:monospace;font-size:9px;color:#5B6773} p{margin:0 0 6px}
+@media print{.np{display:none!important} body{padding:0}}`;
+function opent(titel,kop,onder,inhoud){ const w=window.open('','_blank'); if(!w){ alert('Sta pop-ups toe voor deze pagina om het overzicht te openen.'); return; }
+  w.document.write(`<!DOCTYPE html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(titel)}</title><style>${RCSS}</style></head><body><div class="np"><button onclick="window.print()">Afdrukken / opslaan als PDF</button><button onclick="window.close()" style="background:#fff;color:#003057">Sluiten</button></div><div class="kop"><div><h1>${esc(kop)}</h1><p>${esc(onder)}</p></div><p>PandWise · opgesteld ${esc(fmtDatum(new Date()))}</p></div>${inhoud}</body></html>`); w.document.close(); }
+const fotoFig=ff=>ff.length?`<div class="ft">${ff.map(f=>`<figure>${f.url?`<img src="${f.url}" alt="">`:''}<figcaption>${esc(f.naam)} · toegevoegd ${esc(fmtDatum(f.toegevoegd))}${f.gewijzigd?' · bestand van '+esc(fmtDatum(f.gewijzigd)):''}<br><span class="hash">${esc((f.hash||'').slice(0,32))}</span></figcaption></figure>`).join('')}</div>`:'';
+const ARTIKELEN=['Bank','Fauteuil','Salontafel','Eettafel','Eetkamerstoel','Kast','Boekenkast','Dressoir','Tv-meubel','Vloerkleed','Gordijnen en vitrage','Lamp','Televisie','Geluidsinstallatie','Laptop of computer','Tablet','Telefoon','Spelcomputer','Camera','Bed','Matras','Kledingkast','Nachtkastje','Bureau','Bureaustoel','Koelkast','Vriezer','Vaatwasser','Oven of magnetron','Kookplaat','Koffiemachine','Klein keukenapparaat','Servies','Bestek en keukengerei','Pannenset','Glaswerk','Wasmachine','Droger','Stofzuiger','Strijkijzer','Kleding en schoenen','Linnengoed en beddengoed','Boeken','Decoratie en woonaccessoires','Wanddecoratie','Spiegel','Klok','Kinderwagen','Speelgoed','Fiets','Elektrische fiets','Sportartikelen','Gereedschap','Grasmaaier','Tuinmeubels','Barbecue','Muziekinstrument','Schilderij of kunstwerk','Antiek','Sieraad of horloge','Verzameling'];
+const RUIMTES=['Woonkamer','Keuken','Hal','Slaapkamer 1','Slaapkamer 2','Slaapkamer 3','Badkamer','Werkkamer','Zolder','Kelder','Berging','Schuur','Garage','Tuin','Balkon'];
+const MAANDEN=['januari','februari','maart','april','mei','juni','juli','augustus','september','oktober','november','december'];
+const STATEN=['Normaal gebruikt','Nieuw of als nieuw','Goed','Matig','Slecht of defect'];
+const S={items:[], bewerk:null};
+$('artikelen').innerHTML=ARTIKELEN.map(a=>`<option value="${esc(a)}">`).join(''); $('ruimtes').innerHTML=RUIMTES.map(a=>`<option value="${esc(a)}">`).join('');
+$('iMaand').innerHTML+=MAANDEN.map((m,i)=>`<option value="${i+1}">${m}</option>`).join(''); $('aPeil').value=new Date().toISOString().slice(0,10);
+const aankoopTekst=i=>i.jaar?(i.maand?MAANDEN[i.maand-1]+' ':'')+i.jaar:'onbekend';
+const groepen=()=>{ const m=new Map(); S.items.forEach(i=>{ const k=i.locatie||'Geen ruimte ingevuld'; if(!m.has(k)) m.set(k,[]); m.get(k).push(i); }); return [...m.entries()]; };
+function teken(){
+  $('items').innerHTML=groepen().map(([ruimte,lijst])=>`<details class="groep" open><summary><span class="groep-naam">${esc(ruimte)}</span><span class="groep-stand">${lijst.length} ${lijst.length===1?'regel':'regels'} · aankoop ${eur(lijst.reduce((a,i)=>a+i.aantal*i.prijs,0))}</span></summary>${lijst.map(i=>`<div class="slot" id="item-${i.id}"><div class="item-kop"><div><b>${i.aantal>1?i.aantal+' × ':''}${esc(i.artikel)}</b>${i.kenmerk?' <span class="small">· '+esc(i.kenmerk)+'</span>':''}</div><b>${i.vast?eur(i.vast):i.prijs?eur(i.aantal*i.prijs):'–'}</b></div>
+    <p class="small" style="margin:4px 0 0">Gekocht: ${esc(aankoopTekst(i))}${i.prijs?' · '+eur(i.prijs)+(i.aantal>1?' per stuk':''):''} · staat: ${esc(i.staat.toLowerCase())}${i.vast?' · <b>vaste waarde '+eur(i.vast)+'</b>':''}${i.opm?' · '+esc(i.opm):''}</p>
+    ${i.fotos.length?`<div class="thumbs">${i.fotos.map(f=>thumbHtml(f,'i:'+i.id)).join('')}</div>`:''}<div class="slot-knoppen" style="margin-top:8px">${kiesHtml(`data-ifoto="${i.id}"`,'Foto of bon toevoegen','Voeg een foto of bon toe bij '+i.artikel)}<button type="button" class="link" data-bewerk="${i.id}" aria-label="Bewerk ${esc(i.artikel)}">Bewerk</button><button type="button" class="link" data-kopie="${i.id}" aria-label="Maak een kopie van ${esc(i.artikel)}">Kopieer</button><button type="button" class="link" data-itemweg="${i.id}" aria-label="Verwijder ${esc(i.artikel)}">Verwijder</button></div></div>`).join('')}</details>`).join('');
+  const aank=S.items.reduce((a,i)=>a+i.aantal*i.prijs,0), vast=S.items.reduce((a,i)=>a+i.vast,0), zonder=S.items.filter(i=>!i.prijs&&!i.vast).length, zf=S.items.filter(i=>!i.fotos.length).length;
+  $('tRegels').textContent=S.items.length; $('tStuks').textContent=S.items.reduce((a,i)=>a+i.aantal,0); $('tFotos').textContent=S.items.reduce((a,i)=>a+i.fotos.length,0); $('tAankoop').textContent=eur(aank);
+  $('uit').innerHTML=S.items.length?`<div class="uit"><table><tr><th>Totaal</th><th>Bedrag</th></tr><tr><td>Aankoopprijs van alle voorwerpen</td><td>${eur(aank)}</td></tr>${vast?`<tr><td>Vaste waarden (kunst, antiek, sieraden en dergelijke)</td><td>${eur(vast)}</td></tr>`:''}</table></div>${zonder||zf?`<div class="melding let">${[zonder?zonder+(zonder===1?' regel heeft':' regels hebben')+' nog geen prijs':'',zf?zf+(zf===1?' regel heeft':' regels hebben')+' nog geen foto':''].filter(Boolean).join(' en ')}.</div>`:'<div class="melding ok">Elke regel heeft een prijs en een foto.</div>'}<p class="small" style="margin:8px 0 0">De aankoopprijs is niet de waarde van nu. Reken die uit met de <a href="dagwaarde.html">rekenhulp dagwaarde</a>.</p>`:'<p class="small" style="margin:0">Nog geen voorwerpen toegevoegd.</p>';
+  $('btnRapport').disabled=$('btnCsv').disabled=!S.items.length;
+}
+function formLeeg(houdRuimte){ ['iArtikel','iKenmerk','iJaar','iPrijs','iVast','iOpm'].forEach(id=>$(id).value=''); if(!houdRuimte) $('iLocatie').value=''; $('iAantal').value='1'; $('iMaand').value=''; $('iStaat').value=STATEN[0]; S.bewerk=null; $('formKop').textContent='Voorwerp toevoegen'; $('btnVoeg').textContent='Voeg toe'; $('btnAnnuleer').hidden=true; }
+$('itemForm').addEventListener('submit',e=>{ e.preventDefault(); const artikel=$('iArtikel').value.trim(), nu=new Date().getFullYear(), jaar=+$('iJaar').value.replace(/\D/g,'')||0; if(!artikel){ $('iArtikel').focus(); return; } if(jaar&&(jaar<1800||jaar>nu)){ $('iJaar').focus(); return; }
+  const d={artikel,kenmerk:$('iKenmerk').value.trim(),locatie:$('iLocatie').value.trim(),aantal:Math.max(1,Math.min(999,+$('iAantal').value.replace(/\D/g,'')||1)),maand:jaar?(+$('iMaand').value||0):0,jaar,prijs:heel($('iPrijs').value),staat:$('iStaat').value,vast:heel($('iVast').value),opm:$('iOpm').value.trim()};
+  const oud=S.bewerk&&S.items.find(i=>i.id===S.bewerk); if(oud) Object.assign(oud,d); else S.items.push({id:++TELLER,...d,fotos:[]}); formLeeg(true); teken(); $('iArtikel').focus(); });
+$('btnAnnuleer').addEventListener('click',()=>formLeeg(false));
+document.querySelector('main').addEventListener('click',e=>{ const w=e.target.closest('[data-weg]'); if(w){ const [,iid,fid]=w.dataset.weg.split(':'), i=S.items.find(x=>x.id===+iid); if(i){ i.fotos=i.fotos.filter(f=>f.id!==+fid); teken(); } return; }
+  const iw=e.target.closest('[data-itemweg]'); if(iw){ const i=S.items.find(x=>x.id===+iw.dataset.itemweg); if(i&&i.fotos.length&&!confirm("Dit voorwerp en de foto's erbij verwijderen?")) return; S.items=S.items.filter(x=>x.id!==+iw.dataset.itemweg); if(S.bewerk===+iw.dataset.itemweg) formLeeg(false); teken(); return; }
+  const k=e.target.closest('[data-kopie]'); if(k){ const i=S.items.find(x=>x.id===+k.dataset.kopie); if(i){ const {id,fotos,...r}=i; S.items.splice(S.items.indexOf(i)+1,0,{id:++TELLER,...r,fotos:[]}); teken(); } return; }
+  const b=e.target.closest('[data-bewerk]'); if(b){ const i=S.items.find(x=>x.id===+b.dataset.bewerk); if(!i) return; S.bewerk=i.id; $('iArtikel').value=i.artikel; $('iKenmerk').value=i.kenmerk; $('iLocatie').value=i.locatie; $('iAantal').value=i.aantal; $('iMaand').value=i.maand||''; $('iJaar').value=i.jaar||''; $('iPrijs').value=i.prijs?i.prijs.toLocaleString('nl-NL'):''; $('iStaat').value=i.staat; $('iVast').value=i.vast?i.vast.toLocaleString('nl-NL'):''; $('iOpm').value=i.opm;
+    $('formKop').textContent='Voorwerp bewerken: '+i.artikel; $('btnVoeg').textContent='Wijziging opslaan'; $('btnAnnuleer').hidden=false; $('itemForm').scrollIntoView({behavior:'smooth',block:'start'}); $('iArtikel').focus({preventScroll:true}); } });
+document.querySelector('main').addEventListener('change',async e=>{ const t=e.target; if(t.type==='file'&&t.dataset.ifoto){ const files=[...t.files], i=S.items.find(x=>x.id===+t.dataset.ifoto); t.value=''; if(!i) return; for(const f of files) i.fotos.push(await leesBestand(f)); teken(); } });
+const peilTekst=()=>{ const d=new Date($('aPeil').value+'T12:00:00'); return isNaN(d)?'niet ingevuld':d.toLocaleDateString('nl-NL',{day:'numeric',month:'long',year:'numeric'}); };
+function rapport(){ if(!S.items.length) return; const aank=S.items.reduce((a,i)=>a+i.aantal*i.prijs,0), vast=S.items.reduce((a,i)=>a+i.vast,0); let nr=0;
+  opent('Inboedellijst - '+($('aAdres').value.trim()||'inboedel')+' - '+new Date().toLocaleDateString('nl-NL'),'Inboedellijst',[$('aNaam').value.trim(),$('aAdres').value.trim()].filter(Boolean).join(' · ')||'Eigen opgave',
+   `<table><tr><td style="border:0;color:#5B6773;width:22%">Doel</td><td style="border:0">${esc($('aDoel').value)}</td><td style="border:0;color:#5B6773;width:22%">Peildatum</td><td style="border:0">${esc(peilTekst())}</td></tr><tr><td style="border:0;color:#5B6773">Regels en stuks</td><td style="border:0">${S.items.length} regels, ${S.items.reduce((a,i)=>a+i.aantal,0)} stuks</td><td style="border:0;color:#5B6773">Totaal aankoop</td><td style="border:0">${eur(aank)}${vast?' · vaste waarden '+eur(vast):''}</td></tr></table>
+    ${groepen().map(([ruimte,lijst])=>`<h2>${esc(ruimte)}</h2><table><tr><th>#</th><th>Artikel en kenmerk</th><th>Aantal</th><th>Gekocht</th><th class="r">Per stuk</th><th>Staat</th><th class="r">Totaal</th></tr>${lijst.map(i=>`<tr><td>${++nr}</td><td><b>${esc(i.artikel)}</b>${i.kenmerk?'<br>'+esc(i.kenmerk):''}${i.opm?'<br><i>'+esc(i.opm)+'</i>':''}${fotoFig(i.fotos.filter(f=>f.url))}${i.fotos.filter(f=>!f.url).map(f=>`<br><span class="hash">Bijlage: ${esc(f.naam)} · ${esc((f.hash||'').slice(0,32))}</span>`).join('')}</td><td>${i.aantal}</td><td>${esc(aankoopTekst(i))}</td><td class="r">${i.prijs?eur(i.prijs):'–'}</td><td>${esc(i.staat)}</td><td class="r">${i.vast?eur(i.vast)+'<br><span class="hash">vaste waarde</span>':i.prijs?eur(i.aantal*i.prijs):'–'}</td></tr>`).join('')}</table>`).join('')}
+    <p class="voet"><b>Toelichting.</b> Deze inboedellijst is een eigen opgave, opgesteld met een hulpmiddel van PandWise. De bedragen zijn aankoopprijzen, of een door de invuller opgegeven vaste waarde; ze zeggen niets over de waarde op de peildatum. Bij elke foto staan het tijdstip van toevoegen, de datum van het bestand en het begin van de controlecode (SHA-256) van het oorspronkelijke bestand. Dit is geen taxatie, geen bewijs van eigendom en geen oordeel over een vergoeding.</p>`); }
+function csv(){ const q=x=>'"'+String(x==null?'':x).replace(/"/g,'""')+'"', r=[['Nr','Ruimte','Artikel','Kenmerk','Aantal','Aankoopmaand','Aankoopjaar','Prijs per stuk','Totaal aankoop','Staat','Vaste waarde','Opmerking',"Aantal foto's en bonnen"].map(q).join(';')];
+  S.items.forEach((i,n)=>r.push([n+1,i.locatie,i.artikel,i.kenmerk,i.aantal,i.maand||'',i.jaar||'',i.prijs||'',i.aantal*i.prijs||'',i.staat,i.vast||'',i.opm,i.fotos.length].map(q).join(';'))); download('inboedellijst-'+new Date().toISOString().slice(0,10)+'.csv','﻿'+r.join('\r\n'),'text/csv;charset=utf-8'); }
+function bewaar(){ download('inboedellijst-'+new Date().toISOString().slice(0,10)+'.json',JSON.stringify({soort:'pandwise-vastleggen',versie:1,opgeslagen:new Date().toISOString(),naam:$('aNaam').value,adres:$('aAdres').value,doel:$('aDoel').value,peil:$('aPeil').value,items:S.items}),'application/json'); }
+async function laad(file){ const el=$('laadMelding'); el.hidden=false; el.className='melding'; el.textContent='Bestand inladen…';
+  const tekst=(v,n)=>typeof v==='string'?v.slice(0,n):'', datum=v=>{ const d=new Date(v); return v&&!isNaN(d)?d:null; }, url=u=>typeof u==='string'&&u.length<4e6&&/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(u)?u:null, int=(v,a,b)=>Math.max(a,Math.min(b,Math.round(+v||0)));
+  try{ const d=JSON.parse(await file.text()); if(!d||d.soort!=='pandwise-vastleggen'||!Array.isArray(d.items)) throw new Error('soort');
+    if(S.items.length&&!confirm('De lijst die nu open staat wordt vervangen door het bestand. Doorgaan?')){ el.hidden=true; return; }
+    S.items=d.items.slice(0,2000).map(i=>({id:++TELLER,artikel:tekst(i&&i.artikel,60)||'Voorwerp',kenmerk:tekst(i&&i.kenmerk,100),locatie:tekst(i&&i.locatie,40),aantal:int(i&&i.aantal,1,999),maand:int(i&&i.maand,0,12),jaar:int(i&&i.jaar,0,2100),prijs:int(i&&i.prijs,0,1e9),staat:STATEN.includes(i&&i.staat)?i.staat:STATEN[0],vast:int(i&&i.vast,0,1e9),opm:tekst(i&&i.opm,200),
+      fotos:(Array.isArray(i&&i.fotos)?i.fotos:[]).map(f=>({id:++TELLER,naam:tekst(f&&f.naam,160)||'bestand',grootte:+(f&&f.grootte)||0,gewijzigd:datum(f&&f.gewijzigd),toegevoegd:datum(f&&f.toegevoegd)||new Date(0),hash:/^[0-9a-f]{64}$/.test(f&&f.hash)?f.hash:'',url:url(f&&f.url)}))}));
+    $('aNaam').value=tekst(d.naam,80); $('aAdres').value=tekst(d.adres,120); $('aDoel').value=[...$('aDoel').options].some(o=>o.value===d.doel)?d.doel:$('aDoel').options[0].value; if(/^\d{4}-\d\d-\d\d$/.test(d.peil)) $('aPeil').value=d.peil; formLeeg(false); teken();
+    el.className='melding ok'; el.textContent='Lijst ingeladen (bewaard op '+fmtDatum(datum(d.opgeslagen))+'): '+S.items.length+' regels. Je kunt verder waar je was gebleven.';
+  }catch(e){ el.className='melding fout'; el.textContent=e instanceof SyntaxError||e.message==='soort'?'Dit bestand is geen bewaarde inboedellijst van deze pagina.':'Het bestand kon niet worden ingeladen.'; } }
+$('btnRapport').addEventListener('click',rapport); $('btnCsv').addEventListener('click',csv); $('btnBewaar').addEventListener('click',bewaar);
+$('laadBestand').addEventListener('change',e=>{ const b=e.target.files[0]; e.target.value=''; if(b) laad(b); });
+window.addEventListener('beforeunload',e=>{ if(S.items.length){ e.preventDefault(); e.returnValue=''; } });
+teken();
+})();
+</script>
+</body>
+</html>

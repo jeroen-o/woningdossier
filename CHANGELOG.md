@@ -2,6 +2,9 @@
 
 Ontstaan uit de oorspronkelijke README (28 november 2026). Nieuwste versie bovenaan. De huidige werking staat in [README.md](README.md); constanten van het waardemodel staan in `INDIC` in `index.html`.
 
+### 2.63.0 – Inboedel vastleggen
+- Nieuwe pagina vastleggen.html (alleen in de footer): inboedellijst regel voor regel met artikel, kenmerk, ruimte, aantal, aankoopmaand en -jaar, prijs per stuk, staat, vaste waarde en opmerking; gegroepeerd per ruimte, foto's en bonnen per regel, bewerken en kopiëren, pdf, CSV en bewaren als bestand.
+
 ### 2.62.0 – Boedelbeschrijving bij erfenis, erfbelasting en echtscheiding
 - Nieuwe pagina boedeltaxatie.html (alleen in de footer): voorwerpen met foto's en waarde op de peildatum, verdeling over twee of meer personen met verrekening, voorwerpen die verkocht worden, tips per situatie, uitleg wanneer een taxateur verstandig is en wat dat ongeveer kost, pdf met ondertekening, CSV en bewaren als bestand.
 
