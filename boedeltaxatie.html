@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PandWise – boedelbeschrijving en boedeltaxatie bij erfenis, echtscheiding en erfbelasting</title>
+<meta name="description" content="Maak zelf een boedelbeschrijving van de inboedel met foto's, waarden en een verdeling. Voor erfenis, aangifte erfbelasting en echtscheiding, met uitleg wanneer een taxateur nodig is.">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#003057">
+<link rel="canonical" href="https://pandwise.nl/boedeltaxatie.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --primary:#003057; --primary-2:#0A4A80; --accent:#E5A138; --bg:#F3F6F9; --text:#1F2933; --muted:#5B6773;
+    --line:#DDE4EB; --white:#fff; --ok:#1E7B3A; --warn:#7A4A00; --err:#B3261E; --info:#2F6FB5;
+    --ok-bg:#EAF6EE; --warn-bg:#FFF6E5; --err-bg:#FCEEEC; --grijs-bg:#EEF1F4;
+    --head:'Plus Jakarta Sans',system-ui,sans-serif; --body:'DM Sans',system-ui,sans-serif;
+    --shadow:0 1px 2px rgba(0,48,87,.06),0 6px 20px rgba(0,48,87,.06);
+  }
+  *{box-sizing:border-box}
+  html,body{overflow-x:clip}
+  body{margin:0;font-family:var(--body);font-size:16px;line-height:1.5;color:var(--text);background:var(--bg)}
+  .skip{position:absolute;left:8px;top:-60px;z-index:100;background:var(--primary);color:#fff;padding:10px 16px;border-radius:8px;font-weight:700;text-decoration:none}
+  .skip:focus{top:8px}
+  header{background:linear-gradient(135deg,#0A4A80,#003057);color:#fff;padding:22px 20px}
+  header .wrap{max-width:980px;margin:0 auto;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:flex-end}
+  header h1{font-family:var(--head);font-size:26px;font-weight:800;margin:0;line-height:1.15}
+  header h1 span{color:var(--accent)}
+  header p{margin:4px 0 0;font-size:14px;color:#D6E4F2}
+  header a{color:#fff;font-weight:600;font-size:14px}
+  main{max-width:980px;margin:0 auto;padding:20px 16px 60px}
+  .panel{background:var(--white);border:1px solid var(--line);border-top:4px solid var(--primary);border-radius:16px;padding:20px 22px;margin-bottom:18px;box-shadow:var(--shadow)}
+  .panel.geel{border-top-color:var(--accent)} .panel.groen{border-top-color:var(--ok)}
+  h2{font-family:var(--head);font-size:20px;color:var(--primary);margin:0 0 4px}
+  h3{font-family:var(--head);font-size:16px;color:var(--primary);margin:0}
+  .sub{color:var(--muted);font-size:14px;margin:0 0 14px}
+  .small{font-size:13px;color:var(--muted)}
+  label{display:block;font-weight:600;font-size:13px;color:var(--primary);margin-bottom:5px}
+  input[type=text]{width:100%;font:inherit;padding:11px 13px;border:1px solid #8A97A5;border-radius:8px;background:#fff;color:var(--text);min-height:46px}
+  button,.knop{font:inherit;font-weight:700;padding:11px 18px;min-height:46px;border-radius:8px;border:2px solid var(--primary);background:var(--primary);color:#fff;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;text-align:center}
+  button.sec,.knop.sec{background:#fff;color:var(--primary);border-color:var(--primary-2)}
+  button:disabled{opacity:.5;cursor:not-allowed}
+  button.link{background:none;border:0;color:var(--primary-2);text-decoration:underline;padding:4px 6px;min-height:28px;font-weight:600;font-size:13px}
+  a:focus-visible,button:focus-visible,input:focus-visible,.knop:focus-within{outline:3px solid rgba(229,161,56,.95);outline-offset:2px}
+  .adres-rij{display:grid;grid-template-columns:1.2fr 1fr 1fr auto;gap:12px;align-items:end}
+  @media(max-width:700px){.adres-rij{grid-template-columns:1fr 1fr}.adres-rij button{grid-column:1/-1}}
+  .melding{margin:12px 0 0;padding:10px 14px;border-radius:10px;font-size:14px;border:1px solid var(--line);background:var(--grijs-bg)}
+  .melding.ok{background:var(--ok-bg);border-color:#BFE0C8;color:#14522A} .melding.fout{background:var(--err-bg);border-color:#F1C6C1;color:#7E1A14} .melding.let{background:var(--warn-bg);border-color:#F3DDB0;color:#5E3900}
+  .teller{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 4px}
+  @media(max-width:700px){.teller{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  .teller div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+  .teller span{display:block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .teller b{font-family:var(--head);font-size:24px;color:var(--primary)}
+  .groep-kop{font-family:var(--head);font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:22px 0 8px}
+  .slot{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px;background:#fff}
+  .slot-kop{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between}
+  .slot-kop p{margin:2px 0 0;font-size:13px;color:var(--muted)}
+  .slot-kop>div{flex:1 1 220px;min-width:0}
+  details.groep{margin-top:16px;border:1px solid var(--line);border-radius:14px;background:var(--bg);padding:0 12px 4px}
+  details.groep>summary{cursor:pointer;list-style:none;display:flex;flex-wrap:wrap;gap:4px 12px;justify-content:space-between;align-items:center;min-height:52px;padding:8px 2px}
+  details.groep>summary::-webkit-details-marker{display:none}
+  details.groep>summary::after{content:"";width:9px;height:9px;border-right:2px solid var(--primary);border-bottom:2px solid var(--primary);transform:rotate(-45deg);margin-left:auto;transition:transform .15s}
+  details.groep[open]>summary::after{transform:rotate(45deg)}
+  .groep-naam{font-family:var(--head);font-weight:800;font-size:17px;color:var(--primary)}.groep-stand{font-size:13px;color:var(--muted)}
+  details.groep>summary:focus-visible{outline:3px solid rgba(229,161,56,.95);outline-offset:2px;border-radius:8px}
+  .waarom{margin-top:14px;border:1px solid #F3DDB0;border-left:4px solid var(--accent);border-radius:12px;padding:12px 14px;background:var(--warn-bg)}.waarom h3{font-size:16px;margin:0 0 4px}.waarom ul{margin:0 0 8px;padding-left:20px}.waarom li{margin:3px 0}.waarom p{margin:0;font-size:14.5px}
+  .handleiding{margin-top:12px;border:1px solid var(--line);border-radius:12px;padding:0 14px;background:var(--bg)}
+  .handleiding>summary{cursor:pointer;font-weight:700;color:var(--primary);min-height:48px;display:flex;align-items:center}
+  .handleiding h3{font-size:15px;margin:14px 0 4px}.handleiding ul{margin:0 0 6px;padding-left:20px}.handleiding li{margin:3px 0;font-size:14.5px}.handleiding[open]{padding-bottom:12px}
+  select{width:100%;font:inherit;padding:10px 12px;border:1px solid #8A97A5;border-radius:8px;background:#fff;color:var(--text);min-height:46px}
+  .vragen{display:grid;gap:8px}
+  .vraag{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,1.6fr);gap:8px 12px;align-items:end;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff}
+  .vraag .vnaam{font-weight:700;color:var(--primary);align-self:center}.vraag .vnaam span{display:block;font-weight:400;font-size:13px;color:var(--muted)}
+  @media(max-width:700px){.vraag{grid-template-columns:1fr}}
+  .gebrek-form{display:grid;grid-template-columns:1fr 1.4fr;gap:10px 12px;align-items:end;border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--bg)}
+  .gebrek-form .breed{grid-column:1/-1}.gebrek-form button{grid-column:1/-1;justify-self:start}
+  @media(max-width:600px){.gebrek-form{grid-template-columns:1fr}.gebrek-form button{justify-self:stretch}}
+  #gebreken{margin-top:10px}
+  #nogTeDoen{margin:10px 0 0}#nogTeDoen a{color:inherit;font-weight:600;display:inline-block;min-height:24px;line-height:24px}.slot{scroll-margin-top:12px}
+  .slot-knoppen{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch}.slot-knoppen>*{min-height:50px}
+  @media(max-width:520px){.slot-knoppen{width:100%}.slot-knoppen>*{flex:1 1 100%}}
+  .link-a{font-size:13px;font-weight:600;color:var(--primary-2);display:inline-block;min-height:28px;line-height:28px;padding:0 6px}
+  .cam-dlg{width:min(96vw,720px);max-height:96vh;border:0;border-radius:16px;padding:14px;overflow:auto}.cam-dlg::backdrop{background:rgba(0,20,40,.75)}
+  .cam-kop{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+  .cam-dlg video{display:block;width:100%;max-height:58vh;background:#000;border-radius:10px;object-fit:contain}
+  .cam-acties{display:flex;align-items:center;gap:12px;margin-top:10px}.cam-acties button{flex:1 1 auto;min-height:56px;font-size:17px}
+  .kies{position:relative;overflow:hidden}
+  .kies input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:0}
+  .badge{display:inline-block;font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px;line-height:1.4}
+  .badge.groen{background:var(--ok-bg);color:#14522A} .badge.geel{background:var(--warn-bg);color:#5E3900} .badge.rood{background:var(--err-bg);color:#7E1A14} .badge.grijs{background:var(--grijs-bg);color:#3D4854}
+  .fotos{display:grid;gap:10px;margin-top:10px}
+  .foto{display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px;border-top:1px solid var(--line);padding-top:10px}
+  @media(max-width:520px){.foto{grid-template-columns:84px minmax(0,1fr)}}
+  .foto img,.foto .geenbeeld{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px;background:var(--bg);border:1px solid var(--line)}
+  .foto .geenbeeld{display:flex;align-items:center;justify-content:center;text-align:center;font-size:11px;color:var(--muted);padding:6px}
+  .foto dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 10px;font-size:13px}
+  .foto dt{color:var(--muted)} .foto dd{margin:0;overflow-wrap:anywhere}
+  .foto .naam{font-weight:700;font-size:14px;overflow-wrap:anywhere;margin:0 0 4px}
+  .foto .badges{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 6px}
+  .acties{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+  .stappen{margin:0;padding-left:20px} .stappen li{margin:3px 0}
+  .info{margin-top:8px;border-top:1px dashed var(--line);padding-top:2px}
+  .info>summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--primary-2);min-height:36px;display:flex;align-items:center;gap:8px}
+  .info>summary:focus-visible{outline:3px solid rgba(229,161,56,.95);outline-offset:2px;border-radius:6px}
+  .info-rij{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px;margin:6px 0 8px;align-items:end}
+  @media(max-width:520px){.info-rij{grid-template-columns:1fr}}
+  .docs{list-style:none;margin:4px 0 6px;padding:0;font-size:13px}.docs li{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:center;border-top:1px solid var(--line);padding:4px 0;overflow-wrap:anywhere}.docs code{font-size:11px;color:var(--muted)}
+  .meters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px}
+  @media(max-width:600px){.meters{grid-template-columns:1fr}}
+  .meters>div{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff}.meters .small{display:block;margin-top:4px;min-height:18px}
+  .verkl{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff;margin:0 0 14px}
+  .verkl h3{margin:0 0 8px}
+  .vink{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:14.5px;color:var(--text);margin:10px 0}.vink input{width:24px;height:24px;flex:0 0 24px;margin:1px 0 0;accent-color:var(--primary)}
+  #sig{display:block;width:100%;max-width:520px;height:auto;aspect-ratio:3/1;border:1px dashed #8A97A5;border-radius:10px;background:#fff;touch-action:none;cursor:crosshair}
+  .mk-dlg{width:min(96vw,860px);max-height:96vh;border:0;border-radius:16px;padding:14px;overflow:auto}.mk-dlg::backdrop{background:rgba(0,20,40,.75)}
+  .mk-balk{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}.mk-balk button{min-height:44px;padding:8px 14px}
+  #mkCanvas{display:block;max-width:100%;max-height:62vh;margin:0 auto;border-radius:10px;touch-action:none;cursor:crosshair;background:#000}
+  footer{max-width:980px;margin:0 auto;padding:0 16px 40px;font-size:13px;color:var(--muted)}
+  @media print{header,.acties,.kies,button{display:none!important}}
+  [hidden]{display:none!important}
+  input[type=date],input[type=time],input[type=email],input[type=tel],textarea{width:100%;font:inherit;padding:11px 13px;border:1px solid #8A97A5;border-radius:8px;background:#fff;color:var(--text);min-height:46px}
+  textarea{min-height:96px;resize:vertical}
+  textarea:focus-visible,select:focus-visible{outline:3px solid rgba(229,161,56,.95);outline-offset:2px}
+  .rij2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:12px;align-items:end}
+  .rij3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:12px;align-items:end}
+  .rij4{display:grid;grid-template-columns:2fr 1.4fr .8fr 1fr auto;gap:10px;align-items:end}
+  .rij4.laag{grid-template-columns:1.6fr 1fr 1fr 1fr auto;margin-bottom:8px}.rij4.zaak{grid-template-columns:1fr 1fr 1fr 1.2fr auto}.rij4.pers{grid-template-columns:2fr 1fr auto;margin-bottom:8px}.rij6{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-bottom:12px;align-items:end}.rij6 .b2{grid-column:span 2}.rij6 .b3{grid-column:span 3}.rij6 .b4{grid-column:span 4}
+  @media(max-width:760px){.rij6{grid-template-columns:repeat(2,minmax(0,1fr))}.rij6 .b3,.rij6 .b4{grid-column:1/-1}}
+  @media(max-width:760px){.rij2,.rij3,.rij4,.rij4.laag,.rij4.zaak{grid-template-columns:1fr}.rij4.pers{grid-template-columns:1fr 90px;}.rij4.pers>:nth-child(3){grid-column:1/-1}.rij4.laag{border-bottom:1px solid var(--line);padding-bottom:10px}}
+  .uit{margin-top:14px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
+  .uit table{width:100%;border-collapse:collapse;font-size:15px}.uit td,.uit th{padding:9px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  .uit td:last-child,.uit th:last-child{text-align:right;white-space:nowrap}.uit tr:last-child td{border-bottom:0}
+  .uit tr.tot td{font-family:var(--head);font-weight:800;font-size:19px;color:var(--primary);background:var(--bg)}
+  .thumbs{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.thumb{position:relative;width:92px}
+  .thumb img,.thumb .doc{width:92px;height:92px;object-fit:cover;border-radius:8px;border:1px solid var(--line);background:var(--bg);display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--muted);text-align:center;padding:4px;overflow-wrap:anywhere}
+  .thumb button{position:absolute;top:-6px;right:-6px;min-height:28px;width:28px;height:28px;padding:0;border-radius:50%;font-size:16px;line-height:1;background:#fff;color:var(--err);border:1px solid var(--line)}
+  .item-kop{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:space-between;align-items:baseline}.item-kop b{color:var(--primary)}
+  .add{border:1px dashed #8A97A5;border-radius:12px;padding:12px;background:#fff;margin:6px 0 10px}
+  .tips{margin:12px 0 0;padding:12px 14px 12px 34px;border:1px solid #F3DDB0;border-left:4px solid var(--accent);border-radius:12px;background:var(--warn-bg);font-size:14.5px}.tips li{margin:3px 0}
+  .keuze{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0 0 12px;border:0;padding:0}.keuze legend{font-weight:600;font-size:13px;color:var(--primary);margin-bottom:5px;padding:0}
+  .keuze label{display:flex;gap:8px;align-items:center;font-weight:400;font-size:15px;color:var(--text);margin:0;min-height:32px}.keuze input{width:24px;height:24px;flex:0 0 24px;accent-color:var(--primary);margin:0}
+  header a{display:inline-block;min-height:24px;line-height:24px}
+  .voetnav{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:6px}.voetnav a{color:var(--primary-2);font-weight:600}
+</style>
+</head>
+<body>
+<a class="skip" href="#inhoud">Ga naar de inhoud</a>
+<header><div class="wrap">
+  <div><h1>Pand<span>Wise</span> boedelbeschrijving</h1><p>Inboedel waarderen en verdelen bij erfenis, erfbelasting en echtscheiding</p></div>
+  <a href="/">← Terug naar PandWise</a>
+</div></header>
+<main id="inhoud" tabindex="-1">
+  <section class="panel geel" aria-labelledby="hoeKop">
+    <h2 id="hoeKop">De inboedel beschrijven, waarderen en verdelen</h2>
+    <p class="sub">Voor een erfenis, de aangifte erfbelasting of een echtscheiding: leg vast wat er is, wat het waard is en naar wie het gaat.</p>
+    <ol class="stappen">
+      <li>Kies waarvoor je het nodig hebt en de peildatum.</li>
+      <li>Vul in wie er meedelen en voor welk deel.</li>
+      <li>Voeg de voorwerpen toe met een foto en de waarde, en geef aan naar wie ze gaan.</li>
+      <li>Bewaar de boedelbeschrijving als pdf en laat alle betrokkenen tekenen.</li>
+    </ol>
+    <div class="waarom">
+      <h3>Goed om te weten</h3>
+      <p><b>Dit is een eigen boedelbeschrijving, geen officiële taxatie.</b> De waarden vul je zelf in. Voor gewone huisraad is dat meestal genoeg; bij kunst, antiek, sieraden, verzamelingen of onenigheid is een rapport van een onafhankelijke taxateur verstandig. Deze pagina gaat alleen over de inboedel: een volledige boedelbeschrijving bevat ook de woning, banktegoeden en schulden. Dit is geen juridisch of fiscaal advies; vraag bij twijfel je notaris, mediator of belastingadviseur.</p>
+    </div>
+  </section>
+
+  <section class="panel" aria-labelledby="sitKop">
+    <h2 id="sitKop">1. De situatie</h2>
+    <div class="rij3">
+      <div><label for="bDoel">Waarvoor is het?</label><select id="bDoel"><option value="">Kies…</option><option value="erf">Erfenis verdelen</option><option value="belasting">Aangifte erfbelasting</option><option value="scheiding">Echtscheiding of uit elkaar gaan</option></select></div>
+      <div><label for="bPeil">Peildatum</label><input type="date" id="bPeil"></div>
+      <div><label for="bNaam">Omschrijving (niet verplicht)</label><input type="text" id="bNaam" maxlength="80" placeholder="Bijvoorbeeld nalatenschap van …"></div>
+    </div>
+    <ul class="tips" id="doelTips" hidden></ul>
+  </section>
+
+  <section class="panel" aria-labelledby="wieKop">
+    <h2 id="wieKop">2. Wie delen er mee?</h2>
+    <p class="sub">Vul de namen in en het deel waar ieder recht op heeft. Bij een echtscheiding is dat meestal ieder de helft; bij een erfenis volgt het uit de wet of het testament.</p>
+    <div id="personen"></div>
+    <div class="acties"><button type="button" class="sec" id="btnPersoon">Persoon toevoegen</button><button type="button" class="link" id="btnGelijk">Verdeel gelijk</button></div>
+    <div id="deelMelding" role="status" aria-live="polite"></div>
+  </section>
+
+  <section class="panel" aria-labelledby="lijstKop">
+    <h2 id="lijstKop">3. De voorwerpen</h2>
+    <p class="sub">Vul de waarde op de peildatum in: wat het voorwerp bij verkoop zou opbrengen. Kijk bijvoorbeeld wat hetzelfde tweedehands kost, of gebruik de <a href="dagwaarde.html" target="_blank" rel="noopener">rekenhulp dagwaarde</a>. De aanschafprijs, de verzekerde waarde en de emotionele waarde zijn geen maatstaf.</p>
+    <form class="add" id="itemForm" novalidate>
+      <div class="rij3">
+        <div><label for="iOms">Voorwerp</label><input type="text" id="iOms" maxlength="80" placeholder="Bijvoorbeeld eettafel met zes stoelen"></div>
+        <div><label for="iRuimte">Ruimte of plek</label><input type="text" id="iRuimte" maxlength="40" placeholder="Bijvoorbeeld woonkamer"></div>
+        <div><label for="iSoort">Soort</label><select id="iSoort"></select></div>
+        <div><label for="iWaarde">Waarde op de peildatum (€)</label><input type="text" class="euro" id="iWaarde" inputmode="numeric" maxlength="9"></div>
+        <div><label for="iBron">Hoe is de waarde bepaald?</label><select id="iBron"><option>Eigen schatting</option><option>Vergelijkbare advertenties</option><option>Rekenhulp dagwaarde</option><option>Bod van opkoper of ontruimer</option><option>Rapport van een taxateur</option></select></div>
+        <div><label for="iWie">Gaat naar</label><select id="iWie"></select></div>
+      </div>
+      <button type="submit" class="sec">Voeg toe</button>
+    </form>
+    <div class="teller" aria-live="polite">
+      <div><span>Voorwerpen</span><b id="tItems">0</b></div>
+      <div><span>Foto's</span><b id="tFotos">0</b></div>
+      <div><span>Nog niet verdeeld</span><b id="tOpen">0</b></div>
+      <div><span>Totale waarde</span><b id="tWaarde">€ 0</b></div>
+    </div>
+    <div id="items" style="margin-top:12px"></div>
+    <div id="soortUit" role="status" aria-live="polite"></div>
+  </section>
+
+  <section class="panel" aria-labelledby="verdeelKop">
+    <h2 id="verdeelKop">4. De verdeling</h2>
+    <p class="sub">Wie meer krijgt dan zijn deel, betaalt het verschil; wie minder krijgt, ontvangt het verschil.</p>
+    <div id="verdeelUit" role="status" aria-live="polite"></div>
+  </section>
+
+  <section class="panel" aria-labelledby="taxKop">
+    <h2 id="taxKop">Wanneer een taxateur?</h2>
+    <ul class="stappen" style="list-style:disc">
+      <li><b>Niet nodig</b> bij gewone huisraad waar iedereen het over eens is. Onderbouw je schatting wel, bijvoorbeeld met advertenties of een bod van een opkoper.</li>
+      <li><b>Verstandig</b> bij kunst, antiek, sieraden, verzamelingen en andere waardevolle stukken, en als de betrokkenen het niet eens worden.</li>
+      <li><b>Soms gevraagd</b> door een notaris, rechter, bewindvoerder of de Belastingdienst, bijvoorbeeld bij een executeur, beneficiaire aanvaarding of minderjarige erfgenamen. Vraag vooraf welk soort rapport zij accepteren.</li>
+    </ul>
+    <details class="handleiding"><summary>Hoe werkt een boedeltaxatie en wat kost het?</summary>
+      <ul><li><b>Op locatie.</b> De taxateur komt langs, bekijkt de spullen en legt ze vast in een rapport. Bij aanbieders die wij zagen (december 2026) begint dat rond € 375 voor een gewone inboedel, soms met reiskosten.</li><li><b>Op afstand.</b> Je levert foto's of een video met toelichting aan en de taxateur waardeert op basis daarvan. Dat kost bij de aanbieders die wij zagen ongeveer € 125 tot € 275, afhankelijk van het aantal voorwerpen.</li><li><b>Let op.</b> Vraag naar onafhankelijkheid, ervaring met jouw soort spullen (kunst en antiek zijn een eigen vak) en of het rapport een waarde per voorwerp en een peildatum bevat. Tarieven verschillen; vraag een offerte.</li><li>De foto's en de lijst van deze pagina kun je als voorbereiding aan een taxateur geven.</li></ul>
+    </details>
+  </section>
+
+  <section class="panel groen" aria-labelledby="klaarKop">
+    <h2 id="klaarKop">5. Bewaren en tekenen</h2>
+    <p class="sub">De pdf bevat de lijst met foto's, de waarden, de verdeling en een plek voor de handtekening van alle betrokkenen.</p>
+    <div class="acties">
+      <button type="button" id="btnRapport" disabled>Boedelbeschrijving afdrukken / opslaan als PDF</button>
+      <button type="button" class="sec" id="btnBewaar">Bewaar als bestand</button>
+      <label class="knop sec kies"><span>Laad een bewaard bestand</span><input type="file" id="laadBestand" accept=".json,application/json" aria-label="Laad een eerder bewaarde boedelbeschrijving"></label>
+      <button type="button" class="sec" id="btnCsv" disabled>Download lijst (CSV)</button>
+    </div>
+    <div id="laadMelding" class="melding" role="status" aria-live="polite" hidden></div>
+    <p class="small" style="margin:12px 0 0"><b>Wat dit wel en niet is.</b> Een hulpmiddel om samen tot een lijst en een verdeling te komen. De waarden zijn eigen opgave; de Belastingdienst, een rechter of een notaris kan een andere waarde aanhouden of een taxatierapport vragen. Geen taxatie en geen juridisch of fiscaal advies. Alles blijft op je eigen toestel; een bewaard bestand bevat persoonlijke gegevens, deel het alleen met de betrokkenen.</p>
+  </section>
+</main>
+<footer>PandWise · <a href="/">pandwise.nl</a> · Er wordt niets naar PandWise of een server gestuurd; alles blijft op je eigen toestel.
+  <nav class="voetnav" aria-label="Andere hulpmiddelen"><a href="fotos.html">Fotodossier</a><a href="vastleggen.html">Inboedel vastleggen</a><a href="inboedel.html">Inboedelwaarde</a><a href="herbouw.html">Herbouwwaarde</a><a href="schade.html">Schade melden</a><a href="dagwaarde.html">Dagwaarde</a><a href="boedeltaxatie.html">Boedelbeschrijving</a></nav></footer>
+<script>
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const eur=n=>'€ '+Math.round(n||0).toLocaleString('nl-NL');
+const heel=s=>+String(s==null?'':s).replace(/\D/g,'')||0;
+const dec=s=>{ const v=parseFloat(String(s==null?'':s).trim().replace(/\s/g,'').replace(',','.')); return Number.isFinite(v)&&v>0?v:0; };
+const fmtDatum=d=>d?d.toLocaleString('nl-NL',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}):'onbekend';
+const fmtGrootte=b=>b>1048576?(b/1048576).toLocaleString('nl-NL',{maximumFractionDigits:1})+' MB':Math.max(1,Math.round(b/1024)).toLocaleString('nl-NL')+' kB';
+let TELLER=0;
+document.addEventListener('input',e=>{ const i=e.target; if(i.classList&&i.classList.contains('euro')){ const d=i.value.replace(/\D/g,'').replace(/^0+(?=\d)/,''); i.value=d?(+d).toLocaleString('nl-NL'):''; } },true);
+async function sha256(file){ try{ const h=await crypto.subtle.digest('SHA-256',await file.arrayBuffer()); return [...new Uint8Array(h)].map(b=>b.toString(16).padStart(2,'0')).join(''); }catch(e){ return ''; } }
+async function verklein(file){ try{ const bmp=await createImageBitmap(file,{imageOrientation:'from-image'}); const k=Math.min(1,900/Math.max(bmp.width,bmp.height)); const c=document.createElement('canvas'); c.width=Math.round(bmp.width*k); c.height=Math.round(bmp.height*k); c.getContext('2d').drawImage(bmp,0,0,c.width,c.height); if(bmp.close) bmp.close(); return c.toDataURL('image/jpeg',0.76); }catch(e){ return null; } }
+async function leesBestand(file){ const beeld=/^image\//.test(file.type)||/\.(jpe?g|heic|heif|png|webp)$/i.test(file.name); const [hash,url]=await Promise.all([sha256(file),beeld?verklein(file):null]); return {id:++TELLER, naam:file.name||'bestand', grootte:file.size, gewijzigd:file.lastModified?new Date(file.lastModified):null, toegevoegd:new Date(), hash, url}; }
+function download(naam,inhoud,type){ const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([inhoud],{type})); a.download=naam; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),4000); }
+async function bagZoek(){
+  const pc=$('pc').value.toUpperCase().replace(/\s+/g,''), hn=$('hn').value.replace(/\D/g,''), tv=$('tv').value.trim().toLowerCase().replace(/[^a-z0-9]/g,'');
+  if(!/^\d{4}[A-Z]{2}$/.test(pc)||!hn) throw new Error('Vul een postcode in als 1234 AB en een huisnummer.');
+  const get=async(u,h)=>{ const r=await fetch(u,{headers:h||{},signal:AbortSignal.timeout(12000)}); if(!r.ok) throw new Error('De gegevens konden niet worden opgehaald. Probeer het later opnieuw.'); return r.json(); };
+  const docs=((await get('https://api.pdok.nl/bzk/locatieserver/search/v3_1/free?q='+encodeURIComponent('postcode:'+pc+' AND huisnummer:'+hn)+'&fq=type:adres&rows=50&fl=weergavenaam,adresseerbaarobject_id,huisletter,huisnummertoevoeging')).response||{}).docs||[];
+  if(!docs.length) throw new Error('Dit adres is niet gevonden. Controleer de postcode en het huisnummer.');
+  const toev=d=>((d.huisletter||'')+(d.huisnummertoevoeging||'')).toLowerCase().replace(/[^a-z0-9]/g,''); let d=docs.find(x=>toev(x)===tv);
+  if(!d){ if(tv||docs.length>1) throw new Error((tv?'Het huisnummer bestaat, maar niet met deze toevoeging.':'Er zijn meer adressen met dit huisnummer; vul de toevoeging in.')+' Bekend: '+docs.map(x=>toev(x)||'(geen)').slice(0,12).join(', ')+'.'); d=docs[0]; }
+  const uit={naam:d.weergavenaam, opp:null, bouwjaar:null, nVbo:null, volume:null, scheiding:null, dak:null};
+  if(!/^\d{16}$/.test(d.adresseerbaarobject_id||'')) return uit;
+  const BAG='https://api.pdok.nl/kadaster/bag/ogc/v2/collections';
+  const vbo=((await get(BAG+'/verblijfsobject/items?identificatie='+d.adresseerbaarobject_id+'&f=json')).features||[])[0]; if(!vbo) return uit;
+  uit.opp=+vbo.properties.oppervlakte||null;
+  const href=[].concat(vbo.properties['pand.href']||[])[0];
+  if(href&&/^https:\/\/api\.pdok\.nl\/kadaster\/bag\/ogc\/v2\/collections\/pand\/items\/[\w-]+$/.test(href)){ try{ const p=(await get(href+'?f=json')).properties||{}; uit.bouwjaar=+p.bouwjaar||null; uit.nVbo=+p.aantal_verblijfsobjecten||null;
+    if(/^\d{16}$/.test(p.identificatie||'')){ try{ const j=await get('https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.'+p.identificatie,{Accept:'application/json'}); const A={}; Object.values((j.feature||j).CityObjects||{}).forEach(o=>Object.assign(A,o.attributes||{}));
+      uit.volume=+A.b3_volume_lod22||null; uit.scheiding=A.b3_opp_scheidingsmuur!=null?+A.b3_opp_scheidingsmuur:null; uit.dak=A.b3_dak_type||null; }catch(e){} } }catch(e){} }
+  return uit;
+}
+function adresInit(naGevonden){ $('adresForm').addEventListener('submit',async e=>{ e.preventDefault(); const el=$('adresMelding'), kn=$('btnAdres'); el.className='melding'; el.textContent='Gegevens opzoeken…'; kn.disabled=true;
+  try{ const u=await bagZoek(); el.className='melding ok'; el.innerHTML=naGevonden(u); }catch(err){ el.className='melding fout'; el.textContent=err.name==='TimeoutError'?'De dienst reageert niet. Probeer het opnieuw.':err.message; } finally{ kn.disabled=false; } }); }
+const thumbHtml=(f,soort)=>`<div class="thumb">${f.url?`<img src="${f.url}" alt="${esc(f.naam)}">`:`<div class="doc">${esc(f.naam)}</div>`}<button type="button" data-weg="${soort}:${f.id}" aria-label="Verwijder ${esc(f.naam)}">×</button></div>`;
+const kiesHtml=(attr,tekst,label)=>`<label class="knop sec kies"><span>${tekst}</span><input type="file" accept="image/*,application/pdf" multiple ${attr} aria-label="${esc(label)}"></label>`;
+const RCSS=`@page{size:A4;margin:14mm 12mm} *{box-sizing:border-box} body{font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:1.45;color:#1F2933;margin:0 auto;padding:18px;max-width:900px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+h1{font-size:22px;color:#003057;margin:0} h2{font-size:15px;color:#003057;border-bottom:2px solid #E5A138;padding-bottom:4px;margin:20px 0 8px;break-after:avoid} h3{font-size:13px;color:#003057;margin:12px 0 4px;break-after:avoid}
+.kop{display:flex;justify-content:space-between;gap:12px;align-items:flex-end;border-bottom:3px solid #E5A138;padding-bottom:8px;margin-bottom:12px} .kop p{margin:2px 0 0;color:#5B6773}
+table{border-collapse:collapse;width:100%;margin:0 0 6px} th{text-align:left;color:#003057;border-bottom:1px solid #DDE4EB;padding:4px 8px 4px 0} td{border-bottom:1px solid #EEF2F6;padding:4px 8px 4px 0;vertical-align:top;overflow-wrap:anywhere} td.r,th.r{text-align:right;white-space:nowrap;padding-right:0}
+tr.tot td{font-weight:700;font-size:14px;color:#003057;border-top:2px solid #003057}
+.ft{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}.ft figure{margin:0;width:150px;break-inside:avoid}.ft img{width:150px;height:112px;object-fit:cover;border-radius:6px;border:1px solid #DDE4EB;display:block}.ft figcaption{font-size:8.5px;color:#5B6773;overflow-wrap:anywhere}
+.voet{margin-top:14px;border-top:1px solid #DDE4EB;padding-top:8px;color:#5B6773;font-size:10.5px} .np{margin:0 0 12px;display:flex;gap:8px} .np button{font:inherit;font-weight:700;padding:10px 16px;border-radius:8px;border:2px solid #003057;background:#003057;color:#fff;cursor:pointer}
+.hash{font-family:monospace;font-size:9px;color:#5B6773} p{margin:0 0 6px}
+@media print{.np{display:none!important} body{padding:0}}`;
+function opent(titel,kop,onder,inhoud){ const w=window.open('','_blank'); if(!w){ alert('Sta pop-ups toe voor deze pagina om het overzicht te openen.'); return; }
+  w.document.write(`<!DOCTYPE html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(titel)}</title><style>${RCSS}</style></head><body><div class="np"><button onclick="window.print()">Afdrukken / opslaan als PDF</button><button onclick="window.close()" style="background:#fff;color:#003057">Sluiten</button></div><div class="kop"><div><h1>${esc(kop)}</h1><p>${esc(onder)}</p></div><p>PandWise · opgesteld ${esc(fmtDatum(new Date()))}</p></div>${inhoud}</body></html>`); w.document.close(); }
+const fotoFig=ff=>ff.length?`<div class="ft">${ff.map(f=>`<figure>${f.url?`<img src="${f.url}" alt="">`:''}<figcaption>${esc(f.naam)} · toegevoegd ${esc(fmtDatum(f.toegevoegd))}${f.gewijzigd?' · bestand van '+esc(fmtDatum(f.gewijzigd)):''}<br><span class="hash">${esc((f.hash||'').slice(0,32))}</span></figcaption></figure>`).join('')}</div>`:'';
+const TIPS={erf:['Kies als peildatum de dag van overlijden.','Erfgenamen mogen samen een andere verdeling afspreken dan de fiscale waarde; het gaat erom dat iedereen het eens is.','Een executeur moet een boedelbeschrijving maken; ook bij beneficiaire aanvaarding hoort die erbij. Deze lijst is daarvan het deel over de inboedel.','Is een erfgenaam minderjarig of staat iemand onder bewind? Vraag de notaris wat er vastgelegd moet worden.'],
+ belasting:['Voor de erfbelasting geldt de waarde in het economische verkeer: wat de spullen bij verkoop zouden opbrengen op de dag van overlijden.','Er bestaat geen tabel of vast percentage. Zet de inboedel niet op nul en bewaar de onderbouwing van je schatting.','Spullen die al zijn weggegeven of meegenomen tellen mee tegen de waarde op de dag van overlijden.','Een auto, motor, caravan of boot geef je apart op, tegen de dagwaarde op de dag van overlijden.','Bij kunst, antiek, sieraden of een verzameling is een taxatie de veiligste weg.'],
+ scheiding:['Spreek samen een peildatum af, bijvoorbeeld de dag waarop jullie uit elkaar gingen. Welke datum juridisch geldt, hangt af van jullie situatie; vraag het je mediator of advocaat.','Niet alles hoeft gedeeld te worden: wat van één van beiden is (bijvoorbeeld door huwelijkse voorwaarden, een erfenis of schenking) laat je buiten de lijst of zet je apart.','Neem de uitkomst op in het echtscheidingsconvenant.','Kom je er samen niet uit, laat de inboedel dan door een onafhankelijke taxateur waarderen.']};
+const SOORTEN=['Huisraad en meubels','Apparatuur en elektronica','Kunst, antiek, sieraden of verzameling','Voertuig: auto, motor, caravan of boot','Overig'];
+const S={personen:[{id:'pa',naam:'',deel:50},{id:'pb',naam:'',deel:50}], items:[]};
+const nlp=n=>n.toLocaleString('nl-NL',{maximumFractionDigits:1});
+const pNaam=p=>p.naam||('Persoon '+(S.personen.indexOf(p)+1));
+$('bPeil').value=new Date().toISOString().slice(0,10); $('iSoort').innerHTML=SOORTEN.map(s=>`<option>${esc(s)}</option>`).join('');
+const wieOpties=sel=>`<option value=""${!sel?' selected':''}>Nog niet verdeeld</option>${S.personen.map(p=>`<option value="${p.id}"${sel===p.id?' selected':''}>${esc(pNaam(p))}</option>`).join('')}<option value="verkoop"${sel==='verkoop'?' selected':''}>Wordt verkocht</option>`;
+function tekenPersonen(){ $('personen').innerHTML=S.personen.map((p,n)=>`<div class="rij4 pers"><div><label for="pn-${p.id}">Naam persoon ${n+1}</label><input type="text" id="pn-${p.id}" data-pnaam="${p.id}" value="${esc(p.naam)}" maxlength="40" autocomplete="off"></div><div><label for="pd-${p.id}">Deel (%)</label><input type="text" inputmode="decimal" id="pd-${p.id}" data-pdeel="${p.id}" value="${esc(nlp(p.deel))}" maxlength="6"></div>${S.personen.length>2?`<button type="button" class="link" data-pweg="${p.id}" aria-label="Verwijder ${esc(pNaam(p))}">Verwijder</button>`:'<span></span>'}</div>`).join(''); }
+function verdeling(){ const som=S.personen.reduce((a,p)=>a+p.deel,0)||1, verdeeld=S.items.filter(i=>S.personen.some(p=>p.id===i.wie)).reduce((a,i)=>a+i.waarde,0), verkoop=S.items.filter(i=>i.wie==='verkoop').reduce((a,i)=>a+i.waarde,0), open=S.items.filter(i=>!i.wie).reduce((a,i)=>a+i.waarde,0);
+  return {som,verdeeld,verkoop,open,rijen:S.personen.map(p=>{ const krijgt=S.items.filter(i=>i.wie===p.id).reduce((a,i)=>a+i.waarde,0), recht=verdeeld*p.deel/som; return {p,krijgt,recht,verschil:krijgt-recht,uitVerkoop:verkoop*p.deel/som}; })}; }
+function verdeelHtml(r){ const v=verdeling(), k=r?' class="r"':''; if(!S.items.length) return '<p class="small" style="margin:0">Voeg eerst voorwerpen toe.</p>';
+  return `<div class="uit"><table><tr><th>Persoon</th><th${k}>Deel</th><th${k}>Krijgt aan spullen</th><th${k}>Recht op</th><th${k}>Verrekening</th></tr>${v.rijen.map(x=>`<tr><td>${esc(pNaam(x.p))}</td><td${k}>${nlp(x.p.deel/v.som*100)}%</td><td${k}>${eur(x.krijgt)}</td><td${k}>${eur(x.recht)}</td><td${k}>${Math.abs(x.verschil)<0.5?'geen':x.verschil>0?'betaalt '+eur(x.verschil):'ontvangt '+eur(-x.verschil)}</td></tr>`).join('')}<tr class="tot"><td colspan="2">Verdeeld</td><td${k}>${eur(v.verdeeld)}</td><td${k}></td><td${k}></td></tr></table></div>${v.verkoop?`<p class="small" style="margin:8px 0 0">Wordt verkocht: ${eur(v.verkoop)} geschat. Van de opbrengst krijgt ${v.rijen.map(x=>esc(pNaam(x.p))+' '+nlp(x.p.deel/v.som*100)+'%').join(', ')}.</p>`:''}${v.open?`<p class="small" style="margin:8px 0 0">Nog niet verdeeld: ${eur(v.open)}.</p>`:''}`; }
+function teken(){
+  $('iWie').innerHTML=wieOpties($('iWie').value);
+  $('items').innerHTML=S.items.map(i=>`<div class="slot"><div class="item-kop"><div><b>${esc(i.oms)}</b> <span class="small">· ${esc(i.soort)}${i.ruimte?' · '+esc(i.ruimte):''} · ${esc(i.bron.toLowerCase())}</span></div><b>${eur(i.waarde)}</b></div>${/^Kunst/.test(i.soort)&&i.bron!=='Rapport van een taxateur'?'<p class="small" style="margin:4px 0 0;color:var(--warn)">Bij kunst, antiek, sieraden en verzamelingen is een taxatie verstandig.</p>':''}${i.fotos.length?`<div class="thumbs">${i.fotos.map(f=>thumbHtml(f,'i:'+i.id)).join('')}</div>`:''}
+    <div class="rij3" style="margin:8px 0 0"><div><label for="w-${i.id}">Gaat naar</label><select id="w-${i.id}" data-wie="${i.id}">${wieOpties(i.wie)}</select></div><div><label for="iw-${i.id}">Waarde (€)</label><input type="text" class="euro" inputmode="numeric" id="iw-${i.id}" data-waarde="${i.id}" value="${i.waarde?i.waarde.toLocaleString('nl-NL'):''}" maxlength="9"></div><div class="slot-knoppen">${kiesHtml(`data-ifoto="${i.id}"`,'Foto toevoegen','Voeg een foto toe bij '+i.oms)}<button type="button" class="link" data-itemweg="${i.id}" aria-label="Verwijder ${esc(i.oms)}">Verwijder</button></div></div></div>`).join('');
+  const tot=S.items.reduce((a,i)=>a+i.waarde,0); $('tItems').textContent=S.items.length; $('tFotos').textContent=S.items.reduce((a,i)=>a+i.fotos.length,0); $('tOpen').textContent=S.items.filter(i=>!i.wie).length; $('tWaarde').textContent=eur(tot);
+  const m={}; S.items.forEach(i=>{ m[i.soort]=(m[i.soort]||0)+i.waarde; });
+  $('soortUit').innerHTML=S.items.length?`<div class="uit"><table><tr><th>Soort</th><th>Waarde op de peildatum</th></tr>${SOORTEN.filter(s=>m[s]).map(s=>`<tr><td>${esc(s)}</td><td>${eur(m[s])}</td></tr>`).join('')}<tr class="tot"><td>Totaal inboedel</td><td>${eur(tot)}</td></tr></table></div>${$('bDoel').value==='belasting'&&m[SOORTEN[3]]?'<p class="small" style="margin:8px 0 0">Een voertuig geef je in de aangifte erfbelasting als aparte post op, niet bij de inboedel.</p>':''}`:'<p class="small" style="margin:0">Nog geen voorwerpen toegevoegd.</p>';
+  $('verdeelUit').innerHTML=verdeelHtml(false);
+  const som=S.personen.reduce((a,p)=>a+p.deel,0), dm=$('deelMelding'); dm.innerHTML=Math.abs(som-100)>0.15?`<div class="melding let">De delen tellen op tot ${nlp(som)}%. We rekenen met de onderlinge verhouding; pas de delen aan als dat niet de bedoeling is.</div>`:'';
+  $('btnRapport').disabled=$('btnCsv').disabled=!S.items.length;
+}
+const peilTekst=()=>{ const d=new Date($('bPeil').value+'T12:00:00'); return isNaN(d)?'niet ingevuld':d.toLocaleDateString('nl-NL',{day:'numeric',month:'long',year:'numeric'}); };
+function rapport(){ if(!S.items.length) return; const doel=$('bDoel').selectedOptions[0], tot=S.items.reduce((a,i)=>a+i.waarde,0), wie=i=>i.wie==='verkoop'?'Wordt verkocht':(S.personen.find(p=>p.id===i.wie)?pNaam(S.personen.find(p=>p.id===i.wie)):'Nog niet verdeeld');
+  opent('Boedelbeschrijving - '+($('bNaam').value.trim()||'inboedel')+' - '+new Date().toLocaleDateString('nl-NL'),'Boedelbeschrijving inboedel',($('bNaam').value.trim()?$('bNaam').value.trim()+' · ':'')+'peildatum '+peilTekst()+(doel&&doel.value?' · '+doel.textContent.toLowerCase():''),
+   `<h2>Betrokkenen</h2><table><tr><th>Naam</th><th class="r">Deel</th></tr>${S.personen.map(p=>`<tr><td>${esc(pNaam(p))}</td><td class="r">${nlp(p.deel)}%</td></tr>`).join('')}</table>
+    <h2>Voorwerpen (eigen opgave)</h2><table><tr><th>Voorwerp</th><th>Soort</th><th>Ruimte</th><th>Waarde bepaald door</th><th>Gaat naar</th><th class="r">Waarde</th></tr>${S.items.map(i=>`<tr><td>${esc(i.oms)}${fotoFig(i.fotos.filter(f=>f.url))}</td><td>${esc(i.soort)}</td><td>${esc(i.ruimte||'–')}</td><td>${esc(i.bron)}</td><td>${esc(wie(i))}</td><td class="r">${eur(i.waarde)}</td></tr>`).join('')}<tr class="tot"><td colspan="5">Totaal inboedel op de peildatum</td><td class="r">${eur(tot)}</td></tr></table>
+    <h2>Verdeling</h2>${verdeelHtml(true)}
+    <h2>Akkoord</h2><p>De ondergetekenden verklaren dat deze lijst naar hun beste weten volledig is en dat zij akkoord gaan met de waarden en de verdeling.</p><table>${S.personen.map(p=>`<tr><td style="width:34%;padding:22px 8px 6px 0">${esc(pNaam(p))}</td><td style="padding:22px 8px 6px 0">Datum: ....................</td><td style="padding:22px 0 6px 0">Handtekening: ........................................</td></tr>`).join('')}</table>
+    <p class="voet"><b>Toelichting.</b> Deze boedelbeschrijving is door de betrokkenen zelf opgesteld met een hulpmiddel van PandWise en gaat alleen over de inboedel; een volledige boedelbeschrijving bevat ook andere bezittingen en schulden. De waarden zijn eigen opgave per de peildatum en zijn geen taxatie. Bij elke foto staan het tijdstip van toevoegen, de datum van het bestand en het begin van de controlecode (SHA-256) van het oorspronkelijke bestand. De Belastingdienst, een rechter of een notaris kan een andere waarde aanhouden of een rapport van een taxateur verlangen. Geen juridisch of fiscaal advies.</p>`); }
+function csv(){ const q=x=>'"'+String(x==null?'':x).replace(/"/g,'""')+'"', r=[['Voorwerp','Soort','Ruimte','Waarde bepaald door','Gaat naar','Waarde (euro)',"Aantal foto's"].map(q).join(';')];
+  S.items.forEach(i=>{ const p=S.personen.find(x=>x.id===i.wie); r.push([i.oms,i.soort,i.ruimte,i.bron,i.wie==='verkoop'?'Wordt verkocht':p?pNaam(p):'',i.waarde,i.fotos.length].map(q).join(';')); }); download('boedelbeschrijving-'+new Date().toISOString().slice(0,10)+'.csv','﻿'+r.join('\r\n'),'text/csv;charset=utf-8'); }
+function bewaar(){ download('boedelbeschrijving-'+new Date().toISOString().slice(0,10)+'.json',JSON.stringify({soort:'pandwise-boedel',versie:1,opgeslagen:new Date().toISOString(),doel:$('bDoel').value,peil:$('bPeil').value,naam:$('bNaam').value,personen:S.personen,items:S.items}),'application/json'); }
+async function laad(file){ const el=$('laadMelding'); el.hidden=false; el.className='melding'; el.textContent='Bestand inladen…';
+  const tekst=(v,n)=>typeof v==='string'?v.slice(0,n):'', datum=v=>{ const d=new Date(v); return v&&!isNaN(d)?d:null; }, url=u=>typeof u==='string'&&u.length<4e6&&/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(u)?u:null;
+  try{ const d=JSON.parse(await file.text()); if(!d||d.soort!=='pandwise-boedel'||!Array.isArray(d.items)||!Array.isArray(d.personen)) throw new Error('soort');
+    if(S.items.length&&!confirm('De lijst die nu open staat wordt vervangen door het bestand. Doorgaan?')){ el.hidden=true; return; }
+    const map={}; S.personen=d.personen.slice(0,12).map(p=>{ const id='p'+(++TELLER); if(p&&typeof p.id==='string') map[p.id]=id; return {id,naam:tekst(p&&p.naam,40),deel:Math.max(0,Math.min(100,+(p&&p.deel)||0))}; }); while(S.personen.length<2) S.personen.push({id:'p'+(++TELLER),naam:'',deel:50});
+    S.items=d.items.slice(0,1000).map(i=>({id:++TELLER,oms:tekst(i&&i.oms,80)||'Voorwerp',ruimte:tekst(i&&i.ruimte,40),soort:SOORTEN.includes(i&&i.soort)?i.soort:'Overig',waarde:Math.max(0,Math.round(+(i&&i.waarde)||0)),bron:[...$('iBron').options].some(o=>o.value===(i&&i.bron))?i.bron:'Eigen schatting',wie:i&&i.wie==='verkoop'?'verkoop':(map[i&&i.wie]||''),
+      fotos:(Array.isArray(i&&i.fotos)?i.fotos:[]).map(f=>({id:++TELLER,naam:tekst(f&&f.naam,160)||'foto',grootte:+(f&&f.grootte)||0,gewijzigd:datum(f&&f.gewijzigd),toegevoegd:datum(f&&f.toegevoegd)||new Date(0),hash:/^[0-9a-f]{64}$/.test(f&&f.hash)?f.hash:'',url:url(f&&f.url)}))}));
+    $('bDoel').value=TIPS[d.doel]?d.doel:''; $('bPeil').value=/^\d{4}-\d\d-\d\d$/.test(d.peil)?d.peil:$('bPeil').value; $('bNaam').value=tekst(d.naam,80); doelTips(); tekenPersonen(); teken();
+    el.className='melding ok'; el.textContent='Boedelbeschrijving ingeladen (bewaard op '+fmtDatum(datum(d.opgeslagen))+'). Je kunt verder waar je was gebleven.';
+  }catch(e){ el.className='melding fout'; el.textContent=e instanceof SyntaxError||e.message==='soort'?'Dit bestand is geen bewaarde boedelbeschrijving van PandWise.':'Het bestand kon niet worden ingeladen.'; } }
+function doelTips(){ const t=TIPS[$('bDoel').value], el=$('doelTips'); el.hidden=!t; el.innerHTML=t?t.map(x=>`<li>${x}</li>`).join(''):''; }
+$('itemForm').addEventListener('submit',e=>{ e.preventDefault(); const oms=$('iOms').value.trim(); if(!oms){ $('iOms').focus(); return; }
+  S.items.push({id:++TELLER,oms,ruimte:$('iRuimte').value.trim(),soort:$('iSoort').value,waarde:heel($('iWaarde').value),bron:$('iBron').value,wie:$('iWie').value,fotos:[]}); $('iOms').value=''; $('iWaarde').value=''; teken(); $('iOms').focus(); });
+document.querySelector('main').addEventListener('change',async e=>{ const t=e.target;
+  if(t.id==='bDoel'){ doelTips(); teken(); return; }
+  if(t.dataset.pnaam){ const p=S.personen.find(x=>x.id===t.dataset.pnaam); if(p){ p.naam=t.value.trim(); teken(); } return; }
+  if(t.dataset.pdeel){ const p=S.personen.find(x=>x.id===t.dataset.pdeel); if(p){ p.deel=Math.min(100,dec(t.value)); t.value=nlp(p.deel); teken(); } return; }
+  if(t.dataset.wie){ const i=S.items.find(x=>x.id===+t.dataset.wie); if(i){ i.wie=t.value; teken(); } return; }
+  if(t.dataset.waarde){ const i=S.items.find(x=>x.id===+t.dataset.waarde); if(i){ i.waarde=heel(t.value); teken(); } return; }
+  if(t.type==='file'&&t.dataset.ifoto){ const files=[...t.files], i=S.items.find(x=>x.id===+t.dataset.ifoto); t.value=''; if(!i) return; for(const f of files){ const b=await leesBestand(f); if(b.url) i.fotos.push(b); } teken(); } });
+document.querySelector('main').addEventListener('click',e=>{ const w=e.target.closest('[data-weg]'); if(w){ const [,iid,fid]=w.dataset.weg.split(':'), i=S.items.find(x=>x.id===+iid); if(i){ i.fotos=i.fotos.filter(f=>f.id!==+fid); teken(); } return; }
+  const iw=e.target.closest('[data-itemweg]'); if(iw){ S.items=S.items.filter(i=>i.id!==+iw.dataset.itemweg); teken(); return; }
+  const pw=e.target.closest('[data-pweg]'); if(pw){ S.personen=S.personen.filter(p=>p.id!==pw.dataset.pweg); S.items.forEach(i=>{ if(i.wie===pw.dataset.pweg) i.wie=''; }); tekenPersonen(); teken(); } });
+$('btnPersoon').addEventListener('click',()=>{ if(S.personen.length>=12) return; const p={id:'p'+(++TELLER),naam:'',deel:0}; S.personen.push(p); tekenPersonen(); teken(); $('pn-'+p.id).focus(); });
+$('btnGelijk').addEventListener('click',()=>{ const d=Math.round(1000/S.personen.length)/10; S.personen.forEach(p=>p.deel=d); tekenPersonen(); teken(); });
+$('btnRapport').addEventListener('click',rapport); $('btnCsv').addEventListener('click',csv); $('btnBewaar').addEventListener('click',bewaar);
+$('laadBestand').addEventListener('change',e=>{ const b=e.target.files[0]; e.target.value=''; if(b) laad(b); });
+window.addEventListener('beforeunload',e=>{ if(S.items.length){ e.preventDefault(); e.returnValue=''; } });
+tekenPersonen(); teken();
+})();
+</script>
+</body>
+</html>
