@@ -3,7 +3,7 @@
 Ontstaan uit de oorspronkelijke README (28 november 2026). Nieuwste versie bovenaan. De huidige werking staat in [README.md](README.md); constanten van het waardemodel staan in `INDIC` in `index.html`.
 
 ### 2.72.0 – Onderhoudsplan: gemiddelden per soort woning en wat meetelt
-- Uitleg reserveren aangevuld: gemiddeld € 200 tot € 300 per maand, richting per soort woning (met bronvermelding), wat wel en niet onder onderhoud valt, en zelf doen of uitbesteden.
+- Uitleg reserveren aangevuld: gemiddeld ongeveer € 250 per maand en gemiddelden per soort woning (bron: Vereniging Eigen Huis), de vuistregel van 1 à 2% (bron: Consumentenbond), wat wel en niet onder onderhoud valt, en zelf doen of uitbesteden.
 - De vergelijking met de vuistregel laat keuken, badkamer en toilet buiten beschouwing en toont het gemiddelde per maand aan onderhoud.
 
 ### 2.71.0 – Onderhoudsplan: hoeveel reserveren
