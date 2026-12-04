@@ -16,7 +16,17 @@
   "name": "PandWise",
   "url": "https://pandwise.nl/",
   "inLanguage": "nl-NL",
-  "description": "Gratis woningcheck op open data: indicatieve woningwaarde, funderingscijfer, klimaatrisico, geluid en energielabel per adres."
+  "description": "Gratis woningcheck op open data: indicatieve woningwaarde, funderingscijfer, klimaatrisico, geluid en energielabel per adres.",
+  "hasPart": [
+   {"@type": "WebApplication", "name": "PandWise – Fotodossier van je woning", "url": "https://pandwise.nl/fotos.html"},
+   {"@type": "WebApplication", "name": "PandWise – Inboedel vastleggen", "url": "https://pandwise.nl/vastleggen.html"},
+   {"@type": "WebApplication", "name": "PandWise – Inboedelwaarde berekenen", "url": "https://pandwise.nl/inboedel.html"},
+   {"@type": "WebApplication", "name": "PandWise – Herbouwwaarde berekenen", "url": "https://pandwise.nl/herbouw.html"},
+   {"@type": "WebApplication", "name": "PandWise – Schade melden woning en inboedel", "url": "https://pandwise.nl/schade.html"},
+   {"@type": "WebApplication", "name": "PandWise – Dagwaarde berekenen", "url": "https://pandwise.nl/dagwaarde.html"},
+   {"@type": "WebApplication", "name": "PandWise – Boedelbeschrijving maken", "url": "https://pandwise.nl/boedeltaxatie.html"},
+   {"@type": "WebApplication", "name": "PandWise – Meerjarenonderhoudsplan eigen woning", "url": "https://pandwise.nl/mjop.html"}
+  ]
  },
  {
   "@context": "https://schema.org",
@@ -28,7 +38,7 @@
   "browserRequirements": "Vereist JavaScript",
   "inLanguage": "nl-NL",
   "isAccessibleForFree": true,
-  "dateModified": "2026-12-01",
+  "dateModified": "2026-12-04",
   "image": "https://pandwise.nl/og-image.jpg?v=3",
   "offers": {
    "@type": "Offer",
@@ -125,6 +135,14 @@
     "acceptedAnswer": {
      "@type": "Answer",
      "text": "Ja. De gratis PandWise-extensie voor Chrome, Edge, Brave en Firefox voegt op een Funda-woningpagina de knop Check met PandWise toe en een rechtermuisknop-optie voor een geselecteerd adres. Er is geen tracking: het adres, de vraagprijs en de oppervlakten staan in het deel na # van de link en worden alleen in je browser gelezen. Download en installatie via pandwise.nl/extensie.html. De extensie staat niet in een extensiewinkel."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Welke andere hulpmiddelen heeft PandWise?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Naast de woningcheck zijn er acht gratis hulpmiddelen: een fotodossier van je woning, een meerjarenonderhoudsplan voor je eigen woning, inboedel vastleggen in een lijst met foto's, een indicatie van de inboedelwaarde, een indicatie van de herbouwwaarde, een formulier om een schademelding voor te bereiden, een rekenhulp voor de dagwaarde en een boedelbeschrijving bij erfenis of echtscheiding. Ze draaien in je browser en versturen niets. Het zijn hulpmiddelen, geen taxatie en geen advies."
     }
    },
    {
@@ -668,6 +686,7 @@
   @media print{.voet{display:none!important}}
   .insluit pre{white-space:pre-wrap;word-break:break-all;background:#F3F6F9;border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:12.5px;margin:6px 0}
   body.embed header,body.embed .noembed{display:none!important}
+  .embedlink{display:none;text-align:center;font-size:13px;color:var(--muted,#5B6773);margin:18px 0 14px} body.embed .embedlink{display:block} .embedlink a{font-weight:700}
   ol.stappen{margin:0;padding-left:22px}
   ol.stappen li{padding:6px 0;font-size:14px}
   [hidden]{display:none!important}
@@ -747,7 +766,7 @@
       <div><b>Zonder account</b><span>Gratis, zonder aanmelden. PandWise slaat geen gegevens op; je browser haalt alles zelf op bij de bronnen.</span></div>
     </div>
     <ol class="wd-stappen"><li>Vul een adres of Funda-link in en klik op Analyseren.</li><li>Controleer de gegevens uit de registers en pas aan wat anders is, bijvoorbeeld oppervlakte, staat of vraagprijs.</li><li>Klik op "Toon indicatieve woningwaarde" en lees het dossier.</li><li>Print of deel het rapport, of een los blok.</li></ol>
-    <h3 class="wd-faqkop">Veelgestelde vragen</h3><div class="wd-faq"><details><summary>Wat is PandWise?</summary><p>PandWise is een gratis woningcheck. Je vult een adres of Funda-link in en krijgt in één dossier wat de openbare registers over het pand zeggen: een indicatieve woningwaarde met bandbreedte, een funderingscijfer, klimaatrisico&#x27;s, geluidsbelasting, een geschat energielabel, signalen en een bezichtigingschecklist.</p></details><details><summary>Is de woningwaarde van PandWise een taxatie?</summary><p>Nee. De indicatieve woningwaarde is een rekenkundige benadering op basis van buurtgemiddelden en de gegevens die je invult. Het is geen taxatie of waardebepaling door een erkend taxateur (NRVT of NWWI), geen financieel advies en niet geschikt voor een hypotheekaanvraag, financiering of bod.</p></details><details><summary>Hoe berekent PandWise de indicatieve woningwaarde?</summary><p>PandWise deelt de gemiddelde WOZ-waarde van de buurt (CBS) door de gemiddelde woonoppervlakte (BAG) en rekent dat door naar jouw woning, met de CBS-prijsindex als marktfactor. Daarna volgen correcties voor oppervlakte, perceel, energielabel, funderingscijfer, bouwjaar, woningtype en staat, met een bandbreedte. De correcties zijn aannames en niet gekalibreerd; elke stap staat in de berekeningstabel.</p></details><details><summary>Welke bronnen gebruikt PandWise?</summary><p>Openbare bronnen: BAG en BRK van het Kadaster, CBS Wijken en Buurten en prijsindex, PDOK, RIVM (geluid en klimaat), de Leefbaarometer (Ministerie van BZK), geregistreerde criminaliteit (CBS), RVO (funderingsaandachtsgebieden), het KNMI (wind en weer), KOOP (officiële bekendmakingen), de 3D BAG en de WOZ-gegevens die je zelf invult. Per dossier staat bij &#x27;Bronnen en status&#x27; welke bron is opgehaald en welke is geschat.</p></details><details><summary>Is PandWise gratis en worden mijn gegevens opgeslagen?</summary><p>PandWise is gratis, werkt zonder account en zonder cookies en slaat niets op. De tool draait in je browser en haalt openbare gegevens rechtstreeks bij de bronnen op.</p></details><details><summary>Hoe schat PandWise het energielabel?</summary><p>Zonder geregistreerd label schat PandWise het label uit het bouwjaar, aan de hand van de energie-eisen van het Bouwbesluit per periode (EPC-eisen en eerdere isolatie-eisen). Verbouwing en isolatie sinds de bouw zijn niet meegenomen. Je kunt het label zelf aanpassen; een ingevuld label gaat voor.</p></details><details><summary>Kunnen adviseurs PandWise met hun eigen gegevens gebruiken?</summary><p>Ja. Via &#x27;Voor adviseurs&#x27; vul je bedrijfsnaam, adres, e-mailadres, telefoonnummer en logo in. Die komen in het rapport, en je kunt PandWise met die gegevens als iframe op je eigen website insluiten. Er wordt niets opgeslagen.</p></details><details><summary>Hoe nauwkeurig is PandWise?</summary><p>De nauwkeurigheid is niet gemeten en niet gegarandeerd. De parameters zijn niet gekalibreerd aan verkoopdata. De betrouwbaarheidsscore beoordeelt alleen of de gebruikte gegevens consistent zijn. Gebruik de uitkomst als startpunt voor je eigen onderzoek en laat een erkend taxateur een waarde vaststellen als dat nodig is.</p></details><details><summary>Is er een browserextensie?</summary><p>Ja. De gratis PandWise-extensie voor Chrome, Edge, Brave en Firefox voegt op een Funda-woningpagina de knop Check met PandWise toe en een rechtermuisknop-optie voor een geselecteerd adres. Er is geen tracking: het adres, de vraagprijs en de oppervlakten staan in het deel na # van de link en worden alleen in je browser gelezen. Download en installatie via <a href="extensie.html">pandwise.nl/extensie.html</a>. De extensie staat niet in een extensiewinkel.</p></details><details><summary>Welke vergunningen en bouwplannen in de buurt laat PandWise zien?</summary><p>PandWise haalt uit de officiële bekendmakingen (KOOP) de publicaties in het Gemeenteblad van de afgelopen twaalf maanden die binnen 2,5 km van het adres liggen: omgevingsvergunningen, aanvragen, sloop en meldingen. Ze staan op een kaart en in een lijst op afstand. Ook zie je wat er op het adres zelf is gepubliceerd. De status is afgeleid uit de titel en dus indicatief; niet alles wordt gepubliceerd.</p></details><details><summary>Laat PandWise ook wind, zon en het weer per maand zien?</summary><p>Ja. PandWise toont de baan van de zon over de luchtfoto per seizoen en per uur, het aantal dagen per jaar met zware windstoten en het gemiddelde weer per maand (temperatuur, neerslag en zonuren). De wind- en weercijfers komen van het dichtstbijzijnde KNMI-station; het zijn stationsmetingen en geen metingen op het adres. Wind telt niet mee in het klimaatcijfer.</p></details><details><summary>Telt een losse garagebox of parkeerplaats mee in de indicatie?</summary><p>Nee. PandWise rekent met het verblijfsobject en de percelen die bij het adres horen. Een losse parkeerplaats, garagebox of berging met een eigen kadastraal nummer of eigen adres zit niet in de gegevens en niet in de indicatie. Hoort die bij de koop, tel de waarde er dan zelf bij en controleer de kadastrale aanduidingen in de koopakte.</p></details><details><summary>Kan ik het dossier printen of delen?</summary><p>Ja. Je kunt het hele rapport, een adviseursrapport of een kort rapport afdrukken of opslaan als pdf. Elk blok is ook los te delen via WhatsApp, e-mail of als gekopieerde tekst, en los te printen. PandWise slaat het dossier niet op; je deelt alleen wat je zelf verstuurt.</p></details></div>
+    <h3 class="wd-faqkop">Veelgestelde vragen</h3><div class="wd-faq"><details><summary>Wat is PandWise?</summary><p>PandWise is een gratis woningcheck. Je vult een adres of Funda-link in en krijgt in één dossier wat de openbare registers over het pand zeggen: een indicatieve woningwaarde met bandbreedte, een funderingscijfer, klimaatrisico&#x27;s, geluidsbelasting, een geschat energielabel, signalen en een bezichtigingschecklist.</p></details><details><summary>Is de woningwaarde van PandWise een taxatie?</summary><p>Nee. De indicatieve woningwaarde is een rekenkundige benadering op basis van buurtgemiddelden en de gegevens die je invult. Het is geen taxatie of waardebepaling door een erkend taxateur (NRVT of NWWI), geen financieel advies en niet geschikt voor een hypotheekaanvraag, financiering of bod.</p></details><details><summary>Hoe berekent PandWise de indicatieve woningwaarde?</summary><p>PandWise deelt de gemiddelde WOZ-waarde van de buurt (CBS) door de gemiddelde woonoppervlakte (BAG) en rekent dat door naar jouw woning, met de CBS-prijsindex als marktfactor. Daarna volgen correcties voor oppervlakte, perceel, energielabel, funderingscijfer, bouwjaar, woningtype en staat, met een bandbreedte. De correcties zijn aannames en niet gekalibreerd; elke stap staat in de berekeningstabel.</p></details><details><summary>Welke bronnen gebruikt PandWise?</summary><p>Openbare bronnen: BAG en BRK van het Kadaster, CBS Wijken en Buurten en prijsindex, PDOK, RIVM (geluid en klimaat), de Leefbaarometer (Ministerie van BZK), geregistreerde criminaliteit (CBS), RVO (funderingsaandachtsgebieden), het KNMI (wind en weer), KOOP (officiële bekendmakingen), de 3D BAG en de WOZ-gegevens die je zelf invult. Per dossier staat bij &#x27;Bronnen en status&#x27; welke bron is opgehaald en welke is geschat.</p></details><details><summary>Is PandWise gratis en worden mijn gegevens opgeslagen?</summary><p>PandWise is gratis, werkt zonder account en zonder cookies en slaat niets op. De tool draait in je browser en haalt openbare gegevens rechtstreeks bij de bronnen op.</p></details><details><summary>Hoe schat PandWise het energielabel?</summary><p>Zonder geregistreerd label schat PandWise het label uit het bouwjaar, aan de hand van de energie-eisen van het Bouwbesluit per periode (EPC-eisen en eerdere isolatie-eisen). Verbouwing en isolatie sinds de bouw zijn niet meegenomen. Je kunt het label zelf aanpassen; een ingevuld label gaat voor.</p></details><details><summary>Kunnen adviseurs PandWise met hun eigen gegevens gebruiken?</summary><p>Ja. Via &#x27;Voor adviseurs&#x27; vul je bedrijfsnaam, adres, e-mailadres, telefoonnummer en logo in. Die komen in het rapport, en je kunt PandWise met die gegevens als iframe op je eigen website insluiten. Er wordt niets opgeslagen.</p></details><details><summary>Hoe nauwkeurig is PandWise?</summary><p>De nauwkeurigheid is niet gemeten en niet gegarandeerd. De parameters zijn niet gekalibreerd aan verkoopdata. De betrouwbaarheidsscore beoordeelt alleen of de gebruikte gegevens consistent zijn. Gebruik de uitkomst als startpunt voor je eigen onderzoek en laat een erkend taxateur een waarde vaststellen als dat nodig is.</p></details><details><summary>Is er een browserextensie?</summary><p>Ja. De gratis PandWise-extensie voor Chrome, Edge, Brave en Firefox voegt op een Funda-woningpagina de knop Check met PandWise toe en een rechtermuisknop-optie voor een geselecteerd adres. Er is geen tracking: het adres, de vraagprijs en de oppervlakten staan in het deel na # van de link en worden alleen in je browser gelezen. Download en installatie via <a href="extensie.html">pandwise.nl/extensie.html</a>. De extensie staat niet in een extensiewinkel.</p></details><details><summary>Welke andere hulpmiddelen heeft PandWise?</summary><p>Naast de woningcheck zijn er acht gratis hulpmiddelen: een fotodossier van je woning, een meerjarenonderhoudsplan voor je eigen woning, inboedel vastleggen in een lijst met foto's, een indicatie van de inboedelwaarde, een indicatie van de herbouwwaarde, een formulier om een schademelding voor te bereiden, een rekenhulp voor de dagwaarde en een boedelbeschrijving bij erfenis of echtscheiding. Ze draaien in je browser en versturen niets. Het zijn hulpmiddelen, geen taxatie en geen advies. Direct naar: <a href="fotos.html">fotodossier</a>, <a href="vastleggen.html">inboedel vastleggen</a>, <a href="inboedel.html">inboedelwaarde</a>, <a href="herbouw.html">herbouwwaarde</a>, <a href="schade.html">schade melden</a>, <a href="dagwaarde.html">dagwaarde</a>, <a href="boedeltaxatie.html">boedelbeschrijving</a>, <a href="mjop.html">onderhoudsplan</a>.</p></details><details><summary>Welke vergunningen en bouwplannen in de buurt laat PandWise zien?</summary><p>PandWise haalt uit de officiële bekendmakingen (KOOP) de publicaties in het Gemeenteblad van de afgelopen twaalf maanden die binnen 2,5 km van het adres liggen: omgevingsvergunningen, aanvragen, sloop en meldingen. Ze staan op een kaart en in een lijst op afstand. Ook zie je wat er op het adres zelf is gepubliceerd. De status is afgeleid uit de titel en dus indicatief; niet alles wordt gepubliceerd.</p></details><details><summary>Laat PandWise ook wind, zon en het weer per maand zien?</summary><p>Ja. PandWise toont de baan van de zon over de luchtfoto per seizoen en per uur, het aantal dagen per jaar met zware windstoten en het gemiddelde weer per maand (temperatuur, neerslag en zonuren). De wind- en weercijfers komen van het dichtstbijzijnde KNMI-station; het zijn stationsmetingen en geen metingen op het adres. Wind telt niet mee in het klimaatcijfer.</p></details><details><summary>Telt een losse garagebox of parkeerplaats mee in de indicatie?</summary><p>Nee. PandWise rekent met het verblijfsobject en de percelen die bij het adres horen. Een losse parkeerplaats, garagebox of berging met een eigen kadastraal nummer of eigen adres zit niet in de gegevens en niet in de indicatie. Hoort die bij de koop, tel de waarde er dan zelf bij en controleer de kadastrale aanduidingen in de koopakte.</p></details><details><summary>Kan ik het dossier printen of delen?</summary><p>Ja. Je kunt het hele rapport, een adviseursrapport of een kort rapport afdrukken of opslaan als pdf. Elk blok is ook los te delen via WhatsApp, e-mail of als gekopieerde tekst, en los te printen. PandWise slaat het dossier niet op; je deelt alleen wat je zelf verstuurt.</p></details></div>
     <p class="small wd-slot">Een indicatie en geen taxatie, waardebepaling of financieel advies. Zie "Waarom gratis?" onderaan.</p>
   </section>
 
@@ -819,7 +838,7 @@
 
   <section class="panel insluit noembed" id="insluiten">
     <h2 style="margin-top:0">Insluiten op je eigen site</h2>
-    <p class="small">Zet PandWise op je website of in Google Sites. Kopieer de code hieronder. Alles draait in de browser van de bezoeker; er wordt niets opgeslagen.</p>
+    <p class="small">Zet PandWise op je website of in Google Sites. Kopieer de code hieronder. Alles draait in de browser van de bezoeker; er wordt niets opgeslagen. Laat de regel met de link naar PandWise onder het venster staan: dat is de bronvermelding.</p>
     <pre id="embedCode"></pre>
     <div class="btns"><button type="button" class="sec-btn" id="btnEmbedKopie">Code kopiëren</button></div>
     <p class="small" style="margin:10px 0 0">Parameters achter <code>?</code>, gescheiden door <code>&amp;</code>: <code>embed=1</code> verbergt de kop; <code>q=adres</code> vult een adres in; <code>auto=1</code> start direct; <code>adviseur</code>, <code>kantoor</code> en <code>logo</code> (https-link naar een afbeelding) vullen het adviseursrapport voor. Een API en white label met eigen domein zijn nog niet beschikbaar.</p>
@@ -827,6 +846,7 @@
 
 </main>
 
+<p class="embedlink">Woningcheck door <a href="https://pandwise.nl/" target="_blank" rel="noopener">PandWise</a> · gratis, op open data, geen taxatie</p>
 <footer class="voet noembed" id="overPandwise">
   <div class="voet-wrap">
     <div class="voet-kol voet-merk">
@@ -847,6 +867,7 @@
       <a href="herbouw.html" target="_blank" rel="noopener">Herbouwwaarde</a>
       <a href="schade.html" target="_blank" rel="noopener">Schade melden</a>
       <a href="dagwaarde.html" target="_blank" rel="noopener">Dagwaarde</a>
+      <a href="mjop.html" target="_blank" rel="noopener">Onderhoudsplan (MJOP)</a>
       <a href="vastleggen.html" target="_blank" rel="noopener">Inboedel vastleggen</a>
       <a href="boedeltaxatie.html" target="_blank" rel="noopener">Boedelbeschrijving en boedeltaxatie</a>
     </div>
@@ -858,6 +879,7 @@
       <a href="https://www.rivm.nl" target="_blank" rel="noopener">RIVM</a>
       <a href="https://3dbag.nl" target="_blank" rel="noopener">3D BAG</a>
       <a href="https://www.wozwaardeloket.nl" target="_blank" rel="noopener">WOZ-waardeloket</a>
+      <a href="https://monumentenregister.cultureelerfgoed.nl/" target="_blank" rel="noopener">Rijksmonumentenregister (RCE)</a>
     </div>
     <div class="voet-kol">
       <h3 class="voet-kop">Waarom gratis?</h3>
@@ -3459,7 +3481,7 @@ function advEmbedCode(){
   if(P.naam) q.set('adviseur',P.naam); if(P.bedrijf) q.set('kantoor',P.bedrijf); if(advAdresRegel(P)) q.set('adres',advAdresRegel(P));
   if(P.email) q.set('email',P.email); if(P.tel) q.set('tel',P.tel); if(P.web) q.set('web',P.web); if(P.kvk) q.set('kvk',P.kvk);
   { const lu=advWaarde('avLogoUrl'); if(advOkUrl(lu)) q.set('logo',lu); }
-  return '<iframe src="'+basis+'?'+q.toString()+'" title="Woningcheck'+(P.bedrijf?' van '+P.bedrijf.replace(/["<>]/g,''):'')+'" style="width:100%;height:1000px;border:0" loading="lazy"></iframe>';
+  return '<iframe src="'+basis+'?'+q.toString()+'" title="Woningcheck'+(P.bedrijf?' van '+P.bedrijf.replace(/["<>]/g,''):'')+'" style="width:100%;height:1000px;border:0" loading="lazy"></iframe>\n<p style="margin:6px 0 0;font:13px/1.4 Arial,sans-serif;color:#5B6773">Woningcheck door <a href="https://pandwise.nl/" target="_blank" rel="noopener">PandWise</a></p>';
 }
 function advVernieuw(){
   const P=advProfiel(), leeg=advLeeg(P), balk=$('advBalk'), pv=$('avPreview'), em=$('avEmbed'), hint=$('avLogoHint');
@@ -4266,7 +4288,7 @@ document.addEventListener('input',e=>{
 });
 
 bronReset();
-const MODEL_VERSIE = '2.66.0'; const MODEL_DATUM = '2026-12-01';
+const MODEL_VERSIE = '2.69.0'; const MODEL_DATUM = '2026-12-01';
 function maakDeelLink(adres, vraagprijs, status, datum) {
   const p=new URLSearchParams(); if(adres) p.set('q',adres); if(vraagprijs) p.set('vp',String(Math.round(vraagprijs))); if(status) p.set('st',status); if(datum) p.set('dt',datum);
   return location.pathname+'#'+p.toString(); }
@@ -4290,7 +4312,7 @@ const BEDRIJF={naam:'', kvk:'', contact:''}; // vul in; lege velden worden niet 
 })();
 (function(){ const d=[BEDRIJF.naam,BEDRIJF.kvk&&'KvK '+BEDRIJF.kvk,BEDRIJF.contact].filter(Boolean); const el=$('bedrijfsregel'); if(el) el.textContent=d.length?d.join(' · '):'PandWise is een onafhankelijke feitencheck op openbare gegevens. Bronnen en rekenmethode staan per dossier onder "Bronnen en status" en in de rekentabellen.'; })();
 (function(){ const c=$('embedCode'); if(!c) return; const url=location.origin&&location.origin!=='null'?location.origin+location.pathname:'https://pandwise.nl/';
-  c.textContent='<iframe src="'+url+'?embed=1" title="PandWise woningcheck" style="width:100%;height:900px;border:0" loading="lazy"></iframe>';
+  c.textContent='<iframe src="'+url+'?embed=1" title="PandWise woningcheck" style="width:100%;height:900px;border:0" loading="lazy"></iframe>\n<p style="margin:6px 0 0;font:13px/1.4 Arial,sans-serif;color:#5B6773">Woningcheck door <a href="https://pandwise.nl/" target="_blank" rel="noopener">PandWise</a></p>';
   const b=$('btnEmbedKopie'); if(b) b.onclick=()=>{ if(navigator.clipboard&&window.isSecureContext) navigator.clipboard.writeText(c.textContent).then(()=>toonMsg('Code gekopieerd.')).catch(()=>prompt('Kopieer:',c.textContent)); else prompt('Kopieer:',c.textContent); }; })();
 /* embed- en voorvulparameters in de query string (de hash blijft voor deellinks) */
 (function(){ try{ const p=new URLSearchParams(location.search);

@@ -21,6 +21,18 @@ Taal: Nederlands. Prijs: gratis, geen account, geen cookies.
 - Bezichtigingschecklist, adviseursrapport en kort rapport (print naar PDF); elk blok is los te delen of te printen.
 - Voor adviseurs: eigen bedrijfsnaam, adres, e-mail, telefoon en logo in het rapport en een iframe-code om PandWise op de eigen website in te sluiten (parameters: embed, q, auto, adviseur, kantoor, adres, email, tel, web, kvk, logo).
 
+## Hulpmiddelen
+- [Fotodossier van je woning](https://pandwise.nl/fotos.html): Leg je woning vast in foto's: buitenkant, kamers, meterkast en meters. PandWise leest tijdstip en locatie uit en vergelijkt die met het adres. De foto's blijven op je eigen toestel.
+- [Inboedel vastleggen](https://pandwise.nl/vastleggen.html): Leg je inboedel vast in één lijst: artikel, ruimte, aantal, aankoopdatum, prijs, staat en foto's of bonnen. Voor verzekering, taxatie, erfenis of scheiding. Niets wordt verstuurd.
+- [Inboedelwaarde berekenen](https://pandwise.nl/inboedel.html): Bereken gratis een indicatie van je inboedelwaarde met de puntenmethode en maak een inboedellijst per ruimte met foto's en bonnen. Geen taxatie, niets wordt verstuurd.
+- [Herbouwwaarde berekenen](https://pandwise.nl/herbouw.html): Bereken gratis een indicatie van de herbouwwaarde van je woning: type woning, inhoud in m³ uit de BAG en 3D BAG, toeslagen en kortingen. Globale indicatie, geen taxatie.
+- [Schade melden woning en inboedel](https://pandwise.nl/schade.html): Bereid je schademelding voor opstal en inboedel voor: wat er is gebeurd, wat er beschadigd is en de foto's erbij, in één formulier als pdf of e-mailtekst. Er wordt niets verstuurd.
+- [Dagwaarde berekenen](https://pandwise.nl/dagwaarde.html): Bereken gratis een indicatie van de dagwaarde van je spullen: nieuwwaarde met de CBS-prijsindex, min de afschrijving per jaar. Voor schade, erfenis en verdelen. Geen taxatie.
+- [Boedelbeschrijving maken](https://pandwise.nl/boedeltaxatie.html): Maak zelf een boedelbeschrijving van de inboedel met foto's, waarden en een verdeling. Voor erfenis, aangifte erfbelasting en echtscheiding, met uitleg wanneer een taxateur nodig is.
+- [Meerjarenonderhoudsplan eigen woning](https://pandwise.nl/mjop.html): Maak gratis een meerjarenonderhoudsplan voor je eigen woning: onderhoud per jaar, kosten en hoeveel je per maand opzij zet. Met foto's, pdf en CSV. Richtgetallen, geen keuring.
+
+Alle hulpmiddelen draaien in de browser, versturen niets naar PandWise en kunnen het ingevulde bewaren als bestand, pdf of CSV. Het zijn hulpmiddelen voor eigen gebruik: geen taxatie, geen advies en geen oordeel over dekking of vergoeding.
+
 ## Inboedelwaarde, herbouwwaarde en schade melden
 Op https://pandwise.nl/inboedel.html staat een indicatie van de inboedelwaarde met de puntenmethode (leeftijd, huishouden, inkomen, oppervlakte, bedrag per punt instelbaar) en een inboedellijst per ruimte met foto's en bonnen. Op https://pandwise.nl/herbouw.html staat een indicatie van de herbouwwaarde (type woning, inhoud in m³, toeslagen en kortingen). Op https://pandwise.nl/schade.html bereidt een bewoner een schademelding voor opstal en inboedel voor, als pdf of e-mailtekst. Het Verbond van Verzekeraars geeft sinds 2026 geen landelijke meters meer uit; de uitkomsten zijn globale indicaties, geen taxatie of advies, en alleen de meter van de eigen verzekeraar geeft garantie tegen onderverzekering. Er wordt niets verstuurd of opgeslagen. Op https://pandwise.nl/dagwaarde.html staat een rekenhulp voor de dagwaarde van inboedel: het aankoopbedrag geïndexeerd met de consumentenprijsindex van het CBS, min een zelf op te geven afschrijving per jaar, met peildatum en een verdeling tussen twee personen (scheiding of erfenis). Het is een eigen indicatie, geen taxatie. Op https://pandwise.nl/boedeltaxatie.html maken betrokkenen zelf een boedelbeschrijving van de inboedel voor een erfenis, de aangifte erfbelasting of een echtscheiding: voorwerpen met foto's en de waarde op de peildatum (verkoopwaarde), een verdeling over meerdere personen met verrekening, en uitleg wanneer een taxateur verstandig is. Het is geen officiële taxatie en geen juridisch of fiscaal advies. Op https://pandwise.nl/vastleggen.html kun je de inboedel regel voor regel vastleggen (artikel, kenmerk, ruimte, aantal, aankoopdatum, prijs, staat, foto's en bonnen) en bewaren als pdf, CSV of bestand; dit is een eigen opgave, geen taxatie.
 
@@ -28,7 +40,7 @@ Op https://pandwise.nl/inboedel.html staat een indicatie van de inboedelwaarde m
 Op https://pandwise.nl/fotos.html legt een bewoner of koper de woning vast in foto's (buitenkant, kamers, meterkast, water- en gasmeter). De pagina leest uit elke foto het tijdstip en de locatie (EXIF), legt het tijdstip en de locatie van het uploaden vast en vergelijkt beide met het adres (postcode en huisnummer via PDOK). De foto's blijven in de browser; er wordt niets opgeslagen of verstuurd. Het resultaat is een pdf en een logboek. Het is een hulpmiddel en geen bewijs.
 
 ## Bronnen
-BAG en BRK (Kadaster), CBS Wijken en Buurten, prijsindex en energietarieven, PDOK, RIVM, KNMI (daggegevens), KOOP (officiële bekendmakingen), Leefbaarometer (BZK), RVO, 3D BAG (TU Delft) en de WOZ-gegevens die de gebruiker zelf invult of plakt. Per dossier staat bij "Bronnen en status" welke bron is opgehaald en welke is geschat.
+BAG en BRK (Kadaster), CBS Wijken en Buurten, prijsindex en energietarieven, PDOK, RIVM, KNMI (daggegevens), KOOP (officiële bekendmakingen), Leefbaarometer (BZK), RVO, het Rijksmonumentenregister van de Rijksdienst voor het Cultureel Erfgoed (https://monumentenregister.cultureelerfgoed.nl/), 3D BAG (TU Delft) en de WOZ-gegevens die de gebruiker zelf invult of plakt. Per dossier staat bij "Bronnen en status" welke bron is opgehaald en welke is geschat.
 
 ## Beperkingen
 - Geen taxatie of waardebepaling (NRVT/NWWI), geen advies in de zin van de Wft, niet bedoeld voor hypotheekaanvragen, financiering of een bod.
@@ -64,6 +76,145 @@ De nauwkeurigheid is niet gemeten en niet gegarandeerd. De parameters zijn niet 
 
 ### Is er een browserextensie?
 Ja. De gratis PandWise-extensie voor Chrome, Edge, Brave en Firefox voegt op een Funda-woningpagina de knop Check met PandWise toe en een rechtermuisknop-optie voor een geselecteerd adres. Er is geen tracking: het adres, de vraagprijs en de oppervlakten staan in het deel na # van de link en worden alleen in je browser gelezen. Download en installatie via pandwise.nl/extensie.html. De extensie staat niet in een extensiewinkel.
+
+### Welke andere hulpmiddelen heeft PandWise?
+Naast de woningcheck zijn er acht gratis hulpmiddelen: een fotodossier van je woning, een meerjarenonderhoudsplan voor je eigen woning, inboedel vastleggen in een lijst met foto's, een indicatie van de inboedelwaarde, een indicatie van de herbouwwaarde, een formulier om een schademelding voor te bereiden, een rekenhulp voor de dagwaarde en een boedelbeschrijving bij erfenis of echtscheiding. Ze draaien in je browser en versturen niets. Het zijn hulpmiddelen, geen taxatie en geen advies.
+
+## Veelgestelde vragen: fotodossier van je woning
+
+### Wat is een fotodossier van een woning?
+Een vastlegging van de woning in foto's per onderdeel: buitenkant, kamers, meterkast en meters, met de staat, gebreken en meterstanden erbij. Je gebruikt het bijvoorbeeld bij aankoop, oplevering, verhuur of voor je eigen administratie.
+
+### Welke gegevens leest PandWise uit een foto?
+Het tijdstip en de locatie die de camera in de foto heeft opgeslagen (EXIF), en het tijdstip en de locatie van het toevoegen. Die worden vergeleken met het adres dat je opzoekt. Van elk bestand wordt een controlecode (SHA-256) berekend.
+
+### Is het fotodossier een bewijs of een bouwkundige keuring?
+Nee. Het is een hulpmiddel en een eigen opgave. Tijdstip en locatie komen van het toestel en kunnen onnauwkeurig zijn. Het vervangt geen bouwkundige keuring.
+
+### Blijven mijn foto's privé?
+Ja. De foto's blijven in je browser en worden niet naar PandWise gestuurd. Alleen de postcode en het huisnummer gaan naar de adresdienst van de overheid (PDOK) om het adres op te zoeken.
+
+## Veelgestelde vragen: inboedel vastleggen
+
+### Waarom zou je je inboedel vastleggen?
+Na brand, inbraak of waterschade moet je kunnen laten zien wat je had en wat het heeft gekost. Een lijst met foto's en bonnen maakt dat veel eenvoudiger. Dezelfde lijst is bruikbaar als basis voor een taxateur, bij een erfenis of bij een echtscheiding.
+
+### Wat leg je vast in een inboedellijst?
+Per voorwerp: wat het is, merk en type, in welke ruimte het staat, het aantal, de aankoopdatum, de prijs, de staat en een foto of bon. Sets en verzamelposten zoals servies, boeken en kleding zet je op één regel met een totaalbedrag.
+
+### Is een inboedellijst een taxatie?
+Nee. De lijst legt vast wat er is en wat het heeft gekost. Hij zegt niets over de waarde van nu en is geen bewijs van eigendom.
+
+### Waar bewaar je de inboedellijst?
+Buiten je huis, bijvoorbeeld in je mail of in de cloud. Bewaar zowel de pdf als het bestand waarmee je later verder kunt gaan.
+
+### Worden mijn gegevens opgeslagen?
+Nee. De pagina draait in je browser; wat je invult en de foto's blijven op je eigen toestel en worden niet naar PandWise gestuurd. Je kunt alles zelf bewaren als bestand, pdf of CSV.
+
+## Veelgestelde vragen: inboedelwaarde berekenen
+
+### Hoe bereken je de inboedelwaarde?
+Met de puntenmethode. Je krijgt punten voor de leeftijd van de hoofdkostwinner, de samenstelling van het huishouden, het netto maandinkomen en de oppervlakte van de woning. Het aantal punten maal een bedrag per punt geeft de indicatie. Daar komt het deel van bijzondere bezittingen bij dat boven de gebruikelijke grenzen uitkomt, zoals audiovisuele apparatuur boven € 12.000 en lijfsieraden boven € 6.000.
+
+### Bestaat de landelijke inboedelwaardemeter nog?
+Het Verbond van Verzekeraars geeft sinds 2026 geen landelijke inboedelwaardemeter meer uit. Elke verzekeraar gebruikt nu een eigen meter met een eigen bedrag per punt. Op deze pagina kun je het bedrag per punt daarom zelf aanpassen.
+
+### Geeft deze berekening garantie tegen onderverzekering?
+Nee. Alleen de meter van je eigen verzekeraar geeft garantie tegen onderverzekering. De uitkomst hier is een globale indicatie voor je eigen administratie, geen taxatie en geen advies.
+
+### Wanneer is de puntenmethode niet geschikt?
+Bij een netto maandinkomen boven € 4.850 of een woning groter dan 300 m². Maak dan een inboedellijst en vraag je verzekeraar of adviseur naar een taxatie of een eigen opgave.
+
+### Worden mijn gegevens opgeslagen?
+Nee. De pagina draait in je browser; wat je invult en de foto's blijven op je eigen toestel en worden niet naar PandWise gestuurd. Je kunt alles zelf bewaren als bestand, pdf of CSV.
+
+## Veelgestelde vragen: herbouwwaarde berekenen
+
+### Wat is de herbouwwaarde van een woning?
+De herbouwwaarde is het bedrag dat nodig is om de woning op dezelfde plek en met dezelfde bestemming opnieuw te bouwen. Het is iets anders dan de verkoopwaarde of de WOZ-waarde: de grond telt niet mee.
+
+### Hoe bereken je de herbouwwaarde?
+Met de methode van de herbouwwaardemeter: een prijs per m³ voor het type woning, plus toeslagen en kortingen voor zaken als fundering, dak, isolatie en een luxe keuken of badkamer, maal de inhoud van de woning in m³. De uitkomst is inclusief btw en honoraria van architect en adviseurs en exclusief sloop- en opruimingskosten.
+
+### Hoe kom ik aan de inhoud van mijn woning in m³?
+Zoek je adres op: de pagina haalt het bouwjaar en de oppervlakte uit de BAG en de inhoud van het gebouw boven de grond uit de 3D BAG. Dat is een benadering uit hoogtemetingen; een kelder en losse bijgebouwen zitten er niet in. Je kunt de inhoud ook zelf uitrekenen met de rekenhulp per bouwlaag: lengte maal breedte maal gemiddelde hoogte.
+
+### Is deze meter geschikt voor een appartement of monument?
+Nee. Bij een appartement is het gebouw bijna altijd verzekerd via de Vereniging van Eigenaars, die de herbouwwaarde vaststelt. Voor monumenten, zeer luxe of bijzondere woningen, woningen boven 1.000 m³ en bedragen boven € 1.000.000 is een taxatie de aangewezen weg.
+
+### Geeft de uitkomst garantie tegen onderverzekering?
+Nee. Het is een gemiddelde voor een standaard woning van dit type, geen taxatie en geen advies. Veel verzekeraars stellen de herbouwwaarde zelf vast of geven alleen garantie bij hun eigen meter.
+
+## Veelgestelde vragen: schade melden woning en inboedel
+
+### Wat heb je nodig voor een schademelding?
+Wat er is gebeurd, wanneer en waardoor, foto's van de schade, en een lijst van wat er beschadigd of weg is met het aankoopjaar, het aankoopbedrag en je schatting van de schade. Bij inbraak of diefstal vraagt de verzekeraar meestal ook om een aangifte bij de politie.
+
+### Stuurt PandWise mijn schademelding naar de verzekeraar?
+Nee. Je slaat het formulier op als pdf of kopieert de tekst, en stuurt die zelf naar je verzekeraar of adviseur. PandWise ontvangt of verstuurt niets.
+
+### Krijg ik de nieuwwaarde of de dagwaarde vergoed?
+Dat staat in je polisvoorwaarden. De meeste inboedelverzekeringen gaan uit van nieuwwaarde. Bij oudere spullen vergoeden verzekeraars vaak de dagwaarde, bijvoorbeeld als iets vlak voor de schade minder dan ongeveer 40% van de nieuwwaarde waard was. Bij schade aan de woning zelf gaat het meestal om de herstelkosten.
+
+### Bepaalt dit formulier of mijn schade gedekt is?
+Nee. Het is een hulpmiddel om je melding voor te bereiden. Of de schade is gedekt en welk bedrag wordt vergoed, bepaalt de verzekeraar aan de hand van de polisvoorwaarden.
+
+### Worden mijn gegevens opgeslagen?
+Nee. De pagina draait in je browser; wat je invult en de foto's blijven op je eigen toestel en worden niet naar PandWise gestuurd. Je kunt alles zelf bewaren als bestand, pdf of CSV.
+
+## Veelgestelde vragen: dagwaarde berekenen
+
+### Wat is dagwaarde?
+Dagwaarde is de nieuwwaarde van een voorwerp min de waardevermindering door ouderdom en slijtage, op een bepaalde peildatum. Nieuwwaarde is wat het nu kost om een nieuw voorwerp van dezelfde soort en kwaliteit te kopen.
+
+### Hoe bereken je de dagwaarde?
+Neem de nieuwwaarde op de peildatum en trek de afschrijving eraf: de leeftijd in jaren maal een percentage per jaar, tot een ondergrens. Ken je de nieuwwaarde niet, dan rekent deze pagina het aankoopbedrag om met de consumentenprijsindex van het CBS.
+
+### Welk afschrijvingspercentage gebruik je?
+Het percentage haal je uit de afschrijvingslijst van je verzekeraar, of je rekent het uit: 100 gedeeld door de verwachte levensduur in jaren. Bij een levensduur van 10 jaar is dat 10% per jaar. Kunst, antiek, sieraden en verzamelingen schrijf je niet af; laat die waarde vaststellen door een deskundige.
+
+### Hoe betrouwbaar is de indexering met de CBS-prijsindex?
+De algemene consumentenprijsindex zegt weinig over één soort voorwerp: elektronica wordt vaak goedkoper, meubels duurder. Vul daarom bij voorkeur zelf de huidige nieuwprijs in.
+
+### Is dit een taxatie?
+Nee. Het is een eigen berekening. Een verzekeraar, de Belastingdienst, een rechter of een notaris kan een andere waardering hanteren of een rapport van een taxateur verlangen.
+
+## Veelgestelde vragen: boedelbeschrijving maken
+
+### Wat is een boedelbeschrijving?
+Een boedelbeschrijving is een lijst van de bezittingen en schulden op een peildatum, met de waarde erbij. Deze pagina helpt bij het deel over de inboedel: voorwerpen met foto's, waarde, en wie wat krijgt.
+
+### Wanneer is een taxateur nodig bij een boedel?
+Niet bij gewone huisraad waar iedereen het over eens is. Wel verstandig bij kunst, antiek, sieraden, verzamelingen en andere waardevolle stukken, en als de betrokkenen het niet eens worden. Soms vraagt een notaris, rechter, bewindvoerder of de Belastingdienst om een taxatierapport; vraag vooraf welk soort rapport zij accepteren.
+
+### Wat kost een boedeltaxatie?
+Bij aanbieders die wij in december 2026 zagen, begint een taxatie op locatie rond € 375 voor een gewone inboedel, soms met reiskosten. Een taxatie op afstand met foto's of video kost ongeveer € 125 tot € 275, afhankelijk van het aantal voorwerpen. Tarieven verschillen; vraag een offerte.
+
+### Hoe verdeel je een inboedel eerlijk?
+Geef elk voorwerp een waarde op de peildatum en noteer wie het krijgt. De pagina telt per persoon op wat die krijgt, vergelijkt dat met het deel waar die recht op heeft en rekent uit wie wat aan wie moet betalen om gelijk uit te komen.
+
+### Is dit juridisch of fiscaal advies?
+Nee. De waarden zijn eigen opgave en geen taxatie. De Belastingdienst, een rechter of een notaris kan een andere waarde aanhouden of een rapport van een taxateur verlangen.
+
+## Veelgestelde vragen: meerjarenonderhoudsplan eigen woning
+
+### Wat is een meerjarenonderhoudsplan (MJOP)?
+Een meerjarenonderhoudsplan is een overzicht van het onderhoud dat de komende jaren aan een woning te verwachten is, met per onderdeel het jaar en de geschatte kosten. Je ziet daarmee wanneer grote uitgaven komen en hoeveel je daarvoor opzij moet zetten.
+
+### Hoeveel moet je reserveren voor onderhoud aan je huis?
+Dat hangt af van het bouwjaar, de staat en de materialen van je woning. Een veelgenoemde vuistregel is ongeveer 1% van de woningwaarde per jaar. Deze pagina rekent het uit op basis van je eigen onderdelen: het bedrag per maand waarmee je elke geplande uitgave kunt betalen op het moment dat die komt.
+
+### Is een meerjarenonderhoudsplan verplicht?
+Voor een eigen woning niet. Een Vereniging van Eigenaars moet wel jaarlijks reserveren voor onderhoud: op basis van een meerjarenonderhoudsplan, of ten minste 0,5% van de herbouwwaarde van het gebouw per jaar.
+
+### Waar komen de termijnen en bedragen vandaan?
+De ingevulde termijnen en bedragen zijn aannames van PandWise voor een doorsnee woning. Het zijn grove richtgetallen om mee te beginnen, niet afkomstig uit een bouwkostendatabase. Pas ze aan met wat je zelf weet, met een offerte of met een bouwkundig rapport.
+
+### Is dit een bouwkundige keuring of financieel advies?
+Nee. Het is een eigen planning. Werkelijke kosten en het moment van onderhoud hangen af van de staat, de materialen en de uitvoerder en kunnen fors afwijken. Laat bij twijfel over de staat een bouwkundige kijken.
+
+### Worden mijn gegevens opgeslagen?
+Nee. De pagina draait in je browser; wat je invult en de foto's blijven op je eigen toestel en worden niet naar PandWise gestuurd. Je kunt alles zelf bewaren als bestand, pdf of CSV.
 
 ## Contact
 Bedrijfsgegevens staan nog niet op de site.
