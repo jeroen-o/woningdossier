@@ -60,6 +60,7 @@
   .slot-kop{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between}
   .slot-kop p{margin:2px 0 0;font-size:13px;color:var(--muted)}
   .slot-kop>div{flex:1 1 220px;min-width:0}
+  #nogTeDoen{margin:10px 0 0}#nogTeDoen a{color:inherit;font-weight:600;display:inline-block;min-height:24px;line-height:24px}.slot{scroll-margin-top:12px}
   .slot-knoppen{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch}.slot-knoppen>*{min-height:50px}
   @media(max-width:520px){.slot-knoppen{width:100%}.slot-knoppen>*{flex:1 1 100%}}
   .link-a{font-size:13px;font-weight:600;color:var(--primary-2);display:inline-block;min-height:28px;line-height:28px;padding:0 6px}
@@ -130,6 +131,7 @@
       <div><span>Wijkt af</span><b id="tAf">0</b></div>
       <div><span>Onderdelen gedaan</span><b id="tSlots">0 van 0</b></div>
     </div>
+    <div id="nogTeDoen" class="melding" role="status" aria-live="polite"></div>
     <div id="slots"></div>
     <form id="kamerForm" class="acties" novalidate style="margin-top:14px;align-items:end">
       <div style="flex:1 1 220px"><label for="kamerNaam">Nog een kamer of onderdeel toevoegen</label><input type="text" id="kamerNaam" placeholder="Bijvoorbeeld slaapkamer 3, zolder, schuur" maxlength="40"></div>
@@ -160,8 +162,8 @@ const OP_ADRES=75, IN_BUURT=300;   // meter; gps is binnenshuis vaak tientallen 
 /* ---------- toestand (alleen in het geheugen) ---------- */
 const S={adres:null, toestel:null, slots:[], fotos:[], teller:0};
 const GROEPEN=[
- ['Buitenkant',[['voorkant','Voorkant van de woning','De hele voorgevel, vanaf de straat'],['voordeur','Voordeur','Met het huisnummer in beeld als dat kan'],['achterkant','Achterkant','De achtergevel en de tuin of het balkon'],['zijkant-l','Zijkant links','Alleen als de woning een vrije zijgevel heeft',true],['zijkant-r','Zijkant rechts','Alleen als de woning een vrije zijgevel heeft',true],['dak','Dak','Dakbedekking, dakkapel, schoorsteen'],['dakgoot','Dakgoot','Zo dichtbij als veilig kan'],['regenpijp','Regenpijp','Ook de aansluiting op de grond'],['tuin','Tuin','Overzicht, erfafscheiding en bestrating',true],['tuinhuis','Tuinhuis','Buitenkant en binnenkant',true],['garage','Garage','Buitenkant, binnenkant, vloer en dak',true],['schuur','Schuur of berging','Buitenkant en binnenkant',true]]],
- ['Meters en installaties',[['meterkast','Meterkast','De hele kast, met de groepen leesbaar'],['watermeter','Watermeter','Met de meterstand leesbaar'],['gasmeter','Gasmeter','Met de meterstand leesbaar',true],['cv','Cv-ketel of warmtepomp','Met het typeplaatje als dat kan',true]]],
+ ['Buitenkant',[['voorkant','Voorkant van de woning','De hele voorgevel, vanaf de straat'],['voordeur','Voordeur','De hele deur met het kozijn'],['huisnummer','Huisnummer','Het huisnummer op de gevel of bij de deur, goed leesbaar'],['achterkant','Achterkant','De achtergevel en de tuin of het balkon'],['zijkant-l','Zijkant links','Alleen als de woning een vrije zijgevel heeft',true],['zijkant-r','Zijkant rechts','Alleen als de woning een vrije zijgevel heeft',true],['dak','Dak','Dakbedekking, dakkapel, schoorsteen'],['dakgoot','Dakgoot','Zo dichtbij als veilig kan'],['regenpijp','Regenpijp','Ook de aansluiting op de grond'],['tuin','Tuin','Overzicht, erfafscheiding en bestrating',true],['tuinhuis','Tuinhuis','Buitenkant en binnenkant',true],['garage','Garage','Buitenkant, binnenkant, vloer en dak',true],['schuur','Schuur of berging','Buitenkant en binnenkant',true]]],
+ ['Meters en installaties',[['meterkast','Meterkast','De hele kast, met de groepen leesbaar'],['watermeter','Watermeter','Met de meterstand leesbaar'],['gasmeter','Gasmeter','Met de meterstand leesbaar',true],['cv','Cv-ketel of warmtepomp','Met het typeplaatje als dat kan',true],['warmwater','Warmwatervoorziening','Boiler, geiser, combiketel of boilervat, met het typeplaatje',true]]],
  ['Binnen',[['woonkamer','Woonkamer','Overzicht, vloer, plafond en kozijnen'],['keuken','Keuken','Overzicht, aanrecht, apparatuur en kraan'],['badkamer','Badkamer','Overzicht, tegelwerk, kitnaden en afvoer'],['badkamer-2','Tweede badkamer','',true],['toilet','Toilet','Ook de vloer en de aansluiting',true],['toilet-2','Tweede toilet','',true],['slaapkamer-1','Slaapkamer 1',''],['slaapkamer-2','Slaapkamer 2','',true],['kruipruimte','Kruipruimte','Door het luik: bodem, leidingen, balken en vocht',true]]]
 ];
 GROEPEN.forEach(([g,items])=>items.forEach(([id,naam,hint,optie])=>S.slots.push({id,naam,hint:hint||'',groep:g,optie:!!optie})));
@@ -313,6 +315,9 @@ function teken(){
   const klaar=S.fotos.filter(f=>!f.bezig), best=f=>{ const a=oordeelLocatie(f.gps,f.gpsFout), b=oordeelLocatie(f.uploadLoc,f.uploadLoc&&f.uploadLoc.nauwkeurig); return a.kl==='groen'||(!f.gps&&b.kl==='groen')?'op':(a.kl==='rood'||(!f.gps&&b.kl==='rood')||a.kl==='geel')?'af':'onb'; };
   $('tAantal').textContent=klaar.length; $('tOp').textContent=klaar.filter(f=>best(f)==='op').length; $('tAf').textContent=klaar.filter(f=>best(f)==='af').length;
   const verplicht=S.slots.filter(s=>!s.optie); $('tSlots').textContent=verplicht.filter(s=>S.fotos.some(f=>f.slot===s.id)).length+' van '+verplicht.length;
+  { const mist=verplicht.filter(s=>!S.fotos.some(f=>f.slot===s.id)), el=$('nogTeDoen');
+    if(!mist.length){ el.className='melding ok'; el.textContent='Van alle vaste onderdelen is een foto gemaakt. Voeg waar dat past ook de onderdelen toe met "als die er is".'; }
+    else{ el.className='melding let'; el.innerHTML='<b>Nog geen foto van:</b> '+mist.map(s=>`<a href="#slot-${esc(s.id)}">${esc(s.naam)}</a>`).join(', ')+'.'; } }
   $('btnRapport').disabled=$('btnLog').disabled=!klaar.length;
 }
 
