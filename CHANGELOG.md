@@ -6,6 +6,7 @@ Ontstaan uit de oorspronkelijke README (28 november 2026). Nieuwste versie boven
 - Bij voegwerk, kozijnen, plat dak, pannendak en dakgoten kun je een hoeveelheid invullen; het bedrag wordt berekend met de minimale richtprijs van Vereniging Eigen Huis (prijspeil 2027).
 - Richtbedrag kozijnen vervangen verhoogd van € 14.000 naar € 20.000 (tussenwoning).
 - De staat van onderhoud wordt voorgesteld op basis van het bouwjaar (eigen aanname) en blijft zelf aan te passen.
+- Voorbeeldhoeveelheden per type woning in de rekenhulp (eigen aanname) en een keuze "Monument" bij de staat van onderhoud, met verwijzing naar het Rijksmonumentenregister.
 - Appartement: de wettelijke reserveringsplicht van de VvE (meerjarenonderhoudsplan of 0,5% van de herbouwwaarde) toegelicht.
 
 ### 2.72.0 – Onderhoudsplan: gemiddelden per soort woning en wat meetelt
