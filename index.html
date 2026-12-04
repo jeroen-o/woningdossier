@@ -2174,9 +2174,10 @@ function render(d, idx){
     const ov=d.klimaat&&d.klimaat.ovik; if(ov&&ov.max!=null&&!isNaN(parseFloat(ov.max))){ const m=parseFloat(ov.max); plekRijen.push(['Overstroming (maximale waterdiepte)',m>0.5?'meer dan 50 cm':m>0?'tot 50 cm':'geen',m>0.5?'rood':m>0?'':'groen','overstroomik.nl']); }
     else if(d.fundering&&d.klimaat){ try{ const o=Klim.bereken(d).D.overstroming; if(o&&o.score!=null){ const sc=Math.round(o.score); plekRijen.push(['Overstromingsrisico (schatting voor de regio)',(sc>=7?'laag':sc>=5?'matig':'verhoogd')+' · '+sc+'/10',sc>=7?'groen':sc>=5?'':'rood','regioprofiel']); } }catch(e){} }
     const wi=r.wind; if(wi){ const dn=v=>{ const m=String(v||'').match(/^(\d{4})-(\d\d)-(\d\d)/); return m?m[3]+'-'+m[2]+'-'+m[1]:''; }; plekRijen.push(['Wind (KNMI-station '+wi.station+', '+num(wi.km,0)+' km)','gemiddeld '+num(wi.zwaarPerJaar,0)+' dagen per jaar met zware windstoten','','zwaarste windstoot '+num(wi.maxKmu,0)+' km/u'+(dn(wi.maxDatum)?' op '+dn(wi.maxDatum):'')+' · '+wi.van+'–'+wi.tot]); }
-    const mo=d.fundering&&d.fundering.monument; plekRijen.push(['Rijksmonument',mo===null?'niet gecontroleerd':mo&&mo.gevonden?'ja, op of naast dit adres':'nee',mo&&mo.gevonden?'rood':'', 'RCE']);
+    const mo=d.fundering&&d.fundering.monument; plekRijen.push(['Rijksmonument',mo===null?'niet gecontroleerd':mo&&mo.gevonden?'ja, op of naast dit adres':'nee',mo&&mo.gevonden?'rood':'', mo&&mo.gevonden?['monumentnummer '+(mo.nummer||'onbekend'),mo.subcategorie||mo.categorie||''].filter(Boolean).join(' · '):'', mo&&mo.gevonden?mo.url:null, 'Bekijk in het register']);
+    const gz=d.fundering&&d.fundering.gezicht; plekRijen.push(['Beschermd stads- of dorpsgezicht',gz===null||gz===undefined?'niet gecontroleerd':gz.gevonden?'ja':'nee',gz&&gz.gevonden?'rood':'', gz&&gz.gevonden?[gz.naam,gz.aangewezen?'aangewezen '+gz.aangewezen:''].filter(Boolean).join(' · '):'', gz&&gz.gevonden?gz.url:null, 'Meer over dit gezicht']);
   }catch(e){}
-  const plekBlok=plekRijen.length?plekRijen.map(x=>`<div class="stat"><span>${esc(x[0])}${/^Wind/.test(x[0])&&x[3]?`<br><span class="small">${esc(x[3])}</span>`:''}</span><b${x[2]==='groen'?' style="color:#0a7a3a"':x[2]==='rood'?' style="color:#b3261e"':''}>${esc(x[1])}</b></div>`).join('')+`<p class="small" style="margin-bottom:0">Samenvatting van de funderings-, water- en monumentcheck hieronder en in de tabbladen. Indicatie op basis van open data (bouwjaar, bodem, RVO, RCE), geen bouwkundig oordeel. Een bouwkundige keuring of funderingsonderzoek geeft zekerheid. Het overstromingsrisico is een schatting uit het regioprofiel en de hoogteligging (zie het tabblad Klimaatcijfer), geen waterdiepte op dit adres; controleer die op <a href="https://www.overstroomik.nl" target="_blank" rel="noopener">overstroomik.nl</a>. De windcijfers zijn metingen op het dichtstbijzijnde KNMI-landstation over vijf kalenderjaren (zware windstoten: 75 km/u of meer); ze gelden niet voor dit adres en zeggen niets over dit dak of over schade. Verzakking en verschilzetting zijn niet opgenomen: daarvoor is geen open landelijke bron beschikbaar.</p>`:'';
+  const plekBlok=plekRijen.length?plekRijen.map(x=>`<div class="stat"><span>${esc(x[0])}${(/^Wind/.test(x[0])||x[4]!==undefined)&&x[3]?`<br><span class="small">${esc(x[3])}${x[4]?` · <a href="${esc(x[4])}" target="_blank" rel="noopener">${esc(x[5]||'Meer')} ↗</a>`:''}</span>`:''}</span><b${x[2]==='groen'?' style="color:#0a7a3a"':x[2]==='rood'?' style="color:#b3261e"':''}>${esc(x[1])}</b></div>`).join('')+`<p class="small" style="margin-bottom:0">Samenvatting van de funderings-, water- en monumentcheck hieronder en in de tabbladen. Indicatie op basis van open data (bouwjaar, bodem, RVO, RCE), geen bouwkundig oordeel. Een bouwkundige keuring of funderingsonderzoek geeft zekerheid. Het overstromingsrisico is een schatting uit het regioprofiel en de hoogteligging (zie het tabblad Klimaatcijfer), geen waterdiepte op dit adres; controleer die op <a href="https://www.overstroomik.nl" target="_blank" rel="noopener">overstroomik.nl</a>. De windcijfers zijn metingen op het dichtstbijzijnde KNMI-landstation over vijf kalenderjaren (zware windstoten: 75 km/u of meer); ze gelden niet voor dit adres en zeggen niets over dit dak of over schade. Verzakking en verschilzetting zijn niet opgenomen: daarvoor is geen open landelijke bron beschikbaar.</p>`:'';
   /* --- zon en ligging --- */
   const zonBlok=zonSectie(r.adres,idx);
   /* --- checklist bezichtiging --- */
@@ -2294,7 +2295,7 @@ function render(d, idx){
     + `<div data-pane="fund" id="pane-fund-${idx}"><h2 class="pane-kop">Funderingscijfer</h2><div class="pane-in">${Fund.uit(d,idx)}</div></div>`
     + sectie('06c / Klimaat per maand','Klimaat per maand','Temperatuur, neerslag en zon volgens het dichtstbijzijnde KNMI-station','geel',klimaatMaandBlok(r.klimaatMaand))
     + `<div data-pane="klim" id="pane-klim-${idx}"><h2 class="pane-kop">Klimaatcijfer</h2><div class="pane-in">${Klim.uit(d,idx)}</div></div>`
-    + (plekBlok?sectie('05b / De plek',"Risico's op deze plek",'Fundering, overstroming, wind en monumentstatus in één oogopslag','paars',plekBlok):'')
+    + (plekBlok?sectie('05b / De plek',"Risico's op deze plek",'Fundering, overstroming, wind, monument en beschermd gezicht in één oogopslag','paars',plekBlok):'')
     + (indicBlok?sectie('03 / Indicatie','Indicatie op basis van buurt en staat','Gemiddelde WOZ per m² in de buurt, doorgerekend naar dit object, met bandbreedte naar staat','geel',indicBlok):'')
     + wozSectie(d,idx)
     + bekSectie
@@ -2821,17 +2822,34 @@ const Fund = (()=>{
   }
   async function rijksmonument(lat,lon){
     const d=0.0002;
-    for(const [base,tn] of [['https://data.geo.cultureelerfgoed.nl/openbaar/wfs','geolinq:rijksmonumentpunten'],['https://services.rce.geovoorziening.nl/rce/ows','rce:NationalListedMonuments']]){
+    for(const [base,tn] of [['https://data.geo.cultureelerfgoed.nl/openbaar/wfs','openbaar:rijksmonumentpunten'],['https://data.geo.cultureelerfgoed.nl/openbaar/wfs','geolinq:rijksmonumentpunten'],['https://services.rce.geovoorziening.nl/rce/ows','rce:NationalListedMonuments']]){
       try{
-        const data=await haal(base+'?service=WFS&version=2.0.0&request=GetFeature&typeName='+tn+'&outputFormat=application/json&srsName=EPSG:4326&count=3&bbox='+(lat-d)+','+(lon-d)+','+(lat+d)+','+(lon+d)+',urn:ogc:def:crs:EPSG::4326');
+        const data=await haal(base+'?service=WFS&version=2.0.0&request=GetFeature&typeName='+tn+'&outputFormat=application/json&srsName=EPSG:4326&count=10&bbox='+(lat-d)+','+(lon-d)+','+(lat+d)+','+(lon+d)+',urn:ogc:def:crs:EPSG::4326');
         if(data&&Array.isArray(data.features)){
-          const f=data.features[0]; if(!f) return {gevonden:false};
+          if(!data.features.length) return {gevonden:false};
+          const afst=f=>{ const c=f.geometry&&f.geometry.type==='Point'?f.geometry.coordinates:null; return c?Math.hypot((c[1]-lat)*111320,(c[0]-lon)*111320*Math.cos(lat*Math.PI/180)):1e9; };
+          const f=data.features.slice().sort((x,y)=>afst(x)-afst(y))[0];
           const p=f.properties||{}, keys=Object.keys(p), pak=re=>{ const k=keys.find(x=>re.test(x)); return k?p[k]:null; };
-          return {gevonden:true, nummer:pak(/rijksmonument.*nummer|monument.*nummer|^nummer$|inspireid|localid/i)};
+          const nummer=pak(/rijksmonument.*nummer|monument.*nummer|^nummer$|inspireid|localid/i);
+          let url=pak(/rijksmonumenturl|monumenturl/i); if(!/^https:\/\/monumentenregister\.cultureelerfgoed\.nl\//.test(String(url||''))) url=nummer&&/^\d+$/.test(String(nummer))?'https://monumentenregister.cultureelerfgoed.nl/monumenten/'+nummer:null;
+          const m=afst(f);
+          return {gevonden:true, nummer, url, categorie:pak(/^hoofdcategorie$/i), subcategorie:pak(/^subcategorie$/i), afstand:m<1e8?m:null, aantal:data.features.length};
         }
       }catch(e){}
     }
     return null;
+  }
+  // Rijksbeschermd stads- of dorpsgezicht (RCE): vlak waarin het adres ligt
+  async function stadsgezicht(lat,lon){
+    const d=0.00003;
+    try{
+      const data=await haal('https://services.rce.geovoorziening.nl/rce/wfs?service=WFS&version=2.0.0&request=GetFeature&typeName=rce:Townscapes&outputFormat=application/json&srsName=EPSG:4326&count=3&bbox='+(lat-d)+','+(lon-d)+','+(lat+d)+','+(lon+d)+',urn:ogc:def:crs:EPSG::4326');
+      if(!data||!Array.isArray(data.features)) return null;
+      const f=data.features[0]; if(!f) return {gevonden:false};
+      const p=f.properties||{}, dat=String(p.AANGEWEZ_S||'').match(/^(\d{4})(\d\d)(\d\d)$/);
+      const url=/^https:\/\/kennis\.cultureelerfgoed\.nl\//.test(String(p.KICHLINK||''))?p.KICHLINK:null;
+      return {gevonden:true, naam:p.NAAM||'', status:p.JURSTATUS||'', aangewezen:dat?dat[3]+'-'+dat[2]+'-'+dat[1]:(p.AANGEWEZEN||''), inProcedure:!p.AANGEWEZEN&&!!p.IN_PROCEDU, url};
+    }catch(e){ return null; }
   }
   const IMG_GEMEENTEN=['Noordenveld','Tynaarlo','Aa en Hunze'];
   const imgGebied=(gem,prov)=>(prov||'').trim()==='Groningen'||IMG_GEMEENTEN.includes((gem||'').trim());
@@ -2949,11 +2967,11 @@ const Fund = (()=>{
   // Ophalen: alles wat alleen de locatie nodig heeft, parallel aan de overige registers.
   async function ophalen(adr){
     const lat=adr.lat, lon=adr.lon;
-    const [nap,bodem,rvo,gw,monument,feats]=await Promise.all([
+    const [nap,bodem,rvo,gw,monument,feats,gezicht]=await Promise.all([
       hoogteNAP(lat,lon), bodemtype(lat,lon), rvoAandachtsgebied(lat,lon), grondwater(lat,lon), rijksmonument(lat,lon),
-      buurtPanden(lat,lon).catch(()=>null)
+      buurtPanden(lat,lon).catch(()=>null), stadsgezicht(lat,lon)
     ]);
-    return {nap,bodem,rvo,gw,monument,feats};
+    return {nap,bodem,rvo,gw,monument,feats,gezicht};
   }
   // Samenvoegen met BAG-gegevens uit het dossier; geometrie wordt niet bewaard.
   function samenstellen(raw,d){
@@ -2963,7 +2981,7 @@ const Fund = (()=>{
     const bodem=raw.bodem||bodemSchatting(pcNum,adr.provincie);
     const jaren=(raw.feats||[]).map(f=>f.bouwjaar).filter(j=>!isNaN(j)&&j>1500&&j<2100);
     return {bagBouwjaar:pand.bouwjaar||null, bouwjaarOverride:null, oppervlakte:vbo.oppervlakte||null,
-      nap, napGeschat, napBron:raw.nap!==null, bodem, bodemBron:!!raw.bodem, rvo:raw.rvo, gw:raw.gw, monument:raw.monument,
+      nap, napGeschat, napBron:raw.nap!==null, bodem, bodemBron:!!raw.bodem, rvo:raw.rvo, gw:raw.gw, monument:raw.monument, gezicht:raw.gezicht===undefined?null:raw.gezicht,
       img:imgGebied(adr.gemeente,adr.provincie), jaren,
       woningtype:woningtype(pand.identificatie?String(pand.identificatie):null, adr.lat, adr.lon, raw.feats)};
   }
@@ -3039,8 +3057,11 @@ const Fund = (()=>{
 
     let mon;
     if(F.monument===null) mon=punt(['grijs','Rijksmonumentcheck niet beschikbaar','Het rijksmonumentenregister kon niet worden geraadpleegd. Controleer zo nodig handmatig via monumentenregister.cultureelerfgoed.nl.']);
-    else if(F.monument.gevonden) mon=punt(['geel','Rijksmonument op of direct naast dit adres','Op of vlak bij deze locatie staat een geregistreerd rijksmonument'+(F.monument.nummer?' (monumentnummer '+F.monument.nummer+')':'')+'. Is deze woning zelf het monument, dan is funderingsherstel vergunningplichtig en doorgaans duurder, maar zijn er ook subsidie- en financieringsregelingen, onder meer via het Nationaal Restauratiefonds.']);
-    else mon=punt(['groen','Geen rijksmonument','Dit adres valt niet samen met een geregistreerd rijksmonument. Gemeentelijke monumenten en beschermde stads- of dorpsgezichten zijn hierin niet meegenomen.']);
+    else if(F.monument.gevonden) mon=punt(['geel','Rijksmonument op of direct naast dit adres','Op of vlak bij deze locatie staat een geregistreerd rijksmonument'+(F.monument.nummer?' (monumentnummer '+F.monument.nummer+')':'')+([F.monument.categorie,F.monument.subcategorie].filter(Boolean).length?', categorie '+[F.monument.categorie,F.monument.subcategorie].filter(Boolean).join(', '):'')+(F.monument.afstand!=null?', op ongeveer '+Math.round(F.monument.afstand)+' meter van het adrespunt':'')+(F.monument.aantal>1?'. Binnen 20 meter liggen '+F.monument.aantal+' rijksmonumenten; dit is het dichtstbijzijnde':'')+'. Is deze woning zelf het monument, dan is funderingsherstel vergunningplichtig en doorgaans duurder, maar zijn er ook subsidie- en financieringsregelingen, onder meer via het Nationaal Restauratiefonds.'])+(F.monument.url?`<p class="small" style="margin:-4px 0 10px"><a href="${esc(F.monument.url)}" target="_blank" rel="noopener">Bekijk monument ${esc(String(F.monument.nummer||''))} in het rijksmonumentenregister ↗</a></p>`:'');
+    else mon=punt(['groen','Geen rijksmonument','Dit adres valt niet samen met een geregistreerd rijksmonument. Gemeentelijke en provinciale monumenten staan niet in dit register.']);
+    if(F.gezicht===null||F.gezicht===undefined) mon+=punt(['grijs','Beschermd stads- of dorpsgezicht niet gecontroleerd','De kaart met rijksbeschermde stads- en dorpsgezichten kon niet worden geraadpleegd.']);
+    else if(F.gezicht.gevonden) mon+=punt(['geel','Ligt in een beschermd stads- of dorpsgezicht','Dit adres ligt in het '+(F.gezicht.status||'rijksbeschermd stads- of dorpsgezicht')+' "'+(F.gezicht.naam||'naam onbekend')+'"'+(F.gezicht.aangewezen?', aangewezen op '+F.gezicht.aangewezen:F.gezicht.inProcedure?', nog in procedure':'')+'. Voor verbouwen, slopen en soms ook voor verduurzamen (zoals zonnepanelen, kozijnen of isolatie aan de buitenkant) gelden dan vaak extra regels en een vergunningplicht. Vraag de regels op bij de gemeente.'])+(F.gezicht.url?`<p class="small" style="margin:-4px 0 10px"><a href="${esc(F.gezicht.url)}" target="_blank" rel="noopener">Meer over dit gezicht bij de Rijksdienst voor het Cultureel Erfgoed ↗</a></p>`:'');
+    else mon+=punt(['groen','Geen rijksbeschermd stads- of dorpsgezicht','Dit adres ligt niet in een door het Rijk beschermd stads- of dorpsgezicht. Gemeentelijke beschermde gezichten staan hier niet in.']);
     mon+= F.img ? punt(['geel','Ligt in het IMG-effectgebied aardbevingen','De gemeente '+(adr.gemeente||'')+' valt binnen het werkgebied van het Instituut Mijnbouwschade Groningen. Schade door bodembeweging als gevolg van gaswinning wordt via het IMG afgehandeld. Controleer bij aankoop of eerdere schademeldingen of herstelde schade bekend zijn.'])
                 : punt(['groen','Buiten het IMG-effectgebied aardbevingen','Deze gemeente valt buiten het werkgebied van het Instituut Mijnbouwschade Groningen.']);
     mon+=`<p class="small">Beide checks zijn indicatief en tellen niet mee in het funderingscijfer.</p>`;
@@ -3079,6 +3100,7 @@ const Fund = (()=>{
       ['BRO Model Grondwaterspiegeldiepte', F.gw?'ok':'schat', F.gw&&F.gw.glgCm!==null?'GLG '+Math.round(F.gw.glgCm)+' cm':'Niet beschikbaar', 'https://basisregistratieondergrond.nl/inhoud-bro/registratieobjecten/modellen/model-grondwaterspiegeldiepte-wdm/'],
       ['RVO Funderingsviewer', 'ok', F.rvo&&F.rvo.gevonden?'In aandachtsgebied':'Buiten aandachtsgebied', 'https://geocontent.rvo.nl/funderingsviewer_storymap/'],
       ['RCE Rijksmonumentenregister', F.monument?'ok':'schat', F.monument?(F.monument.gevonden?'Rijksmonument nabij':'Geen monument'):'Niet gecontroleerd', 'https://monumentenregister.cultureelerfgoed.nl'],
+      ['RCE Beschermde stads- en dorpsgezichten', F.gezicht?'ok':'schat', F.gezicht?(F.gezicht.gevonden?'In beschermd gezicht':'Geen beschermd gezicht'):'Niet gecontroleerd', 'https://www.cultureelerfgoed.nl/onderwerpen/beschermde-stads-en-dorpsgezichten'],
       ['KCAF', 'info', 'Informatief', 'https://www.kcaf.nl']
     ];
     const bronnen=`<table>${br.map(([n,s,v,u])=>`<tr><td class="k"><a href="${u}" target="_blank" rel="noopener">${esc(n)}</a></td><td><span class="sig ${s==='ok'?'groen':s==='schat'?'geel':'grijs'}">${s==='ok'?'opgehaald':s==='schat'?'schatting / geen data':'info'}</span> ${esc(v)}</td></tr>`).join('')}</table>`;
@@ -4238,7 +4260,7 @@ document.addEventListener('input',e=>{
 });
 
 bronReset();
-const MODEL_VERSIE = '2.57.1'; const MODEL_DATUM = '2026-12-01';
+const MODEL_VERSIE = '2.58.0'; const MODEL_DATUM = '2026-12-01';
 function maakDeelLink(adres, vraagprijs, status, datum) {
   const p=new URLSearchParams(); if(adres) p.set('q',adres); if(vraagprijs) p.set('vp',String(Math.round(vraagprijs))); if(status) p.set('st',status); if(datum) p.set('dt',datum);
   return location.pathname+'#'+p.toString(); }
