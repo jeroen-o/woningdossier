@@ -685,6 +685,7 @@
   @media print{.voet{display:none!important}}
   .insluit pre{white-space:pre-wrap;word-break:break-all;background:#F3F6F9;border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:12.5px;margin:6px 0}
   body.embed header,body.embed .noembed{display:none!important}
+  .embedlink{display:none;text-align:center;font-size:13px;color:var(--muted,#5B6773);margin:18px 0 14px} body.embed .embedlink{display:block} .embedlink a{font-weight:700}
   ol.stappen{margin:0;padding-left:22px}
   ol.stappen li{padding:6px 0;font-size:14px}
   [hidden]{display:none!important}
@@ -836,7 +837,7 @@
 
   <section class="panel insluit noembed" id="insluiten">
     <h2 style="margin-top:0">Insluiten op je eigen site</h2>
-    <p class="small">Zet PandWise op je website of in Google Sites. Kopieer de code hieronder. Alles draait in de browser van de bezoeker; er wordt niets opgeslagen.</p>
+    <p class="small">Zet PandWise op je website of in Google Sites. Kopieer de code hieronder. Alles draait in de browser van de bezoeker; er wordt niets opgeslagen. Laat de regel met de link naar PandWise onder het venster staan: dat is de bronvermelding.</p>
     <pre id="embedCode"></pre>
     <div class="btns"><button type="button" class="sec-btn" id="btnEmbedKopie">Code kopiëren</button></div>
     <p class="small" style="margin:10px 0 0">Parameters achter <code>?</code>, gescheiden door <code>&amp;</code>: <code>embed=1</code> verbergt de kop; <code>q=adres</code> vult een adres in; <code>auto=1</code> start direct; <code>adviseur</code>, <code>kantoor</code> en <code>logo</code> (https-link naar een afbeelding) vullen het adviseursrapport voor. Een API en white label met eigen domein zijn nog niet beschikbaar.</p>
@@ -844,6 +845,7 @@
 
 </main>
 
+<p class="embedlink">Woningcheck door <a href="https://pandwise.nl/" target="_blank" rel="noopener">PandWise</a> · gratis, op open data, geen taxatie</p>
 <footer class="voet noembed" id="overPandwise">
   <div class="voet-wrap">
     <div class="voet-kol voet-merk">
@@ -875,6 +877,7 @@
       <a href="https://www.rivm.nl" target="_blank" rel="noopener">RIVM</a>
       <a href="https://3dbag.nl" target="_blank" rel="noopener">3D BAG</a>
       <a href="https://www.wozwaardeloket.nl" target="_blank" rel="noopener">WOZ-waardeloket</a>
+      <a href="https://monumentenregister.cultureelerfgoed.nl/" target="_blank" rel="noopener">Rijksmonumentenregister (RCE)</a>
     </div>
     <div class="voet-kol">
       <h3 class="voet-kop">Waarom gratis?</h3>
@@ -3476,7 +3479,7 @@ function advEmbedCode(){
   if(P.naam) q.set('adviseur',P.naam); if(P.bedrijf) q.set('kantoor',P.bedrijf); if(advAdresRegel(P)) q.set('adres',advAdresRegel(P));
   if(P.email) q.set('email',P.email); if(P.tel) q.set('tel',P.tel); if(P.web) q.set('web',P.web); if(P.kvk) q.set('kvk',P.kvk);
   { const lu=advWaarde('avLogoUrl'); if(advOkUrl(lu)) q.set('logo',lu); }
-  return '<iframe src="'+basis+'?'+q.toString()+'" title="Woningcheck'+(P.bedrijf?' van '+P.bedrijf.replace(/["<>]/g,''):'')+'" style="width:100%;height:1000px;border:0" loading="lazy"></iframe>';
+  return '<iframe src="'+basis+'?'+q.toString()+'" title="Woningcheck'+(P.bedrijf?' van '+P.bedrijf.replace(/["<>]/g,''):'')+'" style="width:100%;height:1000px;border:0" loading="lazy"></iframe>\n<p style="margin:6px 0 0;font:13px/1.4 Arial,sans-serif;color:#5B6773">Woningcheck door <a href="https://pandwise.nl/" target="_blank" rel="noopener">PandWise</a></p>';
 }
 function advVernieuw(){
   const P=advProfiel(), leeg=advLeeg(P), balk=$('advBalk'), pv=$('avPreview'), em=$('avEmbed'), hint=$('avLogoHint');
@@ -4283,7 +4286,7 @@ document.addEventListener('input',e=>{
 });
 
 bronReset();
-const MODEL_VERSIE = '2.67.0'; const MODEL_DATUM = '2026-12-01';
+const MODEL_VERSIE = '2.68.0'; const MODEL_DATUM = '2026-12-01';
 function maakDeelLink(adres, vraagprijs, status, datum) {
   const p=new URLSearchParams(); if(adres) p.set('q',adres); if(vraagprijs) p.set('vp',String(Math.round(vraagprijs))); if(status) p.set('st',status); if(datum) p.set('dt',datum);
   return location.pathname+'#'+p.toString(); }
@@ -4307,7 +4310,7 @@ const BEDRIJF={naam:'', kvk:'', contact:''}; // vul in; lege velden worden niet 
 })();
 (function(){ const d=[BEDRIJF.naam,BEDRIJF.kvk&&'KvK '+BEDRIJF.kvk,BEDRIJF.contact].filter(Boolean); const el=$('bedrijfsregel'); if(el) el.textContent=d.length?d.join(' · '):'PandWise is een onafhankelijke feitencheck op openbare gegevens. Bronnen en rekenmethode staan per dossier onder "Bronnen en status" en in de rekentabellen.'; })();
 (function(){ const c=$('embedCode'); if(!c) return; const url=location.origin&&location.origin!=='null'?location.origin+location.pathname:'https://pandwise.nl/';
-  c.textContent='<iframe src="'+url+'?embed=1" title="PandWise woningcheck" style="width:100%;height:900px;border:0" loading="lazy"></iframe>';
+  c.textContent='<iframe src="'+url+'?embed=1" title="PandWise woningcheck" style="width:100%;height:900px;border:0" loading="lazy"></iframe>\n<p style="margin:6px 0 0;font:13px/1.4 Arial,sans-serif;color:#5B6773">Woningcheck door <a href="https://pandwise.nl/" target="_blank" rel="noopener">PandWise</a></p>';
   const b=$('btnEmbedKopie'); if(b) b.onclick=()=>{ if(navigator.clipboard&&window.isSecureContext) navigator.clipboard.writeText(c.textContent).then(()=>toonMsg('Code gekopieerd.')).catch(()=>prompt('Kopieer:',c.textContent)); else prompt('Kopieer:',c.textContent); }; })();
 /* embed- en voorvulparameters in de query string (de hash blijft voor deellinks) */
 (function(){ try{ const p=new URLSearchParams(location.search);

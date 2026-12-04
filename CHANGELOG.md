@@ -2,6 +2,10 @@
 
 Ontstaan uit de oorspronkelijke README (28 november 2026). Nieuwste versie bovenaan. De huidige werking staat in [README.md](README.md); constanten van het waardemodel staan in `INDIC` in `index.html`.
 
+### 2.68.0 – Link naar PandWise bij insluiten, monumentenregister bij bronnen
+- De insluitcode (algemeen en voor adviseurs) bevat onder het iframe een zichtbare link naar pandwise.nl; in de ingesloten weergave staat onderaan dezelfde link.
+- Rijksmonumentenregister (RCE) toegevoegd aan de bronnen in de footer en in llms.txt.
+
 ### 2.67.0 – Vindbaarheid van de hulppagina's (SEO en GEO)
 - Alle zeven hulppagina's: titel met het zoekwoord vooraan, Open Graph- en Twitter-tags, hreflang, verwijzing naar llms.txt en gestructureerde gegevens (WebApplication, BreadcrumbList, FAQPage).
 - Zichtbaar blok Veelgestelde vragen op elke hulppagina, gelijk aan de gestructureerde gegevens.

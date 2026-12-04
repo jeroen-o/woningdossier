@@ -39,7 +39,7 @@ Op https://pandwise.nl/inboedel.html staat een indicatie van de inboedelwaarde m
 Op https://pandwise.nl/fotos.html legt een bewoner of koper de woning vast in foto's (buitenkant, kamers, meterkast, water- en gasmeter). De pagina leest uit elke foto het tijdstip en de locatie (EXIF), legt het tijdstip en de locatie van het uploaden vast en vergelijkt beide met het adres (postcode en huisnummer via PDOK). De foto's blijven in de browser; er wordt niets opgeslagen of verstuurd. Het resultaat is een pdf en een logboek. Het is een hulpmiddel en geen bewijs.
 
 ## Bronnen
-BAG en BRK (Kadaster), CBS Wijken en Buurten, prijsindex en energietarieven, PDOK, RIVM, KNMI (daggegevens), KOOP (officiële bekendmakingen), Leefbaarometer (BZK), RVO, 3D BAG (TU Delft) en de WOZ-gegevens die de gebruiker zelf invult of plakt. Per dossier staat bij "Bronnen en status" welke bron is opgehaald en welke is geschat.
+BAG en BRK (Kadaster), CBS Wijken en Buurten, prijsindex en energietarieven, PDOK, RIVM, KNMI (daggegevens), KOOP (officiële bekendmakingen), Leefbaarometer (BZK), RVO, het Rijksmonumentenregister van de Rijksdienst voor het Cultureel Erfgoed (https://monumentenregister.cultureelerfgoed.nl/), 3D BAG (TU Delft) en de WOZ-gegevens die de gebruiker zelf invult of plakt. Per dossier staat bij "Bronnen en status" welke bron is opgehaald en welke is geschat.
 
 ## Beperkingen
 - Geen taxatie of waardebepaling (NRVT/NWWI), geen advies in de zin van de Wft, niet bedoeld voor hypotheekaanvragen, financiering of een bod.
