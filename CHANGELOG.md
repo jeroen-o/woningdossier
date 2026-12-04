@@ -2,6 +2,9 @@
 
 Ontstaan uit de oorspronkelijke README (28 november 2026). Nieuwste versie bovenaan. De huidige werking staat in [README.md](README.md); constanten van het waardemodel staan in `INDIC` in `index.html`.
 
+### 2.62.0 – Boedelbeschrijving bij erfenis, erfbelasting en echtscheiding
+- Nieuwe pagina boedeltaxatie.html (alleen in de footer): voorwerpen met foto's en waarde op de peildatum, verdeling over twee of meer personen met verrekening, voorwerpen die verkocht worden, tips per situatie, uitleg wanneer een taxateur verstandig is en wat dat ongeveer kost, pdf met ondertekening, CSV en bewaren als bestand.
+
 ### 2.61.0 – Dagwaarde op een eigen pagina
 - Nieuwe pagina dagwaarde.html (alleen in de footer): lijst van voorwerpen met peildatum, indexering met de CBS-prijsindex of eigen nieuwwaarde, afschrijving per jaar met ondergrens, niet afschrijven voor kunst en antiek, verdeling tussen twee personen met verrekening, pdf en CSV.
 - De rekenhulp dagwaarde is van schade.html verhuisd naar deze pagina; schade.html verwijst ernaar.

@@ -128,8 +128,8 @@
   .rij2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:12px;align-items:end}
   .rij3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:12px;align-items:end}
   .rij4{display:grid;grid-template-columns:2fr 1.4fr .8fr 1fr auto;gap:10px;align-items:end}
-  .rij4.laag{grid-template-columns:1.6fr 1fr 1fr 1fr auto;margin-bottom:8px}.rij4.zaak{grid-template-columns:1fr 1fr 1fr 1.2fr auto}
-  @media(max-width:760px){.rij2,.rij3,.rij4,.rij4.laag,.rij4.zaak{grid-template-columns:1fr}.rij4.laag{border-bottom:1px solid var(--line);padding-bottom:10px}}
+  .rij4.laag{grid-template-columns:1.6fr 1fr 1fr 1fr auto;margin-bottom:8px}.rij4.zaak{grid-template-columns:1fr 1fr 1fr 1.2fr auto}.rij4.pers{grid-template-columns:2fr 1fr auto;margin-bottom:8px}
+  @media(max-width:760px){.rij2,.rij3,.rij4,.rij4.laag,.rij4.zaak{grid-template-columns:1fr}.rij4.pers{grid-template-columns:1fr 90px;}.rij4.pers>:nth-child(3){grid-column:1/-1}.rij4.laag{border-bottom:1px solid var(--line);padding-bottom:10px}}
   .uit{margin-top:14px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
   .uit table{width:100%;border-collapse:collapse;font-size:15px}.uit td,.uit th{padding:9px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
   .uit td:last-child,.uit th:last-child{text-align:right;white-space:nowrap}.uit tr:last-child td{border-bottom:0}
@@ -218,7 +218,7 @@
   </section>
 </main>
 <footer>PandWise · <a href="/">pandwise.nl</a> · Er wordt niets naar PandWise of een server gestuurd; alles blijft op je eigen toestel.
-  <nav class="voetnav" aria-label="Andere hulpmiddelen"><a href="fotos.html">Fotodossier</a><a href="inboedel.html">Inboedelwaarde</a><a href="herbouw.html">Herbouwwaarde</a><a href="schade.html">Schade melden</a><a href="dagwaarde.html">Dagwaarde</a></nav></footer>
+  <nav class="voetnav" aria-label="Andere hulpmiddelen"><a href="fotos.html">Fotodossier</a><a href="inboedel.html">Inboedelwaarde</a><a href="herbouw.html">Herbouwwaarde</a><a href="schade.html">Schade melden</a><a href="dagwaarde.html">Dagwaarde</a><a href="boedeltaxatie.html">Boedelbeschrijving</a></nav></footer>
 <script>
 (()=>{
 'use strict';
@@ -271,7 +271,7 @@ function opent(titel,kop,onder,inhoud){ const w=window.open('','_blank'); if(!w)
   w.document.write(`<!DOCTYPE html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(titel)}</title><style>${RCSS}</style></head><body><div class="np"><button onclick="window.print()">Afdrukken / opslaan als PDF</button><button onclick="window.close()" style="background:#fff;color:#003057">Sluiten</button></div><div class="kop"><div><h1>${esc(kop)}</h1><p>${esc(onder)}</p></div><p>PandWise · opgesteld ${esc(fmtDatum(new Date()))}</p></div>${inhoud}</body></html>`); w.document.close(); }
 const fotoFig=ff=>ff.length?`<div class="ft">${ff.map(f=>`<figure>${f.url?`<img src="${f.url}" alt="">`:''}<figcaption>${esc(f.naam)} · toegevoegd ${esc(fmtDatum(f.toegevoegd))}${f.gewijzigd?' · bestand van '+esc(fmtDatum(f.gewijzigd)):''}<br><span class="hash">${esc((f.hash||'').slice(0,32))}</span></figcaption></figure>`).join('')}</div>`:'';
 const TIPS={schade:['De meeste inboedelverzekeringen vergoeden de nieuwwaarde. Veel polissen stappen over op de dagwaarde als die vlak voor de schade minder dan ongeveer 40% van de nieuwwaarde was, en bij bepaalde soorten zoals fietsen en brommers.','Elke verzekeraar heeft een eigen afschrijvingslijst per soort voorwerp. Gebruik die percentages als je ze hebt.','Een verzekering mag je er niet duidelijk beter van laten worden dan je voor de schade was (artikel 7:960 van het Burgerlijk Wetboek).','Kies als peildatum de dag van de schade.'],
- erf:['Voor de erfbelasting geef je de inboedel op tegen de waarde in het economische verkeer op de dag van overlijden. De dagwaarde is daarvoor een benadering.','Kies als peildatum de dag van overlijden.','Deze rekenhulp is een eigen opgave. De Belastingdienst kan om een onderbouwing vragen; bij een waardevolle inboedel is een rapport van een taxateur verstandig.','Kunst, antiek en sieraden schrijf je niet af; laat die apart waarderen.'],
+ erf:['Voor de erfbelasting geef je de inboedel op tegen de waarde in het economische verkeer op de dag van overlijden. Dat is wat de spullen bij verkoop zouden opbrengen; dat is vaak minder dan een berekende dagwaarde. Voor een hele nalatenschap is er de pagina <a href="boedeltaxatie.html">Boedelbeschrijving</a>.','Kies als peildatum de dag van overlijden.','Deze rekenhulp is een eigen opgave. De Belastingdienst kan om een onderbouwing vragen; bij een waardevolle inboedel is een rapport van een taxateur verstandig.','Kunst, antiek en sieraden schrijf je niet af; laat die apart waarderen.'],
  verdeel:['Zet bij elk voorwerp naar wie het gaat. Wie meer krijgt dan de helft, betaalt het verschil aan de ander.','Kies als peildatum de dag waarop jullie uit elkaar gingen, of de dag van overlijden.','Spreek samen af welke percentages jullie gebruiken; het gaat erom dat beide partijen de uitkomst redelijk vinden.','Kom je er samen niet uit, of gaat het via een rechter of notaris, dan kan een rapport van een onafhankelijke taxateur nodig zijn.'],
  anders:['Bij verkoop bepaalt de markt de prijs. Vergelijk je uitkomst met wat hetzelfde voorwerp tweedehands kost.']};
 const S={items:[], cpi:null, laatste:null, bezig:null};

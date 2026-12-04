@@ -847,6 +847,7 @@
       <a href="herbouw.html" target="_blank" rel="noopener">Herbouwwaarde</a>
       <a href="schade.html" target="_blank" rel="noopener">Schade melden</a>
       <a href="dagwaarde.html" target="_blank" rel="noopener">Dagwaarde</a>
+      <a href="boedeltaxatie.html" target="_blank" rel="noopener">Boedelbeschrijving en boedeltaxatie</a>
     </div>
     <div class="voet-kol">
       <h3 class="voet-kop">Bronnen</h3>
@@ -4264,7 +4265,7 @@ document.addEventListener('input',e=>{
 });
 
 bronReset();
-const MODEL_VERSIE = '2.61.0'; const MODEL_DATUM = '2026-12-01';
+const MODEL_VERSIE = '2.62.0'; const MODEL_DATUM = '2026-12-01';
 function maakDeelLink(adres, vraagprijs, status, datum) {
   const p=new URLSearchParams(); if(adres) p.set('q',adres); if(vraagprijs) p.set('vp',String(Math.round(vraagprijs))); if(status) p.set('st',status); if(datum) p.set('dt',datum);
   return location.pathname+'#'+p.toString(); }
