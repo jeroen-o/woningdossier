@@ -538,7 +538,7 @@ function bewaar(){
   const data={soort:'pandwise-fotodossier', versie:1, opgeslagen:new Date().toISOString(), adres:S.adres, teller:S.teller, slots:S.slots, staat:S.staat, info:S.info, docs:S.docs, meters:S.meters, verklaring:S.verklaring,
     fotos:S.fotos.filter(f=>!f.bezig).map(f=>{ const {blobUrl,bezig,...r}=f; return r; })};
   const blob=new Blob([JSON.stringify(data)],{type:'application/json'}), a=document.createElement('a');
-  a.href=URL.createObjectURL(blob); a.download='fotodossier-'+(S.adres?(S.adres.postcode+'-'+S.adres.huisnummer+(S.adres.toevoeging||'')):'adres')+'-'+new Date().toISOString().slice(0,10)+'.json';
+  a.href=URL.createObjectURL(blob); a.download='fotodossier-'+(S.adres?(S.adres.postcode+'-'+S.adres.huisnummer+(S.adres.toevoeging||'')):'adres')+fNaam()+'-'+fStempel()+'.json';
   document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),4000); S.bewaard=true;
 }
 async function laad(file){
@@ -578,6 +578,8 @@ async function laad(file){
 }
 
 /* ---------- rapport en logboek ---------- */
+const fStempel=()=>{ const d=new Date(), p=n=>String(n).padStart(2,'0'); return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+'-'+p(d.getHours())+p(d.getMinutes()); };
+const fNaam=()=>{ const el=$('vNaam'), n=String(el?el.value:'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^A-Za-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,40).replace(/-+$/,''); return n?'-'+n:''; };
 function rapport(){
   const klaar=S.fotos.filter(f=>!f.bezig); if(!klaar.length&&!heeftAntwoorden()) return;
   const nu=new Date(), datum=nu.toLocaleDateString('nl-NL',{day:'2-digit',month:'2-digit',year:'numeric'}), adres=S.adres?S.adres.naam:'Adres niet opgezocht';
@@ -606,7 +608,7 @@ function rapport(){
   const meterHtml=mRijen?`<h2>Meterstanden (eigen opgave)</h2><table class="st"><tr><th>Meter</th><th>Stand</th><th>Ingevuld op</th></tr>${mRijen}</table>`:'';
   const vk=S.verklaring, verklHtml=vk.naam||vk.akkoord||vk.handtekening?`<div class="vk"><h2>Verklaring</h2><p class="ul">${vk.akkoord?'<b>'+esc(vk.naam||'De invuller')+'</b>'+(vk.rol?' ('+esc(vk.rol.toLowerCase())+')':'')+' verklaart dit dossier naar waarheid en zo volledig mogelijk te hebben ingevuld en de foto\'s zelf te hebben gemaakt of gekozen.':'Ingevuld door <b>'+esc(vk.naam||'onbekend')+'</b>'+(vk.rol?' ('+esc(vk.rol.toLowerCase())+')':'')+'. De verklaring is niet aangevinkt.'}${vk.tijd?' Vastgelegd op '+esc(fmtDatum(vk.tijd))+'.':''}</p>${vk.handtekening?`<img class="sig" src="${vk.handtekening}" alt="Handtekening">`:''}<p class="ul" style="color:#5B6773">Eigen verklaring; geen gekwalificeerde elektronische handtekening.</p></div>`:'';
   const ontbreekt=S.slots.filter(s=>!s.optie&&!S.fotos.some(f=>f.slot===s.id)).map(s=>s.naam);
-  w.document.write(`<!DOCTYPE html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fotodossier - ${esc(adres)} - ${esc(datum)}</title><style>
+  w.document.write(`<!DOCTYPE html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fotodossier - ${esc(adres)}${$('vNaam')&&$('vNaam').value.trim()?' - '+esc($('vNaam').value.trim().slice(0,60)):''} - ${fStempel()}</title><style>
     @page{size:A4;margin:13mm 12mm 16mm;@bottom-left{content:"PandWise · pandwise.nl";font:8pt Arial,sans-serif;color:#5B6773}@bottom-right{content:"Pagina " counter(page) " van " counter(pages);font:8pt Arial,sans-serif;color:#5B6773}} *{box-sizing:border-box} body{font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:1.45;color:#1F2933;margin:0;padding:18px;max-width:900px;margin:0 auto;-webkit-print-color-adjust:exact;print-color-adjust:exact}
     h1{font-size:25px;line-height:1.15;color:#fff;margin:0} h2{font-size:15px;color:#003057;border-left:5px solid #E5A138;padding:2px 0 2px 9px;margin:22px 0 8px;break-after:avoid} h3{font-size:13px;color:#003057;margin:0 0 4px}
     .kop{background:#003057;color:#fff;border-radius:12px;border-bottom:5px solid #E5A138;padding:18px 20px 16px;margin-bottom:14px} .kop .merk{display:flex;justify-content:space-between;gap:12px;align-items:baseline;font-size:11px;color:#C9D6E2;margin-bottom:14px} .kop .merk b{font-size:17px;color:#fff} .kop .merk b i{font-style:normal;color:#E5A138} .kop p{margin:5px 0 0;color:#DCE6EF;font-size:13px}
@@ -642,7 +644,7 @@ function logboek(){
   const rijen=klaar.map(f=>{ const s=S.slots.find(x=>x.id===f.slot)||{naam:f.slot}, lf=oordeelLocatie(f.gps,f.gpsFout), lu=oordeelLocatie(f.uploadLoc,f.uploadLoc&&f.uploadLoc.nauwkeurig);
     return [s.naam,f.live?'live genomen in de pagina':'gekozen bestand',f.naam,f.grootte,f.genomen?fmtDatum(f.genomen):'',f.offset||'',f.gps?nl(f.gps.lat.toFixed(6)):'',f.gps?nl(f.gps.lon.toFixed(6)):'',lf.m!=null?Math.round(lf.m):'',f.gps?lf.t:'geen locatie in de foto',fmtDatum(f.upload),f.uploadLoc?nl(f.uploadLoc.lat.toFixed(6)):'',f.uploadLoc?nl(f.uploadLoc.lon.toFixed(6)):'',f.uploadLoc?Math.round(f.uploadLoc.nauwkeurig):'',lu.m!=null?Math.round(lu.m):'',f.uploadLoc?lu.t:'geen locatie van het toestel',f.toestelNaam||'',f.hash||'',S.adres?S.adres.naam:'',S.adres?nl(S.adres.lat.toFixed(6)):'',S.adres?nl(S.adres.lon.toFixed(6)):''].map(q).join(';'); });
   const blob=new Blob(['\ufeff'+kop.map(q).join(';')+'\r\n'+rijen.join('\r\n')],{type:'text/csv;charset=utf-8'}), a=document.createElement('a');
-  a.href=URL.createObjectURL(blob); a.download='fotodossier-logboek-'+(S.adres?(S.adres.postcode+'-'+S.adres.huisnummer+(S.adres.toevoeging||'')):'adres')+'-'+new Date().toISOString().slice(0,10)+'.csv';
+  a.href=URL.createObjectURL(blob); a.download='fotodossier-logboek-'+(S.adres?(S.adres.postcode+'-'+S.adres.huisnummer+(S.adres.toevoeging||'')):'adres')+fNaam()+'-'+fStempel()+'.csv';
   document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),4000);
 }
 
