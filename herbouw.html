@@ -169,6 +169,17 @@
 
   <section class="panel" aria-labelledby="typeKop">
     <h2 id="typeKop">1. De woning</h2>
+    <h3>Gegevens opzoeken (niet verplicht)</h3>
+    <form id="adresForm" novalidate>
+      <div class="adres-rij">
+        <div><label for="pc">Postcode</label><input type="text" id="pc" autocomplete="postal-code" placeholder="1234 AB" maxlength="7"></div>
+        <div><label for="hn">Huisnummer</label><input type="text" id="hn" inputmode="numeric" placeholder="12" maxlength="6"></div>
+        <div><label for="tv">Toevoeging (als die er is)</label><input type="text" id="tv" placeholder="A of 2" maxlength="8"></div>
+        <button type="submit" id="btnAdres" class="sec">Zoek gegevens op</button>
+      </div>
+    </form>
+    <div id="adresMelding" class="melding" role="status" aria-live="polite">Met postcode en huisnummer zoeken we het bouwjaar, de oppervlakte en de inhoud van het gebouw op in de BAG en de 3D BAG.</div>
+    <div style="height:14px"></div>
     <div class="rij2">
       <div><label for="hType">Type woning</label><select id="hType"><option value="">Kies…</option><option value="tussen">Tussenwoning (rijtjeswoning)</option><option value="hoek">Hoekwoning</option><option value="twee">Twee-onder-een-kap of geschakeld</option><option value="vrij">Vrijstaand</option><option value="app">Appartement</option><option value="bijz">Bijzonder: monument, villa, landhuis, grachtenpand, rieten villa</option></select></div>
       <div><label for="hBouw">Bouwperiode</label><select id="hBouw"><option value="b">Bestaande bouw (voor 2015)</option><option value="n">Nieuwbouw vanaf 2015</option></select></div>
@@ -213,7 +224,10 @@
     <h2 id="uitKop">Indicatie herbouwwaarde</h2>
     <div id="uit" role="status" aria-live="polite"></div>
     <div class="acties" style="margin-top:14px"><button type="button" id="btnRapport" disabled>Berekening afdrukken / opslaan als PDF</button></div>
-    <p class="small" style="margin:12px 0 0"><b>Wat dit wel en niet is.</b> De uitkomst is een gemiddelde voor een standaard woning van dit type: inclusief btw en honoraria van architect en adviseurs, exclusief sloop- en opruimingskosten. Je werkelijke herbouwkosten kunnen hoger of lager zijn. Dit is geen taxatie, geen advies en geen garantie tegen onderverzekering. Veel verzekeraars stellen de herbouwwaarde zelf vast of geven garantie bij hun eigen meter; vraag dat na bij je verzekeraar of adviseur.</p>
+    <p class="small" style="margin:12px 0 0"><b>Wat dit wel en niet is.</b> De uitkomst is een gemiddelde voor een standaard woning van dit type: inclusief btw en honoraria van architect en adviseurs, exclusief sloop- en opruimingskosten. Je werkelijke herbouwkosten kunnen hoger of lager zijn. Dit is geen taxatie, geen advies en geen garantie tegen onderverzekering. Veel verzekeraars stellen de herbouwwaarde zelf vast of geven garantie bij hun eigen meter; vraag dat na bij je verzekeraar of adviseur. Zoek je gegevens op, dan gaan alleen de postcode en het huisnummer naar de adres- en gebouwendiensten van de overheid (PDOK) en naar de 3D BAG (TU Delft).</p>
+    <details class="handleiding"><summary>Hoe stellen verzekeraars en taxateurs de herbouwwaarde vast?</summary>
+      <ul><li><b>Eigen opgave van de verzekeraar.</b> Veel verzekeraars vragen geen bedrag meer, maar bepalen de herbouwwaarde zelf op basis van het adres. Ze gebruiken daarvoor gegevens per woning van gespecialiseerde dataleveranciers.</li><li><b>Taxatie.</b> Een taxateur rekent met de inhoud, de oppervlakte en de bouwaard van jouw woning en met actuele bouwkosten uit professionele bouwkostendatabases. Dat is nauwkeuriger dan een meter en bij bijzondere of grote woningen de aangewezen weg.</li><li><b>Een meter</b> zoals op deze pagina werkt met een gemiddelde prijs per m³ voor een standaard woning en is daarmee de grofste methode.</li></ul>
+    </details>
   </section>
 </main>
 <footer>PandWise · <a href="/">pandwise.nl</a> · Er wordt niets naar PandWise of een server gestuurd; alles blijft op je eigen toestel.
@@ -234,6 +248,27 @@ async function sha256(file){ try{ const h=await crypto.subtle.digest('SHA-256',a
 async function verklein(file){ try{ const bmp=await createImageBitmap(file,{imageOrientation:'from-image'}); const k=Math.min(1,900/Math.max(bmp.width,bmp.height)); const c=document.createElement('canvas'); c.width=Math.round(bmp.width*k); c.height=Math.round(bmp.height*k); c.getContext('2d').drawImage(bmp,0,0,c.width,c.height); if(bmp.close) bmp.close(); return c.toDataURL('image/jpeg',0.76); }catch(e){ return null; } }
 async function leesBestand(file){ const beeld=/^image\//.test(file.type)||/\.(jpe?g|heic|heif|png|webp)$/i.test(file.name); const [hash,url]=await Promise.all([sha256(file),beeld?verklein(file):null]); return {id:++TELLER, naam:file.name||'bestand', grootte:file.size, gewijzigd:file.lastModified?new Date(file.lastModified):null, toegevoegd:new Date(), hash, url}; }
 function download(naam,inhoud,type){ const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([inhoud],{type})); a.download=naam; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),4000); }
+async function bagZoek(){
+  const pc=$('pc').value.toUpperCase().replace(/\s+/g,''), hn=$('hn').value.replace(/\D/g,''), tv=$('tv').value.trim().toLowerCase().replace(/[^a-z0-9]/g,'');
+  if(!/^\d{4}[A-Z]{2}$/.test(pc)||!hn) throw new Error('Vul een postcode in als 1234 AB en een huisnummer.');
+  const get=async(u,h)=>{ const r=await fetch(u,{headers:h||{},signal:AbortSignal.timeout(12000)}); if(!r.ok) throw new Error('De gegevens konden niet worden opgehaald. Probeer het later opnieuw.'); return r.json(); };
+  const docs=((await get('https://api.pdok.nl/bzk/locatieserver/search/v3_1/free?q='+encodeURIComponent('postcode:'+pc+' AND huisnummer:'+hn)+'&fq=type:adres&rows=50&fl=weergavenaam,adresseerbaarobject_id,huisletter,huisnummertoevoeging')).response||{}).docs||[];
+  if(!docs.length) throw new Error('Dit adres is niet gevonden. Controleer de postcode en het huisnummer.');
+  const toev=d=>((d.huisletter||'')+(d.huisnummertoevoeging||'')).toLowerCase().replace(/[^a-z0-9]/g,''); let d=docs.find(x=>toev(x)===tv);
+  if(!d){ if(tv||docs.length>1) throw new Error((tv?'Het huisnummer bestaat, maar niet met deze toevoeging.':'Er zijn meer adressen met dit huisnummer; vul de toevoeging in.')+' Bekend: '+docs.map(x=>toev(x)||'(geen)').slice(0,12).join(', ')+'.'); d=docs[0]; }
+  const uit={naam:d.weergavenaam, opp:null, bouwjaar:null, nVbo:null, volume:null, scheiding:null, dak:null};
+  if(!/^\d{16}$/.test(d.adresseerbaarobject_id||'')) return uit;
+  const BAG='https://api.pdok.nl/kadaster/bag/ogc/v2/collections';
+  const vbo=((await get(BAG+'/verblijfsobject/items?identificatie='+d.adresseerbaarobject_id+'&f=json')).features||[])[0]; if(!vbo) return uit;
+  uit.opp=+vbo.properties.oppervlakte||null;
+  const href=[].concat(vbo.properties['pand.href']||[])[0];
+  if(href&&/^https:\/\/api\.pdok\.nl\/kadaster\/bag\/ogc\/v2\/collections\/pand\/items\/[\w-]+$/.test(href)){ try{ const p=(await get(href+'?f=json')).properties||{}; uit.bouwjaar=+p.bouwjaar||null; uit.nVbo=+p.aantal_verblijfsobjecten||null;
+    if(/^\d{16}$/.test(p.identificatie||'')){ try{ const j=await get('https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.'+p.identificatie,{Accept:'application/json'}); const A={}; Object.values((j.feature||j).CityObjects||{}).forEach(o=>Object.assign(A,o.attributes||{}));
+      uit.volume=+A.b3_volume_lod22||null; uit.scheiding=A.b3_opp_scheidingsmuur!=null?+A.b3_opp_scheidingsmuur:null; uit.dak=A.b3_dak_type||null; }catch(e){} } }catch(e){} }
+  return uit;
+}
+function adresInit(naGevonden){ $('adresForm').addEventListener('submit',async e=>{ e.preventDefault(); const el=$('adresMelding'), kn=$('btnAdres'); el.className='melding'; el.textContent='Gegevens opzoeken…'; kn.disabled=true;
+  try{ const u=await bagZoek(); el.className='melding ok'; el.innerHTML=naGevonden(u); }catch(err){ el.className='melding fout'; el.textContent=err.name==='TimeoutError'?'De dienst reageert niet. Probeer het opnieuw.':err.message; } finally{ kn.disabled=false; } }); }
 const thumbHtml=(f,soort)=>`<div class="thumb">${f.url?`<img src="${f.url}" alt="${esc(f.naam)}">`:`<div class="doc">${esc(f.naam)}</div>`}<button type="button" data-weg="${soort}:${f.id}" aria-label="Verwijder ${esc(f.naam)}">×</button></div>`;
 const kiesHtml=(attr,tekst,label)=>`<label class="knop sec kies"><span>${tekst}</span><input type="file" accept="image/*,application/pdf" multiple ${attr} aria-label="${esc(label)}"></label>`;
 const RCSS=`@page{size:A4;margin:14mm 12mm} *{box-sizing:border-box} body{font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:1.45;color:#1F2933;margin:0 auto;padding:18px;max-width:900px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -283,6 +318,14 @@ document.querySelector('main').addEventListener('change',e=>{ if(e.target.id==='
 document.querySelector('main').addEventListener('click',e=>{ const w=e.target.closest('[data-laagweg]'); if(w){ lagen=lagen.filter(g=>g.id!==+w.dataset.laagweg); tekenLagen(); lagenSom(); reken(); } });
 $('btnLaag').addEventListener('click',()=>{ const g={id:++TELLER,naam:'Bouwlaag '+(lagen.length+1),l:'',b:'',h:''}; lagen.push(g); tekenLagen(); $('ln-'+g.id).focus(); });
 $('btnRapport').addEventListener('click',rapport);
+adresInit(u=>{ const r=['<b>'+esc(u.naam)+'</b>']; if(u.bouwjaar){ $('hBouw').value=u.bouwjaar>=2015?'n':'b'; r.push('bouwjaar '+u.bouwjaar); } if(u.opp) r.push(u.opp.toLocaleString('nl-NL')+' m² gebruiksoppervlakte (BAG, NEN 2580)');
+  let t=r.join(', ')+'.';
+  if(u.nVbo>1){ t+=' In dit gebouw zitten '+u.nVbo+' adressen; de inhoud van het hele gebouw zegt dan niets over jouw woning. Is het een appartement, kies dat dan bij het type.'; }
+  else if(u.volume){ const m=Math.round(u.volume).toLocaleString('nl-NL'); $('hInhoud').value=m; t+=' Inhoud van het gebouw boven de grond volgens de 3D BAG: <b>'+m+' m³</b>; die is hieronder ingevuld. Dit komt uit hoogtemetingen vanuit de lucht en is een benadering: een kelder en losse bijgebouwen zitten er niet in. Controleer het getal met een taxatierapport of de rekenhulp.';
+    if(u.scheiding===0&&!$('hType').value){ $('hType').value='vrij'; t+=' Het gebouw deelt geen muur met de buren; het type is op vrijstaand gezet.'; } else if(u.scheiding>0) t+=' Het gebouw deelt een muur met de buren; kies zelf het type.';
+    if(/^(horizontal|flat)/i.test(u.dak||'')){ const p=document.querySelector('[name=dak][value="9"]'); if(p) p.checked=true; t+=' Het dak is volgens de 3D BAG plat; dat is aangevinkt.'; } }
+  else t+=' Van dit gebouw is geen inhoud bekend in de 3D BAG; vul de inhoud zelf in.';
+  typeGekozen(); reken(); return t; });
 tekenLagen(); reken();
 })();
 </script>

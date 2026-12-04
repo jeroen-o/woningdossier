@@ -2,6 +2,11 @@
 
 Ontstaan uit de oorspronkelijke README (28 november 2026). Nieuwste versie bovenaan. De huidige werking staat in [README.md](README.md); constanten van het waardemodel staan in `INDIC` in `index.html`.
 
+### 2.60.1 – Meters: gegevens opzoeken bij het adres, uitleg dagwaarde
+- Inboedelwaarde: oppervlakte opzoeken in de BAG (gebruiksoppervlakte, NEN 2580) en de oppervlakteklasse voorinvullen.
+- Herbouwwaarde: bouwjaar en oppervlakte uit de BAG en de inhoud in m³ uit de 3D BAG voorinvullen; uitleg hoe verzekeraars en taxateurs de herbouwwaarde vaststellen.
+- Schade melden: uitleg nieuwwaarde en dagwaarde (afschrijvingslijsten van de verzekeraar) en de leeftijd per voorwerp.
+
 ### 2.60.0 – Inboedelwaarde, herbouwwaarde en schade melden
 - Nieuwe pagina inboedel.html: indicatie met de puntenmethode (bedrag per punt instelbaar, bijtellingen boven de grenzen) en een inboedellijst per ruimte met foto's en bonnen; pdf, CSV en bewaren als bestand.
 - Nieuwe pagina herbouw.html: indicatie herbouwwaarde op basis van type woning, inhoud in m³ (met rekenhulp per bouwlaag) en toeslagen en kortingen.
