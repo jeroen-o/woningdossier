@@ -30,6 +30,7 @@ Taal: Nederlands. Prijs: gratis, geen account, geen cookies.
 - [Dagwaarde berekenen](https://pandwise.nl/dagwaarde.html): Bereken gratis een indicatie van de dagwaarde van je spullen: nieuwwaarde met de CBS-prijsindex, min de afschrijving per jaar. Voor schade, erfenis en verdelen. Geen taxatie.
 - [Boedelbeschrijving maken](https://pandwise.nl/boedeltaxatie.html): Maak zelf een boedelbeschrijving van de inboedel met foto's, waarden en een verdeling. Voor erfenis, aangifte erfbelasting en echtscheiding, met uitleg wanneer een taxateur nodig is.
 - [Meerjarenonderhoudsplan eigen woning](https://pandwise.nl/mjop.html): Maak gratis een meerjarenonderhoudsplan voor je eigen woning: onderhoud per jaar, kosten en hoeveel je per maand opzij zet. Met foto's, pdf en CSV. Richtgetallen, geen keuring.
+- [Jaarkalender onderhoud woning](https://pandwise.nl/kalender.html): Gratis jaarkalender voor het onderhoud van je woning: klussen per maand, afvinken en met één bestand in je eigen agenda (Google, Apple, Outlook). Geheugensteun, geen keuring.
 
 Alle hulpmiddelen draaien in de browser, versturen niets naar PandWise en kunnen het ingevulde bewaren als bestand, pdf of CSV. Het zijn hulpmiddelen voor eigen gebruik: geen taxatie, geen advies en geen oordeel over dekking of vergoeding.
 
@@ -78,7 +79,7 @@ De nauwkeurigheid is niet gemeten en niet gegarandeerd. De parameters zijn niet 
 Ja. De gratis PandWise-extensie voor Chrome, Edge, Brave en Firefox voegt op een Funda-woningpagina de knop Check met PandWise toe en een rechtermuisknop-optie voor een geselecteerd adres. Er is geen tracking: het adres, de vraagprijs en de oppervlakten staan in het deel na # van de link en worden alleen in je browser gelezen. Download en installatie via pandwise.nl/extensie.html. De extensie staat niet in een extensiewinkel.
 
 ### Welke andere hulpmiddelen heeft PandWise?
-Naast de woningcheck zijn er acht gratis hulpmiddelen: een fotodossier van je woning, een meerjarenonderhoudsplan voor je eigen woning, inboedel vastleggen in een lijst met foto's, een indicatie van de inboedelwaarde, een indicatie van de herbouwwaarde, een formulier om een schademelding voor te bereiden, een rekenhulp voor de dagwaarde en een boedelbeschrijving bij erfenis of echtscheiding. Ze draaien in je browser en versturen niets. Het zijn hulpmiddelen, geen taxatie en geen advies.
+Naast de woningcheck zijn er negen gratis hulpmiddelen: een fotodossier van je woning, een meerjarenonderhoudsplan voor je eigen woning, een jaarkalender voor het onderhoud met export naar je agenda, inboedel vastleggen in een lijst met foto's, een indicatie van de inboedelwaarde, een indicatie van de herbouwwaarde, een formulier om een schademelding voor te bereiden, een rekenhulp voor de dagwaarde en een boedelbeschrijving bij erfenis of echtscheiding. Ze draaien in je browser en versturen niets. Het zijn hulpmiddelen, geen taxatie en geen advies.
 
 ## Veelgestelde vragen: fotodossier van je woning
 
@@ -202,7 +203,7 @@ Nee. De waarden zijn eigen opgave en geen taxatie. De Belastingdienst, een recht
 Een meerjarenonderhoudsplan is een overzicht van het onderhoud dat de komende jaren aan een woning te verwachten is, met per onderdeel het jaar en de geschatte kosten. Je ziet daarmee wanneer grote uitgaven komen en hoeveel je daarvoor opzij moet zetten.
 
 ### Hoeveel moet je reserveren voor onderhoud aan je huis?
-Dat hangt af van het bouwjaar, de staat en de materialen van je woning. Een veelgenoemde vuistregel is ongeveer 1% van de woningwaarde per jaar. Deze pagina rekent het uit op basis van je eigen onderdelen: het bedrag per maand waarmee je elke geplande uitgave kunt betalen op het moment dat die komt.
+Een veelgebruikte vuistregel is 1 tot 2% van de woningwaarde per jaar, afhankelijk van de staat van onderhoud: ongeveer 1% bij een goed onderhouden woning en ongeveer 2% bij een ouder huis of achterstallig onderhoud. Bij een woning van € 400.000 is dat € 4.000 tot € 8.000 per jaar, ofwel ongeveer € 335 tot € 665 per maand. Nauwkeuriger is een eigen onderhoudsplan, want onderhoud hangt af van het huis en niet van de prijs. Deze pagina rekent het bedrag per maand uit waarmee je elke geplande uitgave op tijd kunt betalen.
 
 ### Is een meerjarenonderhoudsplan verplicht?
 Voor een eigen woning niet. Een Vereniging van Eigenaars moet wel jaarlijks reserveren voor onderhoud: op basis van een meerjarenonderhoudsplan, of ten minste 0,5% van de herbouwwaarde van het gebouw per jaar.
@@ -212,6 +213,26 @@ De ingevulde termijnen en bedragen zijn aannames van PandWise voor een doorsnee 
 
 ### Is dit een bouwkundige keuring of financieel advies?
 Nee. Het is een eigen planning. Werkelijke kosten en het moment van onderhoud hangen af van de staat, de materialen en de uitvoerder en kunnen fors afwijken. Laat bij twijfel over de staat een bouwkundige kijken.
+
+### Worden mijn gegevens opgeslagen?
+Nee. De pagina draait in je browser; wat je invult en de foto's blijven op je eigen toestel en worden niet naar PandWise gestuurd. Je kunt alles zelf bewaren als bestand, pdf of CSV.
+
+## Veelgestelde vragen: jaarkalender onderhoud woning
+
+### Welk onderhoud doe je elk jaar aan je huis?
+Denk aan rookmelders testen, ventilatieroosters schoonmaken, gevel en voegwerk nalopen, schilderwerk en kozijnen controleren, het dak bekijken, kitnaden nalopen, dakgoten leegmaken na de bladval en de buitenkraan afsluiten voor de winter. Deze kalender verdeelt die klussen over de twaalf maanden.
+
+### Wanneer maak je de dakgoot schoon?
+In het najaar, nadat de meeste bladeren gevallen zijn. Controleer in het voorjaar of het water goed wegloopt. Bij hoge of moeilijk bereikbare goten laat je het doen.
+
+### Hoe vaak moet een cv-ketel onderhouden worden?
+Zo vaak als de fabrikant of je onderhoudscontract aangeeft; in de praktijk is dat meestal eens per jaar of eens per twee jaar. In deze kalender staat het standaard om de twee jaar; je kunt dat zelf aanpassen met een eigen klus.
+
+### Hoe zet ik de onderhoudskalender in mijn agenda?
+Download het agenda-bestand (.ics) en open het in je agenda. Dat werkt met Google Agenda, de agenda van Apple en Outlook. Elke klus wordt een afspraak van een hele dag die zich vanzelf herhaalt, met een herinnering als je dat wilt.
+
+### Heeft achterstallig onderhoud gevolgen voor mijn verzekering?
+Dat kan. Schade die door achterstallig onderhoud is ontstaan, is bij een woonverzekering soms niet gedekt. Wat voor jou geldt, staat in je polisvoorwaarden.
 
 ### Worden mijn gegevens opgeslagen?
 Nee. De pagina draait in je browser; wat je invult en de foto's blijven op je eigen toestel en worden niet naar PandWise gestuurd. Je kunt alles zelf bewaren als bestand, pdf of CSV.
