@@ -60,6 +60,13 @@
   .slot-kop{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between}
   .slot-kop p{margin:2px 0 0;font-size:13px;color:var(--muted)}
   .slot-kop>div{flex:1 1 220px;min-width:0}
+  .slot-knoppen{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch}.slot-knoppen>*{min-height:50px}
+  @media(max-width:520px){.slot-knoppen{width:100%}.slot-knoppen>*{flex:1 1 100%}}
+  .link-a{font-size:13px;font-weight:600;color:var(--primary-2);display:inline-block;min-height:28px;line-height:28px;padding:0 6px}
+  .cam-dlg{width:min(96vw,720px);max-height:96vh;border:0;border-radius:16px;padding:14px;overflow:auto}.cam-dlg::backdrop{background:rgba(0,20,40,.75)}
+  .cam-kop{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+  .cam-dlg video{display:block;width:100%;max-height:58vh;background:#000;border-radius:10px;object-fit:contain}
+  .cam-acties{display:flex;align-items:center;gap:12px;margin-top:10px}.cam-acties button{flex:1 1 auto;min-height:56px;font-size:17px}
   .kies{position:relative;overflow:hidden}
   .kies input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:0}
   .badge{display:inline-block;font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px;line-height:1.4}
@@ -91,7 +98,7 @@
     <h2 id="hoeKop">Zo werkt het</h2>
     <ol class="stappen">
       <li>Vul de postcode en het huisnummer in. PandWise zoekt het adres op.</li>
-      <li>Maak of kies per onderdeel een foto. Sta toe dat je toestel zijn locatie deelt; dat is de plek van het uploaden.</li>
+      <li>Maak per onderdeel een foto met de knop "Maak foto met camera". Sta de camera en de locatie toe. Zo'n foto is aantoonbaar nu en hier genomen. Een foto uit je galerij kiezen kan ook, maar die telt minder zwaar.</li>
       <li>PandWise leest uit elke foto wanneer en waar die is genomen en vergelijkt dat met het adres.</li>
       <li>Sla het fotodossier op als pdf en deel het met je adviseur of makelaar. Met deze foto's kan die de staat van de woning beoordelen.</li>
     </ol>
@@ -174,6 +181,7 @@ function oordeelLocatie(punt,nauwkeurigheid){
   return {kl:'rood',t:'Niet op het adres ('+fmtAfstand(m)+')',m};
 }
 function oordeelTijd(f){
+  if(f.live) return {kl:'groen',t:'Nu genomen'};
   if(!f.genomen) return {kl:'grijs',t:'Geen tijdstip in de foto'};
   const uur=(f.upload-f.genomen)/36e5;
   if(uur<-0.25) return {kl:'rood',t:'Tijdstip ligt na de upload'};
@@ -281,7 +289,8 @@ async function voegToe(slotId,files,bron){
 function slotHtml(s){
   const fotos=S.fotos.filter(f=>f.slot===s.id);
   return `<div class="slot" id="slot-${esc(s.id)}"><div class="slot-kop"><div><h3>${esc(s.naam)} ${fotos.length?`<span class="badge groen">${fotos.length} foto${fotos.length>1?"'s":''}</span>`:s.optie?'<span class="badge grijs">als die er is</span>':'<span class="badge geel">nog geen foto</span>'}</h3>${s.hint?`<p>${esc(s.hint)}</p>`:''}</div>
-    <label class="knop sec kies"><span>${fotos.length?'Nog een foto':'Foto maken of kiezen'}</span><input type="file" accept="image/*" multiple data-slot="${esc(s.id)}" aria-label="Foto maken of kiezen voor ${esc(s.naam)}"></label></div>
+    <div class="slot-knoppen"><button type="button" data-camera="${esc(s.id)}" aria-label="Maak nu een foto met de camera voor ${esc(s.naam)}">Maak foto met camera</button>
+    <label class="knop sec kies"><span>Kies uit galerij</span><input type="file" accept="image/*" multiple data-slot="${esc(s.id)}" aria-label="Kies een foto uit de galerij voor ${esc(s.naam)}"></label></div></div>
     ${fotos.length?`<div class="fotos">${fotos.map(fotoHtml).join('')}</div>`:''}</div>`;
 }
 function fotoHtml(f){
@@ -289,13 +298,13 @@ function fotoHtml(f){
   const lf=oordeelLocatie(f.gps,f.gpsFout), lu=oordeelLocatie(f.uploadLoc,f.uploadLoc&&f.uploadLoc.nauwkeurig), t=oordeelTijd(f);
   return `<div class="foto">${f.beeld?`<img src="${f.beeld.url}" alt="Foto ${esc(f.naam)}">`:'<div class="geenbeeld">Geen voorbeeld mogelijk</div>'}
     <div><p class="naam">${esc(f.naam)} <span class="small">· ${fmtGrootte(f.grootte)}</span></p>
-      <div class="badges"><span class="badge ${lf.kl}">Foto: ${esc(f.gps?lf.t:'geen locatie in de foto')}</span><span class="badge ${lu.kl}">Upload: ${esc(f.uploadLoc?lu.t:'geen locatie van het toestel')}</span><span class="badge ${t.kl}">${esc(t.t)}</span></div>
-      <dl><dt>Genomen op</dt><dd>${f.genomen?esc(fmtDatum(f.genomen))+(f.offset?'':' <span class="small">(tijd van de camera)</span>'):'niet in de foto vastgelegd'}</dd>
-        <dt>Locatie foto</dt><dd>${f.gps?esc(fmtGps(f.gps)):'niet in de foto vastgelegd'}</dd>
+      <div class="badges">${f.live?'<span class="badge groen">Live genomen in deze pagina</span>':'<span class="badge grijs">Gekozen bestand</span>'}<span class="badge ${lf.kl}">Foto: ${esc(f.gps?lf.t:'geen locatie in de foto')}</span><span class="badge ${lu.kl}">Upload: ${esc(f.uploadLoc?lu.t:'geen locatie van het toestel')}</span><span class="badge ${t.kl}">${esc(t.t)}</span></div>
+      <dl><dt>Genomen op</dt><dd>${f.genomen?esc(fmtDatum(f.genomen))+(f.live?' <span class="small">(klok van dit toestel)</span>':f.offset?'':' <span class="small">(tijd van de camera)</span>'):'niet in de foto vastgelegd'}</dd>
+        <dt>Locatie foto</dt><dd>${f.gps?esc(fmtGps(f.gps))+(f.live&&f.gpsFout?' <span class="small">(± '+Math.round(f.gpsFout)+' m, toestel op het moment van de foto)</span>':''):f.live?'toestel deelde geen locatie':'niet in de foto vastgelegd'}</dd>
         <dt>Geüpload op</dt><dd>${esc(fmtDatum(f.upload))}</dd>
         <dt>Locatie upload</dt><dd>${f.uploadLoc?esc(fmtGps(f.uploadLoc))+' <span class="small">(± '+Math.round(f.uploadLoc.nauwkeurig)+' m)</span>':'niet gedeeld'}</dd>
         ${f.toestelNaam?`<dt>Camera</dt><dd>${esc(f.toestelNaam)}</dd>`:''}</dl>
-      <button type="button" class="link" data-weg="${f.id}" aria-label="Verwijder foto ${esc(f.naam)}">Verwijderen</button></div></div>`;
+      ${f.live&&f.blobUrl?`<a class="link-a" href="${f.blobUrl}" download="${esc(f.naam)}">Bewaar foto</a> `:''}<button type="button" class="link" data-weg="${f.id}" aria-label="Verwijder foto ${esc(f.naam)}">Verwijderen</button></div></div>`;
 }
 function teken(){
   let html='', groep='';
@@ -307,6 +316,38 @@ function teken(){
   $('btnRapport').disabled=$('btnLog').disabled=!klaar.length;
 }
 
+/* ---------- live foto met de camera van het toestel ---------- */
+const CAM={stream:null, slot:null, watch:null, pos:null, n:0};
+function camSluit(){ if(CAM.stream){ CAM.stream.getTracks().forEach(t=>t.stop()); CAM.stream=null; } if(CAM.watch!=null&&navigator.geolocation){ navigator.geolocation.clearWatch(CAM.watch); CAM.watch=null; } const d=$('camDlg'); if(d&&d.open) d.close(); }
+function camStatus(){ const el=$('camLoc'); if(!el) return; const p=CAM.pos;
+  if(!p){ el.className='melding let'; el.textContent='Locatie van het toestel wordt bepaald… Wacht even voor een nauwkeurige plaats.'; return; }
+  const o=oordeelLocatie(p,p.nauwkeurig); el.className='melding '+(o.kl==='groen'?'ok':o.kl==='rood'?'fout':o.kl==='geel'?'let':''); el.textContent='Locatie nu: nauwkeurig tot ongeveer '+Math.round(p.nauwkeurig)+' m'+(S.adres?'. '+o.t+'.':'. Zoek eerst het adres op om de afstand te zien.'); }
+async function camOpen(slotId){
+  const s=S.slots.find(x=>x.id===slotId); if(!s) return;
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){ alert('Deze browser kan de camera niet in de pagina openen. Gebruik "Kies uit galerij".'); return; }
+  let dlg=$('camDlg');
+  if(!dlg){ dlg=document.createElement('dialog'); dlg.id='camDlg'; dlg.className='cam-dlg'; dlg.setAttribute('aria-label','Foto maken met de camera');
+    dlg.innerHTML='<div class="cam-kop"><h3 id="camTitel"></h3><button type="button" class="sec" id="camDicht">Klaar</button></div><video id="camVideo" autoplay playsinline muted></video><div id="camLoc" class="melding" role="status" aria-live="polite"></div><div class="cam-acties"><button type="button" id="camKlik">Maak foto</button><span class="small" id="camTel" aria-live="polite"></span></div><p class="small" style="margin:8px 0 0">De foto wordt nu en hier gemaakt; het tijdstip en de locatie van dit toestel worden op dit moment vastgelegd.</p>';
+    document.body.appendChild(dlg); dlg.addEventListener('close',camSluit); dlg.addEventListener('cancel',camSluit);
+    $('camDicht').addEventListener('click',camSluit); $('camKlik').addEventListener('click',camFoto); }
+  CAM.slot=slotId; CAM.n=0; CAM.pos=S.toestel?{lat:S.toestel.lat,lon:S.toestel.lon,nauwkeurig:S.toestel.nauwkeurig}:null;
+  $('camTitel').textContent=s.naam; $('camTel').textContent=''; camStatus();
+  try{ CAM.stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:2560},height:{ideal:1920}},audio:false}); }
+  catch(e){ alert(e&&e.name==='NotAllowedError'?'Je hebt de camera niet toegestaan. Sta de camera toe in de browser of gebruik "Kies uit galerij".':'De camera kon niet worden geopend. Gebruik "Kies uit galerij".'); return; }
+  const v=$('camVideo'); v.srcObject=CAM.stream; if(!dlg.open) dlg.showModal();
+  if(navigator.geolocation) CAM.watch=navigator.geolocation.watchPosition(p=>{ CAM.pos={lat:p.coords.latitude,lon:p.coords.longitude,nauwkeurig:p.coords.accuracy}; S.toestel={...CAM.pos,tijd:new Date()}; camStatus(); },()=>{ if(!CAM.pos){ const el=$('camLoc'); el.className='melding let'; el.textContent='Dit toestel deelt geen locatie. De foto krijgt wel het tijdstip, maar geen plaats.'; } },{enableHighAccuracy:true,maximumAge:5000,timeout:20000});
+}
+async function camFoto(){
+  const v=$('camVideo'); if(!v||!v.videoWidth) return; const nu=new Date(), pos=CAM.pos?{...CAM.pos}:null, slot=CAM.slot;
+  const c=document.createElement('canvas'); c.width=v.videoWidth; c.height=v.videoHeight; c.getContext('2d').drawImage(v,0,0);
+  const blob=await new Promise(r=>c.toBlob(r,'image/jpeg',0.92)); if(!blob) return;
+  const naam=slot+'-'+nu.toISOString().slice(0,19).replace(/[:T]/g,'-')+'.jpg';
+  const f={id:++S.teller, slot, naam, grootte:blob.size, type:'image/jpeg', upload:nu, bron:'camera', live:true, genomen:nu, gps:pos?{lat:pos.lat,lon:pos.lon}:null, gpsFout:pos?pos.nauwkeurig:null,
+    uploadLoc:pos?{lat:pos.lat,lon:pos.lon,nauwkeurig:pos.nauwkeurig}:null, toestelNaam:'Camera van dit toestel (in de pagina)', blobUrl:URL.createObjectURL(blob), bezig:true};
+  S.fotos.push(f); CAM.n++; $('camTel').textContent=CAM.n+(CAM.n===1?' foto gemaakt':" foto's gemaakt"); teken();
+  const [hash,beeld]=await Promise.all([sha256(blob),verklein(blob)]); f.hash=hash; f.beeld=beeld; f.bezig=false; teken();
+}
+
 /* ---------- rapport en logboek ---------- */
 function rapport(){
   const klaar=S.fotos.filter(f=>!f.bezig); if(!klaar.length) return;
@@ -314,8 +355,9 @@ function rapport(){
   const w=window.open('','_blank'); if(!w){ alert('Sta pop-ups toe voor deze pagina om het fotodossier te openen.'); return; }
   const rij=f=>{ const s=S.slots.find(x=>x.id===f.slot)||{naam:f.slot}, lf=oordeelLocatie(f.gps,f.gpsFout), lu=oordeelLocatie(f.uploadLoc,f.uploadLoc&&f.uploadLoc.nauwkeurig), t=oordeelTijd(f);
     return `<div class="rf">${f.beeld?`<img src="${f.beeld.url}" alt="">`:'<div class="geen">Geen voorbeeld</div>'}<div><h3>${esc(s.naam)}</h3>
-      <p class="bd"><span class="b ${lf.kl}">Foto: ${esc(f.gps?lf.t:'geen locatie in de foto')}</span><span class="b ${lu.kl}">Upload: ${esc(f.uploadLoc?lu.t:'geen locatie van het toestel')}</span><span class="b ${t.kl}">${esc(t.t)}</span></p>
-      <table><tr><th>Bestand</th><td>${esc(f.naam)} · ${fmtGrootte(f.grootte)}${f.beeld?' · '+f.beeld.b+' × '+f.beeld.h+' px':''}</td></tr>
+      <p class="bd">${f.live?'<span class="b groen">Live genomen</span>':''}<span class="b ${lf.kl}">Foto: ${esc(f.gps?lf.t:'geen locatie in de foto')}</span><span class="b ${lu.kl}">Upload: ${esc(f.uploadLoc?lu.t:'geen locatie van het toestel')}</span><span class="b ${t.kl}">${esc(t.t)}</span></p>
+      <table><tr><th>Herkomst</th><td>${f.live?'<b>Live genomen in de pagina</b> met de camera van het toestel; tijd en locatie zijn op dat moment door het toestel vastgelegd':'Bestand gekozen uit de galerij; tijd en locatie komen uit het bestand zelf'}</td></tr>
+      <tr><th>Bestand</th><td>${esc(f.naam)} · ${fmtGrootte(f.grootte)}${f.beeld?' · '+f.beeld.b+' × '+f.beeld.h+' px':''}</td></tr>
       <tr><th>Genomen op</th><td>${f.genomen?esc(fmtDatum(f.genomen))+(f.offset?' (UTC'+esc(f.offset)+')':' (tijd van de camera, zonder tijdzone)'):'niet in de foto vastgelegd'}</td></tr>
       <tr><th>Locatie foto</th><td>${f.gps?esc(fmtGps(f.gps))+(lf.m!=null?' · '+fmtAfstand(lf.m)+' van het adres':''):'niet in de foto vastgelegd'}</td></tr>
       <tr><th>Geüpload op</th><td>${esc(fmtDatum(f.upload))}</td></tr>
@@ -338,20 +380,20 @@ function rapport(){
     <div class="np"><button onclick="window.print()">Afdrukken / opslaan als PDF</button><button onclick="window.close()" style="background:#fff;color:#003057">Sluiten</button></div>
     <div class="kop"><div><h1>Fotodossier</h1><p>${esc(adres)}</p></div><p>PandWise · opgesteld ${esc(fmtDatum(nu))}</p></div>
     <div class="sam"><div><span>Adres</span><b>${esc(adres)}</b></div><div><span>Coördinaat van het adres</span><b>${S.adres?esc(fmtGps(S.adres)):'onbekend'}</b></div>
-      <div><span>Aantal foto's</span><b>${klaar.length}</b></div><div><span>Locatie in de foto zelf</span><b>${klaar.filter(f=>f.gps).length} van ${klaar.length}</b></div>
+      <div><span>Aantal foto's</span><b>${klaar.length}, waarvan ${klaar.filter(f=>f.live).length} live genomen</b></div><div><span>Locatie in de foto zelf</span><b>${klaar.filter(f=>f.gps).length} van ${klaar.length}</b></div>
       <div><span>Foto op het adres</span><b>${klaar.filter(f=>oordeelLocatie(f.gps,f.gpsFout).kl==='groen').length}</b></div><div><span>Upload op het adres</span><b>${klaar.filter(f=>oordeelLocatie(f.uploadLoc,f.uploadLoc&&f.uploadLoc.nauwkeurig).kl==='groen').length}</b></div>
       <div><span>Tijdstip in de foto</span><b>${klaar.filter(f=>f.genomen).length} van ${klaar.length}</b></div><div><span>Onderdelen zonder foto</span><b>${ontbreekt.length?esc(ontbreekt.join(', ')):'geen'}</b></div></div>
     ${groepen}
-    <p class="voet"><b>Toelichting.</b> "Op het adres" betekent binnen ${OP_ADRES} meter van de coördinaat van het adres (of binnen de opgegeven onnauwkeurigheid van de gps als die groter is); "in de buurt" tot ${IN_BUURT} meter. Het tijdstip en de locatie van de foto komen uit de gegevens die de camera in het bestand opslaat; de tijd en de locatie van de upload komen uit het toestel waarmee is geüpload. Deze gegevens kunnen ontbreken, onnauwkeurig zijn of zijn aangepast, en veel telefoons verwijderen de locatie uit een foto bij het kiezen uit de galerij. De controlecode (SHA-256) hoort bij het oorspronkelijke bestand: wie dat bestand heeft, kan nagaan dat het niet is gewijzigd. Dit fotodossier is een hulpmiddel en geen bewijs, geen bouwkundige keuring en geen taxatie. De foto's zijn niet door PandWise opgeslagen. Adresgegevens: PDOK Locatieserver.</p>
+    <p class="voet"><b>Toelichting.</b> "Op het adres" betekent binnen ${OP_ADRES} meter van de coördinaat van het adres (of binnen de opgegeven onnauwkeurigheid van de gps als die groter is); "in de buurt" tot ${IN_BUURT} meter. Bij een foto die live in de pagina is genomen, zijn het tijdstip en de locatie op dat moment door het toestel vastgelegd; die foto kan niet eerder of elders zijn gemaakt, tenzij de klok of de locatie van het toestel zelf is gemanipuleerd. Bij een gekozen bestand komen het tijdstip en de locatie uit de gegevens die de camera in het bestand opslaat; de tijd en de locatie van de upload komen uit het toestel waarmee is geüpload. Deze gegevens kunnen ontbreken, onnauwkeurig zijn of zijn aangepast, en veel telefoons verwijderen de locatie uit een foto bij het kiezen uit de galerij. De controlecode (SHA-256) hoort bij het oorspronkelijke bestand: wie dat bestand heeft, kan nagaan dat het niet is gewijzigd. Dit fotodossier is een hulpmiddel en geen bewijs, geen bouwkundige keuring en geen taxatie. De foto's zijn niet door PandWise opgeslagen. Adresgegevens: PDOK Locatieserver.</p>
     </body></html>`);
   w.document.close();
 }
 function logboek(){
   const klaar=S.fotos.filter(f=>!f.bezig); if(!klaar.length) return;
   const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"', nl=n=>n==null?'':String(n).replace('.',',');
-  const kop=['Onderdeel','Bestand','Grootte (bytes)','Genomen op (camera)','Tijdzone camera','Foto breedtegraad','Foto lengtegraad','Afstand foto tot adres (m)','Oordeel foto','Geüpload op','Upload breedtegraad','Upload lengtegraad','Nauwkeurigheid upload (m)','Afstand upload tot adres (m)','Oordeel upload','Camera','SHA-256','Adres','Adres breedtegraad','Adres lengtegraad'];
+  const kop=['Onderdeel','Herkomst','Bestand','Grootte (bytes)','Genomen op (camera)','Tijdzone camera','Foto breedtegraad','Foto lengtegraad','Afstand foto tot adres (m)','Oordeel foto','Geüpload op','Upload breedtegraad','Upload lengtegraad','Nauwkeurigheid upload (m)','Afstand upload tot adres (m)','Oordeel upload','Camera','SHA-256','Adres','Adres breedtegraad','Adres lengtegraad'];
   const rijen=klaar.map(f=>{ const s=S.slots.find(x=>x.id===f.slot)||{naam:f.slot}, lf=oordeelLocatie(f.gps,f.gpsFout), lu=oordeelLocatie(f.uploadLoc,f.uploadLoc&&f.uploadLoc.nauwkeurig);
-    return [s.naam,f.naam,f.grootte,f.genomen?fmtDatum(f.genomen):'',f.offset||'',f.gps?nl(f.gps.lat.toFixed(6)):'',f.gps?nl(f.gps.lon.toFixed(6)):'',lf.m!=null?Math.round(lf.m):'',f.gps?lf.t:'geen locatie in de foto',fmtDatum(f.upload),f.uploadLoc?nl(f.uploadLoc.lat.toFixed(6)):'',f.uploadLoc?nl(f.uploadLoc.lon.toFixed(6)):'',f.uploadLoc?Math.round(f.uploadLoc.nauwkeurig):'',lu.m!=null?Math.round(lu.m):'',f.uploadLoc?lu.t:'geen locatie van het toestel',f.toestelNaam||'',f.hash||'',S.adres?S.adres.naam:'',S.adres?nl(S.adres.lat.toFixed(6)):'',S.adres?nl(S.adres.lon.toFixed(6)):''].map(q).join(';'); });
+    return [s.naam,f.live?'live genomen in de pagina':'gekozen bestand',f.naam,f.grootte,f.genomen?fmtDatum(f.genomen):'',f.offset||'',f.gps?nl(f.gps.lat.toFixed(6)):'',f.gps?nl(f.gps.lon.toFixed(6)):'',lf.m!=null?Math.round(lf.m):'',f.gps?lf.t:'geen locatie in de foto',fmtDatum(f.upload),f.uploadLoc?nl(f.uploadLoc.lat.toFixed(6)):'',f.uploadLoc?nl(f.uploadLoc.lon.toFixed(6)):'',f.uploadLoc?Math.round(f.uploadLoc.nauwkeurig):'',lu.m!=null?Math.round(lu.m):'',f.uploadLoc?lu.t:'geen locatie van het toestel',f.toestelNaam||'',f.hash||'',S.adres?S.adres.naam:'',S.adres?nl(S.adres.lat.toFixed(6)):'',S.adres?nl(S.adres.lon.toFixed(6)):''].map(q).join(';'); });
   const blob=new Blob(['\ufeff'+kop.map(q).join(';')+'\r\n'+rijen.join('\r\n')],{type:'text/csv;charset=utf-8'}), a=document.createElement('a');
   a.href=URL.createObjectURL(blob); a.download='fotodossier-logboek-'+(S.adres?(S.adres.postcode+'-'+S.adres.huisnummer+(S.adres.toevoeging||'')):'adres')+'-'+new Date().toISOString().slice(0,10)+'.csv';
   document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),4000);
@@ -361,7 +403,7 @@ function logboek(){
 $('adresForm').addEventListener('submit',e=>{ e.preventDefault(); zoekAdres(); });
 $('btnLocatie').addEventListener('click',async()=>{ await werkLocatieBij(); teken(); });
 $('slots').addEventListener('change',e=>{ const inp=e.target.closest('input[type=file][data-slot]'); if(!inp||!inp.files.length) return; const files=[...inp.files], slot=inp.dataset.slot; inp.value=''; voegToe(slot,files,'keuze'); });
-$('slots').addEventListener('click',e=>{ const b=e.target.closest('[data-weg]'); if(!b) return; const i=S.fotos.findIndex(f=>f.id===+b.dataset.weg); if(i>=0){ S.fotos.splice(i,1); teken(); } });
+$('slots').addEventListener('click',e=>{ const cb=e.target.closest('[data-camera]'); if(cb){ camOpen(cb.dataset.camera); return; } const b=e.target.closest('[data-weg]'); if(!b) return; const i=S.fotos.findIndex(f=>f.id===+b.dataset.weg); if(i>=0){ S.fotos.splice(i,1); teken(); } });
 $('kamerForm').addEventListener('submit',e=>{ e.preventDefault(); const n=$('kamerNaam').value.trim(); if(!n){ $('kamerNaam').focus(); return; } const id='extra-'+(++S.teller); S.slots.push({id,naam:n,hint:'',groep:'Binnen',optie:true}); $('kamerNaam').value=''; teken(); const el=$('slot-'+id); if(el) el.scrollIntoView({behavior:'smooth',block:'center'}); });
 $('btnRapport').addEventListener('click',rapport);
 $('btnLog').addEventListener('click',logboek);
