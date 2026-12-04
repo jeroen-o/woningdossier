@@ -210,6 +210,18 @@
     <details class="handleiding" style="margin-bottom:10px"><summary>Nieuwwaarde of dagwaarde: waarom we het aankoopjaar vragen</summary>
       <ul><li><b>Nieuwwaarde</b> is wat het kost om hetzelfde nu nieuw te kopen. De meeste inboedelverzekeringen gaan daarvan uit.</li><li><b>Dagwaarde</b> is de nieuwwaarde min een bedrag voor ouderdom en slijtage. Verzekeraars vergoeden vaak de dagwaarde bij oudere spullen, bijvoorbeeld als iets vlak voor de schade minder dan ongeveer 40% van de nieuwwaarde waard was, en bij bepaalde soorten zoals fietsen of brommers.</li><li>Voor die afschrijving gebruikt elke verzekeraar eigen afschrijvingslijsten per soort voorwerp. Wij rekenen die niet voor je uit: vul het aankoopjaar en het aankoopbedrag in, dan kan de verzekeraar dat doen.</li><li>Bij schade aan de woning zelf gaat het meestal om de herstelkosten; een offerte van een vakman is dan het uitgangspunt.</li></ul>
     </details>
+    <details class="handleiding" id="dwHulp" style="margin-bottom:10px"><summary>Rekenhulp: dagwaarde door indexering en afschrijving (indicatie)</summary>
+      <p class="small" style="margin:8px 0">De dagwaarde is de nieuwwaarde van nu, min de afschrijving voor ouderdom en slijtage. De nieuwwaarde van nu schatten we door het aankoopbedrag te indexeren met de consumentenprijsindex van het CBS; weet je wat hetzelfde voorwerp nu nieuw kost, vul dat dan zelf in. Het afschrijvingspercentage per jaar haal je uit de afschrijvingslijst van je eigen verzekeraar.</p>
+      <div class="rij2">
+        <div><label for="dwAankoop">Aankoopbedrag (€)</label><input type="text" class="euro" id="dwAankoop" inputmode="numeric" maxlength="9"></div>
+        <div><label for="dwJaar">Aankoopjaar</label><input type="text" id="dwJaar" inputmode="numeric" maxlength="4" placeholder="Bijvoorbeeld 2019"></div>
+        <div><label for="dwNieuw">Nieuwwaarde nu (€)</label><input type="text" class="euro" id="dwNieuw" inputmode="numeric" maxlength="9" aria-describedby="dwNieuwUitleg"></div>
+        <div><label for="dwPct">Afschrijving per jaar (%)</label><input type="text" id="dwPct" inputmode="decimal" maxlength="5" placeholder="Uit de lijst van je verzekeraar, bijvoorbeeld 10"></div>
+      </div>
+      <p class="small" id="dwNieuwUitleg" style="margin:0 0 8px">De nieuwwaarde nu wordt ingevuld zodra je het aankoopbedrag en het jaar invult. Je kunt het bedrag overschrijven.</p>
+      <div id="dwUit" role="status" aria-live="polite"></div>
+      <p class="small" style="margin:8px 0 0">Indicatie. De algemene prijsindex zegt weinig over één soort voorwerp: elektronica wordt vaak goedkoper, meubels en bouwmaterialen duurder. Welke afschrijving en welke ondergrens gelden, staat in je polisvoorwaarden; de verzekeraar of een expert stelt de dagwaarde vast.</p>
+    </details>
     <div id="zaken"></div>
     <div id="zaakUit" role="status" aria-live="polite"></div>
   </section>
@@ -339,6 +351,19 @@ document.querySelector('main').addEventListener('click',e=>{ const w=e.target.cl
 $('zaakForm').addEventListener('submit',e=>{ e.preventDefault(); const oms=v('zOms'); if(!oms){ $('zOms').focus(); return; } S.zaken.push({id:++TELLER,oms,soort:$('zSoort').value,jaar:v('zJaar').replace(/\D/g,'').slice(0,4),aankoop:heel(v('zAankoop')),schade:heel(v('zSchade')),herstel:$('zHerstel').value,fotos:[]}); ['zOms','zJaar','zAankoop','zSchade'].forEach(id=>$(id).value=''); teken(); $('zOms').focus(); });
 $('btnRapport').addEventListener('click',rapport); $('btnKopie').addEventListener('click',kopieer);
 window.addEventListener('beforeunload',e=>{ if(S.fotos.length||S.zaken.length||v('sToedracht')){ e.preventDefault(); e.returnValue=''; } });
+/* ---------- dagwaarde: indexering (CBS consumentenprijsindex) en afschrijving ---------- */
+const DW={cpi:null, laatste:null, bezig:null, eigen:false};
+function cpiLaad(){ if(!DW.bezig) DW.bezig=fetch("https://opendata.cbs.nl/ODataApi/odata/83131NED/TypedDataSet?$filter="+encodeURIComponent("Bestedingscategorieen eq 'T001112  ' and substringof('JJ',Perioden)")+"&$select=Perioden,CPI_1",{signal:AbortSignal.timeout(12000)}).then(r=>r.ok?r.json():Promise.reject()).then(j=>{ const m={}; (j.value||[]).forEach(x=>{ const y=+String(x.Perioden).slice(0,4); if(y&&x.CPI_1>0) m[y]=+x.CPI_1; }); const jaren=Object.keys(m).map(Number); if(!jaren.length) throw 0; DW.cpi=m; DW.laatste=Math.max(...jaren); }).catch(()=>{ DW.cpi=false; }); return DW.bezig; }
+async function dwReken(bron){
+  const el=$('dwUit'), aankoop=heel($('dwAankoop').value), jaar=+$('dwJaar').value.replace(/\D/g,''), nu=new Date().getFullYear(), pct=dec($('dwPct').value);
+  if(bron==='nieuw') DW.eigen=!!$('dwNieuw').value; let index=null;
+  if(aankoop&&jaar>=1900&&jaar<=nu){ await cpiLaad(); if(DW.cpi){ const van=DW.cpi[Math.min(jaar,DW.laatste)]||null; if(van) index={factor:DW.cpi[DW.laatste]/van, van:Math.min(jaar,DW.laatste), tot:DW.laatste}; } if(index&&!DW.eigen) $('dwNieuw').value=Math.round(aankoop*index.factor).toLocaleString('nl-NL'); }
+  const nieuw=heel($('dwNieuw').value);
+  if(!nieuw||!jaar||jaar<1900||jaar>nu){ el.innerHTML=aankoop&&jaar>=1900&&jaar<=nu&&!index&&!nieuw?'<div class="melding let">De prijsindex van het CBS is niet beschikbaar'+(DW.cpi&&jaar<1996?' voor jaren voor 1996':'')+'. Vul de nieuwwaarde van nu zelf in.</div>':''; return; }
+  const oud=nu-jaar, af=Math.min(100,pct*oud), dag=nieuw*(1-af/100), deel=Math.round(100-af);
+  el.innerHTML='<div class="uit"><table><tr><th>Onderdeel</th><th>Bedrag</th></tr>'+(aankoop?`<tr><td>Aankoopbedrag in ${jaar}</td><td>${eur(aankoop)}</td></tr>`:'')+`<tr><td>Nieuwwaarde nu${index&&!DW.eigen?' (geïndexeerd met de CBS-prijsindex '+index.van+'–'+index.tot+', +'+((index.factor-1)*100).toLocaleString('nl-NL',{maximumFractionDigits:1})+'%)':' (eigen opgave)'}</td><td>${eur(nieuw)}</td></tr>`+(pct?`<tr><td>Afschrijving: ${oud} jaar × ${pct.toLocaleString('nl-NL')}% = ${af.toLocaleString('nl-NL',{maximumFractionDigits:1})}%</td><td>− ${eur(nieuw-dag)}</td></tr><tr class="tot"><td>Indicatie dagwaarde (${deel}% van de nieuwwaarde)</td><td>${eur(dag)}</td></tr>`:'')+'</table></div>'+(pct?`<div class="melding ${deel<40?'let':'ok'}">${deel<40?'De dagwaarde is minder dan 40% van de nieuwwaarde. Veel inboedelverzekeringen vergoeden dan de dagwaarde in plaats van de nieuwwaarde.':'De dagwaarde is 40% of meer van de nieuwwaarde. Veel inboedelverzekeringen vergoeden dan de nieuwwaarde.'} Kijk in je polisvoorwaarden wat voor jou geldt.</div>`:'<div class="melding">Vul het afschrijvingspercentage per jaar in om de dagwaarde te zien.</div>');
+}
+['dwAankoop','dwJaar','dwPct'].forEach(id=>$(id).addEventListener('input',()=>dwReken())); $('dwNieuw').addEventListener('input',()=>dwReken('nieuw'));
 teken();
 })();
 </script>
