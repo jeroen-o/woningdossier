@@ -231,6 +231,7 @@
   #mkCanvas{display:block;max-width:100%;max-height:62vh;margin:0 auto;border-radius:10px;touch-action:none;cursor:crosshair;background:#000}
   footer{max-width:980px;margin:0 auto;padding:0 16px 40px;font-size:13px;color:var(--muted)}
   @media print{header,.acties,.kies,button{display:none!important}}
+  .faq h3{font-size:1rem;margin:16px 0 4px}.faq h3:first-child{margin-top:0}.faq p{margin:0;color:var(--muted,#5B6773);max-width:75ch}
   [hidden]{display:none!important}
   input[type=date],input[type=time],input[type=email],input[type=tel],textarea{width:100%;font:inherit;padding:11px 13px;border:1px solid #8A97A5;border-radius:8px;background:#fff;color:var(--text);min-height:46px}
   textarea{min-height:96px;resize:vertical}
@@ -238,7 +239,8 @@
   .rij2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:12px;align-items:end}
   .rij3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:12px;align-items:end}
   .rij4{display:grid;grid-template-columns:2fr 1.4fr .8fr 1fr auto;gap:10px;align-items:end}
-  .rij4.laag{grid-template-columns:1.6fr 1fr 1fr 1fr auto;margin-bottom:8px}.rij4.zaak{grid-template-columns:1fr 1fr 1fr 1.2fr auto}.rij4.pers{grid-template-columns:2fr 1fr auto;margin-bottom:8px}.rij6{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-bottom:12px;align-items:end}.rij6 .b2{grid-column:span 2}.rij6 .b3{grid-column:span 3}.rij6 .b4{grid-column:span 4}
+  .rij4.laag{grid-template-columns:1.6fr 1fr 1fr 1fr auto;margin-bottom:8px}.rij4.zaak{grid-template-columns:1fr 1fr 1fr 1.2fr auto}.rij4.pers{grid-template-columns:2fr 1fr auto;margin-bottom:8px}.rij6{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-bottom:12px;align-items:end}.rij4.mj{grid-template-columns:.8fr 1fr 1.2fr 1.2fr;margin-top:8px}.vink{display:flex;align-items:center;gap:8px;margin:0;cursor:pointer}.vink input{width:24px;height:24px;flex:none}.uit-item{opacity:.6}.kal td:nth-child(3),.kal td:nth-child(4),.kal th:nth-child(3),.kal th:nth-child(4){white-space:nowrap;text-align:right}.kal .mob{display:none}.balk{height:6px;background:var(--bg);border-radius:99px;margin-top:5px;max-width:260px}.balk span{display:block;height:100%;background:var(--accent);border-radius:99px}
+  @media(max-width:760px){.rij4.mj{grid-template-columns:repeat(2,minmax(0,1fr))}.kal th:nth-child(4),.kal td:nth-child(4),.kal td.x4{display:none}.kal .mob{display:block}.kal td,.kal th{padding-left:8px;padding-right:8px}.uit table.kal{font-size:14px}.kal td:nth-child(2),.kal th:nth-child(2){overflow-wrap:anywhere;hyphens:auto;width:99%}.kal .mob{font-size:12px}.kal td:first-child{padding-right:2px}}.rij6 .b2{grid-column:span 2}.rij6 .b3{grid-column:span 3}.rij6 .b4{grid-column:span 4}
   @media(max-width:760px){.rij6{grid-template-columns:repeat(2,minmax(0,1fr))}.rij6 .b3,.rij6 .b4{grid-column:1/-1}}
   @media(max-width:760px){.rij2,.rij3,.rij4,.rij4.laag,.rij4.zaak{grid-template-columns:1fr}.rij4.pers{grid-template-columns:1fr 90px;}.rij4.pers>:nth-child(3){grid-column:1/-1}.rij4.laag{border-bottom:1px solid var(--line);padding-bottom:10px}}
   .uit{margin-top:14px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
@@ -350,7 +352,7 @@
   </section>
 </main>
 <footer>PandWise · <a href="/">pandwise.nl</a> · Er wordt niets naar PandWise of een server gestuurd; alles blijft op je eigen toestel.
-  <nav class="voetnav" aria-label="Andere hulpmiddelen"><a href="fotos.html">Fotodossier</a><a href="vastleggen.html">Inboedel vastleggen</a><a href="inboedel.html">Inboedelwaarde</a><a href="herbouw.html">Herbouwwaarde</a><a href="schade.html">Schade melden</a><a href="dagwaarde.html">Dagwaarde</a><a href="boedeltaxatie.html">Boedelbeschrijving</a></nav></footer>
+  <nav class="voetnav" aria-label="Andere hulpmiddelen"><a href="fotos.html">Fotodossier</a><a href="mjop.html">Onderhoudsplan</a><a href="vastleggen.html">Inboedel vastleggen</a><a href="inboedel.html">Inboedelwaarde</a><a href="herbouw.html">Herbouwwaarde</a><a href="schade.html">Schade melden</a><a href="dagwaarde.html">Dagwaarde</a><a href="boedeltaxatie.html">Boedelbeschrijving</a></nav></footer>
 <script>
 (()=>{
 'use strict';

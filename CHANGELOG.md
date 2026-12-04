@@ -2,6 +2,9 @@
 
 Ontstaan uit de oorspronkelijke README (28 november 2026). Nieuwste versie bovenaan. De huidige werking staat in [README.md](README.md); constanten van het waardemodel staan in `INDIC` in `index.html`.
 
+### 2.69.0 – Meerjarenonderhoudsplan voor de eigen woning
+- Nieuwe pagina mjop.html (alleen in de footer): onderdelen van de woning met termijn, laatst gedaan, staat, kosten per keer, notitie en foto's; kalender per jaar met prijsstijging, bedrag om per maand opzij te zetten, vergelijking met de vuistregel van 1% van de woningwaarde, pdf, CSV en bewaren als bestand. Termijnen en bedragen zijn aannames van PandWise en aanpasbaar.
+
 ### 2.68.0 – Link naar PandWise bij insluiten, monumentenregister bij bronnen
 - De insluitcode (algemeen en voor adviseurs) bevat onder het iframe een zichtbare link naar pandwise.nl; in de ingesloten weergave staat onderaan dezelfde link.
 - Rijksmonumentenregister (RCE) toegevoegd aan de bronnen in de footer en in llms.txt.

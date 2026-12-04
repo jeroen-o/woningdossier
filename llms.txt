@@ -29,6 +29,7 @@ Taal: Nederlands. Prijs: gratis, geen account, geen cookies.
 - [Schade melden woning en inboedel](https://pandwise.nl/schade.html): Bereid je schademelding voor opstal en inboedel voor: wat er is gebeurd, wat er beschadigd is en de foto's erbij, in één formulier als pdf of e-mailtekst. Er wordt niets verstuurd.
 - [Dagwaarde berekenen](https://pandwise.nl/dagwaarde.html): Bereken gratis een indicatie van de dagwaarde van je spullen: nieuwwaarde met de CBS-prijsindex, min de afschrijving per jaar. Voor schade, erfenis en verdelen. Geen taxatie.
 - [Boedelbeschrijving maken](https://pandwise.nl/boedeltaxatie.html): Maak zelf een boedelbeschrijving van de inboedel met foto's, waarden en een verdeling. Voor erfenis, aangifte erfbelasting en echtscheiding, met uitleg wanneer een taxateur nodig is.
+- [Meerjarenonderhoudsplan eigen woning](https://pandwise.nl/mjop.html): Maak gratis een meerjarenonderhoudsplan voor je eigen woning: onderhoud per jaar, kosten en hoeveel je per maand opzij zet. Met foto's, pdf en CSV. Richtgetallen, geen keuring.
 
 Alle hulpmiddelen draaien in de browser, versturen niets naar PandWise en kunnen het ingevulde bewaren als bestand, pdf of CSV. Het zijn hulpmiddelen voor eigen gebruik: geen taxatie, geen advies en geen oordeel over dekking of vergoeding.
 
@@ -77,7 +78,7 @@ De nauwkeurigheid is niet gemeten en niet gegarandeerd. De parameters zijn niet 
 Ja. De gratis PandWise-extensie voor Chrome, Edge, Brave en Firefox voegt op een Funda-woningpagina de knop Check met PandWise toe en een rechtermuisknop-optie voor een geselecteerd adres. Er is geen tracking: het adres, de vraagprijs en de oppervlakten staan in het deel na # van de link en worden alleen in je browser gelezen. Download en installatie via pandwise.nl/extensie.html. De extensie staat niet in een extensiewinkel.
 
 ### Welke andere hulpmiddelen heeft PandWise?
-Naast de woningcheck zijn er zeven gratis hulpmiddelen: een fotodossier van je woning, inboedel vastleggen in een lijst met foto's, een indicatie van de inboedelwaarde, een indicatie van de herbouwwaarde, een formulier om een schademelding voor te bereiden, een rekenhulp voor de dagwaarde en een boedelbeschrijving bij erfenis of echtscheiding. Ze draaien in je browser en versturen niets. Het zijn hulpmiddelen, geen taxatie en geen advies.
+Naast de woningcheck zijn er acht gratis hulpmiddelen: een fotodossier van je woning, een meerjarenonderhoudsplan voor je eigen woning, inboedel vastleggen in een lijst met foto's, een indicatie van de inboedelwaarde, een indicatie van de herbouwwaarde, een formulier om een schademelding voor te bereiden, een rekenhulp voor de dagwaarde en een boedelbeschrijving bij erfenis of echtscheiding. Ze draaien in je browser en versturen niets. Het zijn hulpmiddelen, geen taxatie en geen advies.
 
 ## Veelgestelde vragen: fotodossier van je woning
 
@@ -194,6 +195,26 @@ Geef elk voorwerp een waarde op de peildatum en noteer wie het krijgt. De pagina
 
 ### Is dit juridisch of fiscaal advies?
 Nee. De waarden zijn eigen opgave en geen taxatie. De Belastingdienst, een rechter of een notaris kan een andere waarde aanhouden of een rapport van een taxateur verlangen.
+
+## Veelgestelde vragen: meerjarenonderhoudsplan eigen woning
+
+### Wat is een meerjarenonderhoudsplan (MJOP)?
+Een meerjarenonderhoudsplan is een overzicht van het onderhoud dat de komende jaren aan een woning te verwachten is, met per onderdeel het jaar en de geschatte kosten. Je ziet daarmee wanneer grote uitgaven komen en hoeveel je daarvoor opzij moet zetten.
+
+### Hoeveel moet je reserveren voor onderhoud aan je huis?
+Dat hangt af van het bouwjaar, de staat en de materialen van je woning. Een veelgenoemde vuistregel is ongeveer 1% van de woningwaarde per jaar. Deze pagina rekent het uit op basis van je eigen onderdelen: het bedrag per maand waarmee je elke geplande uitgave kunt betalen op het moment dat die komt.
+
+### Is een meerjarenonderhoudsplan verplicht?
+Voor een eigen woning niet. Een Vereniging van Eigenaars moet wel jaarlijks reserveren voor onderhoud: op basis van een meerjarenonderhoudsplan, of ten minste 0,5% van de herbouwwaarde van het gebouw per jaar.
+
+### Waar komen de termijnen en bedragen vandaan?
+De ingevulde termijnen en bedragen zijn aannames van PandWise voor een doorsnee woning. Het zijn grove richtgetallen om mee te beginnen, niet afkomstig uit een bouwkostendatabase. Pas ze aan met wat je zelf weet, met een offerte of met een bouwkundig rapport.
+
+### Is dit een bouwkundige keuring of financieel advies?
+Nee. Het is een eigen planning. Werkelijke kosten en het moment van onderhoud hangen af van de staat, de materialen en de uitvoerder en kunnen fors afwijken. Laat bij twijfel over de staat een bouwkundige kijken.
+
+### Worden mijn gegevens opgeslagen?
+Nee. De pagina draait in je browser; wat je invult en de foto's blijven op je eigen toestel en worden niet naar PandWise gestuurd. Je kunt alles zelf bewaren als bestand, pdf of CSV.
 
 ## Contact
 Bedrijfsgegevens staan nog niet op de site.
