@@ -21,6 +21,9 @@ Taal: Nederlands. Prijs: gratis, geen account, geen cookies.
 - Bezichtigingschecklist, adviseursrapport en kort rapport (print naar PDF); elk blok is los te delen of te printen.
 - Voor adviseurs: eigen bedrijfsnaam, adres, e-mail, telefoon en logo in het rapport en een iframe-code om PandWise op de eigen website in te sluiten (parameters: embed, q, auto, adviseur, kantoor, adres, email, tel, web, kvk, logo).
 
+## Inboedelwaarde, herbouwwaarde en schade melden
+Op https://pandwise.nl/inboedel.html staat een indicatie van de inboedelwaarde met de puntenmethode (leeftijd, huishouden, inkomen, oppervlakte, bedrag per punt instelbaar) en een inboedellijst per ruimte met foto's en bonnen. Op https://pandwise.nl/herbouw.html staat een indicatie van de herbouwwaarde (type woning, inhoud in m³, toeslagen en kortingen). Op https://pandwise.nl/schade.html bereidt een bewoner een schademelding voor opstal en inboedel voor, als pdf of e-mailtekst. Het Verbond van Verzekeraars geeft sinds 2026 geen landelijke meters meer uit; de uitkomsten zijn globale indicaties, geen taxatie of advies, en alleen de meter van de eigen verzekeraar geeft garantie tegen onderverzekering. Er wordt niets verstuurd of opgeslagen.
+
 ## Fotodossier
 Op https://pandwise.nl/fotos.html legt een bewoner of koper de woning vast in foto's (buitenkant, kamers, meterkast, water- en gasmeter). De pagina leest uit elke foto het tijdstip en de locatie (EXIF), legt het tijdstip en de locatie van het uploaden vast en vergelijkt beide met het adres (postcode en huisnummer via PDOK). De foto's blijven in de browser; er wordt niets opgeslagen of verstuurd. Het resultaat is een pdf en een logboek. Het is een hulpmiddel en geen bewijs.
 

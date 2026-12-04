@@ -2,6 +2,12 @@
 
 Ontstaan uit de oorspronkelijke README (28 november 2026). Nieuwste versie bovenaan. De huidige werking staat in [README.md](README.md); constanten van het waardemodel staan in `INDIC` in `index.html`.
 
+### 2.60.0 – Inboedelwaarde, herbouwwaarde en schade melden
+- Nieuwe pagina inboedel.html: indicatie met de puntenmethode (bedrag per punt instelbaar, bijtellingen boven de grenzen) en een inboedellijst per ruimte met foto's en bonnen; pdf, CSV en bewaren als bestand.
+- Nieuwe pagina herbouw.html: indicatie herbouwwaarde op basis van type woning, inhoud in m³ (met rekenhulp per bouwlaag) en toeslagen en kortingen.
+- Nieuwe pagina schade.html: schademelding voor opstal en inboedel voorbereiden, met tips per oorzaak, foto's, lijst van beschadigde zaken, pdf en e-mailtekst.
+- De drie pagina's staan alleen in de footer; het Verbond geeft sinds 2026 geen landelijke meters meer uit, dat staat op de pagina's vermeld.
+
 ### 2.59.0 – Fotodossier: bewaren en hervatten, documenten, meterstanden, verklaring en markeren
 - Dossier bewaren als bestand en later weer inladen om verder te gaan (verkleinde foto's en alle antwoorden; niets op een server).
 - Per onderdeel: jaar van plaatsing, laatste onderhoud en documenten (factuur, garantiebewijs, onderhoudscontract, keuringsrapport) met naam en controlecode.

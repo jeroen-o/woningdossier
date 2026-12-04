@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PandWise – herbouwwaarde van je woning berekenen</title>
+<meta name="description" content="Bereken een indicatie van de herbouwwaarde van je woning: type woning, inhoud in m³ en toeslagen. Globale indicatie, geen taxatie.">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#003057">
+<link rel="canonical" href="https://pandwise.nl/herbouw.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --primary:#003057; --primary-2:#0A4A80; --accent:#E5A138; --bg:#F3F6F9; --text:#1F2933; --muted:#5B6773;
+    --line:#DDE4EB; --white:#fff; --ok:#1E7B3A; --warn:#7A4A00; --err:#B3261E; --info:#2F6FB5;
+    --ok-bg:#EAF6EE; --warn-bg:#FFF6E5; --err-bg:#FCEEEC; --grijs-bg:#EEF1F4;
+    --head:'Plus Jakarta Sans',system-ui,sans-serif; --body:'DM Sans',system-ui,sans-serif;
+    --shadow:0 1px 2px rgba(0,48,87,.06),0 6px 20px rgba(0,48,87,.06);
+  }
+  *{box-sizing:border-box}
+  html,body{overflow-x:clip}
+  body{margin:0;font-family:var(--body);font-size:16px;line-height:1.5;color:var(--text);background:var(--bg)}
+  .skip{position:absolute;left:8px;top:-60px;z-index:100;background:var(--primary);color:#fff;padding:10px 16px;border-radius:8px;font-weight:700;text-decoration:none}
+  .skip:focus{top:8px}
+  header{background:linear-gradient(135deg,#0A4A80,#003057);color:#fff;padding:22px 20px}
+  header .wrap{max-width:980px;margin:0 auto;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:flex-end}
+  header h1{font-family:var(--head);font-size:26px;font-weight:800;margin:0;line-height:1.15}
+  header h1 span{color:var(--accent)}
+  header p{margin:4px 0 0;font-size:14px;color:#D6E4F2}
+  header a{color:#fff;font-weight:600;font-size:14px}
+  main{max-width:980px;margin:0 auto;padding:20px 16px 60px}
+  .panel{background:var(--white);border:1px solid var(--line);border-top:4px solid var(--primary);border-radius:16px;padding:20px 22px;margin-bottom:18px;box-shadow:var(--shadow)}
+  .panel.geel{border-top-color:var(--accent)} .panel.groen{border-top-color:var(--ok)}
+  h2{font-family:var(--head);font-size:20px;color:var(--primary);margin:0 0 4px}
+  h3{font-family:var(--head);font-size:16px;color:var(--primary);margin:0}
+  .sub{color:var(--muted);font-size:14px;margin:0 0 14px}
+  .small{font-size:13px;color:var(--muted)}
+  label{display:block;font-weight:600;font-size:13px;color:var(--primary);margin-bottom:5px}
+  input[type=text]{width:100%;font:inherit;padding:11px 13px;border:1px solid #8A97A5;border-radius:8px;background:#fff;color:var(--text);min-height:46px}
+  button,.knop{font:inherit;font-weight:700;padding:11px 18px;min-height:46px;border-radius:8px;border:2px solid var(--primary);background:var(--primary);color:#fff;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;text-align:center}
+  button.sec,.knop.sec{background:#fff;color:var(--primary);border-color:var(--primary-2)}
+  button:disabled{opacity:.5;cursor:not-allowed}
+  button.link{background:none;border:0;color:var(--primary-2);text-decoration:underline;padding:4px 6px;min-height:28px;font-weight:600;font-size:13px}
+  a:focus-visible,button:focus-visible,input:focus-visible,.knop:focus-within{outline:3px solid rgba(229,161,56,.95);outline-offset:2px}
+  .adres-rij{display:grid;grid-template-columns:1.2fr 1fr 1fr auto;gap:12px;align-items:end}
+  @media(max-width:700px){.adres-rij{grid-template-columns:1fr 1fr}.adres-rij button{grid-column:1/-1}}
+  .melding{margin:12px 0 0;padding:10px 14px;border-radius:10px;font-size:14px;border:1px solid var(--line);background:var(--grijs-bg)}
+  .melding.ok{background:var(--ok-bg);border-color:#BFE0C8;color:#14522A} .melding.fout{background:var(--err-bg);border-color:#F1C6C1;color:#7E1A14} .melding.let{background:var(--warn-bg);border-color:#F3DDB0;color:#5E3900}
+  .teller{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 4px}
+  @media(max-width:700px){.teller{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  .teller div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+  .teller span{display:block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .teller b{font-family:var(--head);font-size:24px;color:var(--primary)}
+  .groep-kop{font-family:var(--head);font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:22px 0 8px}
+  .slot{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px;background:#fff}
+  .slot-kop{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between}
+  .slot-kop p{margin:2px 0 0;font-size:13px;color:var(--muted)}
+  .slot-kop>div{flex:1 1 220px;min-width:0}
+  details.groep{margin-top:16px;border:1px solid var(--line);border-radius:14px;background:var(--bg);padding:0 12px 4px}
+  details.groep>summary{cursor:pointer;list-style:none;display:flex;flex-wrap:wrap;gap:4px 12px;justify-content:space-between;align-items:center;min-height:52px;padding:8px 2px}
+  details.groep>summary::-webkit-details-marker{display:none}
+  details.groep>summary::after{content:"";width:9px;height:9px;border-right:2px solid var(--primary);border-bottom:2px solid var(--primary);transform:rotate(-45deg);margin-left:auto;transition:transform .15s}
+  details.groep[open]>summary::after{transform:rotate(45deg)}
+  .groep-naam{font-family:var(--head);font-weight:800;font-size:17px;color:var(--primary)}.groep-stand{font-size:13px;color:var(--muted)}
+  details.groep>summary:focus-visible{outline:3px solid rgba(229,161,56,.95);outline-offset:2px;border-radius:8px}
+  .waarom{margin-top:14px;border:1px solid #F3DDB0;border-left:4px solid var(--accent);border-radius:12px;padding:12px 14px;background:var(--warn-bg)}.waarom h3{font-size:16px;margin:0 0 4px}.waarom ul{margin:0 0 8px;padding-left:20px}.waarom li{margin:3px 0}.waarom p{margin:0;font-size:14.5px}
+  .handleiding{margin-top:12px;border:1px solid var(--line);border-radius:12px;padding:0 14px;background:var(--bg)}
+  .handleiding>summary{cursor:pointer;font-weight:700;color:var(--primary);min-height:48px;display:flex;align-items:center}
+  .handleiding h3{font-size:15px;margin:14px 0 4px}.handleiding ul{margin:0 0 6px;padding-left:20px}.handleiding li{margin:3px 0;font-size:14.5px}.handleiding[open]{padding-bottom:12px}
+  select{width:100%;font:inherit;padding:10px 12px;border:1px solid #8A97A5;border-radius:8px;background:#fff;color:var(--text);min-height:46px}
+  .vragen{display:grid;gap:8px}
+  .vraag{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,1.6fr);gap:8px 12px;align-items:end;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff}
+  .vraag .vnaam{font-weight:700;color:var(--primary);align-self:center}.vraag .vnaam span{display:block;font-weight:400;font-size:13px;color:var(--muted)}
+  @media(max-width:700px){.vraag{grid-template-columns:1fr}}
+  .gebrek-form{display:grid;grid-template-columns:1fr 1.4fr;gap:10px 12px;align-items:end;border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--bg)}
+  .gebrek-form .breed{grid-column:1/-1}.gebrek-form button{grid-column:1/-1;justify-self:start}
+  @media(max-width:600px){.gebrek-form{grid-template-columns:1fr}.gebrek-form button{justify-self:stretch}}
+  #gebreken{margin-top:10px}
+  #nogTeDoen{margin:10px 0 0}#nogTeDoen a{color:inherit;font-weight:600;display:inline-block;min-height:24px;line-height:24px}.slot{scroll-margin-top:12px}
+  .slot-knoppen{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch}.slot-knoppen>*{min-height:50px}
+  @media(max-width:520px){.slot-knoppen{width:100%}.slot-knoppen>*{flex:1 1 100%}}
+  .link-a{font-size:13px;font-weight:600;color:var(--primary-2);display:inline-block;min-height:28px;line-height:28px;padding:0 6px}
+  .cam-dlg{width:min(96vw,720px);max-height:96vh;border:0;border-radius:16px;padding:14px;overflow:auto}.cam-dlg::backdrop{background:rgba(0,20,40,.75)}
+  .cam-kop{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+  .cam-dlg video{display:block;width:100%;max-height:58vh;background:#000;border-radius:10px;object-fit:contain}
+  .cam-acties{display:flex;align-items:center;gap:12px;margin-top:10px}.cam-acties button{flex:1 1 auto;min-height:56px;font-size:17px}
+  .kies{position:relative;overflow:hidden}
+  .kies input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:0}
+  .badge{display:inline-block;font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px;line-height:1.4}
+  .badge.groen{background:var(--ok-bg);color:#14522A} .badge.geel{background:var(--warn-bg);color:#5E3900} .badge.rood{background:var(--err-bg);color:#7E1A14} .badge.grijs{background:var(--grijs-bg);color:#3D4854}
+  .fotos{display:grid;gap:10px;margin-top:10px}
+  .foto{display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px;border-top:1px solid var(--line);padding-top:10px}
+  @media(max-width:520px){.foto{grid-template-columns:84px minmax(0,1fr)}}
+  .foto img,.foto .geenbeeld{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px;background:var(--bg);border:1px solid var(--line)}
+  .foto .geenbeeld{display:flex;align-items:center;justify-content:center;text-align:center;font-size:11px;color:var(--muted);padding:6px}
+  .foto dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 10px;font-size:13px}
+  .foto dt{color:var(--muted)} .foto dd{margin:0;overflow-wrap:anywhere}
+  .foto .naam{font-weight:700;font-size:14px;overflow-wrap:anywhere;margin:0 0 4px}
+  .foto .badges{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 6px}
+  .acties{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+  .stappen{margin:0;padding-left:20px} .stappen li{margin:3px 0}
+  .info{margin-top:8px;border-top:1px dashed var(--line);padding-top:2px}
+  .info>summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--primary-2);min-height:36px;display:flex;align-items:center;gap:8px}
+  .info>summary:focus-visible{outline:3px solid rgba(229,161,56,.95);outline-offset:2px;border-radius:6px}
+  .info-rij{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px;margin:6px 0 8px;align-items:end}
+  @media(max-width:520px){.info-rij{grid-template-columns:1fr}}
+  .docs{list-style:none;margin:4px 0 6px;padding:0;font-size:13px}.docs li{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:center;border-top:1px solid var(--line);padding:4px 0;overflow-wrap:anywhere}.docs code{font-size:11px;color:var(--muted)}
+  .meters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px}
+  @media(max-width:600px){.meters{grid-template-columns:1fr}}
+  .meters>div{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff}.meters .small{display:block;margin-top:4px;min-height:18px}
+  .verkl{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff;margin:0 0 14px}
+  .verkl h3{margin:0 0 8px}
+  .vink{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:14.5px;color:var(--text);margin:10px 0}.vink input{width:24px;height:24px;flex:0 0 24px;margin:1px 0 0;accent-color:var(--primary)}
+  #sig{display:block;width:100%;max-width:520px;height:auto;aspect-ratio:3/1;border:1px dashed #8A97A5;border-radius:10px;background:#fff;touch-action:none;cursor:crosshair}
+  .mk-dlg{width:min(96vw,860px);max-height:96vh;border:0;border-radius:16px;padding:14px;overflow:auto}.mk-dlg::backdrop{background:rgba(0,20,40,.75)}
+  .mk-balk{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}.mk-balk button{min-height:44px;padding:8px 14px}
+  #mkCanvas{display:block;max-width:100%;max-height:62vh;margin:0 auto;border-radius:10px;touch-action:none;cursor:crosshair;background:#000}
+  footer{max-width:980px;margin:0 auto;padding:0 16px 40px;font-size:13px;color:var(--muted)}
+  @media print{header,.acties,.kies,button{display:none!important}}
+  [hidden]{display:none!important}
+  input[type=date],input[type=time],input[type=email],input[type=tel],textarea{width:100%;font:inherit;padding:11px 13px;border:1px solid #8A97A5;border-radius:8px;background:#fff;color:var(--text);min-height:46px}
+  textarea{min-height:96px;resize:vertical}
+  textarea:focus-visible,select:focus-visible{outline:3px solid rgba(229,161,56,.95);outline-offset:2px}
+  .rij2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:12px;align-items:end}
+  .rij3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:12px;align-items:end}
+  .rij4{display:grid;grid-template-columns:2fr 1.4fr .8fr 1fr auto;gap:10px;align-items:end}
+  .rij4.laag{grid-template-columns:1.6fr 1fr 1fr 1fr auto;margin-bottom:8px}.rij4.zaak{grid-template-columns:1fr 1fr 1fr 1.2fr auto}
+  @media(max-width:760px){.rij2,.rij3,.rij4,.rij4.laag,.rij4.zaak{grid-template-columns:1fr}.rij4.laag{border-bottom:1px solid var(--line);padding-bottom:10px}}
+  .uit{margin-top:14px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
+  .uit table{width:100%;border-collapse:collapse;font-size:15px}.uit td,.uit th{padding:9px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  .uit td:last-child,.uit th:last-child{text-align:right;white-space:nowrap}.uit tr:last-child td{border-bottom:0}
+  .uit tr.tot td{font-family:var(--head);font-weight:800;font-size:19px;color:var(--primary);background:var(--bg)}
+  .thumbs{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.thumb{position:relative;width:92px}
+  .thumb img,.thumb .doc{width:92px;height:92px;object-fit:cover;border-radius:8px;border:1px solid var(--line);background:var(--bg);display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--muted);text-align:center;padding:4px;overflow-wrap:anywhere}
+  .thumb button{position:absolute;top:-6px;right:-6px;min-height:28px;width:28px;height:28px;padding:0;border-radius:50%;font-size:16px;line-height:1;background:#fff;color:var(--err);border:1px solid var(--line)}
+  .item-kop{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:space-between;align-items:baseline}.item-kop b{color:var(--primary)}
+  .add{border:1px dashed #8A97A5;border-radius:12px;padding:12px;background:#fff;margin:6px 0 10px}
+  .tips{margin:12px 0 0;padding:12px 14px 12px 34px;border:1px solid #F3DDB0;border-left:4px solid var(--accent);border-radius:12px;background:var(--warn-bg);font-size:14.5px}.tips li{margin:3px 0}
+  .keuze{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0 0 12px;border:0;padding:0}.keuze legend{font-weight:600;font-size:13px;color:var(--primary);margin-bottom:5px;padding:0}
+  .keuze label{display:flex;gap:8px;align-items:center;font-weight:400;font-size:15px;color:var(--text);margin:0;min-height:32px}.keuze input{width:24px;height:24px;flex:0 0 24px;accent-color:var(--primary);margin:0}
+  header a{display:inline-block;min-height:24px;line-height:24px}
+  .voetnav{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:6px}.voetnav a{color:var(--primary-2);font-weight:600}
+</style>
+</head>
+<body>
+<a class="skip" href="#inhoud">Ga naar de inhoud</a>
+<header><div class="wrap">
+  <div><h1>Pand<span>Wise</span> herbouwwaarde</h1><p>Indicatie van wat herbouw van je woning kost</p></div>
+  <a href="/">← Terug naar PandWise</a>
+</div></header>
+<main id="inhoud" tabindex="-1">
+  <section class="panel geel" aria-labelledby="hoeKop">
+    <h2 id="hoeKop">Wat kost het om je woning opnieuw te bouwen?</h2>
+    <p class="sub">De herbouwwaarde is het bedrag dat nodig is om de woning na totaal verlies opnieuw op te bouwen, volgens de bouweisen van nu. Dat is iets anders dan de verkoopwaarde of de WOZ-waarde.</p>
+    <ol class="stappen">
+      <li>Kies het type woning.</li>
+      <li>Vul de inhoud in kubieke meters in, of reken die uit met de rekenhulp.</li>
+      <li>Vink aan wat voor jouw woning geldt.</li>
+    </ol>
+    <div class="waarom">
+      <h3>Goed om te weten</h3>
+      <p>Het Verbond van Verzekeraars geeft sinds 2026 geen landelijke herbouwwaardemeter meer uit; verzekeraars gebruiken eigen meters met eigen prijzen per m³, of stellen de herbouwwaarde zelf vast. <b>Alleen een opgave of meter van je eigen verzekeraar geeft garantie tegen onderverzekering.</b> Deze pagina rekent met de methode van de laatste landelijke meter en is een globale indicatie. Het is geen taxatie en geen advies.</p>
+    </div>
+  </section>
+
+  <section class="panel" aria-labelledby="typeKop">
+    <h2 id="typeKop">1. De woning</h2>
+    <div class="rij2">
+      <div><label for="hType">Type woning</label><select id="hType"><option value="">Kies…</option><option value="tussen">Tussenwoning (rijtjeswoning)</option><option value="hoek">Hoekwoning</option><option value="twee">Twee-onder-een-kap of geschakeld</option><option value="vrij">Vrijstaand</option><option value="app">Appartement</option><option value="bijz">Bijzonder: monument, villa, landhuis, grachtenpand, rieten villa</option></select></div>
+      <div><label for="hBouw">Bouwperiode</label><select id="hBouw"><option value="b">Bestaande bouw (voor 2015)</option><option value="n">Nieuwbouw vanaf 2015</option></select></div>
+    </div>
+    <div class="rij2">
+      <div><label for="hPrijs">Prijs per m³ (€)</label><input type="text" class="euro" inputmode="numeric" id="hPrijs" maxlength="5" aria-describedby="hPrijsUitleg"></div>
+      <p class="small" id="hPrijsUitleg" style="margin:0">Wordt ingevuld bij het kiezen van het type. De prijzen komen uit een gepubliceerde meter voor 2026 die is gebaseerd op de laatste meter van het Verbond (2025), geïndexeerd met CBS-cijfers. Heb je de prijs van je eigen verzekeraar? Vul die dan in.</p>
+    </div>
+    <div id="typeMelding" role="status" aria-live="polite"></div>
+  </section>
+
+  <section class="panel" aria-labelledby="inhoudKop">
+    <h2 id="inhoudKop">2. De inhoud</h2>
+    <p class="sub">De inhoud in m³ staat vaak in het taxatierapport of het rapport bij het energielabel. Anders reken je die uit: per bouwlaag de lengte maal de breedte (aan de buitenkant gemeten) maal de gemiddelde hoogte. Tel kelder, garage, aanbouw en vrijstaande berging mee.</p>
+    <div class="rij2"><div><label for="hInhoud">Inhoud van de woning (m³)</label><input type="text" inputmode="decimal" id="hInhoud" maxlength="7" placeholder="Bijvoorbeeld 420"></div><p class="small" style="margin:0">Weet je de inhoud niet? Gebruik de rekenhulp hieronder; de som wordt hierboven ingevuld.</p></div>
+    <details class="handleiding" id="rekenhulp"><summary>Rekenhulp: inhoud per bouwlaag</summary>
+      <p class="small" style="margin:6px 0 8px">Maten in meters, met een komma (bijvoorbeeld 5,40). Bij een schuin dak neem je de gemiddelde hoogte: bij een zolder met een nok van 3 m ongeveer 1,5 m.</p>
+      <div id="lagen"></div>
+      <div class="acties"><button type="button" class="sec" id="btnLaag">Bouwlaag of bijgebouw toevoegen</button></div>
+      <p id="lagenSom" class="melding" role="status" aria-live="polite">Nog geen maten ingevuld.</p>
+    </details>
+  </section>
+
+  <section class="panel" aria-labelledby="corrKop">
+    <h2 id="corrKop">3. Wat geldt voor jouw woning?</h2>
+    <p class="sub">Toeslagen en kortingen op de prijs per m³, volgens de methode van de meter.</p>
+    <fieldset class="keuze"><legend>Fundering</legend>
+      <label><input type="radio" name="fund" value="0" checked> Meeverzekerd, niet op zand</label><label><input type="radio" name="fund" value="-2"> Op zandgrond (−2%)</label><label><input type="radio" name="fund" value="-5"> Niet meeverzekerd (−5%)</label></fieldset>
+    <fieldset class="keuze"><legend>Dak</legend>
+      <label><input type="radio" name="dak" value="0" checked> Schuin dak met pannen</label><label><input type="radio" name="dak" value="9"> Plat dak (+9%)</label><label><input type="radio" name="dak" value="4"> Bijzonder: riet, leisteen of bijzondere vorm (+4%)</label></fieldset>
+    <fieldset class="keuze"><legend>Verder</legend>
+      <label id="lblKop"><input type="checkbox" data-corr="10" data-naam="Kopgevel of sterk verspringende gevel" id="cKop"> Rijtjeswoning die meer dan een derde verspringt ten opzichte van de buren (+10%)</label>
+      <label><input type="checkbox" data-corr="1" data-naam="Extra isolatie"> Beter geïsoleerd dan de minimale eis (+1%)</label>
+      <label><input type="checkbox" data-corr="9" data-naam="Nieuwe luxe badkamer of keuken"> Pas vernieuwde luxe badkamer of keuken (+9%)</label>
+      <label id="lblZon"><input type="checkbox" data-corr="2" data-naam="Zonnepanelen" id="cZon"> Zonnepanelen (bestaande bouw, +2%)</label>
+      <label><input type="checkbox" data-corr="9" data-naam="Warmtepomp of WKO-installatie"> Warmtepomp of WKO-installatie (+9%)</label>
+      <label id="lblEenv"><input type="checkbox" data-corr="-15" data-naam="Eenvoudige vrijstaande woning" id="cEenv"> Eenvoudige vrijstaande woning uit het standaardaanbod van een aannemer (−15%)</label></fieldset>
+    <div class="rij2"><div><label for="hExtra">Extra bedrag dat je wilt meetellen (€)</label><input type="text" class="euro" inputmode="numeric" id="hExtra" maxlength="9" placeholder="Bijvoorbeeld zwembad of bijzonder bijgebouw"></div><p class="small" style="margin:0">Voor wat niet in de m³-prijs past, zoals een zwembad of een bijgebouw dat niet in verhouding staat tot de woning.</p></div>
+  </section>
+
+  <section class="panel groen" aria-labelledby="uitKop">
+    <h2 id="uitKop">Indicatie herbouwwaarde</h2>
+    <div id="uit" role="status" aria-live="polite"></div>
+    <div class="acties" style="margin-top:14px"><button type="button" id="btnRapport" disabled>Berekening afdrukken / opslaan als PDF</button></div>
+    <p class="small" style="margin:12px 0 0"><b>Wat dit wel en niet is.</b> De uitkomst is een gemiddelde voor een standaard woning van dit type: inclusief btw en honoraria van architect en adviseurs, exclusief sloop- en opruimingskosten. Je werkelijke herbouwkosten kunnen hoger of lager zijn. Dit is geen taxatie, geen advies en geen garantie tegen onderverzekering. Veel verzekeraars stellen de herbouwwaarde zelf vast of geven garantie bij hun eigen meter; vraag dat na bij je verzekeraar of adviseur.</p>
+  </section>
+</main>
+<footer>PandWise · <a href="/">pandwise.nl</a> · Er wordt niets naar PandWise of een server gestuurd; alles blijft op je eigen toestel.
+  <nav class="voetnav" aria-label="Andere hulpmiddelen"><a href="fotos.html">Fotodossier</a><a href="inboedel.html">Inboedelwaarde</a><a href="herbouw.html">Herbouwwaarde</a><a href="schade.html">Schade melden</a></nav></footer>
+<script>
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const eur=n=>'€ '+Math.round(n||0).toLocaleString('nl-NL');
+const heel=s=>+String(s==null?'':s).replace(/\D/g,'')||0;
+const dec=s=>{ const v=parseFloat(String(s==null?'':s).trim().replace(/\s/g,'').replace(',','.')); return Number.isFinite(v)&&v>0?v:0; };
+const fmtDatum=d=>d?d.toLocaleString('nl-NL',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}):'onbekend';
+const fmtGrootte=b=>b>1048576?(b/1048576).toLocaleString('nl-NL',{maximumFractionDigits:1})+' MB':Math.max(1,Math.round(b/1024)).toLocaleString('nl-NL')+' kB';
+let TELLER=0;
+document.addEventListener('input',e=>{ const i=e.target; if(i.classList&&i.classList.contains('euro')){ const d=i.value.replace(/\D/g,'').replace(/^0+(?=\d)/,''); i.value=d?(+d).toLocaleString('nl-NL'):''; } },true);
+async function sha256(file){ try{ const h=await crypto.subtle.digest('SHA-256',await file.arrayBuffer()); return [...new Uint8Array(h)].map(b=>b.toString(16).padStart(2,'0')).join(''); }catch(e){ return ''; } }
+async function verklein(file){ try{ const bmp=await createImageBitmap(file,{imageOrientation:'from-image'}); const k=Math.min(1,900/Math.max(bmp.width,bmp.height)); const c=document.createElement('canvas'); c.width=Math.round(bmp.width*k); c.height=Math.round(bmp.height*k); c.getContext('2d').drawImage(bmp,0,0,c.width,c.height); if(bmp.close) bmp.close(); return c.toDataURL('image/jpeg',0.76); }catch(e){ return null; } }
+async function leesBestand(file){ const beeld=/^image\//.test(file.type)||/\.(jpe?g|heic|heif|png|webp)$/i.test(file.name); const [hash,url]=await Promise.all([sha256(file),beeld?verklein(file):null]); return {id:++TELLER, naam:file.name||'bestand', grootte:file.size, gewijzigd:file.lastModified?new Date(file.lastModified):null, toegevoegd:new Date(), hash, url}; }
+function download(naam,inhoud,type){ const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([inhoud],{type})); a.download=naam; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),4000); }
+const thumbHtml=(f,soort)=>`<div class="thumb">${f.url?`<img src="${f.url}" alt="${esc(f.naam)}">`:`<div class="doc">${esc(f.naam)}</div>`}<button type="button" data-weg="${soort}:${f.id}" aria-label="Verwijder ${esc(f.naam)}">×</button></div>`;
+const kiesHtml=(attr,tekst,label)=>`<label class="knop sec kies"><span>${tekst}</span><input type="file" accept="image/*,application/pdf" multiple ${attr} aria-label="${esc(label)}"></label>`;
+const RCSS=`@page{size:A4;margin:14mm 12mm} *{box-sizing:border-box} body{font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:1.45;color:#1F2933;margin:0 auto;padding:18px;max-width:900px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+h1{font-size:22px;color:#003057;margin:0} h2{font-size:15px;color:#003057;border-bottom:2px solid #E5A138;padding-bottom:4px;margin:20px 0 8px;break-after:avoid} h3{font-size:13px;color:#003057;margin:12px 0 4px;break-after:avoid}
+.kop{display:flex;justify-content:space-between;gap:12px;align-items:flex-end;border-bottom:3px solid #E5A138;padding-bottom:8px;margin-bottom:12px} .kop p{margin:2px 0 0;color:#5B6773}
+table{border-collapse:collapse;width:100%;margin:0 0 6px} th{text-align:left;color:#003057;border-bottom:1px solid #DDE4EB;padding:4px 8px 4px 0} td{border-bottom:1px solid #EEF2F6;padding:4px 8px 4px 0;vertical-align:top;overflow-wrap:anywhere} td.r,th.r{text-align:right;white-space:nowrap;padding-right:0}
+tr.tot td{font-weight:700;font-size:14px;color:#003057;border-top:2px solid #003057}
+.ft{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}.ft figure{margin:0;width:150px;break-inside:avoid}.ft img{width:150px;height:112px;object-fit:cover;border-radius:6px;border:1px solid #DDE4EB;display:block}.ft figcaption{font-size:8.5px;color:#5B6773;overflow-wrap:anywhere}
+.voet{margin-top:14px;border-top:1px solid #DDE4EB;padding-top:8px;color:#5B6773;font-size:10.5px} .np{margin:0 0 12px;display:flex;gap:8px} .np button{font:inherit;font-weight:700;padding:10px 16px;border-radius:8px;border:2px solid #003057;background:#003057;color:#fff;cursor:pointer}
+.hash{font-family:monospace;font-size:9px;color:#5B6773} p{margin:0 0 6px}
+@media print{.np{display:none!important} body{padding:0}}`;
+function opent(titel,kop,onder,inhoud){ const w=window.open('','_blank'); if(!w){ alert('Sta pop-ups toe voor deze pagina om het overzicht te openen.'); return; }
+  w.document.write(`<!DOCTYPE html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(titel)}</title><style>${RCSS}</style></head><body><div class="np"><button onclick="window.print()">Afdrukken / opslaan als PDF</button><button onclick="window.close()" style="background:#fff;color:#003057">Sluiten</button></div><div class="kop"><div><h1>${esc(kop)}</h1><p>${esc(onder)}</p></div><p>PandWise · opgesteld ${esc(fmtDatum(new Date()))}</p></div>${inhoud}</body></html>`); w.document.close(); }
+const fotoFig=ff=>ff.length?`<div class="ft">${ff.map(f=>`<figure>${f.url?`<img src="${f.url}" alt="">`:''}<figcaption>${esc(f.naam)} · toegevoegd ${esc(fmtDatum(f.toegevoegd))}${f.gewijzigd?' · bestand van '+esc(fmtDatum(f.gewijzigd)):''}<br><span class="hash">${esc((f.hash||'').slice(0,32))}</span></figcaption></figure>`).join('')}</div>`:'';
+const PRIJS={tussen:{b:855,n:813},hoek:{b:998,n:961},twee:{b:993,n:993},vrij:{b:1135,n:1135}};
+const TYPE_NAAM={tussen:'Tussenwoning',hoek:'Hoekwoning',twee:'Twee-onder-een-kap',vrij:'Vrijstaand'};
+const LAGEN=['Begane grond','Verdieping','Zolder','Kelder of souterrain','Garage of aanbouw'];
+let lagen=LAGEN.map(n=>({id:++TELLER,naam:n,l:'',b:'',h:''})), uitkomst=null;
+const nl=(n,d)=>n.toLocaleString('nl-NL',{maximumFractionDigits:d==null?1:d});
+function tekenLagen(){ $('lagen').innerHTML=lagen.map(g=>`<div class="rij4 laag"><div><label for="ln-${g.id}">Bouwlaag</label><input type="text" id="ln-${g.id}" data-laag="${g.id}" data-veld="naam" value="${esc(g.naam)}" maxlength="40"></div><div><label for="ll-${g.id}">Lengte (m)</label><input type="text" inputmode="decimal" id="ll-${g.id}" data-laag="${g.id}" data-veld="l" value="${esc(g.l)}" maxlength="6"></div><div><label for="lb-${g.id}">Breedte (m)</label><input type="text" inputmode="decimal" id="lb-${g.id}" data-laag="${g.id}" data-veld="b" value="${esc(g.b)}" maxlength="6"></div><div><label for="lh-${g.id}">Gem. hoogte (m)</label><input type="text" inputmode="decimal" id="lh-${g.id}" data-laag="${g.id}" data-veld="h" value="${esc(g.h)}" maxlength="5"></div><button type="button" class="link" data-laagweg="${g.id}" aria-label="Verwijder ${esc(g.naam)}">Verwijder</button></div>`).join(''); }
+function lagenSom(){ const som=lagen.reduce((a,g)=>a+dec(g.l)*dec(g.b)*dec(g.h),0), el=$('lagenSom'); if(som>0){ el.className='melding ok'; el.textContent='Totale inhoud volgens de rekenhulp: '+nl(som,0)+' m³. Dit is hierboven ingevuld.'; $('hInhoud').value=nl(Math.round(som),0); } else{ el.className='melding'; el.textContent='Nog geen maten ingevuld.'; } }
+function typeGekozen(){ const t=$('hType').value, p=PRIJS[t]; $('hPrijs').value=p?p[$('hBouw').value].toLocaleString('nl-NL'):''; }
+function reken(){
+  const t=$('hType').value, bouw=$('hBouw').value, el=$('uit'), tm=$('typeMelding'); uitkomst=null; $('btnRapport').disabled=true;
+  $('lblKop').hidden=!(t==='tussen'||t==='hoek'||!t); $('lblEenv').hidden=t!=='vrij'; $('lblZon').hidden=bouw==='n';
+  if($('lblKop').hidden) $('cKop').checked=false; if($('lblEenv').hidden) $('cEenv').checked=false; if($('lblZon').hidden) $('cZon').checked=false;
+  tm.innerHTML=t==='app'?'<div class="melding let"><b>Appartement.</b> Het gebouw is bijna altijd verzekerd via de opstalverzekering van de Vereniging van Eigenaars; de herbouwwaarde stelt de VvE vast, vaak met een taxatie. Wat je zelf hebt verbeterd (keuken, badkamer, vloer) valt meestal onder het eigenaarsbelang in je inboedelverzekering. Deze meter is niet geschikt voor appartementen.</div>':t==='bijz'?'<div class="melding let"><b>Bijzondere woning.</b> Voor monumenten, zeer luxe villa\'s, landhuizen, grachtenpanden, woningen onder architectuur en woningen in een beschermd gezicht is deze methode niet geschikt. Het vaststellen van de herbouwwaarde is dan werk voor een taxateur.</div>':'';
+  if(!t){ el.innerHTML='<div class="melding">Kies eerst het type woning.</div>'; return; }
+  if(!PRIJS[t]){ el.innerHTML='<div class="melding let">Voor dit type woning geeft deze meter geen uitkomst. Zie de toelichting bij stap 1.</div>'; return; }
+  const prijs=heel($('hPrijs').value), inhoud=(v=>dec(/^\d{1,3}(\.\d{3})+(,\d+)?$/.test(v)?v.replace(/\./g,''):v))($('hInhoud').value.trim()), extra=heel($('hExtra').value);
+  if(!prijs){ el.innerHTML='<div class="melding fout">Vul een prijs per m³ in.</div>'; return; }
+  if(!inhoud){ el.innerHTML='<div class="melding">Vul de inhoud van de woning in m³ in.</div>'; return; }
+  const corr=[]; const f=+document.querySelector('[name=fund]:checked').value, d=+document.querySelector('[name=dak]:checked').value;
+  if(f) corr.push([f===-2?'Fundering op zandgrond':'Fundering niet meeverzekerd',f]); if(d) corr.push([d===9?'Plat dak':'Bijzonder dak',d]);
+  document.querySelectorAll('[data-corr]').forEach(c=>{ if(c.checked) corr.push([c.dataset.naam,+c.dataset.corr]); });
+  if(inhoud<250) corr.push(['Kleine woning (minder dan 250 m³)',10]);
+  const pct=corr.reduce((a,c)=>a+c[1],0), m3=prijs*(1+pct/100), woning=m3*inhoud, totaal=woning+extra;
+  uitkomst={type:TYPE_NAAM[t],bouw:bouw==='n'?'Nieuwbouw vanaf 2015':'Bestaande bouw',prijs,inhoud,corr,pct,m3,woning,extra,totaal};
+  const let_=(inhoud>1000?'<div class="melding let"><b>Meer dan 1.000 m³.</b> Voor zulke woningen is de meter niet bedoeld. Laat de herbouwwaarde vaststellen door een taxateur.</div>':'')+(totaal>1000000?'<div class="melding let"><b>Boven € 1.000.000.</b> Verzekeraars geven bij zulke bedragen meestal geen garantie op basis van een meter; een taxatie ligt dan voor de hand.</div>':'');
+  el.innerHTML=tabel(uitkomst,false)+let_; $('btnRapport').disabled=false;
+}
+function tabel(u,r){ const k=r?' class="r"':''; return `<div class="uit"><table><tr><th>Onderdeel</th><th${k}>Bedrag</th></tr><tr><td>${esc(u.type)}, ${esc(u.bouw.toLowerCase())}: prijs per m³</td><td${k}>${eur(u.prijs)}</td></tr>${u.corr.map(c=>`<tr><td>${esc(c[0])}</td><td${k}>${c[1]>0?'+':'−'}${Math.abs(c[1])}%</td></tr>`).join('')}${u.corr.length?`<tr><td>Prijs per m³ na toeslagen en kortingen (${u.pct>=0?'+':'−'}${Math.abs(u.pct)}%)</td><td${k}>${eur(u.m3)}</td></tr>`:''}<tr><td>Inhoud ${nl(u.inhoud)} m³ × ${eur(u.m3)}</td><td${k}>${eur(u.woning)}</td></tr>${u.extra?`<tr><td>Extra bedrag (eigen opgave)</td><td${k}>${eur(u.extra)}</td></tr>`:''}<tr class="tot"><td>Indicatie herbouwwaarde</td><td${k}>${eur(u.totaal)}</td></tr></table></div>`; }
+function rapport(){ if(!uitkomst) return; const lg=lagen.filter(g=>dec(g.l)*dec(g.b)*dec(g.h)>0);
+  opent('Herbouwwaarde - '+new Date().toLocaleDateString('nl-NL'),'Herbouwwaarde','Globale indicatie',`<h2>Berekening</h2>${tabel(uitkomst,true)}${lg.length?`<h2>Inhoud volgens de rekenhulp (eigen opgave)</h2><table><tr><th>Bouwlaag</th><th>Lengte × breedte × gemiddelde hoogte</th><th class="r">Inhoud</th></tr>${lg.map(g=>`<tr><td>${esc(g.naam)}</td><td>${esc(g.l)} × ${esc(g.b)} × ${esc(g.h)} m</td><td class="r">${nl(dec(g.l)*dec(g.b)*dec(g.h),0)} m³</td></tr>`).join('')}</table>`:''}<p class="voet"><b>Toelichting.</b> Berekend met de methode van de herbouwwaardemeter: prijs per m³ voor het type woning, toeslagen en kortingen, maal de inhoud. De prijzen per m³ komen uit een gepubliceerde meter voor 2026 die is gebaseerd op de laatste landelijke meter van het Verbond van Verzekeraars (2025), tenzij de invuller een eigen prijs heeft ingevuld. De uitkomst is inclusief btw en honoraria van architect en adviseurs en exclusief sloop- en opruimingskosten. Het Verbond geeft sinds 2026 geen landelijke meter meer uit; alleen een opgave of meter van de eigen verzekeraar geeft garantie tegen onderverzekering. De inhoud en de keuzes zijn eigen opgave. Dit is geen taxatie en geen advies.</p>`); }
+document.querySelector('main').addEventListener('input',e=>{ const g=e.target.closest('[data-laag]'); if(g){ const laag=lagen.find(x=>x.id===+g.dataset.laag); if(laag){ laag[g.dataset.veld]=g.value; if(g.dataset.veld!=='naam') lagenSom(); } } reken(); });
+document.querySelector('main').addEventListener('change',e=>{ if(e.target.id==='hType'||e.target.id==='hBouw') typeGekozen(); reken(); });
+document.querySelector('main').addEventListener('click',e=>{ const w=e.target.closest('[data-laagweg]'); if(w){ lagen=lagen.filter(g=>g.id!==+w.dataset.laagweg); tekenLagen(); lagenSom(); reken(); } });
+$('btnLaag').addEventListener('click',()=>{ const g={id:++TELLER,naam:'Bouwlaag '+(lagen.length+1),l:'',b:'',h:''}; lagen.push(g); tekenLagen(); $('ln-'+g.id).focus(); });
+$('btnRapport').addEventListener('click',rapport);
+tekenLagen(); reken();
+})();
+</script>
+</body>
+</html>
