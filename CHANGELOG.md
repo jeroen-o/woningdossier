@@ -2,6 +2,13 @@
 
 Ontstaan uit de oorspronkelijke README (28 november 2026). Nieuwste versie bovenaan. De huidige werking staat in [README.md](README.md); constanten van het waardemodel staan in `INDIC` in `index.html`.
 
+### 2.73.0 – Onderhoudsplan: zelf uitrekenen per m² of meter
+- Bij voegwerk, kozijnen, plat dak, pannendak en dakgoten kun je een hoeveelheid invullen; het bedrag wordt berekend met de minimale richtprijs van Vereniging Eigen Huis (prijspeil 2027).
+- Richtbedrag kozijnen vervangen verhoogd van € 14.000 naar € 20.000 (tussenwoning).
+- De staat van onderhoud wordt voorgesteld op basis van het bouwjaar (eigen aanname) en blijft zelf aan te passen.
+- Voorbeeldhoeveelheden per type woning in de rekenhulp (eigen aanname) en een keuze "Monument" bij de staat van onderhoud, met verwijzing naar het Rijksmonumentenregister.
+- Appartement: de wettelijke reserveringsplicht van de VvE (meerjarenonderhoudsplan of 0,5% van de herbouwwaarde) toegelicht.
+
 ### 2.72.0 – Onderhoudsplan: gemiddelden per soort woning en wat meetelt
 - Uitleg reserveren aangevuld: gemiddeld ongeveer € 250 per maand en gemiddelden per soort woning (bron: Vereniging Eigen Huis), de vuistregel van 1 à 2% (bron: Consumentenbond), wat wel en niet onder onderhoud valt, en zelf doen of uitbesteden.
 - De vergelijking met de vuistregel laat keuken, badkamer en toilet buiten beschouwing en toont het gemiddelde per maand aan onderhoud.
