@@ -2,6 +2,10 @@
 
 Ontstaan uit de oorspronkelijke README (28 november 2026). Nieuwste versie bovenaan. De huidige werking staat in [README.md](README.md); constanten van het waardemodel staan in `INDIC` in `index.html`.
 
+### 2.70.0 – Jaarkalender onderhoud met agenda-export
+- Nieuwe pagina kalender.html (alleen in de footer): terugkerende klussen per maand, afgestemd op wat er in huis is, afvinken, verplaatsen, eigen klussen, en een agenda-bestand (.ics) met herhalende afspraken en herinnering; pdf, CSV en bewaren als bestand.
+- Onderhoudsplan (mjop.html): gepland onderhoud als afspraken naar de agenda (.ics); verwijzing naar de jaarkalender.
+
 ### 2.69.0 – Meerjarenonderhoudsplan voor de eigen woning
 - Nieuwe pagina mjop.html (alleen in de footer): onderdelen van de woning met termijn, laatst gedaan, staat, kosten per keer, notitie en foto's; kalender per jaar met prijsstijging, bedrag om per maand opzij te zetten, vergelijking met de vuistregel van 1% van de woningwaarde, pdf, CSV en bewaren als bestand. Termijnen en bedragen zijn aannames van PandWise en aanpasbaar.
 
