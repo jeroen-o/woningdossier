@@ -687,6 +687,7 @@
   @media print{.voet{display:none!important}}
   .insluit pre{white-space:pre-wrap;word-break:break-all;background:#F3F6F9;border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:12.5px;margin:6px 0}
   body.embed header,body.embed .noembed{display:none!important}
+  .hulp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin-top:14px}.hulp-blok{display:block;padding:14px 16px;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;background:var(--white);text-decoration:none;color:inherit;transition:box-shadow .15s,transform .15s}.hulp-blok:hover,.hulp-blok:focus-visible{box-shadow:0 4px 14px rgba(0,48,87,.14);transform:translateY(-1px)}.hulp-blok b{display:block;color:var(--primary);font-size:16px;margin-bottom:4px}.hulp-blok span{display:block;font-size:14px;line-height:1.45;color:var(--muted,#5B6773)}
   .embedlink{display:none;text-align:center;font-size:13px;color:var(--muted,#5B6773);margin:18px 0 14px} body.embed .embedlink{display:block} .embedlink a{font-weight:700}
   ol.stappen{margin:0;padding-left:22px}
   ol.stappen li{padding:6px 0;font-size:14px}
@@ -845,6 +846,23 @@
     <p class="small" style="margin:10px 0 0">Parameters achter <code>?</code>, gescheiden door <code>&amp;</code>: <code>embed=1</code> verbergt de kop; <code>q=adres</code> vult een adres in; <code>auto=1</code> start direct; <code>adviseur</code>, <code>kantoor</code> en <code>logo</code> (https-link naar een afbeelding) vullen het adviseursrapport voor. Een API en white label met eigen domein zijn nog niet beschikbaar.</p>
   </section>
 
+  <section class="panel noembed" id="hulpmiddelen" aria-labelledby="hulpKop">
+    <h2 id="hulpKop" style="margin-top:0">Meer hulpmiddelen van PandWise</h2>
+    <p class="small">Gratis, zonder account. Alles draait in je eigen browser; er wordt niets verstuurd of opgeslagen.</p>
+    <div class="hulp-grid">
+      <a class="hulp-blok" href="fotos.html"><b>Fotodossier</b><span>Leg je woning vast in foto's, met tijdstip en locatie per foto.</span></a>
+      <a class="hulp-blok" href="mjop.html"><b>Onderhoudsplan (MJOP)</b><span>Welk onderhoud komt eraan, wat kost het en hoeveel zet je per maand opzij.</span></a>
+      <a class="hulp-blok" href="kalender.html"><b>Jaarkalender onderhoud</b><span>Klussen per maand, afvinken en in je eigen agenda zetten.</span></a>
+      <a class="hulp-blok" href="herbouw.html"><b>Herbouwwaarde</b><span>Indicatie van wat herbouw van je woning kost, voor de opstalverzekering.</span></a>
+      <a class="hulp-blok" href="inboedel.html"><b>Inboedelwaarde</b><span>Indicatie van de waarde van je inboedel met de puntenmethode.</span></a>
+      <a class="hulp-blok" href="vastleggen.html"><b>Inboedel vastleggen</b><span>Eén lijst van je spullen met prijs, staat, foto's en bonnen.</span></a>
+      <a class="hulp-blok" href="dagwaarde.html"><b>Dagwaarde</b><span>Wat je spullen nu nog waard zijn: nieuwwaarde min afschrijving.</span></a>
+      <a class="hulp-blok" href="schade.html"><b>Schade melden</b><span>Zet je schade en de foto's op een rij voordat je de verzekeraar belt.</span></a>
+      <a class="hulp-blok" href="boedeltaxatie.html"><b>Boedelbeschrijving</b><span>Inboedel beschrijven en verdelen bij erfenis of scheiding.</span></a>
+      <a class="hulp-blok" href="extensie.html"><b>Browserextensie</b><span>Open de woningcheck met één klik vanaf een Funda-pagina.</span></a>
+    </div>
+  </section>
+
 </main>
 
 <p class="embedlink">Woningcheck door <a href="https://pandwise.nl/" target="_blank" rel="noopener">PandWise</a> · gratis, op open data, geen taxatie</p>
@@ -863,15 +881,7 @@
       <a href="#" data-open-disclaimer>Disclaimer</a>
       <a href="#insluiten">Insluiten op je site</a>
       <a href="extensie.html">Browserextensie voor Funda</a>
-      <a href="fotos.html" target="_blank" rel="noopener">Fotodossier van je woning</a>
-      <a href="inboedel.html" target="_blank" rel="noopener">Inboedelwaarde</a>
-      <a href="herbouw.html" target="_blank" rel="noopener">Herbouwwaarde</a>
-      <a href="schade.html" target="_blank" rel="noopener">Schade melden</a>
-      <a href="dagwaarde.html" target="_blank" rel="noopener">Dagwaarde</a>
-      <a href="mjop.html" target="_blank" rel="noopener">Onderhoudsplan (MJOP)</a>
-      <a href="kalender.html" target="_blank" rel="noopener">Jaarkalender onderhoud</a>
-      <a href="vastleggen.html" target="_blank" rel="noopener">Inboedel vastleggen</a>
-      <a href="boedeltaxatie.html" target="_blank" rel="noopener">Boedelbeschrijving en boedeltaxatie</a>
+      <a href="#hulpmiddelen">Alle hulpmiddelen</a>
     </div>
     <div class="voet-kol">
       <h3 class="voet-kop">Bronnen</h3>
@@ -4290,7 +4300,7 @@ document.addEventListener('input',e=>{
 });
 
 bronReset();
-const MODEL_VERSIE = '2.75.0'; const MODEL_DATUM = '2026-12-01';
+const MODEL_VERSIE = '2.76.0'; const MODEL_DATUM = '2026-12-01';
 function maakDeelLink(adres, vraagprijs, status, datum) {
   const p=new URLSearchParams(); if(adres) p.set('q',adres); if(vraagprijs) p.set('vp',String(Math.round(vraagprijs))); if(status) p.set('st',status); if(datum) p.set('dt',datum);
   return location.pathname+'#'+p.toString(); }
