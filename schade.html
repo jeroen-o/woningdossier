@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PandWise – schade melden aan woning en inboedel</title>
+<meta name="description" content="Bereid je schademelding voor opstal en inboedel voor: wat er is gebeurd, wat er beschadigd is en de foto's erbij, in één formulier als pdf. Er wordt niets verstuurd.">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#003057">
+<link rel="canonical" href="https://pandwise.nl/schade.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --primary:#003057; --primary-2:#0A4A80; --accent:#E5A138; --bg:#F3F6F9; --text:#1F2933; --muted:#5B6773;
+    --line:#DDE4EB; --white:#fff; --ok:#1E7B3A; --warn:#7A4A00; --err:#B3261E; --info:#2F6FB5;
+    --ok-bg:#EAF6EE; --warn-bg:#FFF6E5; --err-bg:#FCEEEC; --grijs-bg:#EEF1F4;
+    --head:'Plus Jakarta Sans',system-ui,sans-serif; --body:'DM Sans',system-ui,sans-serif;
+    --shadow:0 1px 2px rgba(0,48,87,.06),0 6px 20px rgba(0,48,87,.06);
+  }
+  *{box-sizing:border-box}
+  html,body{overflow-x:clip}
+  body{margin:0;font-family:var(--body);font-size:16px;line-height:1.5;color:var(--text);background:var(--bg)}
+  .skip{position:absolute;left:8px;top:-60px;z-index:100;background:var(--primary);color:#fff;padding:10px 16px;border-radius:8px;font-weight:700;text-decoration:none}
+  .skip:focus{top:8px}
+  header{background:linear-gradient(135deg,#0A4A80,#003057);color:#fff;padding:22px 20px}
+  header .wrap{max-width:980px;margin:0 auto;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:flex-end}
+  header h1{font-family:var(--head);font-size:26px;font-weight:800;margin:0;line-height:1.15}
+  header h1 span{color:var(--accent)}
+  header p{margin:4px 0 0;font-size:14px;color:#D6E4F2}
+  header a{color:#fff;font-weight:600;font-size:14px}
+  main{max-width:980px;margin:0 auto;padding:20px 16px 60px}
+  .panel{background:var(--white);border:1px solid var(--line);border-top:4px solid var(--primary);border-radius:16px;padding:20px 22px;margin-bottom:18px;box-shadow:var(--shadow)}
+  .panel.geel{border-top-color:var(--accent)} .panel.groen{border-top-color:var(--ok)}
+  h2{font-family:var(--head);font-size:20px;color:var(--primary);margin:0 0 4px}
+  h3{font-family:var(--head);font-size:16px;color:var(--primary);margin:0}
+  .sub{color:var(--muted);font-size:14px;margin:0 0 14px}
+  .small{font-size:13px;color:var(--muted)}
+  label{display:block;font-weight:600;font-size:13px;color:var(--primary);margin-bottom:5px}
+  input[type=text]{width:100%;font:inherit;padding:11px 13px;border:1px solid #8A97A5;border-radius:8px;background:#fff;color:var(--text);min-height:46px}
+  button,.knop{font:inherit;font-weight:700;padding:11px 18px;min-height:46px;border-radius:8px;border:2px solid var(--primary);background:var(--primary);color:#fff;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;text-align:center}
+  button.sec,.knop.sec{background:#fff;color:var(--primary);border-color:var(--primary-2)}
+  button:disabled{opacity:.5;cursor:not-allowed}
+  button.link{background:none;border:0;color:var(--primary-2);text-decoration:underline;padding:4px 6px;min-height:28px;font-weight:600;font-size:13px}
+  a:focus-visible,button:focus-visible,input:focus-visible,.knop:focus-within{outline:3px solid rgba(229,161,56,.95);outline-offset:2px}
+  .adres-rij{display:grid;grid-template-columns:1.2fr 1fr 1fr auto;gap:12px;align-items:end}
+  @media(max-width:700px){.adres-rij{grid-template-columns:1fr 1fr}.adres-rij button{grid-column:1/-1}}
+  .melding{margin:12px 0 0;padding:10px 14px;border-radius:10px;font-size:14px;border:1px solid var(--line);background:var(--grijs-bg)}
+  .melding.ok{background:var(--ok-bg);border-color:#BFE0C8;color:#14522A} .melding.fout{background:var(--err-bg);border-color:#F1C6C1;color:#7E1A14} .melding.let{background:var(--warn-bg);border-color:#F3DDB0;color:#5E3900}
+  .teller{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 4px}
+  @media(max-width:700px){.teller{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  .teller div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+  .teller span{display:block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .teller b{font-family:var(--head);font-size:24px;color:var(--primary)}
+  .groep-kop{font-family:var(--head);font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:22px 0 8px}
+  .slot{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px;background:#fff}
+  .slot-kop{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between}
+  .slot-kop p{margin:2px 0 0;font-size:13px;color:var(--muted)}
+  .slot-kop>div{flex:1 1 220px;min-width:0}
+  details.groep{margin-top:16px;border:1px solid var(--line);border-radius:14px;background:var(--bg);padding:0 12px 4px}
+  details.groep>summary{cursor:pointer;list-style:none;display:flex;flex-wrap:wrap;gap:4px 12px;justify-content:space-between;align-items:center;min-height:52px;padding:8px 2px}
+  details.groep>summary::-webkit-details-marker{display:none}
+  details.groep>summary::after{content:"";width:9px;height:9px;border-right:2px solid var(--primary);border-bottom:2px solid var(--primary);transform:rotate(-45deg);margin-left:auto;transition:transform .15s}
+  details.groep[open]>summary::after{transform:rotate(45deg)}
+  .groep-naam{font-family:var(--head);font-weight:800;font-size:17px;color:var(--primary)}.groep-stand{font-size:13px;color:var(--muted)}
+  details.groep>summary:focus-visible{outline:3px solid rgba(229,161,56,.95);outline-offset:2px;border-radius:8px}
+  .waarom{margin-top:14px;border:1px solid #F3DDB0;border-left:4px solid var(--accent);border-radius:12px;padding:12px 14px;background:var(--warn-bg)}.waarom h3{font-size:16px;margin:0 0 4px}.waarom ul{margin:0 0 8px;padding-left:20px}.waarom li{margin:3px 0}.waarom p{margin:0;font-size:14.5px}
+  .handleiding{margin-top:12px;border:1px solid var(--line);border-radius:12px;padding:0 14px;background:var(--bg)}
+  .handleiding>summary{cursor:pointer;font-weight:700;color:var(--primary);min-height:48px;display:flex;align-items:center}
+  .handleiding h3{font-size:15px;margin:14px 0 4px}.handleiding ul{margin:0 0 6px;padding-left:20px}.handleiding li{margin:3px 0;font-size:14.5px}.handleiding[open]{padding-bottom:12px}
+  select{width:100%;font:inherit;padding:10px 12px;border:1px solid #8A97A5;border-radius:8px;background:#fff;color:var(--text);min-height:46px}
+  .vragen{display:grid;gap:8px}
+  .vraag{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,1.6fr);gap:8px 12px;align-items:end;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff}
+  .vraag .vnaam{font-weight:700;color:var(--primary);align-self:center}.vraag .vnaam span{display:block;font-weight:400;font-size:13px;color:var(--muted)}
+  @media(max-width:700px){.vraag{grid-template-columns:1fr}}
+  .gebrek-form{display:grid;grid-template-columns:1fr 1.4fr;gap:10px 12px;align-items:end;border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--bg)}
+  .gebrek-form .breed{grid-column:1/-1}.gebrek-form button{grid-column:1/-1;justify-self:start}
+  @media(max-width:600px){.gebrek-form{grid-template-columns:1fr}.gebrek-form button{justify-self:stretch}}
+  #gebreken{margin-top:10px}
+  #nogTeDoen{margin:10px 0 0}#nogTeDoen a{color:inherit;font-weight:600;display:inline-block;min-height:24px;line-height:24px}.slot{scroll-margin-top:12px}
+  .slot-knoppen{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch}.slot-knoppen>*{min-height:50px}
+  @media(max-width:520px){.slot-knoppen{width:100%}.slot-knoppen>*{flex:1 1 100%}}
+  .link-a{font-size:13px;font-weight:600;color:var(--primary-2);display:inline-block;min-height:28px;line-height:28px;padding:0 6px}
+  .cam-dlg{width:min(96vw,720px);max-height:96vh;border:0;border-radius:16px;padding:14px;overflow:auto}.cam-dlg::backdrop{background:rgba(0,20,40,.75)}
+  .cam-kop{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+  .cam-dlg video{display:block;width:100%;max-height:58vh;background:#000;border-radius:10px;object-fit:contain}
+  .cam-acties{display:flex;align-items:center;gap:12px;margin-top:10px}.cam-acties button{flex:1 1 auto;min-height:56px;font-size:17px}
+  .kies{position:relative;overflow:hidden}
+  .kies input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:0}
+  .badge{display:inline-block;font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px;line-height:1.4}
+  .badge.groen{background:var(--ok-bg);color:#14522A} .badge.geel{background:var(--warn-bg);color:#5E3900} .badge.rood{background:var(--err-bg);color:#7E1A14} .badge.grijs{background:var(--grijs-bg);color:#3D4854}
+  .fotos{display:grid;gap:10px;margin-top:10px}
+  .foto{display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px;border-top:1px solid var(--line);padding-top:10px}
+  @media(max-width:520px){.foto{grid-template-columns:84px minmax(0,1fr)}}
+  .foto img,.foto .geenbeeld{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px;background:var(--bg);border:1px solid var(--line)}
+  .foto .geenbeeld{display:flex;align-items:center;justify-content:center;text-align:center;font-size:11px;color:var(--muted);padding:6px}
+  .foto dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 10px;font-size:13px}
+  .foto dt{color:var(--muted)} .foto dd{margin:0;overflow-wrap:anywhere}
+  .foto .naam{font-weight:700;font-size:14px;overflow-wrap:anywhere;margin:0 0 4px}
+  .foto .badges{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 6px}
+  .acties{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+  .stappen{margin:0;padding-left:20px} .stappen li{margin:3px 0}
+  .info{margin-top:8px;border-top:1px dashed var(--line);padding-top:2px}
+  .info>summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--primary-2);min-height:36px;display:flex;align-items:center;gap:8px}
+  .info>summary:focus-visible{outline:3px solid rgba(229,161,56,.95);outline-offset:2px;border-radius:6px}
+  .info-rij{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px;margin:6px 0 8px;align-items:end}
+  @media(max-width:520px){.info-rij{grid-template-columns:1fr}}
+  .docs{list-style:none;margin:4px 0 6px;padding:0;font-size:13px}.docs li{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:center;border-top:1px solid var(--line);padding:4px 0;overflow-wrap:anywhere}.docs code{font-size:11px;color:var(--muted)}
+  .meters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px}
+  @media(max-width:600px){.meters{grid-template-columns:1fr}}
+  .meters>div{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff}.meters .small{display:block;margin-top:4px;min-height:18px}
+  .verkl{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff;margin:0 0 14px}
+  .verkl h3{margin:0 0 8px}
+  .vink{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:14.5px;color:var(--text);margin:10px 0}.vink input{width:24px;height:24px;flex:0 0 24px;margin:1px 0 0;accent-color:var(--primary)}
+  #sig{display:block;width:100%;max-width:520px;height:auto;aspect-ratio:3/1;border:1px dashed #8A97A5;border-radius:10px;background:#fff;touch-action:none;cursor:crosshair}
+  .mk-dlg{width:min(96vw,860px);max-height:96vh;border:0;border-radius:16px;padding:14px;overflow:auto}.mk-dlg::backdrop{background:rgba(0,20,40,.75)}
+  .mk-balk{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}.mk-balk button{min-height:44px;padding:8px 14px}
+  #mkCanvas{display:block;max-width:100%;max-height:62vh;margin:0 auto;border-radius:10px;touch-action:none;cursor:crosshair;background:#000}
+  footer{max-width:980px;margin:0 auto;padding:0 16px 40px;font-size:13px;color:var(--muted)}
+  @media print{header,.acties,.kies,button{display:none!important}}
+  [hidden]{display:none!important}
+  input[type=date],input[type=time],input[type=email],input[type=tel],textarea{width:100%;font:inherit;padding:11px 13px;border:1px solid #8A97A5;border-radius:8px;background:#fff;color:var(--text);min-height:46px}
+  textarea{min-height:96px;resize:vertical}
+  textarea:focus-visible,select:focus-visible{outline:3px solid rgba(229,161,56,.95);outline-offset:2px}
+  .rij2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:12px;align-items:end}
+  .rij3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:12px;align-items:end}
+  .rij4{display:grid;grid-template-columns:2fr 1.4fr .8fr 1fr auto;gap:10px;align-items:end}
+  .rij4.laag{grid-template-columns:1.6fr 1fr 1fr 1fr auto;margin-bottom:8px}.rij4.zaak{grid-template-columns:1fr 1fr 1fr 1.2fr auto}
+  @media(max-width:760px){.rij2,.rij3,.rij4,.rij4.laag,.rij4.zaak{grid-template-columns:1fr}.rij4.laag{border-bottom:1px solid var(--line);padding-bottom:10px}}
+  .uit{margin-top:14px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
+  .uit table{width:100%;border-collapse:collapse;font-size:15px}.uit td,.uit th{padding:9px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  .uit td:last-child,.uit th:last-child{text-align:right;white-space:nowrap}.uit tr:last-child td{border-bottom:0}
+  .uit tr.tot td{font-family:var(--head);font-weight:800;font-size:19px;color:var(--primary);background:var(--bg)}
+  .thumbs{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.thumb{position:relative;width:92px}
+  .thumb img,.thumb .doc{width:92px;height:92px;object-fit:cover;border-radius:8px;border:1px solid var(--line);background:var(--bg);display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--muted);text-align:center;padding:4px;overflow-wrap:anywhere}
+  .thumb button{position:absolute;top:-6px;right:-6px;min-height:28px;width:28px;height:28px;padding:0;border-radius:50%;font-size:16px;line-height:1;background:#fff;color:var(--err);border:1px solid var(--line)}
+  .item-kop{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:space-between;align-items:baseline}.item-kop b{color:var(--primary)}
+  .add{border:1px dashed #8A97A5;border-radius:12px;padding:12px;background:#fff;margin:6px 0 10px}
+  .tips{margin:12px 0 0;padding:12px 14px 12px 34px;border:1px solid #F3DDB0;border-left:4px solid var(--accent);border-radius:12px;background:var(--warn-bg);font-size:14.5px}.tips li{margin:3px 0}
+  .keuze{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0 0 12px;border:0;padding:0}.keuze legend{font-weight:600;font-size:13px;color:var(--primary);margin-bottom:5px;padding:0}
+  .keuze label{display:flex;gap:8px;align-items:center;font-weight:400;font-size:15px;color:var(--text);margin:0;min-height:32px}.keuze input{width:24px;height:24px;flex:0 0 24px;accent-color:var(--primary);margin:0}
+  header a{display:inline-block;min-height:24px;line-height:24px}
+  .voetnav{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:6px}.voetnav a{color:var(--primary-2);font-weight:600}
+</style>
+</head>
+<body>
+<a class="skip" href="#inhoud">Ga naar de inhoud</a>
+<header><div class="wrap">
+  <div><h1>Pand<span>Wise</span> schade melden</h1><p>Schade aan je woning of inboedel op een rij</p></div>
+  <a href="/">← Terug naar PandWise</a>
+</div></header>
+<main id="inhoud" tabindex="-1">
+  <section class="panel geel" aria-labelledby="hoeKop">
+    <h2 id="hoeKop">Schade aan je woning of inboedel</h2>
+    <p class="sub">Zet in een paar stappen alles op een rij voor je schademelding: wat er is gebeurd, wat er beschadigd is en de foto's erbij.</p>
+    <ol class="stappen">
+      <li>Beperk eerst de schade en zorg dat het veilig is. Bij brand of gevaar: bel 112.</li>
+      <li>Vul hieronder in wat er is gebeurd en voeg foto's toe.</li>
+      <li>Sla het schadeformulier op als pdf en stuur het naar je verzekeraar of adviseur.</li>
+    </ol>
+    <div class="waarom">
+      <h3>Goed om te weten</h3>
+      <p><b>PandWise verstuurt niets en is niet je verzekeraar.</b> Je meldt de schade zelf, bij je verzekeraar of adviseur; dit formulier helpt je om dat volledig te doen. Meld schade zo snel mogelijk en naar waarheid. Of de schade is gedekt en welk bedrag wordt vergoed, bepaalt de verzekeraar aan de hand van de polisvoorwaarden. Een onjuiste of onvolledige opgave kan gevolgen hebben voor de vergoeding.</p>
+    </div>
+  </section>
+
+  <section class="panel" aria-labelledby="watKop">
+    <h2 id="watKop">1. Wat is er gebeurd?</h2>
+    <fieldset class="keuze"><legend>Waar gaat de schade over?</legend>
+      <label><input type="checkbox" id="sOpstal"> De woning zelf (opstal): muren, dak, vloeren, keuken, sanitair, glas</label>
+      <label><input type="checkbox" id="sInboedel"> Spullen in huis (inboedel)</label></fieldset>
+    <div class="rij3">
+      <div><label for="sOorzaak">Oorzaak</label><select id="sOorzaak"><option value="">Kies…</option><option>Water of lekkage</option><option>Brand, rook of schroeien</option><option>Storm</option><option>Neerslag of wateroverlast</option><option>Inbraak of diefstal</option><option>Vandalisme</option><option>Glasbreuk</option><option>Blikseminslag of overspanning</option><option>Vallen of stoten</option><option>Anders</option></select></div>
+      <div><label for="sDatum">Datum van de schade</label><input type="date" id="sDatum"></div>
+      <div><label for="sTijd">Tijdstip (ongeveer)</label><input type="time" id="sTijd"></div>
+    </div>
+    <ul class="tips" id="tips" hidden></ul>
+    <div style="margin-top:12px"><label for="sWaar">Waar in of aan de woning</label><input type="text" id="sWaar" maxlength="120" placeholder="Bijvoorbeeld badkamer en het plafond van de keuken eronder"></div>
+    <div style="margin-top:12px"><label for="sToedracht">Wat is er gebeurd?</label><textarea id="sToedracht" maxlength="2000" placeholder="Beschrijf kort en feitelijk wat er is gebeurd, hoe je het hebt ontdekt en wat de oorzaak is, voor zover je die kent."></textarea></div>
+    <div style="margin-top:12px"><label for="sMaatregel">Wat heb je gedaan om de schade te beperken?</label><textarea id="sMaatregel" maxlength="1000" placeholder="Bijvoorbeeld hoofdkraan dichtgedraaid, loodgieter gebeld, zeil over het dak."></textarea></div>
+    <div class="rij2" style="margin-top:12px">
+      <div><label for="sDerde">Is de schade door iemand anders veroorzaakt?</label><select id="sDerde"><option>Nee</option><option>Ja</option><option>Weet ik niet</option></select></div>
+      <div><label for="sDerdeWie">Zo ja: door wie (naam en adres als je die weet)</label><input type="text" id="sDerdeWie" maxlength="160"></div>
+      <div><label for="sAangifte">Aangifte gedaan bij de politie?</label><select id="sAangifte"><option>Niet van toepassing</option><option>Ja</option><option>Nog niet</option></select></div>
+      <div><label for="sAangifteNr">Zo ja: nummer of datum van de aangifte</label><input type="text" id="sAangifteNr" maxlength="60"></div>
+      <div><label for="sNood">Is er een noodreparatie gedaan of nodig?</label><select id="sNood"><option>Nee</option><option>Ja, al gedaan</option><option>Ja, nog nodig</option></select></div>
+      <div><label for="sEerder">Eerder dezelfde soort schade gehad op dit adres?</label><select id="sEerder"><option>Nee</option><option>Ja</option></select></div>
+    </div>
+  </section>
+
+  <section class="panel" aria-labelledby="fotoKop">
+    <h2 id="fotoKop">2. Foto's van de schade</h2>
+    <p class="sub">Maak eerst een overzichtsfoto, daarna de details. Fotografeer ook de oorzaak als je die kunt zien. Gooi beschadigde spullen niet weg voordat de verzekeraar daar toestemming voor geeft.</p>
+    <div class="slot-knoppen" id="fotoKnop"></div>
+    <div id="fotos" class="thumbs"></div>
+    <p class="small" style="margin:10px 0 0">Van elke foto leggen we het tijdstip van toevoegen, de datum van het bestand en een controlecode vast. Wil je ook de locatie laten controleren? Gebruik dan het <a href="fotos.html">fotodossier</a>.</p>
+  </section>
+
+  <section class="panel" aria-labelledby="zaakKop">
+    <h2 id="zaakKop">3. Wat is er beschadigd of weg?</h2>
+    <p class="sub">Voeg elk onderdeel of voorwerp apart toe. Een schatting is genoeg; een offerte of bon kun je erbij voegen.</p>
+    <form class="add" id="zaakForm" novalidate>
+      <div class="rij2"><div><label for="zOms">Wat is beschadigd of weg</label><input type="text" id="zOms" maxlength="100" placeholder="Bijvoorbeeld laminaat woonkamer, televisie, dakpannen"></div>
+        <div><label for="zSoort">Hoort bij</label><select id="zSoort"><option>Woning (opstal)</option><option>Inboedel</option><option>Weet ik niet</option></select></div></div>
+      <div class="rij4 zaak"><div><label for="zJaar">Aankoop- of bouwjaar</label><input type="text" id="zJaar" inputmode="numeric" maxlength="4"></div><div><label for="zAankoop">Aankoopbedrag (€)</label><input type="text" class="euro" id="zAankoop" inputmode="numeric" maxlength="9"></div><div><label for="zSchade">Geschat schadebedrag (€)</label><input type="text" class="euro" id="zSchade" inputmode="numeric" maxlength="9"></div><div><label for="zHerstel">Te herstellen?</label><select id="zHerstel"><option>Weet ik niet</option><option>Ja</option><option>Nee, vervangen</option><option>Gestolen of weg</option></select></div><button type="submit" class="sec">Voeg toe</button></div>
+    </form>
+    <details class="handleiding" style="margin-bottom:10px"><summary>Nieuwwaarde of dagwaarde: waarom we het aankoopjaar vragen</summary>
+      <ul><li><b>Nieuwwaarde</b> is wat het kost om hetzelfde nu nieuw te kopen. De meeste inboedelverzekeringen gaan daarvan uit.</li><li><b>Dagwaarde</b> is de nieuwwaarde min een bedrag voor ouderdom en slijtage. Verzekeraars vergoeden vaak de dagwaarde bij oudere spullen, bijvoorbeeld als iets vlak voor de schade minder dan ongeveer 40% van de nieuwwaarde waard was, en bij bepaalde soorten zoals fietsen of brommers.</li><li>Voor die afschrijving gebruikt elke verzekeraar eigen afschrijvingslijsten per soort voorwerp. Wij rekenen die niet voor je uit: vul het aankoopjaar en het aankoopbedrag in, dan kan de verzekeraar dat doen.</li><li>Bij schade aan de woning zelf gaat het meestal om de herstelkosten; een offerte van een vakman is dan het uitgangspunt.</li></ul>
+    </details>
+    <details class="handleiding" id="dwHulp" style="margin-bottom:10px"><summary>Rekenhulp: dagwaarde door indexering en afschrijving (indicatie)</summary>
+      <p class="small" style="margin:8px 0">De dagwaarde is de nieuwwaarde van nu, min de afschrijving voor ouderdom en slijtage. De nieuwwaarde van nu schatten we door het aankoopbedrag te indexeren met de consumentenprijsindex van het CBS; weet je wat hetzelfde voorwerp nu nieuw kost, vul dat dan zelf in. Het afschrijvingspercentage per jaar haal je uit de afschrijvingslijst van je eigen verzekeraar.</p>
+      <div class="rij2">
+        <div><label for="dwAankoop">Aankoopbedrag (€)</label><input type="text" class="euro" id="dwAankoop" inputmode="numeric" maxlength="9"></div>
+        <div><label for="dwJaar">Aankoopjaar</label><input type="text" id="dwJaar" inputmode="numeric" maxlength="4" placeholder="Bijvoorbeeld 2019"></div>
+        <div><label for="dwNieuw">Nieuwwaarde nu (€)</label><input type="text" class="euro" id="dwNieuw" inputmode="numeric" maxlength="9" aria-describedby="dwNieuwUitleg"></div>
+        <div><label for="dwPct">Afschrijving per jaar (%)</label><input type="text" id="dwPct" inputmode="decimal" maxlength="5" placeholder="Uit de lijst van je verzekeraar, bijvoorbeeld 10"></div>
+      </div>
+      <p class="small" id="dwNieuwUitleg" style="margin:0 0 8px">De nieuwwaarde nu wordt ingevuld zodra je het aankoopbedrag en het jaar invult. Je kunt het bedrag overschrijven.</p>
+      <div id="dwUit" role="status" aria-live="polite"></div>
+      <p class="small" style="margin:8px 0 0">Indicatie. De algemene prijsindex zegt weinig over één soort voorwerp: elektronica wordt vaak goedkoper, meubels en bouwmaterialen duurder. Welke afschrijving en welke ondergrens gelden, staat in je polisvoorwaarden; de verzekeraar of een expert stelt de dagwaarde vast.</p>
+    </details>
+    <div id="zaken"></div>
+    <div id="zaakUit" role="status" aria-live="polite"></div>
+  </section>
+
+  <section class="panel" aria-labelledby="wieKop">
+    <h2 id="wieKop">4. Je gegevens</h2>
+    <p class="sub">Deze gegevens komen alleen op het formulier dat je zelf opslaat. Ze worden niet verstuurd of bewaard.</p>
+    <div class="rij2">
+      <div><label for="mNaam">Naam</label><input type="text" id="mNaam" autocomplete="name" maxlength="80"></div>
+      <div><label for="mAdres">Adres van de schade</label><input type="text" id="mAdres" autocomplete="street-address" maxlength="120" placeholder="Straat, huisnummer, postcode en plaats"></div>
+      <div><label for="mTel">Telefoon</label><input type="tel" id="mTel" autocomplete="tel" maxlength="20"></div>
+      <div><label for="mMail">E-mail</label><input type="email" id="mMail" autocomplete="email" maxlength="100"></div>
+      <div><label for="mVerz">Verzekeraar of adviseur</label><input type="text" id="mVerz" maxlength="80"></div>
+      <div><label for="mPolis">Polisnummer (als je dat weet)</label><input type="text" id="mPolis" maxlength="40"></div>
+    </div>
+    <label class="vink" for="mAkkoord"><input type="checkbox" id="mAkkoord"><span>Ik verklaar dat ik dit formulier naar waarheid en zo volledig mogelijk heb ingevuld.</span></label>
+  </section>
+
+  <section class="panel groen" aria-labelledby="klaarKop">
+    <h2 id="klaarKop">5. Opslaan en melden</h2>
+    <p class="sub">Sla het formulier op als pdf en stuur het naar je verzekeraar of adviseur, of neem de tekst over in het schadeformulier op hun website.</p>
+    <div id="mist" class="melding" role="status" aria-live="polite"></div>
+    <div class="acties" style="margin-top:12px">
+      <button type="button" id="btnRapport">Schadeformulier afdrukken / opslaan als PDF</button>
+      <button type="button" class="sec" id="btnKopie">Kopieer de tekst voor een e-mail</button>
+    </div>
+    <div id="kopieMelding" class="melding" role="status" aria-live="polite" hidden></div>
+    <p class="small" style="margin:12px 0 0"><b>Wat dit wel en niet is.</b> Dit is een hulpmiddel om je melding voor te bereiden, geen schademelding bij een verzekeraar en geen oordeel over dekking of vergoeding. Schadebedragen zijn je eigen schatting. Bewaar beschadigde spullen, bonnen en offertes tot de schade is afgehandeld. Het formulier bevat persoonlijke gegevens; deel het alleen met je verzekeraar of adviseur.</p>
+  </section>
+</main>
+<footer>PandWise · <a href="/">pandwise.nl</a> · Er wordt niets naar PandWise of een server gestuurd; alles blijft op je eigen toestel.
+  <nav class="voetnav" aria-label="Andere hulpmiddelen"><a href="fotos.html">Fotodossier</a><a href="inboedel.html">Inboedelwaarde</a><a href="herbouw.html">Herbouwwaarde</a><a href="schade.html">Schade melden</a></nav></footer>
+<script>
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const eur=n=>'€ '+Math.round(n||0).toLocaleString('nl-NL');
+const heel=s=>+String(s==null?'':s).replace(/\D/g,'')||0;
+const dec=s=>{ const v=parseFloat(String(s==null?'':s).trim().replace(/\s/g,'').replace(',','.')); return Number.isFinite(v)&&v>0?v:0; };
+const fmtDatum=d=>d?d.toLocaleString('nl-NL',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}):'onbekend';
+const fmtGrootte=b=>b>1048576?(b/1048576).toLocaleString('nl-NL',{maximumFractionDigits:1})+' MB':Math.max(1,Math.round(b/1024)).toLocaleString('nl-NL')+' kB';
+let TELLER=0;
+document.addEventListener('input',e=>{ const i=e.target; if(i.classList&&i.classList.contains('euro')){ const d=i.value.replace(/\D/g,'').replace(/^0+(?=\d)/,''); i.value=d?(+d).toLocaleString('nl-NL'):''; } },true);
+async function sha256(file){ try{ const h=await crypto.subtle.digest('SHA-256',await file.arrayBuffer()); return [...new Uint8Array(h)].map(b=>b.toString(16).padStart(2,'0')).join(''); }catch(e){ return ''; } }
+async function verklein(file){ try{ const bmp=await createImageBitmap(file,{imageOrientation:'from-image'}); const k=Math.min(1,900/Math.max(bmp.width,bmp.height)); const c=document.createElement('canvas'); c.width=Math.round(bmp.width*k); c.height=Math.round(bmp.height*k); c.getContext('2d').drawImage(bmp,0,0,c.width,c.height); if(bmp.close) bmp.close(); return c.toDataURL('image/jpeg',0.76); }catch(e){ return null; } }
+async function leesBestand(file){ const beeld=/^image\//.test(file.type)||/\.(jpe?g|heic|heif|png|webp)$/i.test(file.name); const [hash,url]=await Promise.all([sha256(file),beeld?verklein(file):null]); return {id:++TELLER, naam:file.name||'bestand', grootte:file.size, gewijzigd:file.lastModified?new Date(file.lastModified):null, toegevoegd:new Date(), hash, url}; }
+function download(naam,inhoud,type){ const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([inhoud],{type})); a.download=naam; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),4000); }
+async function bagZoek(){
+  const pc=$('pc').value.toUpperCase().replace(/\s+/g,''), hn=$('hn').value.replace(/\D/g,''), tv=$('tv').value.trim().toLowerCase().replace(/[^a-z0-9]/g,'');
+  if(!/^\d{4}[A-Z]{2}$/.test(pc)||!hn) throw new Error('Vul een postcode in als 1234 AB en een huisnummer.');
+  const get=async(u,h)=>{ const r=await fetch(u,{headers:h||{},signal:AbortSignal.timeout(12000)}); if(!r.ok) throw new Error('De gegevens konden niet worden opgehaald. Probeer het later opnieuw.'); return r.json(); };
+  const docs=((await get('https://api.pdok.nl/bzk/locatieserver/search/v3_1/free?q='+encodeURIComponent('postcode:'+pc+' AND huisnummer:'+hn)+'&fq=type:adres&rows=50&fl=weergavenaam,adresseerbaarobject_id,huisletter,huisnummertoevoeging')).response||{}).docs||[];
+  if(!docs.length) throw new Error('Dit adres is niet gevonden. Controleer de postcode en het huisnummer.');
+  const toev=d=>((d.huisletter||'')+(d.huisnummertoevoeging||'')).toLowerCase().replace(/[^a-z0-9]/g,''); let d=docs.find(x=>toev(x)===tv);
+  if(!d){ if(tv||docs.length>1) throw new Error((tv?'Het huisnummer bestaat, maar niet met deze toevoeging.':'Er zijn meer adressen met dit huisnummer; vul de toevoeging in.')+' Bekend: '+docs.map(x=>toev(x)||'(geen)').slice(0,12).join(', ')+'.'); d=docs[0]; }
+  const uit={naam:d.weergavenaam, opp:null, bouwjaar:null, nVbo:null, volume:null, scheiding:null, dak:null};
+  if(!/^\d{16}$/.test(d.adresseerbaarobject_id||'')) return uit;
+  const BAG='https://api.pdok.nl/kadaster/bag/ogc/v2/collections';
+  const vbo=((await get(BAG+'/verblijfsobject/items?identificatie='+d.adresseerbaarobject_id+'&f=json')).features||[])[0]; if(!vbo) return uit;
+  uit.opp=+vbo.properties.oppervlakte||null;
+  const href=[].concat(vbo.properties['pand.href']||[])[0];
+  if(href&&/^https:\/\/api\.pdok\.nl\/kadaster\/bag\/ogc\/v2\/collections\/pand\/items\/[\w-]+$/.test(href)){ try{ const p=(await get(href+'?f=json')).properties||{}; uit.bouwjaar=+p.bouwjaar||null; uit.nVbo=+p.aantal_verblijfsobjecten||null;
+    if(/^\d{16}$/.test(p.identificatie||'')){ try{ const j=await get('https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.'+p.identificatie,{Accept:'application/json'}); const A={}; Object.values((j.feature||j).CityObjects||{}).forEach(o=>Object.assign(A,o.attributes||{}));
+      uit.volume=+A.b3_volume_lod22||null; uit.scheiding=A.b3_opp_scheidingsmuur!=null?+A.b3_opp_scheidingsmuur:null; uit.dak=A.b3_dak_type||null; }catch(e){} } }catch(e){} }
+  return uit;
+}
+function adresInit(naGevonden){ $('adresForm').addEventListener('submit',async e=>{ e.preventDefault(); const el=$('adresMelding'), kn=$('btnAdres'); el.className='melding'; el.textContent='Gegevens opzoeken…'; kn.disabled=true;
+  try{ const u=await bagZoek(); el.className='melding ok'; el.innerHTML=naGevonden(u); }catch(err){ el.className='melding fout'; el.textContent=err.name==='TimeoutError'?'De dienst reageert niet. Probeer het opnieuw.':err.message; } finally{ kn.disabled=false; } }); }
+const thumbHtml=(f,soort)=>`<div class="thumb">${f.url?`<img src="${f.url}" alt="${esc(f.naam)}">`:`<div class="doc">${esc(f.naam)}</div>`}<button type="button" data-weg="${soort}:${f.id}" aria-label="Verwijder ${esc(f.naam)}">×</button></div>`;
+const kiesHtml=(attr,tekst,label)=>`<label class="knop sec kies"><span>${tekst}</span><input type="file" accept="image/*,application/pdf" multiple ${attr} aria-label="${esc(label)}"></label>`;
+const RCSS=`@page{size:A4;margin:14mm 12mm} *{box-sizing:border-box} body{font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:1.45;color:#1F2933;margin:0 auto;padding:18px;max-width:900px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+h1{font-size:22px;color:#003057;margin:0} h2{font-size:15px;color:#003057;border-bottom:2px solid #E5A138;padding-bottom:4px;margin:20px 0 8px;break-after:avoid} h3{font-size:13px;color:#003057;margin:12px 0 4px;break-after:avoid}
+.kop{display:flex;justify-content:space-between;gap:12px;align-items:flex-end;border-bottom:3px solid #E5A138;padding-bottom:8px;margin-bottom:12px} .kop p{margin:2px 0 0;color:#5B6773}
+table{border-collapse:collapse;width:100%;margin:0 0 6px} th{text-align:left;color:#003057;border-bottom:1px solid #DDE4EB;padding:4px 8px 4px 0} td{border-bottom:1px solid #EEF2F6;padding:4px 8px 4px 0;vertical-align:top;overflow-wrap:anywhere} td.r,th.r{text-align:right;white-space:nowrap;padding-right:0}
+tr.tot td{font-weight:700;font-size:14px;color:#003057;border-top:2px solid #003057}
+.ft{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}.ft figure{margin:0;width:150px;break-inside:avoid}.ft img{width:150px;height:112px;object-fit:cover;border-radius:6px;border:1px solid #DDE4EB;display:block}.ft figcaption{font-size:8.5px;color:#5B6773;overflow-wrap:anywhere}
+.voet{margin-top:14px;border-top:1px solid #DDE4EB;padding-top:8px;color:#5B6773;font-size:10.5px} .np{margin:0 0 12px;display:flex;gap:8px} .np button{font:inherit;font-weight:700;padding:10px 16px;border-radius:8px;border:2px solid #003057;background:#003057;color:#fff;cursor:pointer}
+.hash{font-family:monospace;font-size:9px;color:#5B6773} p{margin:0 0 6px}
+@media print{.np{display:none!important} body{padding:0}}`;
+function opent(titel,kop,onder,inhoud){ const w=window.open('','_blank'); if(!w){ alert('Sta pop-ups toe voor deze pagina om het overzicht te openen.'); return; }
+  w.document.write(`<!DOCTYPE html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(titel)}</title><style>${RCSS}</style></head><body><div class="np"><button onclick="window.print()">Afdrukken / opslaan als PDF</button><button onclick="window.close()" style="background:#fff;color:#003057">Sluiten</button></div><div class="kop"><div><h1>${esc(kop)}</h1><p>${esc(onder)}</p></div><p>PandWise · opgesteld ${esc(fmtDatum(new Date()))}</p></div>${inhoud}</body></html>`); w.document.close(); }
+const fotoFig=ff=>ff.length?`<div class="ft">${ff.map(f=>`<figure>${f.url?`<img src="${f.url}" alt="">`:''}<figcaption>${esc(f.naam)} · toegevoegd ${esc(fmtDatum(f.toegevoegd))}${f.gewijzigd?' · bestand van '+esc(fmtDatum(f.gewijzigd)):''}<br><span class="hash">${esc((f.hash||'').slice(0,32))}</span></figcaption></figure>`).join('')}</div>`:'';
+const TIPS={'Water of lekkage':['Draai de hoofdkraan dicht en schakel zo nodig de stroom uit in de natte ruimte.','Maak foto\'s voordat je opruimt en droog daarna zo snel mogelijk.','Bewaar het kapotte onderdeel (slang, koppeling, kraan) voor de verzekeraar.','Het zoeken en herstellen van het lek is niet altijd gedekt; vraag dat na voordat je opdracht geeft.'],
+ 'Brand, rook of schroeien':['Bel bij brand of gevaar 112 en ga niet terug naar binnen.','Laat niets schoonmaken of weggooien voordat de verzekeraar of een expert dat zegt.','Noteer welke hulpdiensten zijn geweest.'],
+ 'Storm':['Dek gaten af als dat veilig kan; ga niet zelf het dak op bij harde wind.','Noteer de datum en het tijdstip: de verzekeraar toetst de windkracht op dat moment.','Bewaar de bon van een noodreparatie.'],
+ 'Neerslag of wateroverlast':['Fotografeer hoe hoog het water staat en waar het binnenkomt.','Niet elke polis dekt water dat via de grond, een overstroming of openstaande ramen binnenkomt; vraag het na.','Zet spullen hoog en droog en bewaar wat beschadigd is.'],
+ 'Inbraak of diefstal':['Doe zo snel mogelijk aangifte bij de politie en noteer het nummer.','Laat sporen (braakschade) zitten tot er foto\'s zijn gemaakt.','Blokkeer bankpassen en telefoons en maak een lijst van wat weg is, met bonnen of foto\'s.','Laat een kapot slot of raam meteen dichtmaken en bewaar de bon.'],
+ 'Vandalisme':['Doe aangifte bij de politie en noteer het nummer.','Maak foto\'s voordat je iets herstelt.'],
+ 'Glasbreuk':['Ruim scherven veilig op en laat het raam zo nodig dichtzetten.','Glas is op veel polissen een aparte dekking; kijk of je die hebt.'],
+ 'Blikseminslag of overspanning':['Noteer de datum en het tijdstip van het onweer of de stroomstoring.','Laat apparaten door een vakman nakijken en vraag om een schriftelijke verklaring van de oorzaak.'],
+ 'Vallen of stoten':['Beschrijf precies hoe het is gebeurd.','Schade door vallen en stoten is meestal alleen gedekt met een uitgebreide dekking (allrisk).'],
+ 'Anders':['Beschrijf de oorzaak zo feitelijk mogelijk en maak foto\'s voordat je iets herstelt.']};
+const S={fotos:[],zaken:[]};
+const v=id=>$(id).value.trim();
+const oud=j=>{ const n=new Date().getFullYear()-(+j); return n>=0&&n<150?' ('+(n<1?'dit jaar':'ongeveer '+n+' jaar oud')+')':''; };
+$('fotoKnop').innerHTML=kiesHtml('id="fotoIn"',"Foto's toevoegen","Voeg foto's van de schade toe");
+function teken(){
+  $('fotos').innerHTML=S.fotos.map(f=>thumbHtml(f,'f:0')).join('');
+  $('zaken').innerHTML=S.zaken.map(z=>`<div class="slot"><div class="item-kop"><div><b>${esc(z.oms)}</b> <span class="small">· ${esc(z.soort)}${z.jaar?' · uit '+esc(z.jaar)+oud(z.jaar):''}${z.aankoop?' · aankoop '+eur(z.aankoop):''} · ${esc(z.herstel.toLowerCase())}</span></div><b>${z.schade?eur(z.schade):'nog geen bedrag'}</b></div>${z.fotos.length?`<div class="thumbs">${z.fotos.map(f=>thumbHtml(f,'z:'+z.id)).join('')}</div>`:''}<div class="slot-knoppen" style="margin-top:8px">${kiesHtml(`data-zfoto="${z.id}"`,'Foto, bon of offerte toevoegen','Voeg een foto, bon of offerte toe bij '+z.oms)}<button type="button" class="link" data-zaakweg="${z.id}" aria-label="Verwijder ${esc(z.oms)}">Verwijder</button></div></div>`).join('');
+  const tot=S.zaken.reduce((a,z)=>a+z.schade,0), op=S.zaken.filter(z=>z.soort==='Woning (opstal)').reduce((a,z)=>a+z.schade,0), inb=S.zaken.filter(z=>z.soort==='Inboedel').reduce((a,z)=>a+z.schade,0);
+  $('zaakUit').innerHTML=S.zaken.length?`<div class="uit"><table><tr><th>Geschat schadebedrag (eigen schatting)</th><th>Bedrag</th></tr>${op?`<tr><td>Woning (opstal)</td><td>${eur(op)}</td></tr>`:''}${inb?`<tr><td>Inboedel</td><td>${eur(inb)}</td></tr>`:''}${tot-op-inb?`<tr><td>Nog niet ingedeeld</td><td>${eur(tot-op-inb)}</td></tr>`:''}<tr class="tot"><td>Totaal</td><td>${eur(tot)}</td></tr></table></div>`:'<p class="small" style="margin:0">Nog niets toegevoegd.</p>';
+  controle();
+}
+function controle(){ const m=[]; if(!$('sOpstal').checked&&!$('sInboedel').checked) m.push('woning of inboedel'); if(!v('sOorzaak')) m.push('de oorzaak'); if(!v('sDatum')) m.push('de datum'); if(!v('sToedracht')) m.push('wat er is gebeurd'); if(!S.fotos.length&&!S.zaken.some(z=>z.fotos.length)) m.push("foto's"); if(!S.zaken.length) m.push('wat er beschadigd is'); if(!v('mNaam')) m.push('je naam'); if(!v('mAdres')) m.push('het adres'); if(!$('mAkkoord').checked) m.push('de verklaring');
+  if(/Inbraak|Vandalisme/.test(v('sOorzaak'))&&$('sAangifte').value!=='Ja') m.push('de aangifte bij de politie');
+  const el=$('mist'); if(m.length){ el.className='melding let'; el.innerHTML='<b>Nog niet ingevuld:</b> '+esc(m.join(', '))+'. Je kunt het formulier al wel opslaan.'; } else{ el.className='melding ok'; el.textContent='Alles is ingevuld. Sla het formulier op en stuur het naar je verzekeraar of adviseur.'; } }
+function gegevens(){ const d=v('sDatum'), dn=d?new Date(d+'T12:00:00').toLocaleDateString('nl-NL',{day:'numeric',month:'long',year:'numeric'}):''; 
+  return {melder:[['Naam',v('mNaam')],['Adres van de schade',v('mAdres')],['Telefoon',v('mTel')],['E-mail',v('mMail')],['Verzekeraar of adviseur',v('mVerz')],['Polisnummer',v('mPolis')]],
+    schade:[['Schade aan',[$('sOpstal').checked?'woning (opstal)':'',$('sInboedel').checked?'inboedel':''].filter(Boolean).join(' en ')],['Oorzaak',v('sOorzaak')],['Datum en tijdstip',[dn,v('sTijd')?'omstreeks '+v('sTijd')+' uur':''].filter(Boolean).join(', ')],['Waar',v('sWaar')],['Wat is er gebeurd',v('sToedracht')],['Maatregelen om de schade te beperken',v('sMaatregel')],['Veroorzaakt door een ander',$('sDerde').value+(v('sDerdeWie')?': '+v('sDerdeWie'):'')],['Aangifte bij de politie',$('sAangifte').value+(v('sAangifteNr')?': '+v('sAangifteNr'):'')],['Noodreparatie',$('sNood').value],['Eerder dezelfde soort schade',$('sEerder').value]]}; }
+function rapport(){ const g=gegevens(), tot=S.zaken.reduce((a,z)=>a+z.schade,0), rij=r=>r.filter(x=>x[1]).map(x=>`<tr><th style="width:32%;border:0;font-weight:400;color:#5B6773">${esc(x[0])}</th><td style="white-space:pre-wrap">${esc(x[1])}</td></tr>`).join('');
+  opent('Schademelding - '+(v('mAdres')||'adres')+' - '+new Date().toLocaleDateString('nl-NL'),'Schademelding woning en inboedel',v('mAdres')||'Adres niet ingevuld',
+    `<h2>Melder</h2><table>${rij(g.melder)}</table><h2>De schade</h2><table>${rij(g.schade)}</table>
+     <h2>Beschadigd of weg (eigen opgave)</h2>${S.zaken.length?`<table><tr><th>Omschrijving</th><th>Hoort bij</th><th>Jaar</th><th class="r">Aankoop</th><th>Herstel</th><th class="r">Geschatte schade</th></tr>${S.zaken.map(z=>`<tr><td>${esc(z.oms)}${fotoFig(z.fotos.filter(f=>f.url))}${z.fotos.filter(f=>!f.url).map(f=>`<br><span class="hash">Bijlage: ${esc(f.naam)} · ${esc((f.hash||'').slice(0,32))}</span>`).join('')}</td><td>${esc(z.soort)}</td><td>${z.jaar?esc(z.jaar)+oud(z.jaar):'–'}</td><td class="r">${z.aankoop?eur(z.aankoop):'–'}</td><td>${esc(z.herstel)}</td><td class="r">${z.schade?eur(z.schade):'–'}</td></tr>`).join('')}<tr class="tot"><td colspan="5">Totaal geschat</td><td class="r">${eur(tot)}</td></tr></table>`:'<p>Niets opgegeven.</p>'}
+     ${S.fotos.length?`<h2>Foto's van de schade</h2>${fotoFig(S.fotos.filter(f=>f.url))}${S.fotos.filter(f=>!f.url).map(f=>`<p class="hash">Bijlage: ${esc(f.naam)} · ${esc((f.hash||'').slice(0,32))}</p>`).join('')}`:''}
+     <h2>Verklaring</h2><p>${$('mAkkoord').checked?esc(v('mNaam')||'De melder')+' verklaart dit formulier naar waarheid en zo volledig mogelijk te hebben ingevuld.':'De verklaring is niet aangevinkt.'}</p><p style="margin-top:26px">Datum: ........................ &nbsp; Handtekening: ................................................</p>
+     <p class="voet"><b>Toelichting.</b> Dit formulier is door de melder zelf ingevuld met een hulpmiddel van PandWise en is bedoeld om naar de verzekeraar of adviseur te sturen; PandWise heeft niets ontvangen of verstuurd. Schadebedragen zijn een eigen schatting. Bij elke foto staan het tijdstip van toevoegen, de datum van het bestand en het begin van de controlecode (SHA-256) van het oorspronkelijke bestand; die gegevens kunnen onnauwkeurig zijn. Of de schade is gedekt en welk bedrag wordt vergoed, bepaalt de verzekeraar aan de hand van de polisvoorwaarden.</p>`); }
+function tekst(){ const g=gegevens(), r=x=>x.filter(y=>y[1]).map(y=>y[0]+': '+y[1]).join('\n'), tot=S.zaken.reduce((a,z)=>a+z.schade,0), nf=S.fotos.length+S.zaken.reduce((a,z)=>a+z.fotos.length,0);
+  return 'Schademelding woning en inboedel\n\n'+r(g.melder)+'\n\n'+r(g.schade)+'\n\nBeschadigd of weg:\n'+(S.zaken.map(z=>'- '+z.oms+' ('+z.soort+(z.jaar?', uit '+z.jaar:'')+(z.aankoop?', aankoop '+eur(z.aankoop):'')+', '+z.herstel.toLowerCase()+')'+(z.schade?': geschat '+eur(z.schade):'')).join('\n')||'- niets opgegeven')+(tot?'\nTotaal geschat: '+eur(tot):'')+'\n\n'+(nf?'Ik stuur '+nf+(nf===1?' foto of bijlage':" foto's en bijlagen")+' mee.\n\n':'')+($('mAkkoord').checked?'Ik verklaar dat ik deze melding naar waarheid en zo volledig mogelijk heb ingevuld.\n':'')+'\n'+v('mNaam'); }
+async function kopieer(){ const t=tekst(), el=$('kopieMelding'); el.hidden=false; let ok=false; try{ await navigator.clipboard.writeText(t); ok=true; }catch(e){ const ta=document.createElement('textarea'); ta.value=t; ta.setAttribute('aria-hidden','true'); ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select(); try{ ok=document.execCommand('copy'); }catch(_){ } ta.remove(); }
+  el.className='melding '+(ok?'ok':'fout'); el.textContent=ok?"De tekst is gekopieerd. Plak die in een e-mail aan je verzekeraar of adviseur en voeg de foto's zelf toe als bijlage.":'Kopiëren lukte niet in deze browser. Sla het formulier op als pdf.'; }
+$('sOorzaak').addEventListener('change',()=>{ const t=TIPS[v('sOorzaak')], el=$('tips'); el.hidden=!t; el.innerHTML=t?t.map(x=>`<li>${x}</li>`).join(''):''; });
+document.querySelector('main').addEventListener('change',async e=>{ const t=e.target; if(t.type==='file'){ const files=[...t.files]; if(!files.length) return; const doel=t.id==='fotoIn'?S:S.zaken.find(z=>z.id===+t.dataset.zfoto); if(!doel){ return; } for(const f of files) doel.fotos.push(await leesBestand(f)); teken(); return; } controle(); });
+document.querySelector('main').addEventListener('input',controle);
+document.querySelector('main').addEventListener('click',e=>{ const w=e.target.closest('[data-weg]'); if(w){ const [soort,doelId,fid]=w.dataset.weg.split(':'), doel=soort==='f'?S:S.zaken.find(z=>z.id===+doelId); if(doel){ doel.fotos=doel.fotos.filter(f=>f.id!==+fid); teken(); } return; }
+  const zw=e.target.closest('[data-zaakweg]'); if(zw){ S.zaken=S.zaken.filter(z=>z.id!==+zw.dataset.zaakweg); teken(); } });
+$('zaakForm').addEventListener('submit',e=>{ e.preventDefault(); const oms=v('zOms'); if(!oms){ $('zOms').focus(); return; } S.zaken.push({id:++TELLER,oms,soort:$('zSoort').value,jaar:v('zJaar').replace(/\D/g,'').slice(0,4),aankoop:heel(v('zAankoop')),schade:heel(v('zSchade')),herstel:$('zHerstel').value,fotos:[]}); ['zOms','zJaar','zAankoop','zSchade'].forEach(id=>$(id).value=''); teken(); $('zOms').focus(); });
+$('btnRapport').addEventListener('click',rapport); $('btnKopie').addEventListener('click',kopieer);
+window.addEventListener('beforeunload',e=>{ if(S.fotos.length||S.zaken.length||v('sToedracht')){ e.preventDefault(); e.returnValue=''; } });
+/* ---------- dagwaarde: indexering (CBS consumentenprijsindex) en afschrijving ---------- */
+const DW={cpi:null, laatste:null, bezig:null, eigen:false};
+function cpiLaad(){ if(!DW.bezig) DW.bezig=fetch("https://opendata.cbs.nl/ODataApi/odata/83131NED/TypedDataSet?$filter="+encodeURIComponent("Bestedingscategorieen eq 'T001112  ' and substringof('JJ',Perioden)")+"&$select=Perioden,CPI_1",{signal:AbortSignal.timeout(12000)}).then(r=>r.ok?r.json():Promise.reject()).then(j=>{ const m={}; (j.value||[]).forEach(x=>{ const y=+String(x.Perioden).slice(0,4); if(y&&x.CPI_1>0) m[y]=+x.CPI_1; }); const jaren=Object.keys(m).map(Number); if(!jaren.length) throw 0; DW.cpi=m; DW.laatste=Math.max(...jaren); }).catch(()=>{ DW.cpi=false; }); return DW.bezig; }
+async function dwReken(bron){
+  const el=$('dwUit'), aankoop=heel($('dwAankoop').value), jaar=+$('dwJaar').value.replace(/\D/g,''), nu=new Date().getFullYear(), pct=dec($('dwPct').value);
+  if(bron==='nieuw') DW.eigen=!!$('dwNieuw').value; let index=null;
+  if(aankoop&&jaar>=1900&&jaar<=nu){ await cpiLaad(); if(DW.cpi){ const van=DW.cpi[Math.min(jaar,DW.laatste)]||null; if(van) index={factor:DW.cpi[DW.laatste]/van, van:Math.min(jaar,DW.laatste), tot:DW.laatste}; } if(index&&!DW.eigen) $('dwNieuw').value=Math.round(aankoop*index.factor).toLocaleString('nl-NL'); }
+  const nieuw=heel($('dwNieuw').value);
+  if(!nieuw||!jaar||jaar<1900||jaar>nu){ el.innerHTML=aankoop&&jaar>=1900&&jaar<=nu&&!index&&!nieuw?'<div class="melding let">De prijsindex van het CBS is niet beschikbaar'+(DW.cpi&&jaar<1996?' voor jaren voor 1996':'')+'. Vul de nieuwwaarde van nu zelf in.</div>':''; return; }
+  const oud=nu-jaar, af=Math.min(100,pct*oud), dag=nieuw*(1-af/100), deel=Math.round(100-af);
+  el.innerHTML='<div class="uit"><table><tr><th>Onderdeel</th><th>Bedrag</th></tr>'+(aankoop?`<tr><td>Aankoopbedrag in ${jaar}</td><td>${eur(aankoop)}</td></tr>`:'')+`<tr><td>Nieuwwaarde nu${index&&!DW.eigen?' (geïndexeerd met de CBS-prijsindex '+index.van+'–'+index.tot+', +'+((index.factor-1)*100).toLocaleString('nl-NL',{maximumFractionDigits:1})+'%)':' (eigen opgave)'}</td><td>${eur(nieuw)}</td></tr>`+(pct?`<tr><td>Afschrijving: ${oud} jaar × ${pct.toLocaleString('nl-NL')}% = ${af.toLocaleString('nl-NL',{maximumFractionDigits:1})}%</td><td>− ${eur(nieuw-dag)}</td></tr><tr class="tot"><td>Indicatie dagwaarde (${deel}% van de nieuwwaarde)</td><td>${eur(dag)}</td></tr>`:'')+'</table></div>'+(pct?`<div class="melding ${deel<40?'let':'ok'}">${deel<40?'De dagwaarde is minder dan 40% van de nieuwwaarde. Veel inboedelverzekeringen vergoeden dan de dagwaarde in plaats van de nieuwwaarde.':'De dagwaarde is 40% of meer van de nieuwwaarde. Veel inboedelverzekeringen vergoeden dan de nieuwwaarde.'} Kijk in je polisvoorwaarden wat voor jou geldt.</div>`:'<div class="melding">Vul het afschrijvingspercentage per jaar in om de dagwaarde te zien.</div>');
+}
+['dwAankoop','dwJaar','dwPct'].forEach(id=>$(id).addEventListener('input',()=>dwReken())); $('dwNieuw').addEventListener('input',()=>dwReken('nieuw'));
+teken();
+})();
+</script>
+</body>
+</html>

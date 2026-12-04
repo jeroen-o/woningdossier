@@ -103,6 +103,22 @@
   .foto .badges{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 6px}
   .acties{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
   .stappen{margin:0;padding-left:20px} .stappen li{margin:3px 0}
+  .info{margin-top:8px;border-top:1px dashed var(--line);padding-top:2px}
+  .info>summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--primary-2);min-height:36px;display:flex;align-items:center;gap:8px}
+  .info>summary:focus-visible{outline:3px solid rgba(229,161,56,.95);outline-offset:2px;border-radius:6px}
+  .info-rij{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px;margin:6px 0 8px;align-items:end}
+  @media(max-width:520px){.info-rij{grid-template-columns:1fr}}
+  .docs{list-style:none;margin:4px 0 6px;padding:0;font-size:13px}.docs li{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:center;border-top:1px solid var(--line);padding:4px 0;overflow-wrap:anywhere}.docs code{font-size:11px;color:var(--muted)}
+  .meters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px}
+  @media(max-width:600px){.meters{grid-template-columns:1fr}}
+  .meters>div{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff}.meters .small{display:block;margin-top:4px;min-height:18px}
+  .verkl{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff;margin:0 0 14px}
+  .verkl h3{margin:0 0 8px}
+  .vink{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:14.5px;color:var(--text);margin:10px 0}.vink input{width:24px;height:24px;flex:0 0 24px;margin:1px 0 0;accent-color:var(--primary)}
+  #sig{display:block;width:100%;max-width:520px;height:auto;aspect-ratio:3/1;border:1px dashed #8A97A5;border-radius:10px;background:#fff;touch-action:none;cursor:crosshair}
+  .mk-dlg{width:min(96vw,860px);max-height:96vh;border:0;border-radius:16px;padding:14px;overflow:auto}.mk-dlg::backdrop{background:rgba(0,20,40,.75)}
+  .mk-balk{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}.mk-balk button{min-height:44px;padding:8px 14px}
+  #mkCanvas{display:block;max-width:100%;max-height:62vh;margin:0 auto;border-radius:10px;touch-action:none;cursor:crosshair;background:#000}
   footer{max-width:980px;margin:0 auto;padding:0 16px 40px;font-size:13px;color:var(--muted)}
   @media print{header,.acties,.kies,button{display:none!important}}
 </style>
@@ -122,8 +138,9 @@
       <li>Maak per onderdeel een foto met de knop "Maak foto met camera". Sta de camera en de locatie toe. Zo'n foto is aantoonbaar nu en hier genomen. Een foto uit je galerij kiezen kan ook, maar die telt minder zwaar.</li>
       <li>PandWise leest uit elke foto wanneer en waar die is genomen en vergelijkt dat met het adres.</li>
       <li>Sla het fotodossier op als pdf en deel het met je adviseur of makelaar. Met deze foto's kan die de staat van de woning beoordelen.</li>
+      <li>Niet in één keer klaar? Bewaar het dossier als bestand en laad het later weer in.</li>
     </ol>
-    <p class="small" style="margin:10px 0 0"><b>De foto's blijven op je eigen toestel.</b> Er wordt niets naar PandWise of een server gestuurd en er wordt niets bewaard: sluit je dit tabblad, dan is alles weg. Alleen de postcode en het huisnummer gaan naar de adresdienst van de overheid (PDOK) om het adres op te zoeken.</p>
+    <p class="small" style="margin:10px 0 0"><b>De foto's blijven op je eigen toestel.</b> Er wordt niets naar PandWise of een server gestuurd en er wordt niets bewaard: sluit je dit tabblad, dan is alles weg, tenzij je het dossier zelf als bestand bewaart. Dat bestand kun je later weer inladen om verder te gaan. Alleen de postcode en het huisnummer gaan naar de adresdienst van de overheid (PDOK) om het adres op te zoeken.</p>
     <div class="waarom">
       <h3>Waarom een eigen woningdossier?</h3>
       <ul><li><b>Bij verkoop</b> laat je zien in welke staat de woning was en wat je hebt gemeld.</li><li><b>Bij schade</b> kun je je verzekeraar laten zien hoe de woning er op dat moment uitzag.</li></ul>
@@ -138,9 +155,9 @@
       <h3>2. Foto's maken</h3>
       <ul><li>Kies bij een onderdeel "Maak foto met camera". Sta de camera toe. Je ziet het beeld en daaronder hoe dicht je bij het adres bent.</li><li>Kies "Maak foto". Je kunt er meer achter elkaar maken. Kies "Klaar" als het onderdeel af is.</li><li>Heb je al foto's? Met "Kies uit galerij" voeg je die toe. Ze tellen minder zwaar, omdat niet vaststaat waar en wanneer ze zijn gemaakt.</li><li>Fotografeer eerst het geheel en daarna de details. Bij meters en typeplaatjes: dichtbij, recht van voren, zonder flits als die spiegelt.</li><li>Onderdelen met "als die er is" sla je over als je woning ze niet heeft. Heb je er meer van, zoals een tweede toilet, een derde slaapkamer of een extra schuur? Kies dan bij dat onderdeel "+ Nog een". Een ruimte die helemaal ontbreekt in de lijst voeg je onderaan toe.</li></ul>
       <h3>3. De staat van de woning</h3>
-      <ul><li>Geef per onderdeel aan hoe het erbij staat en licht dat kort toe. "Weet ik niet" is ook een antwoord.</li><li>Zie je een gebrek, zoals vocht, lekkage of achterstallig onderhoud? Voeg het toe bij "Gebreken en foto's" en maak er een foto van.</li></ul>
+      <ul><li>Geef per onderdeel aan hoe het erbij staat en licht dat kort toe. "Weet ik niet" is ook een antwoord.</li><li>Zie je een gebrek, zoals vocht, lekkage of achterstallig onderhoud? Voeg het toe bij "Gebreken en foto's" en maak er een foto van. Met "Markeer op foto" zet je een pijl of cirkel op de plek van het gebrek.</li><li>Onder elk onderdeel staat "Plaatsing, onderhoud en documenten". Vul daar het jaar van plaatsing en de laatste onderhoudsbeurt in en voeg de factuur, het garantiebewijs of het onderhoudscontract toe. Van een document leggen we de naam en een controlecode vast; het bestand zelf bewaar je zelf.</li><li>Noteer de meterstanden. Het tijdstip waarop je ze invult, wordt vastgelegd.</li></ul>
       <h3>4. Opslaan en delen</h3>
-      <ul><li>Kies "Fotodossier afdrukken / opslaan als PDF" en bewaar het bestand. Stuur dat naar je adviseur of makelaar.</li><li>Sluit het tabblad pas als je het bestand hebt opgeslagen: daarna is alles weg.</li></ul>
+      <ul><li>Kies "Fotodossier afdrukken / opslaan als PDF" en bewaar het bestand. Stuur dat naar je adviseur of makelaar.</li><li>Vul je naam in en bevestig dat je het dossier naar waarheid hebt ingevuld. Een handtekening zetten kan, maar hoeft niet.</li><li>Wil je later verder? Kies "Bewaar dossier als bestand". Bij "1. Het adres" laad je dat bestand weer in met "Verder met een bewaard dossier". In het bestand zitten de verkleinde foto's en al je antwoorden, niet de oorspronkelijke fotobestanden en documenten.</li><li>Sluit het tabblad pas als je het bestand hebt opgeslagen: daarna is alles weg.</li></ul>
       <h3>Wat betekenen de kleuren?</h3>
       <ul><li><span class="badge groen">Groen</span> de plaats of tijd klopt met het adres en het moment.</li><li><span class="badge geel">Geel</span> in de buurt, of de foto is al wat ouder.</li><li><span class="badge rood">Rood</span> niet op het adres, of het tijdstip klopt niet.</li><li><span class="badge grijs">Grijs</span> het gegeven ontbreekt.</li></ul>
       <h3>Als iets niet lukt</h3>
@@ -162,6 +179,8 @@
     <div id="adresMelding" class="melding" role="status" aria-live="polite">Nog geen adres opgezocht.</div>
     <div class="acties"><button type="button" class="sec" id="btnLocatie">Deel de locatie van dit toestel</button></div>
     <div id="locMelding" class="melding" role="status" aria-live="polite">De locatie van dit toestel is nog niet gedeeld. Die wordt vastgelegd bij elke upload.</div>
+    <div class="acties" style="margin-top:14px"><label class="knop sec kies"><span>Verder met een bewaard dossier</span><input type="file" id="laadBestand" accept=".json,application/json" aria-label="Laad een eerder bewaard dossierbestand"></label></div>
+    <div id="laadMelding" class="melding" role="status" aria-live="polite" hidden></div>
   </section>
 
   <section class="panel" aria-labelledby="fotoKop">
@@ -199,16 +218,31 @@
       <button type="submit" class="sec">Gebrek toevoegen</button>
     </form>
     <div id="gebreken"></div>
+    <h3 style="margin-top:20px">Meterstanden</h3>
+    <p class="small" style="margin:2px 0 8px">Vul in wat je kunt aflezen. Het tijdstip van invullen wordt vastgelegd. Maak ook een foto van de meter bij "Meters en installaties".</p>
+    <div id="meters" class="meters"></div>
   </section>
 
   <section class="panel groen" aria-labelledby="klaarKop">
     <h2 id="klaarKop">4. Fotodossier opslaan</h2>
     <p class="sub">Het dossier bevat per foto een verkleinde afbeelding, het tijdstip en de locatie van de foto en van de upload, de afstand tot het adres en een controlecode van het bestand. Ook je antwoorden over de staat en de gebreken staan erin.</p>
+    <div class="verkl">
+      <h3>Verklaring</h3>
+      <div class="info-rij" style="margin-top:0"><div><label for="vNaam">Je naam</label><input type="text" id="vNaam" autocomplete="name" maxlength="80"></div>
+        <div><label for="vRol">Ik ben</label><select id="vRol"><option value="">Kies…</option><option>Eigenaar of bewoner</option><option>Koper</option><option>Huurder</option><option>Adviseur</option><option>Makelaar</option><option>Anders</option></select></div></div>
+      <label class="vink" for="vAkkoord"><input type="checkbox" id="vAkkoord"><span>Ik verklaar dat ik dit dossier naar waarheid en zo volledig mogelijk heb ingevuld en dat ik de foto's zelf heb gemaakt of gekozen.</span></label>
+      <label for="sig" id="sigLabel">Handtekening (niet verplicht): teken met je vinger of muis</label>
+      <canvas id="sig" width="900" height="300" role="img" aria-labelledby="sigLabel"></canvas>
+      <div class="acties"><button type="button" class="link" id="sigWis">Handtekening wissen</button></div>
+      <p class="small" style="margin:6px 0 0">Dit is een eigen verklaring en geen gekwalificeerde elektronische handtekening.</p>
+    </div>
     <div class="acties">
       <button type="button" id="btnRapport" disabled>Fotodossier afdrukken / opslaan als PDF</button>
+      <button type="button" class="sec" id="btnBewaar" disabled>Bewaar dossier als bestand</button>
       <button type="button" class="sec" id="btnLog" disabled>Download logboek (CSV)</button>
     </div>
-    <p class="small" style="margin:12px 0 0"><b>Wat dit wel en niet bewijst.</b> Tijdstip en locatie komen uit de foto zelf (de gegevens die de camera opslaat) en uit je toestel op het moment van uploaden. Die gegevens kunnen ontbreken, onnauwkeurig zijn of zijn aangepast; binnenshuis wijkt gps al snel tientallen meters af. Het fotodossier is een hulpmiddel en geen bewijs, geen bouwkundige keuring en geen taxatie.</p>
+    <p class="small" style="margin:10px 0 0">Met "Bewaar dossier als bestand" ga je later verder: laad het bestand in bij "1. Het adres". In het bestand zitten de verkleinde foto's en je antwoorden; de oorspronkelijke fotobestanden en documenten bewaar je zelf.</p>
+    <p class="small" style="margin:12px 0 0"><b>Wat dit wel en niet bewijst.</b> Tijdstip en locatie komen uit de foto zelf (de gegevens die de camera opslaat) en uit je toestel op het moment van uploaden. Die gegevens kunnen ontbreken, onnauwkeurig zijn of zijn aangepast; binnenshuis wijkt gps al snel tientallen meters af. Een dossierbestand dat je bewaart en weer inlaadt, kan tussendoor zijn aangepast. Het fotodossier is een hulpmiddel en geen bewijs, geen bouwkundige keuring en geen taxatie.</p>
   </section>
 </main>
 <footer>PandWise · <a href="/">pandwise.nl</a> · Foto's van een woning en hun locatie zijn persoonsgegevens. Deel het fotodossier alleen met wie het nodig heeft.</footer>
@@ -222,7 +256,10 @@ const LS='https://api.pdok.nl/bzk/locatieserver/search/v3_1/free';
 const OP_ADRES=75, IN_BUURT=300;   // meter; gps is binnenshuis vaak tientallen meters onnauwkeurig
 
 /* ---------- toestand (alleen in het geheugen) ---------- */
-const S={adres:null, toestel:null, slots:[], fotos:[], teller:0, dicht:{}, staat:{}};
+const S={adres:null, toestel:null, slots:[], fotos:[], teller:0, dicht:{}, staat:{}, info:{}, docs:[], meters:{}, verklaring:{}, open:{}, geladen:null};
+const DOC_SOORT=['Factuur','Garantiebewijs','Onderhoudscontract','Keuringsrapport','Handleiding','Anders'];
+const METERS=[['el-normaal','Stroom verbruik, normaal tarief','kWh'],['el-dal','Stroom verbruik, dal tarief','kWh'],['terug-normaal','Stroom teruglevering, normaal tarief','kWh'],['terug-dal','Stroom teruglevering, dal tarief','kWh'],['gas','Gas','m³'],['water','Water','m³'],['warmte','Stadsverwarming','GJ']];
+const GROEPNAMEN=['Buitenkant','Meters en installaties','Binnen','Gebreken'];
 const STAAT_OPTIES=['','Goed','Redelijk','Matig','Slecht','Weet ik niet','Niet aanwezig'];
 const VRAGEN_BOUW=[['fundering','Fundering','Scheuren, scheefstand, eerder onderzoek of herstel'],['kruipruimte','Kruipruimte','Vocht, water, staat van balken en leidingen'],['vloeren','Vloeren','Doorbuigen, kraken, vochtplekken'],['muren','Muren','Scheuren, vocht, loszittend stucwerk'],['metselwerk','Metsel- en voegwerk','Uitgespoelde voegen, scheuren, loszittende stenen'],['dak','Dak','Dakbedekking, lekkage, isolatie'],['goten','Goten','Lekkage, verstopping, roest'],['schoorstenen','Schoorstenen','Voegwerk, loodslabben, scheefstand'],['kozijnen','Kozijnen','Houtrot, klemmen, soort glas'],['schilderwerk','Schilderwerk','Bladderen, laatste schilderbeurt']];
 const VRAGEN_INST=[['cv','Cv-ketel','Bouwjaar, onderhoud, storingen'],['elektra','Elektra','Groepenkast, aardlekschakelaars, oude bedrading'],['leidingwerk','Leidingwerk','Water- en gasleidingen: materiaal, lekkage'],['riolering','Riolering','Verstopping, stank, materiaal'],['ventilatie','Ventilatie','Natuurlijk of mechanisch, werkt het'],['sanitair','Sanitair','Kranen, toilet, douche, kitnaden']];
@@ -358,20 +395,34 @@ function slotHtml(s){
   return `<div class="slot" id="slot-${esc(s.id)}"><div class="slot-kop"><div><h3>${esc(s.naam)} ${fotos.length?`<span class="badge groen">${fotos.length} foto${fotos.length>1?"'s":''}</span>`:s.optie?'<span class="badge grijs">als die er is</span>':'<span class="badge geel">nog geen foto</span>'}</h3>${s.hint?`<p>${esc(s.hint)}</p>`:''}</div>
     <div class="slot-knoppen"><button type="button" data-camera="${esc(s.id)}" aria-label="Maak nu een foto met de camera voor ${esc(s.naam)}">Maak foto met camera</button>
     <label class="knop sec kies"><span>Kies uit galerij</span><input type="file" accept="image/*" multiple data-slot="${esc(s.id)}" aria-label="Kies een foto uit de galerij voor ${esc(s.naam)}"></label>${s.groep!=='Gebreken'?`<button type="button" class="link" data-nogeen="${esc(s.id)}" aria-label="Voeg nog een onderdeel ${esc(basisNaam(s.naam))} toe">+ Nog een ${esc(basisNaam(s.naam).toLowerCase())}</button>`:''}${s.eigen?`<button type="button" class="link" data-slotweg="${esc(s.id)}" aria-label="Verwijder onderdeel ${esc(s.naam)}">Verwijder onderdeel</button>`:''}</div></div>
-    ${fotos.length?`<div class="fotos">${fotos.map(fotoHtml).join('')}</div>`:''}</div>`;
+    ${fotos.length?`<div class="fotos">${fotos.map(fotoHtml).join('')}</div>`:''}${s.groep!=='Gebreken'?infoHtml(s):''}</div>`;
 }
+function infoHtml(s){
+  const id=esc(s.id), v=S.info[s.id]||{}, dd=S.docs.filter(d=>d.slot===s.id), n=(v.jaar?1:0)+(v.onderhoud?1:0);
+  return `<details class="info" data-info="${id}"${S.open[s.id]?' open':''}><summary>Plaatsing, onderhoud en documenten${n||dd.length?` <span class="badge groen">${[n?'ingevuld':'',dd.length?dd.length+(dd.length===1?' document':' documenten'):''].filter(Boolean).join(' · ')}</span>`:''}</summary>
+    <div class="info-rij"><div><label for="ij-${id}">Jaar van plaatsing of bouw</label><input type="text" inputmode="numeric" maxlength="4" id="ij-${id}" data-infoslot="${id}" data-infoveld="jaar" value="${esc(v.jaar||'')}" placeholder="Bijvoorbeeld 2019"></div>
+      <div><label for="io-${id}">Laatste onderhoud of keuring</label><input type="text" maxlength="60" id="io-${id}" data-infoslot="${id}" data-infoveld="onderhoud" value="${esc(v.onderhoud||'')}" placeholder="Bijvoorbeeld maart 2026, door installateur"></div></div>
+    <div class="info-rij"><div><label for="ds-${id}">Soort document</label><select id="ds-${id}">${DOC_SOORT.map(o=>`<option>${o}</option>`).join('')}</select></div>
+      <div><label class="knop sec kies" style="width:100%"><span>Voeg document toe</span><input type="file" accept="application/pdf,image/*" multiple data-doc="${id}" aria-label="Voeg een document toe bij ${esc(s.naam)}"></label></div></div>
+    ${dd.length?`<ul class="docs">${dd.map(d=>`<li><b>${esc(d.soort)}</b><span>${esc(d.naam)} · ${fmtGrootte(d.grootte)}</span><code title="Controlecode (SHA-256)">${esc((d.hash||'').slice(0,16))}…</code><button type="button" class="link" data-docweg="${d.id}" aria-label="Verwijder document ${esc(d.naam)}">Verwijderen</button></li>`).join('')}</ul>`:''}</details>`;
+}
+async function voegDoc(slotId,files,soort){
+  for(const file of [...files]){ S.docs.push({id:++S.teller, slot:slotId, naam:file.name||'document', grootte:file.size, type:file.type||'', soort, hash:await sha256(file), toegevoegd:new Date()}); }
+  S.open[slotId]=true; teken();
+}
+function knoppen(){ const klaar=S.fotos.some(f=>!f.bezig), iets=klaar||heeftAntwoorden(); $('btnLog').disabled=!klaar; $('btnRapport').disabled=!iets; $('btnBewaar').disabled=!(iets||S.adres); }
 function fotoHtml(f){
   if(f.bezig) return `<div class="foto"><div class="geenbeeld">Bezig…</div><div><p class="naam">${esc(f.naam)}</p><p class="small" style="margin:0">Gegevens uitlezen…</p></div></div>`;
   const lf=oordeelLocatie(f.gps,f.gpsFout), lu=oordeelLocatie(f.uploadLoc,f.uploadLoc&&f.uploadLoc.nauwkeurig), t=oordeelTijd(f);
-  return `<div class="foto">${f.beeld?`<img src="${f.beeld.url}" alt="Foto ${esc(f.naam)}">`:'<div class="geenbeeld">Geen voorbeeld mogelijk</div>'}
+  return `<div class="foto">${f.beeld?`<img src="${f.markUrl||f.beeld.url}" alt="Foto ${esc(f.naam)}${f.markUrl?' met markering':''}">`:'<div class="geenbeeld">Geen voorbeeld mogelijk</div>'}
     <div><p class="naam">${esc(f.naam)} <span class="small">· ${fmtGrootte(f.grootte)}</span></p>
-      <div class="badges">${f.live?'<span class="badge groen">Live genomen in deze pagina</span>':'<span class="badge grijs">Gekozen bestand</span>'}<span class="badge ${lf.kl}">Foto: ${esc(f.gps?lf.t:'geen locatie in de foto')}</span><span class="badge ${lu.kl}">Upload: ${esc(f.uploadLoc?lu.t:'geen locatie van het toestel')}</span><span class="badge ${t.kl}">${esc(t.t)}</span></div>
+      <div class="badges">${f.live?'<span class="badge groen">Live genomen in deze pagina</span>':'<span class="badge grijs">Gekozen bestand</span>'}<span class="badge ${lf.kl}">Foto: ${esc(f.gps?lf.t:'geen locatie in de foto')}</span><span class="badge ${lu.kl}">Upload: ${esc(f.uploadLoc?lu.t:'geen locatie van het toestel')}</span><span class="badge ${t.kl}">${esc(t.t)}</span>${f.markUrl?'<span class="badge geel">Met markering</span>':''}</div>
       <dl><dt>Genomen op</dt><dd>${f.genomen?esc(fmtDatum(f.genomen))+(f.live?' <span class="small">(klok van dit toestel)</span>':f.offset?'':' <span class="small">(tijd van de camera)</span>'):'niet in de foto vastgelegd'}</dd>
         <dt>Locatie foto</dt><dd>${f.gps?esc(fmtGps(f.gps))+(f.live&&f.gpsFout?' <span class="small">(± '+Math.round(f.gpsFout)+' m, toestel op het moment van de foto)</span>':''):f.live?'toestel deelde geen locatie':'niet in de foto vastgelegd'}</dd>
         <dt>Geüpload op</dt><dd>${esc(fmtDatum(f.upload))}</dd>
         <dt>Locatie upload</dt><dd>${f.uploadLoc?esc(fmtGps(f.uploadLoc))+' <span class="small">(± '+Math.round(f.uploadLoc.nauwkeurig)+' m)</span>':'niet gedeeld'}</dd>
         ${f.toestelNaam?`<dt>Camera</dt><dd>${esc(f.toestelNaam)}</dd>`:''}</dl>
-      ${f.live&&f.blobUrl?`<a class="link-a" href="${f.blobUrl}" download="${esc(f.naam)}">Bewaar foto</a> `:''}<button type="button" class="link" data-weg="${f.id}" aria-label="Verwijder foto ${esc(f.naam)}">Verwijderen</button></div></div>`;
+      ${f.live&&f.blobUrl?`<a class="link-a" href="${f.blobUrl}" download="${esc(f.naam)}">Bewaar foto</a> `:''}${f.beeld?`<button type="button" class="link" data-markeer="${f.id}" aria-label="Markeer een plek op foto ${esc(f.naam)}">${f.markUrl?'Markering aanpassen':'Markeer op foto'}</button> `:''}<button type="button" class="link" data-weg="${f.id}" aria-label="Verwijder foto ${esc(f.naam)}">Verwijderen</button></div></div>`;
 }
 function teken(){
   const groepen=[...new Set(S.slots.filter(s=>s.groep!=='Gebreken').map(s=>s.groep))];
@@ -385,7 +436,7 @@ function teken(){
   { const mist=verplicht.filter(s=>!S.fotos.some(f=>f.slot===s.id)), el=$('nogTeDoen');
     if(!mist.length){ el.className='melding ok'; el.textContent='Van alle vaste onderdelen is een foto gemaakt. Voeg waar dat past ook de onderdelen toe met "als die er is".'; }
     else{ el.className='melding let'; el.innerHTML='<b>Nog geen foto van:</b> '+mist.map(s=>`<a href="#slot-${esc(s.id)}">${esc(s.naam)}</a>`).join(', ')+'.'; } }
-  $('btnLog').disabled=!klaar.length; $('btnRapport').disabled=!(klaar.length||heeftAntwoorden());
+  knoppen();
 }
 
 /* ---------- onderdelen vermenigvuldigen (tweede toilet, derde slaapkamer, …) ---------- */
@@ -398,7 +449,7 @@ function nogEen(slotId){
 }
 
 /* ---------- vragen over de staat ---------- */
-function heeftAntwoorden(){ return Object.values(S.staat).some(v=>v&&(v.oordeel||v.toel))||S.slots.some(s=>s.groep==='Gebreken'); }
+function heeftAntwoorden(){ return Object.values(S.staat).some(v=>v&&(v.oordeel||v.toel))||S.slots.some(s=>s.groep==='Gebreken')||Object.values(S.info).some(v=>v&&(v.jaar||v.onderhoud))||S.docs.length>0||Object.keys(S.meters).length>0||!!(S.verklaring.naam||S.verklaring.akkoord||S.verklaring.handtekening); }
 function bouwVragen(el,lijst,pref){
   el.innerHTML=lijst.map(([id,naam,hint])=>`<div class="vraag"><div class="vnaam" id="vn-${pref}-${id}">${esc(naam)}<span>${esc(hint)}</span></div>
     <div><label for="vo-${pref}-${id}">Staat</label><select id="vo-${pref}-${id}" data-staat="${pref}-${id}" data-veld="oordeel" aria-describedby="vn-${pref}-${id}">${STAAT_OPTIES.map(o=>`<option value="${o}">${o||'Kies…'}</option>`).join('')}</select></div>
@@ -438,14 +489,102 @@ async function camFoto(){
   const [hash,beeld]=await Promise.all([sha256(blob),verklein(blob)]); f.hash=hash; f.beeld=beeld; f.bezig=false; teken();
 }
 
+/* ---------- markering op een foto (het origineel blijft bewaard) ---------- */
+const MK={f:null, img:null, vormen:[], tool:'pijl', cur:null};
+function tekenVormen(x,w,vormen){ const d=Math.max(4,w/160); x.lineCap='round'; x.lineJoin='round';
+  for(const [kleur,dik] of [['#fff',d+3],['#D7261E',d]]){ x.strokeStyle=kleur; x.lineWidth=dik;
+    for(const v of vormen){ const p=v.p; if(!p||p.length<2) continue; const [a,b]=p[0],[c,e]=p[p.length-1]; x.beginPath();
+      if(v.t==='cirkel'){ x.ellipse((a+c)/2,(b+e)/2,Math.max(2,Math.abs(c-a)/2),Math.max(2,Math.abs(e-b)/2),0,0,Math.PI*2); }
+      else if(v.t==='pijl'){ const h=Math.atan2(e-b,c-a), L=d*4.5; x.moveTo(a,b); x.lineTo(c,e); x.moveTo(c-L*Math.cos(h-.5),e-L*Math.sin(h-.5)); x.lineTo(c,e); x.lineTo(c-L*Math.cos(h+.5),e-L*Math.sin(h+.5)); }
+      else{ x.moveTo(a,b); for(const q of p.slice(1)) x.lineTo(q[0],q[1]); }
+      x.stroke(); } } }
+function mkTeken(){ const c=$('mkCanvas'), x=c.getContext('2d'); x.clearRect(0,0,c.width,c.height); x.drawImage(MK.img,0,0,c.width,c.height); tekenVormen(x,c.width,MK.cur?[...MK.vormen,MK.cur]:MK.vormen); $('mkTel').textContent=MK.vormen.length?MK.vormen.length+(MK.vormen.length===1?' markering':' markeringen'):'Nog geen markering'; }
+function mkTool(t){ MK.tool=t; document.querySelectorAll('[data-mktool]').forEach(b=>{ const aan=b.dataset.mktool===t; b.setAttribute('aria-pressed',aan); b.classList.toggle('sec',!aan); }); }
+function mkOpen(id){
+  const f=S.fotos.find(x=>x.id===id); if(!f||!f.beeld) return;
+  let dlg=$('mkDlg');
+  if(!dlg){ dlg=document.createElement('dialog'); dlg.id='mkDlg'; dlg.className='mk-dlg'; dlg.setAttribute('aria-label','Markering op de foto zetten');
+    dlg.innerHTML='<div class="cam-kop"><h3>Markeer op de foto</h3><button type="button" class="sec" id="mkAnnuleer">Annuleren</button></div><div class="mk-balk" role="group" aria-label="Soort markering"><button type="button" data-mktool="pijl">Pijl</button><button type="button" data-mktool="cirkel">Cirkel</button><button type="button" data-mktool="lijn">Vrije lijn</button><button type="button" class="sec" id="mkTerug">Laatste weg</button><button type="button" class="sec" id="mkLeeg">Alles weg</button></div><canvas id="mkCanvas" role="img" aria-label="De foto; sleep om een markering te zetten"></canvas><div class="cam-acties"><button type="button" id="mkKlaar">Opslaan</button><span class="small" id="mkTel" aria-live="polite"></span></div><p class="small" style="margin:8px 0 0">Sleep over de foto om een pijl, cirkel of lijn te zetten. De oorspronkelijke foto en de controlecode blijven ongewijzigd; het dossier vermeldt dat er een markering op staat.</p>';
+    document.body.appendChild(dlg);
+    const c=$('mkCanvas'), pos=e=>{ const r=c.getBoundingClientRect(); return [Math.round((e.clientX-r.left)*c.width/r.width),Math.round((e.clientY-r.top)*c.height/r.height)]; };
+    c.addEventListener('pointerdown',e=>{ e.preventDefault(); try{ c.setPointerCapture(e.pointerId); }catch(_){} const p=pos(e); MK.cur={t:MK.tool,p:[p,p]}; mkTeken(); });
+    c.addEventListener('pointermove',e=>{ if(!MK.cur) return; const p=pos(e); if(MK.cur.t==='lijn') MK.cur.p.push(p); else MK.cur.p[1]=p; mkTeken(); });
+    const los=()=>{ if(!MK.cur) return; const p=MK.cur.p, a=p[0], b=p[p.length-1]; if(Math.hypot(b[0]-a[0],b[1]-a[1])>6||p.length>4) MK.vormen.push(MK.cur); MK.cur=null; mkTeken(); };
+    c.addEventListener('pointerup',los); c.addEventListener('pointercancel',los);
+    dlg.querySelectorAll('[data-mktool]').forEach(b=>b.addEventListener('click',()=>mkTool(b.dataset.mktool)));
+    $('mkTerug').addEventListener('click',()=>{ MK.vormen.pop(); mkTeken(); }); $('mkLeeg').addEventListener('click',()=>{ MK.vormen=[]; mkTeken(); });
+    $('mkAnnuleer').addEventListener('click',()=>dlg.close());
+    $('mkKlaar').addEventListener('click',()=>{ const g=MK.f; MK.cur=null; mkTeken(); g.vormen=MK.vormen.map(v=>({t:v.t,p:v.p.map(q=>[q[0],q[1]])})); g.markUrl=g.vormen.length?$('mkCanvas').toDataURL('image/jpeg',0.85):null; dlg.close(); teken(); }); }
+  MK.f=f; MK.vormen=(f.vormen||[]).map(v=>({t:v.t,p:v.p.map(q=>[q[0],q[1]])})); MK.cur=null; mkTool(MK.tool);
+  const img=new Image(); img.onload=()=>{ MK.img=img; const c=$('mkCanvas'); c.width=img.naturalWidth; c.height=img.naturalHeight; mkTeken(); if(!dlg.open) dlg.showModal(); }; img.src=f.beeld.url;
+}
+
+/* ---------- meterstanden en verklaring ---------- */
+function bouwMeters(){ $('meters').innerHTML=METERS.map(([id,naam,eenheid])=>`<div><label for="mt-${id}">${esc(naam)} (${eenheid})</label><input type="text" inputmode="decimal" id="mt-${id}" data-meter="${id}" maxlength="12" placeholder="Stand op de meter"><span class="small" id="mtt-${id}" aria-live="polite"></span></div>`).join(''); }
+function meterTijden(){ METERS.forEach(([id])=>{ const m=S.meters[id], el=$('mtt-'+id); if(el) el.textContent=m?'Vastgelegd op '+fmtDatum(m.tijd):''; }); }
+const sigCtx=()=>{ const x=$('sig').getContext('2d'); x.lineWidth=4; x.lineCap='round'; x.lineJoin='round'; x.strokeStyle='#003057'; return x; };
+function sigInit(){ const c=$('sig'); let bezig=false, x=null; const pos=e=>{ const r=c.getBoundingClientRect(); return [(e.clientX-r.left)*c.width/r.width,(e.clientY-r.top)*c.height/r.height]; };
+  c.addEventListener('pointerdown',e=>{ e.preventDefault(); try{ c.setPointerCapture(e.pointerId); }catch(_){} bezig=true; x=sigCtx(); const [a,b]=pos(e); x.beginPath(); x.moveTo(a,b); x.lineTo(a+.5,b+.5); x.stroke(); });
+  c.addEventListener('pointermove',e=>{ if(!bezig) return; const [a,b]=pos(e); x.lineTo(a,b); x.stroke(); });
+  const los=()=>{ if(!bezig) return; bezig=false; S.verklaring.handtekening=c.toDataURL('image/png'); S.verklaring.tijd=new Date(); knoppen(); };
+  c.addEventListener('pointerup',los); c.addEventListener('pointercancel',los);
+  $('sigWis').addEventListener('click',()=>{ c.getContext('2d').clearRect(0,0,c.width,c.height); delete S.verklaring.handtekening; knoppen(); });
+  const veld=()=>{ S.verklaring.naam=$('vNaam').value.trim(); S.verklaring.rol=$('vRol').value; S.verklaring.akkoord=$('vAkkoord').checked; S.verklaring.tijd=new Date(); knoppen(); };
+  $('vNaam').addEventListener('input',veld); $('vRol').addEventListener('change',veld); $('vAkkoord').addEventListener('change',veld);
+}
+
+/* ---------- dossier bewaren als bestand en weer inladen ---------- */
+function bewaar(){
+  const data={soort:'pandwise-fotodossier', versie:1, opgeslagen:new Date().toISOString(), adres:S.adres, teller:S.teller, slots:S.slots, staat:S.staat, info:S.info, docs:S.docs, meters:S.meters, verklaring:S.verklaring,
+    fotos:S.fotos.filter(f=>!f.bezig).map(f=>{ const {blobUrl,bezig,...r}=f; return r; })};
+  const blob=new Blob([JSON.stringify(data)],{type:'application/json'}), a=document.createElement('a');
+  a.href=URL.createObjectURL(blob); a.download='fotodossier-'+(S.adres?(S.adres.postcode+'-'+S.adres.huisnummer+(S.adres.toevoeging||'')):'adres')+'-'+new Date().toISOString().slice(0,10)+'.json';
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),4000); S.bewaard=true;
+}
+async function laad(file){
+  const el=$('laadMelding'); el.hidden=false; el.className='melding'; el.textContent='Dossier inladen…';
+  const tekst=(v,n)=>typeof v==='string'?v.slice(0,n):'', getal=v=>v!=null&&v!==''&&Number.isFinite(+v)?+v:null, datum=v=>{ const d=new Date(v); return v&&!isNaN(d)?d:null; }, idOk=v=>typeof v==='string'&&/^[\w-]{1,60}$/.test(v);
+  const punt=p=>p&&getal(p.lat)!=null&&getal(p.lon)!=null?{lat:+p.lat,lon:+p.lon}:null;
+  const beeldUrl=u=>typeof u==='string'&&u.length<4e6&&/^data:image\/(jpeg|png);base64,[A-Za-z0-9+\/=]+$/.test(u)?u:null;
+  try{
+    const d=JSON.parse(await file.text()); if(!d||d.soort!=='pandwise-fotodossier'||!Array.isArray(d.slots)||!Array.isArray(d.fotos)) throw new Error('soort');
+    if((S.fotos.length||heeftAntwoorden())&&!confirm('Het dossier dat nu open staat wordt vervangen door het bestand. Doorgaan?')){ el.hidden=true; return; }
+    const slots=d.slots.filter(s=>s&&idOk(s.id)&&GROEPNAMEN.includes(s.groep)).map(s=>({id:s.id, naam:tekst(s.naam,120)||s.id, hint:tekst(s.hint,300), groep:s.groep, optie:!!s.optie, ...(s.eigen?{eigen:true}:{}), ...(s.uitleg?{uitleg:tekst(s.uitleg,300)}:{})}));
+    const standaard=[]; GROEPEN.forEach(([g,items])=>items.forEach(([id,naam,hint,optie])=>standaard.push({id,naam,hint:hint||'',groep:g,optie:!!optie})));
+    standaard.forEach(s=>{ if(!slots.some(x=>x.id===s.id)) slots.push(s); });
+    const fotos=d.fotos.filter(f=>f&&getal(f.id)!=null&&slots.some(s=>s.id===f.slot)).map(f=>{ const u=f.beeld&&beeldUrl(f.beeld.url), ul=punt(f.uploadLoc);
+      return {id:+f.id, slot:f.slot, naam:tekst(f.naam,160)||'foto', grootte:getal(f.grootte)||0, type:tekst(f.type,60), upload:datum(f.upload)||new Date(0), gewijzigd:datum(f.gewijzigd), bron:tekst(f.bron,20), live:!!f.live, genomen:datum(f.genomen), tijdTekst:tekst(f.tijdTekst,40), offset:/^[+-]\d\d:\d\d$/.test(f.offset)?f.offset:'', gps:punt(f.gps), gpsFout:getal(f.gpsFout),
+        uploadLoc:ul?{...ul,nauwkeurig:getal(f.uploadLoc.nauwkeurig)||0}:null, toestelNaam:tekst(f.toestelNaam,120), exif:!!f.exif, hash:/^[0-9a-f]{64}$/.test(f.hash)?f.hash:'', beeld:u?{url:u,b:getal(f.beeld.b)||0,h:getal(f.beeld.h)||0}:null,
+        markUrl:u?beeldUrl(f.markUrl):null, vormen:Array.isArray(f.vormen)?f.vormen.filter(v=>v&&['pijl','cirkel','lijn'].includes(v.t)&&Array.isArray(v.p)).map(v=>({t:v.t,p:v.p.filter(q=>Array.isArray(q)&&getal(q[0])!=null&&getal(q[1])!=null).slice(0,4000).map(q=>[+q[0],+q[1]])})):[], hersteld:true}; });
+    const a=d.adres, ap=punt(a);
+    S.adres=ap&&/^\d{4}[A-Z]{2}$/.test(a.postcode)?{naam:tekst(a.naam,200), ...ap, postcode:a.postcode, huisnummer:tekst(String(a.huisnummer||''),6).replace(/\D/g,''), toevoeging:tekst(a.toevoeging,8).replace(/[^a-z0-9]/g,'')}:null;
+    S.slots=slots; S.fotos=fotos; S.staat={}; S.info={}; S.meters={}; S.open={}; S.dicht={};
+    Object.entries(d.staat||{}).forEach(([k,v])=>{ if(idOk(k)&&v) S.staat[k]={oordeel:STAAT_OPTIES.includes(v.oordeel)?v.oordeel:'', toel:tekst(v.toel,300)}; });
+    Object.entries(d.info||{}).forEach(([k,v])=>{ if(idOk(k)&&v&&slots.some(s=>s.id===k)) S.info[k]={jaar:tekst(v.jaar,4).replace(/\D/g,''), onderhoud:tekst(v.onderhoud,60)}; });
+    S.docs=(Array.isArray(d.docs)?d.docs:[]).filter(x=>x&&getal(x.id)!=null&&slots.some(s=>s.id===x.slot)).map(x=>({id:+x.id, slot:x.slot, naam:tekst(x.naam,160)||'document', grootte:getal(x.grootte)||0, type:tekst(x.type,60), soort:DOC_SOORT.includes(x.soort)?x.soort:'Anders', hash:/^[0-9a-f]{64}$/.test(x.hash)?x.hash:'', toegevoegd:datum(x.toegevoegd)||new Date(0)}));
+    METERS.forEach(([id])=>{ const m=(d.meters||{})[id]; if(m&&tekst(m.waarde,12)) S.meters[id]={waarde:tekst(m.waarde,12), tijd:datum(m.tijd)||new Date(0)}; });
+    const v=d.verklaring||{}; S.verklaring={naam:tekst(v.naam,80), rol:tekst(v.rol,30), akkoord:!!v.akkoord, tijd:datum(v.tijd)}; { const h=beeldUrl(v.handtekening); if(h) S.verklaring.handtekening=h; }
+    S.teller=Math.max(getal(d.teller)||0, ...fotos.map(f=>f.id), ...S.docs.map(x=>x.id), 0)+1; S.geladen=datum(d.opgeslagen);
+    // formulieren bijwerken
+    $('pc').value=S.adres?S.adres.postcode:''; $('hn').value=S.adres?S.adres.huisnummer:''; $('tv').value=S.adres?S.adres.toevoeging:'';
+    { const am=$('adresMelding'); if(S.adres){ am.className='melding ok'; am.textContent='Gevonden: '+S.adres.naam+'. Coördinaat van het adres: '+fmtGps(S.adres)+'.'; } else{ am.className='melding'; am.textContent='Nog geen adres opgezocht.'; } }
+    document.querySelectorAll('[data-staat]').forEach(i=>{ const w=S.staat[i.dataset.staat]; i.value=w?(w[i.dataset.veld]||''):''; });
+    METERS.forEach(([id])=>{ $('mt-'+id).value=S.meters[id]?S.meters[id].waarde:''; }); meterTijden();
+    $('vNaam').value=S.verklaring.naam; $('vRol').value=[...$('vRol').options].some(o=>o.value===S.verklaring.rol)?S.verklaring.rol:''; $('vAkkoord').checked=S.verklaring.akkoord;
+    { const c=$('sig'), x=c.getContext('2d'); x.clearRect(0,0,c.width,c.height); if(S.verklaring.handtekening){ const im=new Image(); im.onload=()=>x.drawImage(im,0,0,c.width,c.height); im.src=S.verklaring.handtekening; } }
+    teken();
+    el.className='melding ok'; el.textContent='Dossier ingeladen'+(S.geladen?' (bewaard op '+fmtDatum(S.geladen)+')':'')+': '+fotos.length+(fotos.length===1?' foto':" foto's")+(S.docs.length?' en '+S.docs.length+(S.docs.length===1?' document':' documenten'):'')+'. Je kunt verder waar je was gebleven. De oorspronkelijke fotobestanden zitten niet in het dossierbestand.';
+  }catch(e){ el.className='melding fout'; el.textContent=e instanceof SyntaxError||e.message==='soort'?'Dit bestand is geen bewaard fotodossier van PandWise.':'Het dossier kon niet worden ingeladen.'; }
+}
+
 /* ---------- rapport en logboek ---------- */
 function rapport(){
   const klaar=S.fotos.filter(f=>!f.bezig); if(!klaar.length&&!heeftAntwoorden()) return;
   const nu=new Date(), datum=nu.toLocaleDateString('nl-NL',{day:'2-digit',month:'2-digit',year:'numeric'}), adres=S.adres?S.adres.naam:'Adres niet opgezocht';
   const w=window.open('','_blank'); if(!w){ alert('Sta pop-ups toe voor deze pagina om het fotodossier te openen.'); return; }
   const rij=f=>{ const s=S.slots.find(x=>x.id===f.slot)||{naam:f.slot}, lf=oordeelLocatie(f.gps,f.gpsFout), lu=oordeelLocatie(f.uploadLoc,f.uploadLoc&&f.uploadLoc.nauwkeurig), t=oordeelTijd(f);
-    return `<div class="rf">${f.beeld?`<img src="${f.beeld.url}" alt="">`:'<div class="geen">Geen voorbeeld</div>'}<div><h3>${esc(s.naam)}</h3>
-      <p class="bd">${f.live?'<span class="b groen">Live genomen</span>':''}<span class="b ${lf.kl}">Foto: ${esc(f.gps?lf.t:'geen locatie in de foto')}</span><span class="b ${lu.kl}">Upload: ${esc(f.uploadLoc?lu.t:'geen locatie van het toestel')}</span><span class="b ${t.kl}">${esc(t.t)}</span></p>
+    return `<div class="rf">${f.beeld?`<img src="${f.markUrl||f.beeld.url}" alt="">`:'<div class="geen">Geen voorbeeld</div>'}<div><h3>${esc(s.naam)}</h3>
+      <p class="bd">${f.live?'<span class="b groen">Live genomen</span>':''}<span class="b ${lf.kl}">Foto: ${esc(f.gps?lf.t:'geen locatie in de foto')}</span><span class="b ${lu.kl}">Upload: ${esc(f.uploadLoc?lu.t:'geen locatie van het toestel')}</span><span class="b ${t.kl}">${esc(t.t)}</span>${f.markUrl?'<span class="b geel">Met markering</span>':''}</p>
       <table><tr><th>Herkomst</th><td>${f.live?'<b>Live genomen in de pagina</b> met de camera van het toestel; tijd en locatie zijn op dat moment door het toestel vastgelegd':'Bestand gekozen uit de galerij; tijd en locatie komen uit het bestand zelf'}</td></tr>
       <tr><th>Bestand</th><td>${esc(f.naam)} · ${fmtGrootte(f.grootte)}${f.beeld?' · '+f.beeld.b+' × '+f.beeld.h+' px':''}</td></tr>
       <tr><th>Genomen op</th><td>${f.genomen?esc(fmtDatum(f.genomen))+(f.live?' (klok van het toestel op het moment van de foto)':f.offset?' (UTC'+esc(f.offset)+')':' (tijd van de camera, zonder tijdzone)'):'niet in de foto vastgelegd'}</td></tr>
@@ -453,6 +592,7 @@ function rapport(){
       <tr><th>Geüpload op</th><td>${esc(fmtDatum(f.upload))}</td></tr>
       <tr><th>Locatie upload</th><td>${f.uploadLoc?esc(fmtGps(f.uploadLoc))+' (± '+Math.round(f.uploadLoc.nauwkeurig)+' m)'+(lu.m!=null?' · '+fmtAfstand(lu.m)+' van het adres':''):'niet gedeeld'}</td></tr>
       ${f.toestelNaam?`<tr><th>Camera</th><td>${esc(f.toestelNaam)}</td></tr>`:''}
+      ${f.markUrl?'<tr><th>Markering</th><td>Pijl, cirkel of lijn aangebracht door de invuller; de controlecode hoort bij de oorspronkelijke foto zonder markering</td></tr>':''}
       <tr><th>Controlecode</th><td class="hash">${esc(f.hash||'niet berekend')}</td></tr></table></div></div>`; };
   const groepen=[...new Set(S.slots.filter(s=>s.groep!=='Gebreken').map(s=>s.groep))].map(g=>{ const ff=klaar.filter(f=>(S.slots.find(x=>x.id===f.slot)||{}).groep===g); return ff.length?`<h2>${esc(g)}</h2>${ff.map(rij).join('')}`:''; }).join('');
   const kl=o=>o==='Goed'?'groen':o==='Redelijk'||o==='Matig'?'geel':o==='Slecht'?'rood':'grijs';
@@ -460,6 +600,11 @@ function rapport(){
   const gb=S.slots.filter(s=>s.groep==='Gebreken');
   const gebrekHtml=gb.length?`<h2>Gebreken en foto's</h2>${gb.map(s=>{ const ff=klaar.filter(x=>x.slot===s.id); return `<div class="gbk"><h3>${esc(s.naam)}</h3><p class="ul">${esc(s.uitleg||'Geen uitleg gegeven.')}</p>${ff.length?'':'<p class="ul"><i>Geen foto toegevoegd.</i></p>'}</div>${ff.map(rij).join('')}`; }).join('')}`:'';
   const staatHtml=stTabel('Staat per onderdeel (eigen opgave)',staatRijen(VRAGEN_BOUW,'b'))+stTabel('Installaties en voorzieningen (eigen opgave)',staatRijen(VRAGEN_INST,'i'))+gebrekHtml;
+  const infoRijen=S.slots.filter(s=>s.groep!=='Gebreken').map(s=>{ const v=S.info[s.id]||{}, dd=S.docs.filter(x=>x.slot===s.id); return v.jaar||v.onderhoud||dd.length?`<tr><td>${esc(s.naam)}</td><td>${esc(v.jaar||'–')}</td><td>${esc(v.onderhoud||'–')}</td><td>${dd.length?dd.map(x=>`${esc(x.soort)}: ${esc(x.naam)} (${fmtGrootte(x.grootte)}, toegevoegd ${esc(fmtDatum(x.toegevoegd))})<br><span class="hash">${esc(x.hash||'geen controlecode')}</span>`).join('<br>'):'–'}</td></tr>`:''; }).join('');
+  const infoHtmlR=infoRijen?`<h2>Plaatsing, onderhoud en documenten (eigen opgave)</h2><table class="st io"><tr><th>Onderdeel</th><th>Jaar</th><th>Laatste onderhoud</th><th>Documenten</th></tr>${infoRijen}</table>`:'';
+  const mRijen=METERS.filter(([id])=>S.meters[id]).map(([id,naam,eenheid])=>`<tr><td>${esc(naam)}</td><td>${esc(S.meters[id].waarde)} ${eenheid}</td><td>${esc(fmtDatum(S.meters[id].tijd))}</td></tr>`).join('');
+  const meterHtml=mRijen?`<h2>Meterstanden (eigen opgave)</h2><table class="st"><tr><th>Meter</th><th>Stand</th><th>Ingevuld op</th></tr>${mRijen}</table>`:'';
+  const vk=S.verklaring, verklHtml=vk.naam||vk.akkoord||vk.handtekening?`<div class="vk"><h2>Verklaring</h2><p class="ul">${vk.akkoord?'<b>'+esc(vk.naam||'De invuller')+'</b>'+(vk.rol?' ('+esc(vk.rol.toLowerCase())+')':'')+' verklaart dit dossier naar waarheid en zo volledig mogelijk te hebben ingevuld en de foto\'s zelf te hebben gemaakt of gekozen.':'Ingevuld door <b>'+esc(vk.naam||'onbekend')+'</b>'+(vk.rol?' ('+esc(vk.rol.toLowerCase())+')':'')+'. De verklaring is niet aangevinkt.'}${vk.tijd?' Vastgelegd op '+esc(fmtDatum(vk.tijd))+'.':''}</p>${vk.handtekening?`<img class="sig" src="${vk.handtekening}" alt="Handtekening">`:''}<p class="ul" style="color:#5B6773">Eigen verklaring; geen gekwalificeerde elektronische handtekening.</p></div>`:'';
   const ontbreekt=S.slots.filter(s=>!s.optie&&!S.fotos.some(f=>f.slot===s.id)).map(s=>s.naam);
   w.document.write(`<!DOCTYPE html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fotodossier - ${esc(adres)} - ${esc(datum)}</title><style>
     @page{size:A4;margin:14mm 12mm} *{box-sizing:border-box} body{font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:1.45;color:#1F2933;margin:0;padding:18px;max-width:900px;margin:0 auto;-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -471,6 +616,7 @@ function rapport(){
     table{border-collapse:collapse;width:100%} th{text-align:left;font-weight:400;color:#5B6773;width:110px;vertical-align:top;padding:2px 8px 2px 0} td{padding:2px 0;overflow-wrap:anywhere} .hash{font-family:monospace;font-size:9.5px}
     .bd{margin:0 0 5px;display:flex;flex-wrap:wrap;gap:5px} .b{font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:99px} .b.groen{background:#EAF6EE;color:#14522A} .b.geel{background:#FFF6E5;color:#5E3900} .b.rood{background:#FCEEEC;color:#7E1A14} .b.grijs{background:#EEF1F4;color:#3D4854}
     .st{margin:0 0 6px}.st th{width:auto;font-weight:700;color:#003057;border-bottom:1px solid #DDE4EB;padding:4px 8px 4px 0}.st td{border-bottom:1px solid #EEF2F6;padding:4px 8px 4px 0;vertical-align:top}.st td:first-child{width:26%;font-weight:600}.st td:nth-child(2){width:18%}
+    .io td:first-child{width:22%}.io td:nth-child(2){width:9%}.io td:nth-child(3){width:24%}.vk{break-inside:avoid}.vk .sig{display:block;width:260px;border-bottom:1px solid #1F2933;margin:6px 0}
     .ul{margin:0 0 5px;color:#1F2933}.gbk{border-left:4px solid #E5A138;padding:2px 0 2px 10px;margin:10px 0 6px;break-after:avoid}
     .voet{margin-top:14px;border-top:1px solid #DDE4EB;padding-top:8px;color:#5B6773;font-size:10.5px} .np{margin:0 0 12px;display:flex;gap:8px} .np button{font:inherit;font-weight:700;padding:10px 16px;border-radius:8px;border:2px solid #003057;background:#003057;color:#fff;cursor:pointer}
     @media print{.np{display:none!important} body{padding:0}}</style></head><body>
@@ -481,8 +627,11 @@ function rapport(){
       <div><span>Foto op het adres</span><b>${klaar.filter(f=>oordeelLocatie(f.gps,f.gpsFout).kl==='groen').length}</b></div><div><span>Upload op het adres</span><b>${klaar.filter(f=>oordeelLocatie(f.uploadLoc,f.uploadLoc&&f.uploadLoc.nauwkeurig).kl==='groen').length}</b></div>
       <div><span>Tijdstip in de foto</span><b>${klaar.filter(f=>f.genomen).length} van ${klaar.length}</b></div><div><span>Onderdelen zonder foto</span><b>${ontbreekt.length?esc(ontbreekt.join(', ')):'geen'}</b></div></div>
     ${staatHtml}
+    ${infoHtmlR}
+    ${meterHtml}
     ${groepen}
-    <p class="voet"><b>Toelichting.</b> De staat per onderdeel, de bevindingen over installaties en de gebreken zijn de eigen opgave van degene die dit dossier heeft ingevuld; het is geen oordeel van een bouwkundige en geen volledige opgave van gebreken. Blijkt later dat foto's of opgaven niet kloppen, of dat een gebrek al eerder bestond en niet is gemeld, dan kan dat leiden tot een beperkte dekking of tot aansprakelijkheid; of iets gedekt is, bepaalt de verzekeraar aan de hand van de polisvoorwaarden. "Op het adres" betekent binnen ${OP_ADRES} meter van de coördinaat van het adres (of binnen de opgegeven onnauwkeurigheid van de gps als die groter is); "in de buurt" tot ${IN_BUURT} meter. Bij een foto die live in de pagina is genomen, zijn het tijdstip en de locatie op dat moment door het toestel vastgelegd; die foto kan niet eerder of elders zijn gemaakt, tenzij de klok of de locatie van het toestel zelf is gemanipuleerd. Bij een gekozen bestand komen het tijdstip en de locatie uit de gegevens die de camera in het bestand opslaat; de tijd en de locatie van de upload komen uit het toestel waarmee is geüpload. Deze gegevens kunnen ontbreken, onnauwkeurig zijn of zijn aangepast, en veel telefoons verwijderen de locatie uit een foto bij het kiezen uit de galerij. De controlecode (SHA-256) hoort bij het oorspronkelijke bestand: wie dat bestand heeft, kan nagaan dat het niet is gewijzigd. Dit fotodossier is een hulpmiddel en geen bewijs, geen bouwkundige keuring en geen taxatie. De foto's zijn niet door PandWise opgeslagen. Adresgegevens: PDOK Locatieserver.</p>
+    ${verklHtml}
+    <p class="voet"><b>Toelichting.</b> ${S.geladen?'Dit dossier is in meer dan één keer ingevuld: het is tussendoor als bestand bewaard (laatst op '+esc(fmtDatum(S.geladen))+') en weer ingeladen; zo\'n bestand kan tussendoor zijn aangepast. ':''}Jaren van plaatsing, onderhoud, meterstanden en documenten zijn eigen opgave; van een document zijn alleen de naam en de controlecode vastgelegd, niet de inhoud. De staat per onderdeel, de bevindingen over installaties en de gebreken zijn de eigen opgave van degene die dit dossier heeft ingevuld; het is geen oordeel van een bouwkundige en geen volledige opgave van gebreken. Blijkt later dat foto's of opgaven niet kloppen, of dat een gebrek al eerder bestond en niet is gemeld, dan kan dat leiden tot een beperkte dekking of tot aansprakelijkheid; of iets gedekt is, bepaalt de verzekeraar aan de hand van de polisvoorwaarden. "Op het adres" betekent binnen ${OP_ADRES} meter van de coördinaat van het adres (of binnen de opgegeven onnauwkeurigheid van de gps als die groter is); "in de buurt" tot ${IN_BUURT} meter. Bij een foto die live in de pagina is genomen, zijn het tijdstip en de locatie op dat moment door het toestel vastgelegd; die foto kan niet eerder of elders zijn gemaakt, tenzij de klok of de locatie van het toestel zelf is gemanipuleerd. Bij een gekozen bestand komen het tijdstip en de locatie uit de gegevens die de camera in het bestand opslaat; de tijd en de locatie van de upload komen uit het toestel waarmee is geüpload. Deze gegevens kunnen ontbreken, onnauwkeurig zijn of zijn aangepast, en veel telefoons verwijderen de locatie uit een foto bij het kiezen uit de galerij. De controlecode (SHA-256) hoort bij het oorspronkelijke bestand: wie dat bestand heeft, kan nagaan dat het niet is gewijzigd. Dit fotodossier is een hulpmiddel en geen bewijs, geen bouwkundige keuring en geen taxatie. De foto's zijn niet door PandWise opgeslagen. Adresgegevens: PDOK Locatieserver.</p>
     </body></html>`);
   w.document.close();
 }
@@ -500,11 +649,16 @@ function logboek(){
 /* ---------- gebeurtenissen ---------- */
 $('adresForm').addEventListener('submit',e=>{ e.preventDefault(); zoekAdres(); });
 $('btnLocatie').addEventListener('click',async()=>{ await werkLocatieBij(); teken(); });
-$('slots').addEventListener('toggle',e=>{ const d=e.target; if(d&&d.matches&&d.matches('details.groep')) S.dicht[d.dataset.groep]=!d.open; },true);
+$('slots').addEventListener('toggle',e=>{ const d=e.target; if(d&&d.matches&&d.matches('details.groep')) S.dicht[d.dataset.groep]=!d.open; else if(d&&d.matches&&d.matches('details.info')) S.open[d.dataset.info]=d.open; },true);
 $('nogTeDoen').addEventListener('click',e=>{ const a=e.target.closest('a[href^="#slot-"]'); if(!a) return; const el=document.getElementById(a.getAttribute('href').slice(1)); if(!el) return; e.preventDefault(); const d=el.closest('details.groep'); if(d&&!d.open){ d.open=true; S.dicht[d.dataset.groep]=false; } el.scrollIntoView({behavior:'smooth',block:'start'}); const k=el.querySelector('[data-camera]'); if(k) k.focus({preventScroll:true}); });
-document.querySelector('main').addEventListener('change',e=>{ const sv=e.target.closest('[data-staat]'); if(sv){ const k=sv.dataset.staat; S.staat[k]=S.staat[k]||{}; S.staat[k][sv.dataset.veld]=sv.value.trim(); $('btnRapport').disabled=!(S.fotos.some(f=>!f.bezig)||heeftAntwoorden()); return; } const inp=e.target.closest('input[type=file][data-slot]'); if(!inp||!inp.files.length) return; const files=[...inp.files], slot=inp.dataset.slot; inp.value=''; voegToe(slot,files,'keuze'); });
+document.querySelector('main').addEventListener('change',e=>{ const sv=e.target.closest('[data-staat]'); if(sv){ const k=sv.dataset.staat; S.staat[k]=S.staat[k]||{}; S.staat[k][sv.dataset.veld]=sv.value.trim(); knoppen(); return; }
+  const iv=e.target.closest('[data-infoveld]'); if(iv){ const k=iv.dataset.infoslot; S.info[k]=S.info[k]||{}; S.info[k][iv.dataset.infoveld]=iv.dataset.infoveld==='jaar'?iv.value.replace(/\D/g,'').slice(0,4):iv.value.trim(); S.open[k]=true; teken(); return; }
+  const mt=e.target.closest('[data-meter]'); if(mt){ const w=mt.value.trim(); if(w) S.meters[mt.dataset.meter]={waarde:w,tijd:new Date()}; else delete S.meters[mt.dataset.meter]; meterTijden(); knoppen(); return; }
+  const di=e.target.closest('input[type=file][data-doc]'); if(di){ if(!di.files.length) return; const files=[...di.files], slot=di.dataset.doc, so=$('ds-'+slot); di.value=''; voegDoc(slot,files,so?so.value:'Anders'); return; } const inp=e.target.closest('input[type=file][data-slot]'); if(!inp||!inp.files.length) return; const files=[...inp.files], slot=inp.dataset.slot; inp.value=''; voegToe(slot,files,'keuze'); });
 document.querySelector('main').addEventListener('click',e=>{ const ne=e.target.closest('[data-nogeen]'); if(ne){ const n=nogEen(ne.dataset.nogeen); teken(); if(n){ const el=$('slot-'+n.id); if(el){ el.scrollIntoView({behavior:'smooth',block:'center'}); const k=el.querySelector('[data-camera]'); if(k) k.focus({preventScroll:true}); } } return; }
-  const sw=e.target.closest('[data-slotweg]'); if(sw){ const id=sw.dataset.slotweg; if(S.fotos.some(x=>x.slot===id)&&!confirm("Dit onderdeel en de foto's erbij verwijderen?")) return; S.slots=S.slots.filter(s=>s.id!==id); S.fotos=S.fotos.filter(x=>x.slot!==id); teken(); return; }
+  const sw=e.target.closest('[data-slotweg]'); if(sw){ const id=sw.dataset.slotweg; if(S.fotos.some(x=>x.slot===id)&&!confirm("Dit onderdeel en de foto's erbij verwijderen?")) return; S.slots=S.slots.filter(s=>s.id!==id); S.fotos=S.fotos.filter(x=>x.slot!==id); S.docs=S.docs.filter(x=>x.slot!==id); delete S.info[id]; teken(); return; }
+  const dw=e.target.closest('[data-docweg]'); if(dw){ S.docs=S.docs.filter(x=>x.id!==+dw.dataset.docweg); teken(); return; }
+  const mk=e.target.closest('[data-markeer]'); if(mk){ mkOpen(+mk.dataset.markeer); return; }
   const gw=e.target.closest('[data-gebrekweg]'); if(gw){ const id=gw.dataset.gebrekweg; S.slots=S.slots.filter(s=>s.id!==id); S.fotos=S.fotos.filter(x=>x.slot!==id); teken(); return; } const cb=e.target.closest('[data-camera]'); if(cb){ camOpen(cb.dataset.camera); return; } const b=e.target.closest('[data-weg]'); if(!b) return; const i=S.fotos.findIndex(f=>f.id===+b.dataset.weg); if(i>=0){ S.fotos.splice(i,1); teken(); } });
 $('kamerForm').addEventListener('submit',e=>{ e.preventDefault(); const n=$('kamerNaam').value.trim(); if(!n){ $('kamerNaam').focus(); return; } const id='extra-'+(++S.teller); S.slots.push({id,naam:n,hint:'',groep:'Binnen',optie:true,eigen:true}); S.dicht['Binnen']=false; $('kamerNaam').value=''; teken(); const el=$('slot-'+id); if(el) el.scrollIntoView({behavior:'smooth',block:'center'}); });
 $('gebrekForm').addEventListener('submit',e=>{ e.preventDefault(); const soort=$('gSoort').value, plek=$('gPlek').value.trim(), uitleg=$('gUitleg').value.trim();
@@ -512,7 +666,9 @@ $('gebrekForm').addEventListener('submit',e=>{ e.preventDefault(); const soort=$
   const id='gebrek-'+(++S.teller); S.slots.push({id,naam:soort+(plek?' – '+plek:''),hint:uitleg,uitleg,groep:'Gebreken',optie:true}); $('gPlek').value=''; $('gUitleg').value=''; teken();
   const el=$('slot-'+id); if(el){ el.scrollIntoView({behavior:'smooth',block:'center'}); const k=el.querySelector('[data-camera]'); if(k) k.focus({preventScroll:true}); } });
 window.addEventListener('input',e=>{ const sv=e.target.closest&&e.target.closest('input[data-staat]'); if(sv){ const k=sv.dataset.staat; S.staat[k]=S.staat[k]||{}; S.staat[k].toel=sv.value.trim(); } });
-bouwVragen($('staatBouw'),VRAGEN_BOUW,'b'); bouwVragen($('staatInst'),VRAGEN_INST,'i');
+bouwVragen($('staatBouw'),VRAGEN_BOUW,'b'); bouwVragen($('staatInst'),VRAGEN_INST,'i'); bouwMeters(); sigInit();
+$('btnBewaar').addEventListener('click',bewaar);
+$('laadBestand').addEventListener('change',e=>{ const b=e.target.files[0]; e.target.value=''; if(b) laad(b); });
 $('btnRapport').addEventListener('click',rapport);
 $('btnLog').addEventListener('click',logboek);
 window.addEventListener('beforeunload',e=>{ if(S.fotos.length||heeftAntwoorden()){ e.preventDefault(); e.returnValue=''; } });

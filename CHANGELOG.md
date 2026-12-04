@@ -2,6 +2,30 @@
 
 Ontstaan uit de oorspronkelijke README (28 november 2026). Nieuwste versie bovenaan. De huidige werking staat in [README.md](README.md); constanten van het waardemodel staan in `INDIC` in `index.html`.
 
+### 2.60.2 – Schade melden: rekenhulp dagwaarde
+- Dagwaarde door indexering en afschrijving: aankoopbedrag geïndexeerd met de consumentenprijsindex van het CBS (of eigen nieuwwaarde), min de afschrijving per jaar uit de lijst van de eigen verzekeraar; met toets aan de gangbare 40%-grens.
+
+### 2.60.1 – Meters: gegevens opzoeken bij het adres, uitleg dagwaarde
+- Inboedelwaarde: oppervlakte opzoeken in de BAG (gebruiksoppervlakte, NEN 2580) en de oppervlakteklasse voorinvullen.
+- Herbouwwaarde: bouwjaar en oppervlakte uit de BAG en de inhoud in m³ uit de 3D BAG voorinvullen; uitleg hoe verzekeraars en taxateurs de herbouwwaarde vaststellen.
+- Schade melden: uitleg nieuwwaarde en dagwaarde (afschrijvingslijsten van de verzekeraar) en de leeftijd per voorwerp.
+
+### 2.60.0 – Inboedelwaarde, herbouwwaarde en schade melden
+- Nieuwe pagina inboedel.html: indicatie met de puntenmethode (bedrag per punt instelbaar, bijtellingen boven de grenzen) en een inboedellijst per ruimte met foto's en bonnen; pdf, CSV en bewaren als bestand.
+- Nieuwe pagina herbouw.html: indicatie herbouwwaarde op basis van type woning, inhoud in m³ (met rekenhulp per bouwlaag) en toeslagen en kortingen.
+- Nieuwe pagina schade.html: schademelding voor opstal en inboedel voorbereiden, met tips per oorzaak, foto's, lijst van beschadigde zaken, pdf en e-mailtekst.
+- De drie pagina's staan alleen in de footer; het Verbond geeft sinds 2026 geen landelijke meters meer uit, dat staat op de pagina's vermeld.
+
+### 2.59.0 – Fotodossier: bewaren en hervatten, documenten, meterstanden, verklaring en markeren
+- Dossier bewaren als bestand en later weer inladen om verder te gaan (verkleinde foto's en alle antwoorden; niets op een server).
+- Per onderdeel: jaar van plaatsing, laatste onderhoud en documenten (factuur, garantiebewijs, onderhoudscontract, keuringsrapport) met naam en controlecode.
+- Meterstanden voor stroom, gas, water en stadsverwarming, met het tijdstip van invullen.
+- Verklaring met naam, rol en een handtekening op het scherm (eigen verklaring, geen gekwalificeerde handtekening).
+- Markeer op foto: pijl, cirkel of vrije lijn; het origineel en de controlecode blijven ongewijzigd.
+
+### 2.58.4 – Fotodossier: vaste installaties en voorzieningen
+- Alarminstallatie en achttien andere onderdelen erbij (onder meer airco, laadpaal, thuisbatterij, inbouwapparatuur, zonwering, traplift, septic tank), met de vermelding dat de lijst niets zegt over opstal- of inboedeldekking.
+
 ### 2.41.0 – Funda-aanbod samengevoegd met Marktstatus en WOZ
 - De losse kaart "Zoek je een woning in …" is samengevoegd met het blok Marktstatus en WOZ-waarde. De zes links (zoek op Funda, aanbod op Funda, Kadaster koopsominformatie, WOZ-waardeloket, BAG Viewer, Kadastralekaart.com) staan in twee rijen van drie (twee per rij op tablet, één op een smalle telefoon).
 
