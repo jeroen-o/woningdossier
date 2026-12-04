@@ -2,6 +2,9 @@
 
 Ontstaan uit de oorspronkelijke README (28 november 2026). Nieuwste versie bovenaan. De huidige werking staat in [README.md](README.md); constanten van het waardemodel staan in `INDIC` in `index.html`.
 
+### 2.74.1 – Onderhoudsplan: richtbedrag tussenwoning jaren negentig
+- In de tabel per soort woning staat de tussenwoning uit de jaren negentig nu op € 150 per maand.
+
 ### 2.74.0 – Onderhoudsplan: bronverwijzingen aangepast
 - Verwijzingen naar externe organisaties bij de gemiddelden en richtprijzen verwijderd; de prijzen per m² en per meter zijn nu ronde eigen richtprijzen.
 
