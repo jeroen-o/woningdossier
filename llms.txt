@@ -22,15 +22,15 @@ Taal: Nederlands. Prijs: gratis, geen account, geen cookies.
 - Voor adviseurs: eigen bedrijfsnaam, adres, e-mail, telefoon en logo in het rapport en een iframe-code om PandWise op de eigen website in te sluiten (parameters: embed, q, auto, adviseur, kantoor, adres, email, tel, web, kvk, logo).
 
 ## Hulpmiddelen
-- [Fotodossier van je woning](https://pandwise.nl/fotos.html): Leg je woning vast in foto's: buitenkant, kamers, meterkast en meters. PandWise leest tijdstip en locatie uit en vergelijkt die met het adres. De foto's blijven op je eigen toestel.
-- [Inboedel vastleggen](https://pandwise.nl/vastleggen.html): Leg je inboedel vast in één lijst: artikel, ruimte, aantal, aankoopdatum, prijs, staat en foto's of bonnen. Voor verzekering, taxatie, erfenis of scheiding. Niets wordt verstuurd.
-- [Inboedelwaarde berekenen](https://pandwise.nl/inboedel.html): Bereken gratis een indicatie van je inboedelwaarde met de puntenmethode en maak een inboedellijst per ruimte met foto's en bonnen. Geen taxatie, niets wordt verstuurd.
-- [Herbouwwaarde berekenen](https://pandwise.nl/herbouw.html): Bereken gratis een indicatie van de herbouwwaarde van je woning: type woning, inhoud in m³ uit de BAG en 3D BAG, toeslagen en kortingen. Globale indicatie, geen taxatie.
-- [Schade melden woning en inboedel](https://pandwise.nl/schade.html): Bereid je schademelding voor opstal en inboedel voor: wat er is gebeurd, wat er beschadigd is en de foto's erbij, in één formulier als pdf of e-mailtekst. Er wordt niets verstuurd.
-- [Dagwaarde berekenen](https://pandwise.nl/dagwaarde.html): Bereken gratis een indicatie van de dagwaarde van je spullen: nieuwwaarde met de CBS-prijsindex, min de afschrijving per jaar. Voor schade, erfenis en verdelen. Geen taxatie.
-- [Boedelbeschrijving maken](https://pandwise.nl/boedeltaxatie.html): Maak zelf een boedelbeschrijving van de inboedel met foto's, waarden en een verdeling. Voor erfenis, aangifte erfbelasting en echtscheiding, met uitleg wanneer een taxateur nodig is.
-- [Meerjarenonderhoudsplan eigen woning](https://pandwise.nl/mjop.html): Maak gratis een meerjarenonderhoudsplan voor je eigen woning: onderhoud per jaar, kosten en hoeveel je per maand opzij zet. Met foto's, pdf en CSV. Richtgetallen, geen keuring.
-- [Jaarkalender onderhoud woning](https://pandwise.nl/kalender.html): Gratis jaarkalender voor het onderhoud van je woning: klussen per maand, afvinken en met één bestand in je eigen agenda (Google, Apple, Outlook). Geheugensteun, geen keuring.
+- [Fotodossier van je woning](https://pandwise.nl/fotos.html): Leg je woning vast in foto's: buitenkant, kamers, meterkast en meters. Met tijdstip en locatie per foto. De foto's blijven op je eigen toestel.
+- [Inboedel vastleggen](https://pandwise.nl/vastleggen.html): Leg je inboedel vast in één lijst: artikel, ruimte, aantal, aankoopdatum, prijs, staat en foto's of bonnen. Voor verzekering, erfenis of scheiding.
+- [Inboedelwaarde berekenen](https://pandwise.nl/inboedel.html): Bereken gratis een indicatie van je inboedelwaarde met de puntenmethode en maak een inboedellijst per ruimte met foto's en bonnen. Geen taxatie.
+- [Herbouwwaarde berekenen](https://pandwise.nl/herbouw.html): Bereken gratis een indicatie van de herbouwwaarde van je woning: type woning, inhoud in m³ uit de BAG, toeslagen en kortingen. Indicatie, geen taxatie.
+- [Schade melden woning en inboedel](https://pandwise.nl/schade.html): Bereid je schademelding voor opstal en inboedel voor: wat er is gebeurd, wat er beschadigd is en de foto's erbij, als pdf of e-mailtekst.
+- [Dagwaarde berekenen](https://pandwise.nl/dagwaarde.html): Bereken gratis een indicatie van de dagwaarde van je spullen: nieuwwaarde met de CBS-prijsindex, min afschrijving. Voor schade en erfenis. Geen taxatie.
+- [Boedelbeschrijving maken](https://pandwise.nl/boedeltaxatie.html): Maak zelf een boedelbeschrijving met foto's, waarden en een verdeling. Voor erfenis, erfbelasting en scheiding, met uitleg wanneer een taxateur nodig is.
+- [Meerjarenonderhoudsplan eigen woning](https://pandwise.nl/mjop.html): Maak gratis een meerjarenonderhoudsplan (MJOP) voor je eigen woning: onderhoud per jaar, kosten en hoeveel je per maand opzij zet. Geen keuring.
+- [Jaarkalender onderhoud woning](https://pandwise.nl/kalender.html): Gratis jaarkalender voor het onderhoud van je woning: klussen per maand, afvinken en met één bestand in je agenda (Google, Apple, Outlook).
 
 Alle hulpmiddelen draaien in de browser, versturen niets naar PandWise en kunnen het ingevulde bewaren als bestand, pdf of CSV. Het zijn hulpmiddelen voor eigen gebruik: geen taxatie, geen advies en geen oordeel over dekking of vergoeding.
 
