@@ -2,6 +2,9 @@
 
 Ontstaan uit de oorspronkelijke README (28 november 2026). Nieuwste versie bovenaan. De huidige werking staat in [README.md](README.md); constanten van het waardemodel staan in `INDIC` in `index.html`.
 
+### 2.66.0 – Naam, datum en tijd in de bestandsnaam
+- Bewaarde bestanden, CSV-lijsten en de pdf-titel van alle hulppagina's en het fotodossier krijgen de ingevulde naam (of het adres), de datum en de tijd in de bestandsnaam, bijvoorbeeld schademelding-Jan-Jansen-2026-12-04-2124.json.
+
 ### 2.65.0 – Bewaar als bestand op alle hulppagina's
 - Herbouwwaarde, schade melden en dagwaarde hebben nu ook Bewaar als bestand en Laad een bewaard bestand: alle ingevulde velden, lijsten en foto's in één bestand op het eigen toestel, met controle van de inhoud bij het inladen.
 
