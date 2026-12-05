@@ -575,7 +575,6 @@
   .wd-grid>div{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:11px 13px}
   .wd-grid b{display:block;color:var(--primary);font-size:14px;margin-bottom:3px}
   .wd-grid span{font-size:13px;color:var(--muted)}
-  .wd-slot{margin:12px 0 0}
   .wd-faqkop{margin:18px 0 6px;font-size:16px;color:var(--primary)}
   .wd-faq details{border-bottom:1px solid var(--line);padding:2px 0}
   .wd-faq summary{cursor:pointer;font-weight:600;padding:9px 0;list-style:none;color:var(--text)}
@@ -815,7 +814,6 @@
       <div><b>Rapport, delen en printen</b><span>Een volledig of kort rapport met voorblad, en elk blok los te delen via WhatsApp of e-mail of te printen.</span></div>
       <div><b>Zonder account</b><span>Gratis, zonder aanmelden. PandWise slaat geen gegevens op; je browser haalt alles zelf op bij de bronnen.</span></div>
     </div>
-    <p class="small wd-slot">Een indicatie en geen taxatie, waardebepaling of financieel advies. Zie de disclaimer onderaan.</p>
   </section>
 
   <div id="skelet" class="panel hidden" role="status" aria-live="polite">
@@ -4384,7 +4382,7 @@ document.addEventListener('input',e=>{
 });
 
 bronReset();
-const MODEL_VERSIE = '2.80.1'; const MODEL_DATUM = '2026-12-01';
+const MODEL_VERSIE = '2.80.2'; const MODEL_DATUM = '2026-12-01';
 function maakDeelLink(adres, vraagprijs, status, datum) {
   const p=new URLSearchParams(); if(adres) p.set('q',adres); if(vraagprijs) p.set('vp',String(Math.round(vraagprijs))); if(status) p.set('st',status); if(datum) p.set('dt',datum);
   return location.pathname+'#'+p.toString(); }
