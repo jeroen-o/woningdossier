@@ -259,7 +259,7 @@ Ja. Je kunt het hele rapport, een adviseursrapport of een kort rapport afdrukken
 PandWise geeft een gratis feitencheck van een woning op openbare gegevens. Voor diensten waar een specialist voor nodig is, zoals een taxatie, een bouwtechnische keuring of een energielabel, verwijst PandWise naar Fitrex. Fitrex is een platform dat zulke diensten regelt bij aangesloten onafhankelijke taxateurs en bouwkundigen.
 
 ### Welke diensten kun je via Fitrex aanvragen?
-Taxatie op maat, desktoptaxatie, taxatie voor bijzonder beheer, bouwtechnische keuring, funderingsquickscan, aankoopbegeleiding, bankgarantie, energielabel, notarisservice en incassodienstverlening.
+Taxatie op maat, desktoptaxatie, taxatie voor bijzonder beheer, bouwtechnische keuring, funderingsquickscan, aankoopbegeleiding, bankgarantie, energielabel en notarisservice.
 
 ### Wie voert de dienst uit en wie stuurt de rekening?
 Fitrex en de bij Fitrex aangesloten partners. PandWise voert de diensten niet uit, geeft geen advies en is geen partij bij de overeenkomst. Prijs, voorwaarden en doorlooptijd hoor je van Fitrex.
