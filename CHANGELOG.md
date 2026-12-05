@@ -5,6 +5,8 @@ Ontstaan uit de oorspronkelijke README (28 november 2026). Nieuwste versie boven
 ### 2.80.0 – Insluiten alleen met bronvermelding
 - De insluitcode is nu een script dat het venster en de link "Woningcheck door PandWise" op de pagina zet. Ontbreekt de zichtbare link, dan toont het venster een melding met een knop naar pandwise.nl in plaats van de woningcheck.
 - Bestaande insluitingen met de oude iframe-code moeten de nieuwe code gebruiken.
+- Startpagina: de veelgestelde vragen staan nu in een eigen blok boven "Insluiten", met een nieuwe vraag over de diensten.
+- Vindbaarheid: gestructureerde gegevens voor de diensten, de dienstenpagina opgenomen in de gegevens van de startpagina, kortere deelbeschrijving, sitemap en llms.txt bijgewerkt.
 
 ### 2.79.4 – Startpagina: insluiten onderaan
 - Het blok "Insluiten op je eigen site" staat nu direct boven de voettekst, onder de hulpmiddelen en de diensten.

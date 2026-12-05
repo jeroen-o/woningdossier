@@ -84,6 +84,9 @@ Ja. De gratis PandWise-extensie voor Chrome, Edge, Brave en Firefox voegt op een
 ### Welke andere hulpmiddelen heeft PandWise?
 Naast de woningcheck zijn er negen gratis hulpmiddelen: een fotodossier van je woning, een meerjarenonderhoudsplan voor je eigen woning, een jaarkalender voor het onderhoud met export naar je agenda, inboedel vastleggen in een lijst met foto's, een indicatie van de inboedelwaarde, een indicatie van de herbouwwaarde, een formulier om een schademelding voor te bereiden, een rekenhulp voor de dagwaarde en een boedelbeschrijving bij erfenis of echtscheiding. Ze draaien in je browser en versturen niets. Het zijn hulpmiddelen, geen taxatie en geen advies.
 
+### Welke diensten kun je via PandWise aanvragen?
+PandWise werkt samen met Fitrex. Via de dienstenpagina vraag je een taxatie op maat, desktoptaxatie, bouwtechnische keuring, funderingsquickscan, aankoopbegeleiding, energielabel, bankgarantie of notarisservice aan. Fitrex en de aangesloten partners voeren de diensten uit; PandWise voert ze niet uit en geeft geen advies.
+
 ## Veelgestelde vragen: fotodossier van je woning
 
 ### Wat is een fotodossier van een woning?
