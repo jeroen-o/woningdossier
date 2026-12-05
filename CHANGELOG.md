@@ -4,6 +4,7 @@ Ontstaan uit de oorspronkelijke README (28 november 2026). Nieuwste versie boven
 
 ### 2.80.2 – Zin onder het overzicht verwijderd
 - De regel "Een indicatie en geen taxatie…" onder het overzicht op de startpagina is verwijderd; de disclaimer in de voettekst blijft.
+- Voettekst: de kolom "Bronnen" is verwijderd (vier kolommen).
 
 ### 2.80.1 – Opruimen startpagina
 - De vier stappen onder het overzicht zijn verwijderd.
