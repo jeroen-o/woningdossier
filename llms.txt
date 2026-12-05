@@ -19,7 +19,7 @@ Taal: Nederlands. Prijs: gratis, geen account, geen cookies.
 - Verduurzamen: energielabel, regelingen en de normbedragen uit de leennormen per energielabel (energiebesparende voorzieningen en extra leenruimte). Normbedragen, geen advies.
 - Bied- en verkoopstrategie: onderhandelingspunten, doorrekeningen, voorbehouden, documenten en een biedbrief en verkoopbrief zonder bedrag.
 - Bezichtigingschecklist, adviseursrapport en kort rapport (print naar PDF); elk blok is los te delen of te printen.
-- Voor adviseurs: eigen bedrijfsnaam, adres, e-mail, telefoon en logo in het rapport en een iframe-code om PandWise op de eigen website in te sluiten (parameters: embed, q, auto, adviseur, kantoor, adres, email, tel, web, kvk, logo).
+- Voor adviseurs: eigen bedrijfsnaam, adres, e-mail, telefoon en logo in het rapport en een insluitcode om PandWise op de eigen website te zetten, met verplichte zichtbare link naar pandwise.nl (parameters: embed, q, auto, adviseur, kantoor, adres, email, tel, web, kvk, logo).
 
 ## Hulpmiddelen
 - [Fotodossier van je woning](https://pandwise.nl/fotos.html): Leg je woning vast in foto's: buitenkant, kamers, meterkast en meters. Met tijdstip en locatie per foto. De foto's blijven op je eigen toestel.
@@ -73,7 +73,7 @@ PandWise is gratis, werkt zonder account en zonder cookies en slaat niets op. De
 Zonder geregistreerd label schat PandWise het label uit het bouwjaar, aan de hand van de energie-eisen van het Bouwbesluit per periode (EPC-eisen en eerdere isolatie-eisen). Verbouwing en isolatie sinds de bouw zijn niet meegenomen. Je kunt het label zelf aanpassen; een ingevuld label gaat voor.
 
 ### Kunnen adviseurs PandWise met hun eigen gegevens gebruiken?
-Ja. Via 'Voor adviseurs' vul je bedrijfsnaam, adres, e-mailadres, telefoonnummer en logo in. Die komen in het rapport, en je kunt PandWise met die gegevens als iframe op je eigen website insluiten. Er wordt niets opgeslagen.
+Ja. Via 'Voor adviseurs' vul je bedrijfsnaam, adres, e-mailadres, telefoonnummer en logo in. Die komen in het rapport, en je kunt PandWise met die gegevens op je eigen website insluiten. De insluitcode zet een zichtbare link naar pandwise.nl onder het venster; zonder die link werkt de woningcheck niet. Er wordt niets opgeslagen.
 
 ### Hoe nauwkeurig is PandWise?
 De nauwkeurigheid is niet gemeten en niet gegarandeerd. De parameters zijn niet gekalibreerd aan verkoopdata. De betrouwbaarheidsscore beoordeelt alleen of de gebruikte gegevens consistent zijn. Gebruik de uitkomst als startpunt voor je eigen onderzoek en laat een erkend taxateur een waarde vaststellen als dat nodig is.
