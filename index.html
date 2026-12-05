@@ -838,14 +838,6 @@
 
   <div id="strat"></div>
 
-  <section class="panel insluit noembed" id="insluiten">
-    <h2 style="margin-top:0">Insluiten op je eigen site</h2>
-    <p class="small">Zet PandWise op je website of in Google Sites. Kopieer de code hieronder. Alles draait in de browser van de bezoeker; er wordt niets opgeslagen. Laat de regel met de link naar PandWise onder het venster staan: dat is de bronvermelding.</p>
-    <pre id="embedCode"></pre>
-    <div class="btns"><button type="button" class="sec-btn" id="btnEmbedKopie">Code kopiëren</button></div>
-    <p class="small" style="margin:10px 0 0">Parameters achter <code>?</code>, gescheiden door <code>&amp;</code>: <code>embed=1</code> verbergt de kop; <code>q=adres</code> vult een adres in; <code>auto=1</code> start direct; <code>adviseur</code>, <code>kantoor</code> en <code>logo</code> (https-link naar een afbeelding) vullen het adviseursrapport voor. Een API en white label met eigen domein zijn nog niet beschikbaar.</p>
-  </section>
-
   <section class="panel noembed" id="hulpmiddelen" aria-labelledby="hulpKop">
     <h2 id="hulpKop" style="margin-top:0">Meer hulpmiddelen van PandWise</h2>
     <p class="small">Gratis, zonder account. Alles draait in je eigen browser; er wordt niets verstuurd of opgeslagen.</p>
@@ -875,6 +867,14 @@
       <a class="hulp-blok" href="fitrex.html#bankgarantie"><b>Bankgarantie</b><span>Voor de waarborgsom bij de koop, digitaal aan te vragen.</span></a>
       <a class="hulp-blok" href="fitrex.html#notaris"><b>Notarisservice</b><span>Leveringsakte, hypotheekakte of testament via een landelijk netwerk.</span></a>
     </div>
+  </section>
+
+  <section class="panel insluit noembed" id="insluiten">
+    <h2 style="margin-top:0">Insluiten op je eigen site</h2>
+    <p class="small">Zet PandWise op je website of in Google Sites. Kopieer de code hieronder. Alles draait in de browser van de bezoeker; er wordt niets opgeslagen. Laat de regel met de link naar PandWise onder het venster staan: dat is de bronvermelding.</p>
+    <pre id="embedCode"></pre>
+    <div class="btns"><button type="button" class="sec-btn" id="btnEmbedKopie">Code kopiëren</button></div>
+    <p class="small" style="margin:10px 0 0">Parameters achter <code>?</code>, gescheiden door <code>&amp;</code>: <code>embed=1</code> verbergt de kop; <code>q=adres</code> vult een adres in; <code>auto=1</code> start direct; <code>adviseur</code>, <code>kantoor</code> en <code>logo</code> (https-link naar een afbeelding) vullen het adviseursrapport voor. Een API en white label met eigen domein zijn nog niet beschikbaar.</p>
   </section>
 
 </main>
@@ -4327,7 +4327,7 @@ document.addEventListener('input',e=>{
 });
 
 bronReset();
-const MODEL_VERSIE = '2.79.3'; const MODEL_DATUM = '2026-12-01';
+const MODEL_VERSIE = '2.79.4'; const MODEL_DATUM = '2026-12-01';
 function maakDeelLink(adres, vraagprijs, status, datum) {
   const p=new URLSearchParams(); if(adres) p.set('q',adres); if(vraagprijs) p.set('vp',String(Math.round(vraagprijs))); if(status) p.set('st',status); if(datum) p.set('dt',datum);
   return location.pathname+'#'+p.toString(); }
