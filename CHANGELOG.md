@@ -2,6 +2,9 @@
 
 Ontstaan uit de oorspronkelijke README (28 november 2026). Nieuwste versie bovenaan. De huidige werking staat in [README.md](README.md); constanten van het waardemodel staan in `INDIC` in `index.html`.
 
+### 2.80.3 – Veelgestelde vragen ingeklapt
+- De startpagina toont de eerste drie veelgestelde vragen; de overige klappen uit met "Toon alle vragen".
+
 ### 2.80.2 – Zin onder het overzicht verwijderd
 - De regel "Een indicatie en geen taxatie…" onder het overzicht op de startpagina is verwijderd; de disclaimer in de voettekst blijft.
 - Voettekst: de kolom "Bronnen" is verwijderd (vier kolommen).
