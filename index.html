@@ -859,8 +859,23 @@
       <a class="hulp-blok" href="dagwaarde.html"><b>Dagwaarde</b><span>Wat je spullen nu nog waard zijn: nieuwwaarde min afschrijving.</span></a>
       <a class="hulp-blok" href="schade.html"><b>Schade melden</b><span>Zet je schade en de foto's op een rij voordat je de verzekeraar belt.</span></a>
       <a class="hulp-blok" href="boedeltaxatie.html"><b>Boedelbeschrijving</b><span>Inboedel beschrijven en verdelen bij erfenis of scheiding.</span></a>
-      <a class="hulp-blok" href="fitrex.html"><b>Diensten via Fitrex</b><span>Taxatie, bouwtechnische keuring, energielabel en meer aanvragen bij onze partner.</span></a>
       <a class="hulp-blok" href="extensie.html"><b>Browserextensie</b><span>Open de woningcheck met één klik vanaf een Funda-pagina.</span></a>
+    </div>
+  </section>
+
+  <section class="panel noembed" id="diensten" aria-labelledby="dienstKop">
+    <h2 id="dienstKop" style="margin-top:0">Diensten</h2>
+    <p class="small">PandWise werkt samen met <a href="fitrex.html">Fitrex</a>. Fitrex en de aangesloten partners voeren deze diensten uit; je vraagt ze aan met één formulier.</p>
+    <div class="hulp-grid">
+      <a class="hulp-blok" href="fitrex.html#taxatie"><b>Taxatie op maat</b><span>Taxatierapport van een onafhankelijke taxateur, voor aankoop of hypotheek.</span></a>
+      <a class="hulp-blok" href="fitrex.html#desktop"><b>Desktoptaxatie</b><span>Taxatie op afstand, zonder bezoek aan de woning.</span></a>
+      <a class="hulp-blok" href="fitrex.html#keuring"><b>Bouwtechnische keuring</b><span>De staat van de woning en het te verwachten onderhoud in één rapport.</span></a>
+      <a class="hulp-blok" href="fitrex.html#fundering"><b>Funderingsquickscan</b><span>Eerste onderzoek naar het risico op funderingsproblemen.</span></a>
+      <a class="hulp-blok" href="fitrex.html#aankoop"><b>Aankoopbegeleiding</b><span>Hulp van een makelaar bij het zoeken, bieden en onderhandelen.</span></a>
+      <a class="hulp-blok" href="fitrex.html#energielabel"><b>Energielabel</b><span>Een adviseur stelt het label vast en registreert het.</span></a>
+      <a class="hulp-blok" href="fitrex.html#bankgarantie"><b>Bankgarantie</b><span>Voor de waarborgsom bij de koop, digitaal aan te vragen.</span></a>
+      <a class="hulp-blok" href="fitrex.html#notaris"><b>Notarisservice</b><span>Leveringsakte, hypotheekakte of testament via een landelijk netwerk.</span></a>
+      <a class="hulp-blok" href="fitrex.html#bijzonderbeheer"><b>Taxatie bijzonder beheer</b><span>Taxatie met meerdere waarden voor geldverstrekkers.</span></a>
     </div>
   </section>
 
@@ -896,7 +911,6 @@
       <a href="fitrex.html#bankgarantie">Bankgarantie</a>
       <a href="fitrex.html#notaris">Notarisservice</a>
       <a href="fitrex.html#bijzonderbeheer">Taxatie bijzonder beheer</a>
-      <a href="fitrex.html#incasso">Incassodienstverlening</a>
     </div>
     <div class="voet-kol">
       <h3 class="voet-kop">Bronnen</h3>
@@ -4316,7 +4330,7 @@ document.addEventListener('input',e=>{
 });
 
 bronReset();
-const MODEL_VERSIE = '2.78.1'; const MODEL_DATUM = '2026-12-01';
+const MODEL_VERSIE = '2.79.0'; const MODEL_DATUM = '2026-12-01';
 function maakDeelLink(adres, vraagprijs, status, datum) {
   const p=new URLSearchParams(); if(adres) p.set('q',adres); if(vraagprijs) p.set('vp',String(Math.round(vraagprijs))); if(status) p.set('st',status); if(datum) p.set('dt',datum);
   return location.pathname+'#'+p.toString(); }

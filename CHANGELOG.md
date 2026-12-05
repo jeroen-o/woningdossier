@@ -2,6 +2,10 @@
 
 Ontstaan uit de oorspronkelijke README (28 november 2026). Nieuwste versie bovenaan. De huidige werking staat in [README.md](README.md); constanten van het waardemodel staan in `INDIC` in `index.html`.
 
+### 2.79.0 – Diensten in blokken op de startpagina
+- Incassodienstverlening is van de site gehaald.
+- Negen diensten staan in losse blokken met een korte omschrijving op de startpagina, direct boven de voettekst.
+
 ### 2.78.1 – Voettekst: kolomkop Diensten
 - De kolom met diensten in de voettekst heet nu "Diensten".
 
