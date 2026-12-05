@@ -575,8 +575,6 @@
   .wd-grid>div{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:11px 13px}
   .wd-grid b{display:block;color:var(--primary);font-size:14px;margin-bottom:3px}
   .wd-grid span{font-size:13px;color:var(--muted)}
-  .wd-stappen{margin:14px 0 0;padding-left:22px;font-size:14px}
-  .wd-stappen li{padding:3px 0}
   .wd-slot{margin:12px 0 0}
   .wd-faqkop{margin:18px 0 6px;font-size:16px;color:var(--primary)}
   .wd-faq details{border-bottom:1px solid var(--line);padding:2px 0}
@@ -721,7 +719,7 @@
   .bronrij a{font-weight:600}
   .bronrij .sig{flex:none}
   .voet{background:linear-gradient(135deg,#003057 0%,#0A4A80 100%);color:#D6E4F2;margin-top:10px;border-top:4px solid var(--accent)}
-  .voet-wrap{max-width:1180px;margin:0 auto;padding:34px 24px 22px;display:grid;grid-template-columns:1.4fr 1fr 1.1fr 1.1fr 1.1fr 1.1fr;gap:22px}
+  .voet-wrap{max-width:1180px;margin:0 auto;padding:34px 24px 22px;display:grid;grid-template-columns:1.4fr 1fr 1.1fr 1.1fr 1.1fr;gap:22px}
   .voet-kol h4,.voet-kol .voet-kop{font-family:var(--head);font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#fff;margin:0 0 10px}
   .voet-kol a{display:block;color:#D6E4F2;text-decoration:none;font-size:14px;padding:3px 0}
   .voet-kol a:hover,.voet-kol a:focus-visible{color:#fff;text-decoration:underline;outline:none}
@@ -817,8 +815,7 @@
       <div><b>Rapport, delen en printen</b><span>Een volledig of kort rapport met voorblad, en elk blok los te delen via WhatsApp of e-mail of te printen.</span></div>
       <div><b>Zonder account</b><span>Gratis, zonder aanmelden. PandWise slaat geen gegevens op; je browser haalt alles zelf op bij de bronnen.</span></div>
     </div>
-    <ol class="wd-stappen"><li>Vul een adres of Funda-link in en klik op Analyseren.</li><li>Controleer de gegevens uit de registers en pas aan wat anders is, bijvoorbeeld oppervlakte, staat of vraagprijs.</li><li>Klik op "Toon indicatieve woningwaarde" en lees het dossier.</li><li>Print of deel het rapport, of een los blok.</li></ol>
-    <p class="small wd-slot">Een indicatie en geen taxatie, waardebepaling of financieel advies. Zie "Waarom gratis?" onderaan.</p>
+    <p class="small wd-slot">Een indicatie en geen taxatie, waardebepaling of financieel advies. Zie de disclaimer onderaan.</p>
   </section>
 
   <div id="skelet" class="panel hidden" role="status" aria-live="polite">
@@ -982,10 +979,6 @@
       <a href="https://3dbag.nl" target="_blank" rel="noopener">3D BAG</a>
       <a href="https://www.wozwaardeloket.nl" target="_blank" rel="noopener">WOZ-waardeloket</a>
       <a href="https://monumentenregister.cultureelerfgoed.nl/" target="_blank" rel="noopener">Rijksmonumentenregister (RCE)</a>
-    </div>
-    <div class="voet-kol">
-      <h3 class="voet-kop">Waarom gratis?</h3>
-      <p>Zonder account en zonder cookies. De tool draait in je browser, haalt openbare gegevens bij de bron op en slaat niets op.</p>
     </div>
   </div>
   <div class="voet-onder">
@@ -4391,7 +4384,7 @@ document.addEventListener('input',e=>{
 });
 
 bronReset();
-const MODEL_VERSIE = '2.80.0'; const MODEL_DATUM = '2026-12-01';
+const MODEL_VERSIE = '2.80.1'; const MODEL_DATUM = '2026-12-01';
 function maakDeelLink(adres, vraagprijs, status, datum) {
   const p=new URLSearchParams(); if(adres) p.set('q',adres); if(vraagprijs) p.set('vp',String(Math.round(vraagprijs))); if(status) p.set('st',status); if(datum) p.set('dt',datum);
   return location.pathname+'#'+p.toString(); }

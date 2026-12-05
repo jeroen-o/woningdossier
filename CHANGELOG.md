@@ -2,6 +2,10 @@
 
 Ontstaan uit de oorspronkelijke README (28 november 2026). Nieuwste versie bovenaan. De huidige werking staat in [README.md](README.md); constanten van het waardemodel staan in `INDIC` in `index.html`.
 
+### 2.80.1 – Opruimen startpagina
+- De vier stappen onder het overzicht zijn verwijderd.
+- Voettekst: de kolom "Waarom gratis?" is verwijderd.
+
 ### 2.80.0 – Insluiten alleen met bronvermelding
 - De insluitcode is nu een script dat het venster en de link "Woningcheck door PandWise" op de pagina zet. Ontbreekt de zichtbare link, dan toont het venster een melding met een knop naar pandwise.nl in plaats van de woningcheck.
 - Bestaande insluitingen met de oude iframe-code moeten de nieuwe code gebruiken.
