@@ -234,7 +234,7 @@
   .faq h3{font-size:1rem;margin:16px 0 4px}.faq h3:first-child{margin-top:0}.faq p{margin:0;color:var(--muted,#5B6773);max-width:75ch}
   .advg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}@media(max-width:760px){.advg{grid-template-columns:1fr}}
   #advPaneel>summary{cursor:pointer;font-weight:700;color:var(--primary);font-size:17px;min-height:28px}#advPaneel[open]>summary{margin-bottom:8px}
-  #advPaneel input:not([type=file]){width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:#fff;color:inherit;min-height:44px;box-sizing:border-box}#advPaneel input[type=file]{font-size:16px;max-width:100%}
+  #advPaneel input:not([type=file]){width:100%;font:inherit;font-size:16px;padding:11px 13px;border:1px solid #8A97A5;border-radius:8px;background:#fff;color:inherit;min-height:46px;box-sizing:border-box}#advPaneel input[type=file]{font-size:16px;max-width:100%}
   #advLogoVoor img{max-height:48px;max-width:180px;vertical-align:middle;margin-right:10px;border:1px solid var(--line);border-radius:6px;padding:4px;background:#fff}
   [hidden]{display:none!important}
   input[type=date],input[type=time],input[type=email],input[type=tel],textarea{width:100%;font:inherit;padding:11px 13px;border:1px solid #8A97A5;border-radius:8px;background:#fff;color:var(--text);min-height:46px}
@@ -271,7 +271,7 @@
 </style>
 <style>
   .fx-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}.fx{border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;padding:14px 16px;background:#fff;scroll-margin-top:12px}.fx h3{margin:0 0 6px;font-size:17px;color:var(--primary)}.fx p{margin:0 0 8px;font-size:14.5px}.fx-k{display:flex;flex-wrap:wrap;gap:6px 16px;margin:10px 0 0!important}.fx-k a{font-weight:700;display:inline-block;min-height:28px;line-height:28px}
-  .fx-set{border:1px solid var(--line);border-radius:10px;padding:10px 14px 12px;margin:0 0 12px}.fx-set legend{font-weight:700;color:var(--primary);padding:0 6px}.fx-vink{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:4px 14px}.fx-vink .vink{min-height:32px;font-weight:400}
+  .fx-set{border:1px solid var(--line);border-radius:10px;padding:10px 14px 12px;margin:0 0 12px}.fx-set summary{cursor:pointer;font-weight:700;color:var(--primary);min-height:28px}.fx-set legend{font-weight:700;color:var(--primary);padding:0 6px}.fx-vink{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:4px 14px}.fx-vink .vink{min-height:32px;font-weight:400}
   #fxForm input[type=email],#fxForm input[type=tel],#fxForm textarea{width:100%;font:inherit;font-size:16px;padding:11px 13px;border:1px solid #8A97A5;border-radius:8px;background:#fff;color:var(--text);min-height:46px;box-sizing:border-box}
 </style>
 </head>
@@ -305,6 +305,17 @@
         <div><label for="fAdres">Adres van de woning</label><input type="text" id="fAdres" maxlength="120" placeholder="Straat, huisnummer, postcode en plaats"></div>
       </div>
       <div><label for="fBericht">Je vraag of toelichting</label><textarea id="fBericht" rows="4" maxlength="1500"></textarea></div>
+      <details class="fx-set" id="fAdv" style="margin-top:12px"><summary>Aanvraag via een adviseur (optioneel)</summary>
+        <p class="small" style="margin:8px 0">Vul dit in als een adviseur de aanvraag doet of erbij betrokken is. De gegevens gaan mee in het bericht aan Fitrex.</p>
+        <div class="rij2">
+          <div><label for="aNaam">Naam adviseur</label><input type="text" id="aNaam" maxlength="80"></div>
+          <div><label for="aKantoor">Kantoor</label><input type="text" id="aKantoor" maxlength="80"></div>
+        </div>
+        <div class="rij2">
+          <div><label for="aEmail">E-mailadres adviseur</label><input type="email" id="aEmail" maxlength="120" inputmode="email"></div>
+          <div><label for="aTel">Telefoonnummer adviseur</label><input type="tel" id="aTel" maxlength="20" inputmode="tel"></div>
+        </div>
+      </details>
       <label class="vink" for="fOk" style="margin-top:12px"><input type="checkbox" id="fOk"> Ik wil dat Fitrex contact met mij opneemt over deze aanvraag.</label>
       <div id="fxMelding" class="melding" role="status" aria-live="polite" hidden></div>
       <div class="acties" style="margin-top:12px"><button type="submit">Open e-mail aan Fitrex</button><button type="button" class="sec" id="fxKopie">Kopieer het bericht</button></div>
@@ -421,14 +432,15 @@ const fotoPaneel=(S,id,lijst)=>{ const el=$(lijst); const t=()=>{ el.innerHTML=S
 
 const DIENSTEN=[...document.querySelectorAll('.fx-vink input')];
 function bericht(){ const k=DIENSTEN.filter(x=>x.checked).map(x=>x.value), v=id=>$(id).value.trim();
-  return {onderwerp:'Aanvraag via PandWise'+(k.length?': '+k.join(', '):''), tekst:['Beste Fitrex,','','Via PandWise (pandwise.nl) wil ik graag contact over:',k.length?k.map(x=>'- '+x).join('\n'):'- (nog niet gekozen)','','Naam: '+v('fNaam'),'E-mailadres: '+v('fEmail'),'Telefoonnummer: '+(v('fTel')||'-'),'Adres van de woning: '+(v('fAdres')||'-'),'','Toelichting:',v('fBericht')||'-','','Met vriendelijke groet,',v('fNaam')].join('\n')}; }
-function controle(){ const m=$('fxMelding'), fout=[]; if(!DIENSTEN.some(x=>x.checked)) fout.push('kies minstens één dienst'); if(!$('fNaam').value.trim()) fout.push('vul je naam in'); if(!/^[^\s@<>"']{1,64}@[^\s@<>"']{1,100}\.[^\s@<>"']{2,24}$/.test($('fEmail').value.trim())) fout.push('vul een geldig e-mailadres in'); if(!$('fOk').checked) fout.push('vink aan dat Fitrex contact mag opnemen');
+  return {onderwerp:'Aanvraag via PandWise'+(k.length?': '+k.join(', '):''), tekst:['Beste Fitrex,','','Via PandWise (pandwise.nl) wil ik graag contact over:',k.length?k.map(x=>'- '+x).join('\n'):'- (nog niet gekozen)','','Naam: '+v('fNaam'),'E-mailadres: '+v('fEmail'),'Telefoonnummer: '+(v('fTel')||'-'),'Adres van de woning: '+(v('fAdres')||'-'),...(['aNaam','aKantoor','aEmail','aTel'].some(v)?['','Adviseur: '+(v('aNaam')||'-'),'Kantoor: '+(v('aKantoor')||'-'),'E-mailadres adviseur: '+(v('aEmail')||'-'),'Telefoonnummer adviseur: '+(v('aTel')||'-')]:[]),'','Toelichting:',v('fBericht')||'-','','Met vriendelijke groet,',v('fNaam')].join('\n')}; }
+function controle(){ const m=$('fxMelding'), fout=[]; if(!DIENSTEN.some(x=>x.checked)) fout.push('kies minstens één dienst'); if(!$('fNaam').value.trim()) fout.push('vul je naam in'); if(!/^[^\s@<>"']{1,64}@[^\s@<>"']{1,100}\.[^\s@<>"']{2,24}$/.test($('fEmail').value.trim())) fout.push('vul een geldig e-mailadres in'); if($('aEmail').value.trim()&&!/^[^\s@<>"']{1,64}@[^\s@<>"']{1,100}\.[^\s@<>"']{2,24}$/.test($('aEmail').value.trim())) fout.push('controleer het e-mailadres van de adviseur'); if(!$('fOk').checked) fout.push('vink aan dat Fitrex contact mag opnemen');
   m.hidden=false; if(fout.length){ m.className='melding fout'; m.textContent='Nog even: '+fout.join(', ')+'.'; return false; } return true; }
 $('fxForm').addEventListener('submit',e=>{ e.preventDefault(); if(!controle()) return; const b=bericht(), m=$('fxMelding'); m.className='melding ok'; m.textContent='Je e-mailprogramma wordt geopend met het bericht aan info@fitrex.nl. Verstuur het daar. Gebeurt er niets? Kopieer dan het bericht en mail het zelf naar info@fitrex.nl.';
   const a=document.createElement('a'); a.href='mailto:info@fitrex.nl?subject='+encodeURIComponent(b.onderwerp)+'&body='+encodeURIComponent(b.tekst); a.target='_top'; document.body.appendChild(a); a.click(); a.remove(); });
 $('fxKopie').addEventListener('click',async()=>{ if(!controle()) return; const b=bericht(), m=$('fxMelding'), t='Aan: info@fitrex.nl\nOnderwerp: '+b.onderwerp+'\n\n'+b.tekst; try{ await navigator.clipboard.writeText(t); m.className='melding ok'; m.textContent='Het bericht is gekopieerd. Plak het in een e-mail aan info@fitrex.nl.'; }catch(x){ m.className='melding fout'; m.textContent='Kopiëren lukt niet in deze browser. Mail je vraag naar info@fitrex.nl.'; } });
 document.querySelector('main').addEventListener('click',e=>{ const k=e.target.closest('[data-kies]'); if(k){ const c=$('d-'+k.dataset.kies); if(c) c.checked=true; } });
 { const h=location.hash.slice(1), c=h&&$('d-'+h); if(c) c.checked=true; }
+{ const q=new URLSearchParams(location.search), z=(id,k,n)=>{ const x=(q.get(k)||'').replace(/[<>]/g,'').slice(0,n); if(x){ $(id).value=x; $('fAdv').open=true; } }; z('aNaam','adviseur',80); z('aKantoor','kantoor',80); z('aEmail','email',120); z('aTel','tel',20); }
 })();
 </script>
 </body>

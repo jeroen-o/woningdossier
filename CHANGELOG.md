@@ -4,6 +4,7 @@ Ontstaan uit de oorspronkelijke README (28 november 2026). Nieuwste versie boven
 
 ### 2.78.0 – Samenwerking met Fitrex
 - Nieuwe pagina met de diensten van Fitrex (taxatie, keuring, energielabel, bankgarantie, notaris en meer) en een formulier dat een e-mail aan info@fitrex.nl klaarzet.
+- In het formulier kan optioneel de naam en de contactgegevens van een adviseur worden meegegeven.
 - Voettekst van de startpagina: de diensten van Fitrex staan er los in, met de vermelding dat PandWise met Fitrex samenwerkt.
 
 ### 2.77.0 – Kantoorgegevens van de adviseur op elk rapport
