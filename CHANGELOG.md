@@ -2,6 +2,17 @@
 
 Ontstaan uit de oorspronkelijke README (28 november 2026). Nieuwste versie bovenaan. De huidige werking staat in [README.md](README.md); constanten van het waardemodel staan in `INDIC` in `index.html`.
 
+### 2.80.0 – Insluiten alleen met bronvermelding
+- De insluitcode is nu een script dat het venster en de link "Woningcheck door PandWise" op de pagina zet. Ontbreekt de zichtbare link, dan toont het venster een melding met een knop naar pandwise.nl in plaats van de woningcheck.
+- Bestaande insluitingen met de oude iframe-code moeten de nieuwe code gebruiken.
+- Voettekst: de zin over de samenwerking is verwijderd.
+- Voettekst: nieuwe kolom "Meer van PandWise" met de negen hulpmiddelen.
+- Startpagina: de veelgestelde vragen staan nu in een eigen blok boven "Insluiten", met een nieuwe vraag over de diensten.
+- Vindbaarheid: gestructureerde gegevens voor de diensten, de dienstenpagina opgenomen in de gegevens van de startpagina, kortere deelbeschrijving, sitemap en llms.txt bijgewerkt.
+
+### 2.79.4 – Startpagina: insluiten onderaan
+- Het blok "Insluiten op je eigen site" staat nu direct boven de voettekst, onder de hulpmiddelen en de diensten.
+
 ### 2.79.3 – Dienstenpagina: toelichting in de inleiding ingekort
 - De alinea over wie de diensten uitvoert is uit de inleiding gehaald; dezelfde uitleg staat bij de veelgestelde vragen.
 
