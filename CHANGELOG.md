@@ -2,6 +2,11 @@
 
 Ontstaan uit de oorspronkelijke README (28 november 2026). Nieuwste versie bovenaan. De huidige werking staat in [README.md](README.md); constanten van het waardemodel staan in `INDIC` in `index.html`.
 
+### 2.78.0 – Samenwerking met Fitrex
+- Nieuwe pagina met de diensten van Fitrex (taxatie, keuring, energielabel, bankgarantie, notaris en meer) en een formulier dat een e-mail aan info@fitrex.nl klaarzet.
+- In het formulier kan optioneel de naam en de contactgegevens van een adviseur worden meegegeven.
+- Voettekst van de startpagina: de diensten van Fitrex staan er los in, met de vermelding dat PandWise met Fitrex samenwerkt.
+
 ### 2.77.0 – Kantoorgegevens van de adviseur op elk rapport
 - Op alle hulppagina's kan een adviseur naam kantoor, naam adviseur, adres, e-mailadres, telefoonnummer, KVK-nummer, opnamedatum en logo invullen; die staan bovenaan het rapport en gaan mee in het bewaarde bestand.
 - Woningcheck: opnamedatum toegevoegd aan de gegevens van de adviseur.

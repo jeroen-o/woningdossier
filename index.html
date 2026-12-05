@@ -672,7 +672,7 @@
   .bronrij a{font-weight:600}
   .bronrij .sig{flex:none}
   .voet{background:linear-gradient(135deg,#003057 0%,#0A4A80 100%);color:#D6E4F2;margin-top:10px;border-top:4px solid var(--accent)}
-  .voet-wrap{max-width:1180px;margin:0 auto;padding:34px 24px 22px;display:grid;grid-template-columns:1.5fr 1fr 1.1fr 1.3fr;gap:30px}
+  .voet-wrap{max-width:1180px;margin:0 auto;padding:34px 24px 22px;display:grid;grid-template-columns:1.5fr 1fr 1.1fr 1.1fr 1.2fr;gap:26px}
   .voet-kol h4,.voet-kol .voet-kop{font-family:var(--head);font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#fff;margin:0 0 10px}
   .voet-kol a{display:block;color:#D6E4F2;text-decoration:none;font-size:14px;padding:3px 0}
   .voet-kol a:hover,.voet-kol a:focus-visible{color:#fff;text-decoration:underline;outline:none}
@@ -859,6 +859,7 @@
       <a class="hulp-blok" href="dagwaarde.html"><b>Dagwaarde</b><span>Wat je spullen nu nog waard zijn: nieuwwaarde min afschrijving.</span></a>
       <a class="hulp-blok" href="schade.html"><b>Schade melden</b><span>Zet je schade en de foto's op een rij voordat je de verzekeraar belt.</span></a>
       <a class="hulp-blok" href="boedeltaxatie.html"><b>Boedelbeschrijving</b><span>Inboedel beschrijven en verdelen bij erfenis of scheiding.</span></a>
+      <a class="hulp-blok" href="fitrex.html"><b>Diensten via Fitrex</b><span>Taxatie, bouwtechnische keuring, energielabel en meer aanvragen bij onze partner.</span></a>
       <a class="hulp-blok" href="extensie.html"><b>Browserextensie</b><span>Open de woningcheck met één klik vanaf een Funda-pagina.</span></a>
     </div>
   </section>
@@ -872,6 +873,7 @@
       <div class="voet-logo"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 30 32 8l24 22v26H8z" fill="#E5A138"/><path d="M26 56V38h12v18z" fill="#003057"/><circle cx="32" cy="27" r="5" fill="#003057"/></svg><span>Pand<b>Wise</b></span></div>
       <p>Gratis feitencheck voor een woning: fundering, klimaat, geluid en een herleidbare waarde-indicatie op open data.</p>
       <p class="voet-klein" id="bedrijfsregel"></p>
+      <p class="voet-klein">PandWise werkt samen met <a href="fitrex.html">Fitrex</a> voor taxaties, keuringen en energielabels.</p>
     </div>
     <div class="voet-kol">
       <h3 class="voet-kop">Menu</h3>
@@ -882,6 +884,19 @@
       <a href="#insluiten">Insluiten op je site</a>
       <a href="extensie.html">Browserextensie voor Funda</a>
       <a href="#hulpmiddelen">Alle hulpmiddelen</a>
+    </div>
+    <div class="voet-kol">
+      <h3 class="voet-kop">Diensten via Fitrex</h3>
+      <a href="fitrex.html#taxatie">Taxatie op maat</a>
+      <a href="fitrex.html#desktop">Desktoptaxatie</a>
+      <a href="fitrex.html#keuring">Bouwtechnische keuring</a>
+      <a href="fitrex.html#fundering">Funderingsquickscan</a>
+      <a href="fitrex.html#aankoop">Aankoopbegeleiding</a>
+      <a href="fitrex.html#energielabel">Energielabel</a>
+      <a href="fitrex.html#bankgarantie">Bankgarantie</a>
+      <a href="fitrex.html#notaris">Notarisservice</a>
+      <a href="fitrex.html#bijzonderbeheer">Taxatie bijzonder beheer</a>
+      <a href="fitrex.html#incasso">Incassodienstverlening</a>
     </div>
     <div class="voet-kol">
       <h3 class="voet-kop">Bronnen</h3>
@@ -4301,7 +4316,7 @@ document.addEventListener('input',e=>{
 });
 
 bronReset();
-const MODEL_VERSIE = '2.77.0'; const MODEL_DATUM = '2026-12-01';
+const MODEL_VERSIE = '2.78.0'; const MODEL_DATUM = '2026-12-01';
 function maakDeelLink(adres, vraagprijs, status, datum) {
   const p=new URLSearchParams(); if(adres) p.set('q',adres); if(vraagprijs) p.set('vp',String(Math.round(vraagprijs))); if(status) p.set('st',status); if(datum) p.set('dt',datum);
   return location.pathname+'#'+p.toString(); }

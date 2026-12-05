@@ -32,6 +32,9 @@ Taal: Nederlands. Prijs: gratis, geen account, geen cookies.
 - [Meerjarenonderhoudsplan eigen woning](https://pandwise.nl/mjop.html): Maak gratis een meerjarenonderhoudsplan (MJOP) voor je eigen woning: onderhoud per jaar, kosten en hoeveel je per maand opzij zet. Geen keuring.
 - [Jaarkalender onderhoud woning](https://pandwise.nl/kalender.html): Gratis jaarkalender voor het onderhoud van je woning: klussen per maand, afvinken en met één bestand in je agenda (Google, Apple, Outlook).
 
+## Samenwerking
+- [Diensten via Fitrex](https://pandwise.nl/fitrex.html): PandWise werkt samen met Fitrex: taxatie, bouwtechnische keuring, energielabel, bankgarantie, notaris en aankoopbegeleiding. Vraag het aan met één formulier. Fitrex en de aangesloten partners voeren de diensten uit; PandWise voert ze niet uit en geeft geen advies.
+
 Alle hulpmiddelen draaien in de browser, versturen niets naar PandWise en kunnen het ingevulde bewaren als bestand, pdf of CSV. Het zijn hulpmiddelen voor eigen gebruik: geen taxatie, geen advies en geen oordeel over dekking of vergoeding.
 
 ## Inboedelwaarde, herbouwwaarde en schade melden
@@ -251,3 +254,18 @@ Nee. PandWise rekent met het verblijfsobject en de percelen die bij het adres ho
 
 ### Kan ik het dossier printen of delen?
 Ja. Je kunt het hele rapport, een adviseursrapport of een kort rapport afdrukken of opslaan als pdf. Elk blok is ook los te delen via WhatsApp, e-mail of als gekopieerde tekst, en los te printen. PandWise slaat het dossier niet op; je deelt alleen wat je zelf verstuurt.
+
+### Wat is de samenwerking tussen PandWise en Fitrex?
+PandWise geeft een gratis feitencheck van een woning op openbare gegevens. Voor diensten waar een specialist voor nodig is, zoals een taxatie, een bouwtechnische keuring of een energielabel, verwijst PandWise naar Fitrex. Fitrex is een platform dat zulke diensten regelt bij aangesloten onafhankelijke taxateurs en bouwkundigen.
+
+### Welke diensten kun je via Fitrex aanvragen?
+Taxatie op maat, desktoptaxatie, taxatie voor bijzonder beheer, bouwtechnische keuring, funderingsquickscan, aankoopbegeleiding, bankgarantie, energielabel, notarisservice en incassodienstverlening.
+
+### Wie voert de dienst uit en wie stuurt de rekening?
+Fitrex en de bij Fitrex aangesloten partners. PandWise voert de diensten niet uit, geeft geen advies en is geen partij bij de overeenkomst. Prijs, voorwaarden en doorlooptijd hoor je van Fitrex.
+
+### Wat gebeurt er met het formulier?
+Het formulier opent je eigen e-mailprogramma met een ingevuld bericht aan info@fitrex.nl. Je verstuurt het zelf. PandWise ontvangt of bewaart het bericht niet.
+
+### Is de waarde-indicatie van PandWise een taxatie?
+Nee. PandWise geeft een indicatie op openbare gegevens. Voor een hypotheek, verkoop of verdeling heb je meestal een taxatierapport van een geregistreerde taxateur nodig; dat kun je via Fitrex aanvragen.
