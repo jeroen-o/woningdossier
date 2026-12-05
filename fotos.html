@@ -224,6 +224,10 @@
   footer{max-width:980px;margin:0 auto;padding:0 16px 40px;font-size:13px;color:var(--muted)}
   @media print{header,.acties,.kies,button{display:none!important}}
   .faq h3{font-size:1rem;margin:16px 0 4px}.faq h3:first-child{margin-top:0}.faq p{margin:0;color:var(--muted,#5B6773);max-width:75ch}
+  .advg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}@media(max-width:760px){.advg{grid-template-columns:1fr}}
+  #advPaneel>summary{cursor:pointer;font-weight:700;color:var(--primary);font-size:17px;min-height:28px}#advPaneel[open]>summary{margin-bottom:8px}
+  #advPaneel input:not([type=file]){width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:#fff;color:inherit;min-height:44px;box-sizing:border-box}#advPaneel input[type=file]{font-size:16px;max-width:100%}
+  #advLogoVoor img{max-height:48px;max-width:180px;vertical-align:middle;margin-right:10px;border:1px solid var(--line);border-radius:6px;padding:4px;background:#fff}
 </style>
 </head>
 <body>
@@ -348,7 +352,21 @@
     <p class="small" style="margin:12px 0 0"><b>Wat dit wel en niet bewijst.</b> Tijdstip en locatie komen uit de foto zelf (de gegevens die de camera opslaat) en uit je toestel op het moment van uploaden. Die gegevens kunnen ontbreken, onnauwkeurig zijn of zijn aangepast; binnenshuis wijkt gps al snel tientallen meters af. Een dossierbestand dat je bewaart en weer inlaadt, kan tussendoor zijn aangepast. Het fotodossier is een hulpmiddel en geen bewijs, geen bouwkundige keuring en geen taxatie.</p>
   </section>
 
-  <section class="panel" aria-labelledby="faqKop">
+  <details style="margin-bottom:22px" class="panel" id="advPaneel">
+    <summary>Voor adviseurs: kantoorgegevens op het rapport</summary>
+    <p class="small" style="margin:0">Optioneel. Wat je hier invult, komt bovenaan elk rapport van deze pagina te staan en gaat mee in het bewaarde bestand. Er wordt niets naar PandWise gestuurd.</p>
+    <div class="advg">
+      <div><label for="advKantoor">Naam kantoor</label><input type="text" id="advKantoor" maxlength="80" autocomplete="organization"></div>
+      <div><label for="advNaam">Naam adviseur</label><input type="text" id="advNaam" maxlength="80" autocomplete="name"></div>
+      <div><label for="advAdres">Adres kantoor</label><input type="text" id="advAdres" maxlength="120" autocomplete="street-address"></div>
+      <div><label for="advEmail">E-mailadres</label><input type="email" id="advEmail" maxlength="120" autocomplete="email" inputmode="email"></div>
+      <div><label for="advTel">Telefoonnummer</label><input type="tel" id="advTel" maxlength="20" autocomplete="tel" inputmode="tel"></div>
+      <div><label for="advKvk">KVK-nummer</label><input type="text" id="advKvk" maxlength="8" inputmode="numeric" autocomplete="off"></div>
+      <div><label for="advDatum">Opnamedatum</label><input type="date" id="advDatum"></div>
+      <div style="grid-column:1/-1"><label for="advLogo">Logo (afbeelding)</label><input type="file" id="advLogo" accept="image/png,image/jpeg,image/svg+xml,image/webp"><div id="advLogoVoor" style="margin-top:8px"></div><p class="small" id="advMelding" role="status" aria-live="polite" style="margin:4px 0 0"></p></div>
+    </div>
+  </details>
+<section class="panel" aria-labelledby="faqKop">
     <h2 id="faqKop">Veelgestelde vragen</h2>
     <div class="faq">
       <h3>Wat is een fotodossier van een woning?</h3>
@@ -650,9 +668,23 @@ function sigInit(){ const c=$('sig'); let bezig=false, x=null; const pos=e=>{ co
   $('vNaam').addEventListener('input',veld); $('vRol').addEventListener('change',veld); $('vAkkoord').addEventListener('change',veld);
 }
 
+let ADV_LOGO='';
+const ADV_IDS=['advKantoor','advNaam','advAdres','advEmail','advTel','advKvk','advDatum'];
+function advData(){ const o={}; ADV_IDS.forEach(i=>o[i]=($(i)?$(i).value:'').trim()); o.logo=ADV_LOGO; return o; }
+function advToon(){ $('advLogoVoor').innerHTML=ADV_LOGO?`<img src="${ADV_LOGO}" alt="Logo van het kantoor"><button type="button" class="link" id="advLogoWeg">Verwijder logo</button>`:''; }
+function advZet(o){ if(!o||typeof o!=='object') return; ADV_IDS.forEach(i=>{ if($(i)&&typeof o[i]==='string') $(i).value=i==='advDatum'?(/^\d{4}-\d{2}-\d{2}$/.test(o[i])?o[i]:''):o[i].slice(0,120); }); if(typeof o.logo==='string') ADV_LOGO=o.logo.length<6e5&&/^data:image\/png;base64,[A-Za-z0-9+\/=]+$/.test(o.logo)?o.logo:''; advToon(); if(ADV_IDS.some(i=>$(i).value)||ADV_LOGO) $('advPaneel').open=true; }
+function advHtml(){ const a=advData(), h=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); if(!ADV_IDS.some(i=>a[i])&&!a.logo) return '';
+  const dt=/^\d{4}-\d{2}-\d{2}$/.test(a.advDatum)?new Date(a.advDatum+'T12:00').toLocaleDateString('nl-NL',{day:'numeric',month:'long',year:'numeric'}):'', c=[a.advTel,a.advEmail,a.advKvk?'KVK '+a.advKvk:''].filter(Boolean).map(h).join(' · ');
+  return `<div class="adv">${a.logo?`<img src="${a.logo}" alt="Logo ${h(a.advKantoor)}">`:''}<div>${a.advKantoor?`<b>${h(a.advKantoor)}</b>`:''}${a.advNaam?`<span>Adviseur: ${h(a.advNaam)}</span>`:''}${a.advAdres?`<span>${h(a.advAdres)}</span>`:''}${c?`<span>${c}</span>`:''}${dt?`<span>Opnamedatum: ${dt}</span>`:''}</div></div>`; }
+$('advKvk').addEventListener('input',e=>{ e.target.value=e.target.value.replace(/\D/g,'').slice(0,8); });
+$('advLogo').addEventListener('change',e=>{ const f=e.target.files[0], m=$('advMelding'); e.target.value=''; if(!f) return; if(f.size>5e6){ m.textContent='Het logo is te groot (maximaal 5 MB).'; return; }
+  const u=URL.createObjectURL(f), im=new Image(); im.onload=()=>{ const s=Math.min(1,480/(im.naturalWidth||480),200/(im.naturalHeight||200)), c=document.createElement('canvas'); c.width=Math.max(1,Math.round((im.naturalWidth||480)*s)); c.height=Math.max(1,Math.round((im.naturalHeight||200)*s)); c.getContext('2d').drawImage(im,0,0,c.width,c.height); URL.revokeObjectURL(u); try{ ADV_LOGO=c.toDataURL('image/png'); m.textContent='Logo toegevoegd.'; }catch(x){ ADV_LOGO=''; m.textContent='Dit logo kan niet worden gelezen.'; } advToon(); };
+  im.onerror=()=>{ URL.revokeObjectURL(u); m.textContent='Dit bestand is geen afbeelding die de browser kan lezen.'; }; im.src=u; });
+$('advPaneel').addEventListener('click',e=>{ if(e.target.id==='advLogoWeg'){ ADV_LOGO=''; advToon(); $('advMelding').textContent='Logo verwijderd.'; $('advLogo').focus(); } });
+
 /* ---------- dossier bewaren als bestand en weer inladen ---------- */
 function bewaar(){
-  const data={soort:'pandwise-fotodossier', versie:1, opgeslagen:new Date().toISOString(), adres:S.adres, teller:S.teller, slots:S.slots, staat:S.staat, info:S.info, docs:S.docs, meters:S.meters, verklaring:S.verklaring,
+  const data={soort:'pandwise-fotodossier', versie:1, opgeslagen:new Date().toISOString(), adres:S.adres, teller:S.teller, slots:S.slots, staat:S.staat, info:S.info, docs:S.docs, meters:S.meters, verklaring:S.verklaring, adv:advData(),
     fotos:S.fotos.filter(f=>!f.bezig).map(f=>{ const {blobUrl,bezig,...r}=f; return r; })};
   const blob=new Blob([JSON.stringify(data)],{type:'application/json'}), a=document.createElement('a');
   a.href=URL.createObjectURL(blob); a.download='fotodossier-'+(S.adres?(S.adres.postcode+'-'+S.adres.huisnummer+(S.adres.toevoeging||'')):'adres')+fNaam()+'-'+fStempel()+'.json';
@@ -666,6 +698,7 @@ async function laad(file){
   try{
     const d=JSON.parse(await file.text()); if(!d||d.soort!=='pandwise-fotodossier'||!Array.isArray(d.slots)||!Array.isArray(d.fotos)) throw new Error('soort');
     if((S.fotos.length||heeftAntwoorden())&&!confirm('Het dossier dat nu open staat wordt vervangen door het bestand. Doorgaan?')){ el.hidden=true; return; }
+    advZet(d.adv);
     const slots=d.slots.filter(s=>s&&idOk(s.id)&&GROEPNAMEN.includes(s.groep)).map(s=>({id:s.id, naam:tekst(s.naam,120)||s.id, hint:tekst(s.hint,300), groep:s.groep, optie:!!s.optie, ...(s.eigen?{eigen:true}:{}), ...(s.uitleg?{uitleg:tekst(s.uitleg,300)}:{})}));
     const standaard=[]; GROEPEN.forEach(([g,items])=>items.forEach(([id,naam,hint,optie])=>standaard.push({id,naam,hint:hint||'',groep:g,optie:!!optie})));
     standaard.forEach(s=>{ if(!slots.some(x=>x.id===s.id)) slots.push(s); });
@@ -725,7 +758,7 @@ function rapport(){
   const meterHtml=mRijen?`<h2>Meterstanden (eigen opgave)</h2><table class="st"><tr><th>Meter</th><th>Stand</th><th>Ingevuld op</th></tr>${mRijen}</table>`:'';
   const vk=S.verklaring, verklHtml=vk.naam||vk.akkoord||vk.handtekening?`<div class="vk"><h2>Verklaring</h2><p class="ul">${vk.akkoord?'<b>'+esc(vk.naam||'De invuller')+'</b>'+(vk.rol?' ('+esc(vk.rol.toLowerCase())+')':'')+' verklaart dit dossier naar waarheid en zo volledig mogelijk te hebben ingevuld en de foto\'s zelf te hebben gemaakt of gekozen.':'Ingevuld door <b>'+esc(vk.naam||'onbekend')+'</b>'+(vk.rol?' ('+esc(vk.rol.toLowerCase())+')':'')+'. De verklaring is niet aangevinkt.'}${vk.tijd?' Vastgelegd op '+esc(fmtDatum(vk.tijd))+'.':''}</p>${vk.handtekening?`<img class="sig" src="${vk.handtekening}" alt="Handtekening">`:''}<p class="ul" style="color:#5B6773">Eigen verklaring; geen gekwalificeerde elektronische handtekening.</p></div>`:'';
   const ontbreekt=S.slots.filter(s=>!s.optie&&!S.fotos.some(f=>f.slot===s.id)).map(s=>s.naam);
-  w.document.write(`<!DOCTYPE html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fotodossier - ${esc(adres)}${$('vNaam')&&$('vNaam').value.trim()?' - '+esc($('vNaam').value.trim().slice(0,60)):''} - ${fStempel()}</title><style>
+  w.document.write(`<!DOCTYPE html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fotodossier - ${esc(adres)}${$('vNaam')&&$('vNaam').value.trim()?' - '+esc($('vNaam').value.trim().slice(0,60)):''} - ${fStempel()}</title><style>.adv{display:flex;gap:14px;align-items:center;border:1px solid #DDE4EB;border-radius:10px;padding:10px 12px;margin:0 0 12px;break-inside:avoid}.adv img{max-height:52px;max-width:170px}.adv b{display:block;color:#003057;font-size:14px}.adv span{display:block;font-size:11px;color:#1F2933;overflow-wrap:anywhere}
     @page{size:A4;margin:13mm 12mm 16mm;@bottom-left{content:"PandWise · pandwise.nl";font:8pt Arial,sans-serif;color:#5B6773}@bottom-right{content:"Pagina " counter(page) " van " counter(pages);font:8pt Arial,sans-serif;color:#5B6773}} *{box-sizing:border-box} body{font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:1.45;color:#1F2933;margin:0;padding:18px;max-width:900px;margin:0 auto;-webkit-print-color-adjust:exact;print-color-adjust:exact}
     h1{font-size:25px;line-height:1.15;color:#fff;margin:0} h2{font-size:15px;color:#003057;border-left:5px solid #E5A138;padding:2px 0 2px 9px;margin:22px 0 8px;break-after:avoid} h3{font-size:13px;color:#003057;margin:0 0 4px}
     .kop{background:#003057;color:#fff;border-radius:12px;border-bottom:5px solid #E5A138;padding:18px 20px 16px;margin-bottom:14px} .kop .merk{display:flex;justify-content:space-between;gap:12px;align-items:baseline;font-size:11px;color:#C9D6E2;margin-bottom:14px} .kop .merk b{font-size:17px;color:#fff} .kop .merk b i{font-style:normal;color:#E5A138} .kop p{margin:5px 0 0;color:#DCE6EF;font-size:13px}
@@ -740,7 +773,7 @@ function rapport(){
     .voet{margin-top:14px;border-top:1px solid #DDE4EB;padding-top:8px;color:#5B6773;font-size:10.5px} .np{margin:0 0 12px;display:flex;gap:8px} .np button{font:inherit;font-weight:700;padding:10px 16px;border-radius:8px;border:2px solid #003057;background:#003057;color:#fff;cursor:pointer}
     @media print{.np{display:none!important} body{padding:0}}</style></head><body>
     <div class="np"><button onclick="window.print()">Afdrukken / opslaan als PDF</button><button onclick="window.close()" style="background:#fff;color:#003057">Sluiten</button></div>
-    <div class="kop"><div class="merk"><b>Pand<i>Wise</i></b><span>Opgesteld ${esc(fmtDatum(nu))}</span></div><h1>Fotodossier</h1><p>${esc(adres)}</p></div>
+    <div class="kop"><div class="merk"><b>Pand<i>Wise</i></b><span>Opgesteld ${esc(fmtDatum(nu))}</span></div><h1>Fotodossier</h1><p>${esc(adres)}</p></div>${advHtml()}
     <div class="sam"><div><span>Adres</span><b>${esc(adres)}</b></div><div><span>Coördinaat van het adres</span><b>${S.adres?esc(fmtGps(S.adres)):'onbekend'}</b></div>
       <div><span>Aantal foto's</span><b>${klaar.length}, waarvan ${klaar.filter(f=>f.live).length} live genomen</b></div><div><span>Locatie in de foto zelf</span><b>${klaar.filter(f=>f.gps).length} van ${klaar.length}</b></div>
       <div><span>Foto op het adres</span><b>${klaar.filter(f=>oordeelLocatie(f.gps,f.gpsFout).kl==='groen').length}</b></div><div><span>Upload op het adres</span><b>${klaar.filter(f=>oordeelLocatie(f.uploadLoc,f.uploadLoc&&f.uploadLoc.nauwkeurig).kl==='groen').length}</b></div>

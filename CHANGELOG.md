@@ -2,6 +2,10 @@
 
 Ontstaan uit de oorspronkelijke README (28 november 2026). Nieuwste versie bovenaan. De huidige werking staat in [README.md](README.md); constanten van het waardemodel staan in `INDIC` in `index.html`.
 
+### 2.77.0 – Kantoorgegevens van de adviseur op elk rapport
+- Op alle hulppagina's kan een adviseur naam kantoor, naam adviseur, adres, e-mailadres, telefoonnummer, KVK-nummer, opnamedatum en logo invullen; die staan bovenaan het rapport en gaan mee in het bewaarde bestand.
+- Woningcheck: opnamedatum toegevoegd aan de gegevens van de adviseur.
+
 ### 2.76.0 – Hulpmiddelen in blokken op de startpagina
 - Boven de voettekst staan alle hulpmiddelen in blokken met een korte omschrijving; het menu onderaan verwijst daar met één link naartoe.
 

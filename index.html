@@ -919,6 +919,7 @@
       <div><label for="avTel">Telefoonnummer</label><input type="tel" id="avTel" maxlength="24" autocomplete="tel"></div>
       <div><label for="avWeb">Website (https://…)</label><input type="url" id="avWeb" maxlength="300" placeholder="https://"></div>
       <div><label for="avKvk">KvK- of AFM-nummer (optioneel)</label><input type="text" id="avKvk" maxlength="40" autocomplete="off"></div>
+      <div><label for="avDatum">Opnamedatum (optioneel)</label><input type="date" id="avDatum"></div>
       <div><label for="avLogoFile">Logo uploaden (png of jpg, maximaal 600 kB)</label><input type="file" id="avLogoFile" accept="image/png,image/jpeg"></div>
       <div><label for="avLogoUrl">of een https-link naar je logo</label><input type="url" id="avLogoUrl" maxlength="300" placeholder="https://"></div>
     </div>
@@ -3477,7 +3478,7 @@ const advOkUrl=u=>/^https:\/\/[^\s<>"']{3,300}$/i.test(u);
 function advProfiel(){
   const em=advWaarde('avEmail'), tl=advWaarde('avTel'), wb=advWaarde('avWeb'), lg=advWaarde('avLogoUrl');
   return {bedrijf:advWaarde('avBedrijf').slice(0,80), naam:advWaarde('avNaam').slice(0,80), adres:advWaarde('avAdres').slice(0,120), plaats:advWaarde('avPlaats').slice(0,80),
-    email:advOkEmail(em)?em:'', tel:advOkTel(tl)?tl:'', web:advOkUrl(wb)?wb:'', kvk:advWaarde('avKvk').slice(0,40), logo:advLogoData||(advOkUrl(lg)?lg:'')};
+    email:advOkEmail(em)?em:'', tel:advOkTel(tl)?tl:'', web:advOkUrl(wb)?wb:'', kvk:advWaarde('avKvk').slice(0,40), opname:(d=>/^\d{4}-\d{2}-\d{2}$/.test(d)?new Date(d+'T12:00').toLocaleDateString('nl-NL',{day:'numeric',month:'long',year:'numeric'}):'')(advWaarde('avDatum')), logo:advLogoData||(advOkUrl(lg)?lg:'')};
 }
 const advLeeg=P=>!(P.bedrijf||P.naam||P.adres||P.plaats||P.email||P.tel||P.web||P.kvk||P.logo);
 const advAdresRegel=P=>[P.adres,P.plaats].filter(Boolean).join(', ');
@@ -3538,7 +3539,7 @@ function adviesVoorblad(d){
   let foto=''; try{ const a=d.registers.adres; if(a&&a.lon){ const bb=kaartBbox(d,900,600); const bx=[bb.minLat,bb.minLon,bb.maxLat,bb.maxLon].map(x=>x.toFixed(7)).join(','); foto=`<img class="voorblad-foto" alt="Luchtfoto" src="${LUCHT}?service=WMS&version=1.3.0&request=GetMap&layers=Actueel_orthoHR&styles=&crs=EPSG:4326&bbox=${bx}&width=900&height=600&format=image/jpeg"><p class="small" style="margin:2px 0 12px">Luchtfoto: PDOK. De kadastrale kaart staat in het dossier.</p>`; } }catch(e){}
   return `<div class="panel sec blauw voorblad"><div class="kop"><div><span class="num-eye">Voorblad</span><h2>Adviseursrapport woningcheck</h2><p class="sub">${esc(sm.adres)}</p></div>${advProfiel().logo?`<img class="voorblad-logo" alt="Logo" src="${esc(advProfiel().logo)}">`:''}</div>${foto}
     <div class="tabwrap"><table>
-      ${(()=>{ const P=advProfiel(); return kv('Klant',esc(v('oKlant')))+kv('Adviseur',esc(P.naam))+kv('Kantoor',esc(P.bedrijf))+kv('Adres',esc(advAdresRegel(P)))+kv('Telefoon',esc(P.tel))+kv('E-mail',esc(P.email))+kv('Website',esc(P.web.replace(/^https:\/\//,'')))+kv('KvK / AFM',esc(P.kvk))+kv('Datum',esc(datum)); })()}
+      ${(()=>{ const P=advProfiel(); return kv('Klant',esc(v('oKlant')))+kv('Adviseur',esc(P.naam))+kv('Kantoor',esc(P.bedrijf))+kv('Adres',esc(advAdresRegel(P)))+kv('Telefoon',esc(P.tel))+kv('E-mail',esc(P.email))+kv('Website',esc(P.web.replace(/^https:\/\//,'')))+kv('KvK / AFM',esc(P.kvk))+kv('Opnamedatum',esc(P.opname))+kv('Datum',esc(datum)); })()}
     </table></div>
     <h3>Samenvatting</h3>
     <div class="tabwrap"><table>
@@ -4140,7 +4141,7 @@ function parseFundaTekst(t){
 $('avLogoFile').addEventListener('change',()=>{ const f=$('avLogoFile').files&&$('avLogoFile').files[0]; if(!f||f.size>600000||!/^image\/(png|jpeg)$/.test(f.type)){ advLogoData=null; if(f) alert('Kies een png- of jpg-logo kleiner dan 600 kB.'); advVernieuw(); return; } const r=new FileReader(); r.onload=()=>{ advLogoData=String(r.result); advVernieuw(); }; r.readAsDataURL(f); });
 if($('dlgAdviseur')) $('dlgAdviseur').addEventListener('input',advVernieuw);
 if($('avKopie')) $('avKopie').onclick=()=>{ const t=advEmbedCode(); if(navigator.clipboard&&window.isSecureContext) navigator.clipboard.writeText(t).then(()=>toonMsg('Code gekopieerd.')).catch(()=>prompt('Kopieer:',t)); else prompt('Kopieer:',t); };
-if($('avWis')) $('avWis').onclick=()=>{ ['avBedrijf','avNaam','avAdres','avPlaats','avEmail','avTel','avWeb','avKvk','avLogoUrl','avLogoFile'].forEach(i=>{ if($(i)) $(i).value=''; }); advLogoData=null; advVernieuw(); };
+if($('avWis')) $('avWis').onclick=()=>{ ['avBedrijf','avNaam','avAdres','avPlaats','avEmail','avTel','avWeb','avKvk','avDatum','avLogoUrl','avLogoFile'].forEach(i=>{ if($(i)) $(i).value=''; }); advLogoData=null; advVernieuw(); };
 $('btnPlak').onclick=()=>{
   const r=parseFundaTekst($('oPlak').value), m=$('plakMsg'), gevuld=[];
   if(r.vraagprijs){ $('oVraagprijs').value=r.vraagprijs.toLocaleString('nl-NL'); gevuld.push('vraagprijs'); }
@@ -4300,7 +4301,7 @@ document.addEventListener('input',e=>{
 });
 
 bronReset();
-const MODEL_VERSIE = '2.76.0'; const MODEL_DATUM = '2026-12-01';
+const MODEL_VERSIE = '2.77.0'; const MODEL_DATUM = '2026-12-01';
 function maakDeelLink(adres, vraagprijs, status, datum) {
   const p=new URLSearchParams(); if(adres) p.set('q',adres); if(vraagprijs) p.set('vp',String(Math.round(vraagprijs))); if(status) p.set('st',status); if(datum) p.set('dt',datum);
   return location.pathname+'#'+p.toString(); }
