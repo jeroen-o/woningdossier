@@ -886,7 +886,7 @@
       <a href="#hulpmiddelen">Alle hulpmiddelen</a>
     </div>
     <div class="voet-kol">
-      <h3 class="voet-kop">Diensten via Fitrex</h3>
+      <h3 class="voet-kop">Diensten</h3>
       <a href="fitrex.html#taxatie">Taxatie op maat</a>
       <a href="fitrex.html#desktop">Desktoptaxatie</a>
       <a href="fitrex.html#keuring">Bouwtechnische keuring</a>
@@ -4316,7 +4316,7 @@ document.addEventListener('input',e=>{
 });
 
 bronReset();
-const MODEL_VERSIE = '2.78.0'; const MODEL_DATUM = '2026-12-01';
+const MODEL_VERSIE = '2.78.1'; const MODEL_DATUM = '2026-12-01';
 function maakDeelLink(adres, vraagprijs, status, datum) {
   const p=new URLSearchParams(); if(adres) p.set('q',adres); if(vraagprijs) p.set('vp',String(Math.round(vraagprijs))); if(status) p.set('st',status); if(datum) p.set('dt',datum);
   return location.pathname+'#'+p.toString(); }
