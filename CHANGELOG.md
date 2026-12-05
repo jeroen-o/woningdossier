@@ -2,6 +2,10 @@
 
 Ontstaan uit de oorspronkelijke README (28 november 2026). Nieuwste versie bovenaan. De huidige werking staat in [README.md](README.md); constanten van het waardemodel staan in `INDIC` in `index.html`.
 
+### 2.79.2 – Diensten: taxatie bijzonder beheer weg
+- Taxatie bijzonder beheer is van de site gehaald; er blijven acht diensten over.
+- De links naar de dienstpagina's van de partner zijn uit de dienstblokken verwijderd.
+
 ### 2.79.1 – Startpagina: inleidende zin bij Diensten weg
 - De zin over de samenwerking boven de dienstblokken is verwijderd; de uitleg staat op de dienstenpagina.
 

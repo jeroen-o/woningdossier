@@ -874,7 +874,6 @@
       <a class="hulp-blok" href="fitrex.html#energielabel"><b>Energielabel</b><span>Een adviseur stelt het label vast en registreert het.</span></a>
       <a class="hulp-blok" href="fitrex.html#bankgarantie"><b>Bankgarantie</b><span>Voor de waarborgsom bij de koop, digitaal aan te vragen.</span></a>
       <a class="hulp-blok" href="fitrex.html#notaris"><b>Notarisservice</b><span>Leveringsakte, hypotheekakte of testament via een landelijk netwerk.</span></a>
-      <a class="hulp-blok" href="fitrex.html#bijzonderbeheer"><b>Taxatie bijzonder beheer</b><span>Taxatie met meerdere waarden voor geldverstrekkers.</span></a>
     </div>
   </section>
 
@@ -909,7 +908,6 @@
       <a href="fitrex.html#energielabel">Energielabel</a>
       <a href="fitrex.html#bankgarantie">Bankgarantie</a>
       <a href="fitrex.html#notaris">Notarisservice</a>
-      <a href="fitrex.html#bijzonderbeheer">Taxatie bijzonder beheer</a>
     </div>
     <div class="voet-kol">
       <h3 class="voet-kop">Bronnen</h3>
@@ -4329,7 +4327,7 @@ document.addEventListener('input',e=>{
 });
 
 bronReset();
-const MODEL_VERSIE = '2.79.1'; const MODEL_DATUM = '2026-12-01';
+const MODEL_VERSIE = '2.79.2'; const MODEL_DATUM = '2026-12-01';
 function maakDeelLink(adres, vraagprijs, status, datum) {
   const p=new URLSearchParams(); if(adres) p.set('q',adres); if(vraagprijs) p.set('vp',String(Math.round(vraagprijs))); if(status) p.set('st',status); if(datum) p.set('dt',datum);
   return location.pathname+'#'+p.toString(); }
