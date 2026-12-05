@@ -4421,7 +4421,7 @@ function insluitCode(params,titel){ const basis=(location.origin&&location.origi
   const q=p.get('q'); if(q&&!location.hash.includes('q=')){ $('q').value=q.slice(0,200); $('q').oninput(); if(p.get('auto')==='1') $('btnGo').click(); }
  }catch(e){} })();
 function laadDeelLink() { try { const p=new URLSearchParams(location.hash.slice(1)); const q=p.get('q'); if(!q) return; $('q').value=q; $('q').oninput(); if(p.get('vp')) $('oVraagprijs').value=(+p.get('vp')).toLocaleString('nl-NL'); if(p.get('w')){ const w=+p.get('w'); if(w>=15&&w<=2000) $('oWonen').value=String(Math.round(w)); } if(p.get('pc')){ const x=+p.get('pc'); if(x>=15&&x<=100000) $('oPerceel').value=String(Math.round(x)); } if(p.get('st')) $('oStatus').value=p.get('st'); if(p.get('dt')) $('oPrijsdatum').value=p.get('dt'); $('btnGo').click(); } catch(e){} }
-if($('voetJaar')) $('voetJaar').textContent=new Date().getFullYear(); if($('voetVersie')) $('voetVersie').textContent='Model '+MODEL_VERSIE+' · '+MODEL_DATUM;
+if($('voetJaar')) $('voetJaar').textContent=new Date().getFullYear(); if($('voetVersie')) $('voetVersie').textContent='Model '+MODEL_VERSIE+' · '+new Date(MODEL_DATUM+'T12:00:00').toLocaleDateString('nl-NL',{day:'numeric',month:'long',year:'numeric'});
 laadDeelLink();
 })();
 </script>
