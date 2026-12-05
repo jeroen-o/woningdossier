@@ -865,7 +865,6 @@
 
   <section class="panel noembed" id="diensten" aria-labelledby="dienstKop">
     <h2 id="dienstKop" style="margin-top:0">Diensten</h2>
-    <p class="small">PandWise werkt samen met <a href="fitrex.html">Fitrex</a>. Fitrex en de aangesloten partners voeren deze diensten uit; je vraagt ze aan met één formulier.</p>
     <div class="hulp-grid">
       <a class="hulp-blok" href="fitrex.html#taxatie"><b>Taxatie op maat</b><span>Taxatierapport van een onafhankelijke taxateur, voor aankoop of hypotheek.</span></a>
       <a class="hulp-blok" href="fitrex.html#desktop"><b>Desktoptaxatie</b><span>Taxatie op afstand, zonder bezoek aan de woning.</span></a>
@@ -4330,7 +4329,7 @@ document.addEventListener('input',e=>{
 });
 
 bronReset();
-const MODEL_VERSIE = '2.79.0'; const MODEL_DATUM = '2026-12-01';
+const MODEL_VERSIE = '2.79.1'; const MODEL_DATUM = '2026-12-01';
 function maakDeelLink(adres, vraagprijs, status, datum) {
   const p=new URLSearchParams(); if(adres) p.set('q',adres); if(vraagprijs) p.set('vp',String(Math.round(vraagprijs))); if(status) p.set('st',status); if(datum) p.set('dt',datum);
   return location.pathname+'#'+p.toString(); }
