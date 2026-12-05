@@ -575,7 +575,6 @@
   .wd-grid>div{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:11px 13px}
   .wd-grid b{display:block;color:var(--primary);font-size:14px;margin-bottom:3px}
   .wd-grid span{font-size:13px;color:var(--muted)}
-  .wd-slot{margin:12px 0 0}
   .wd-faqkop{margin:18px 0 6px;font-size:16px;color:var(--primary)}
   .wd-faq details{border-bottom:1px solid var(--line);padding:2px 0}
   .wd-faq summary{cursor:pointer;font-weight:600;padding:9px 0;list-style:none;color:var(--text)}
@@ -719,7 +718,7 @@
   .bronrij a{font-weight:600}
   .bronrij .sig{flex:none}
   .voet{background:linear-gradient(135deg,#003057 0%,#0A4A80 100%);color:#D6E4F2;margin-top:10px;border-top:4px solid var(--accent)}
-  .voet-wrap{max-width:1180px;margin:0 auto;padding:34px 24px 22px;display:grid;grid-template-columns:1.4fr 1fr 1.1fr 1.1fr 1.1fr;gap:22px}
+  .voet-wrap{max-width:1180px;margin:0 auto;padding:34px 24px 22px;display:grid;grid-template-columns:1.4fr 1fr 1.1fr 1.1fr;gap:22px}
   .voet-kol h4,.voet-kol .voet-kop{font-family:var(--head);font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#fff;margin:0 0 10px}
   .voet-kol a{display:block;color:#D6E4F2;text-decoration:none;font-size:14px;padding:3px 0}
   .voet-kol a:hover,.voet-kol a:focus-visible{color:#fff;text-decoration:underline;outline:none}
@@ -729,7 +728,7 @@
   .voet-klein{font-size:12.5px!important;opacity:.85}
   .voet-onder{border-top:1px solid rgba(255,255,255,.18);max-width:1180px;margin:0 auto;padding:14px 24px 22px;display:flex;justify-content:space-between;gap:10px 24px;flex-wrap:wrap;font-size:12.5px;color:#B9CFE5}
   .voet-onder a{color:#fff}
-  @media(max-width:1100px){.voet-wrap{grid-template-columns:repeat(3,1fr)}}
+  @media(max-width:1100px){.voet-wrap{grid-template-columns:1fr 1fr}}
 @media(max-width:900px){.voet-wrap{grid-template-columns:1fr 1fr}}
   @media(max-width:560px){.voet-wrap{grid-template-columns:1fr;padding:26px 18px 14px}.voet-onder{padding:14px 18px 20px}}
   @media print{.voet{display:none!important}}
@@ -815,7 +814,6 @@
       <div><b>Rapport, delen en printen</b><span>Een volledig of kort rapport met voorblad, en elk blok los te delen via WhatsApp of e-mail of te printen.</span></div>
       <div><b>Zonder account</b><span>Gratis, zonder aanmelden. PandWise slaat geen gegevens op; je browser haalt alles zelf op bij de bronnen.</span></div>
     </div>
-    <p class="small wd-slot">Een indicatie en geen taxatie, waardebepaling of financieel advies. Zie de disclaimer onderaan.</p>
   </section>
 
   <div id="skelet" class="panel hidden" role="status" aria-live="polite">
@@ -969,16 +967,6 @@
       <a href="fitrex.html#energielabel">Energielabel</a>
       <a href="fitrex.html#bankgarantie">Bankgarantie</a>
       <a href="fitrex.html#notaris">Notarisservice</a>
-    </div>
-    <div class="voet-kol">
-      <h3 class="voet-kop">Bronnen</h3>
-      <a href="https://www.kadaster.nl/zakelijk/registraties/basisregistraties/bag" target="_blank" rel="noopener">BAG en BRK (Kadaster)</a>
-      <a href="https://www.pdok.nl" target="_blank" rel="noopener">PDOK</a>
-      <a href="https://www.cbs.nl" target="_blank" rel="noopener">CBS</a>
-      <a href="https://www.rivm.nl" target="_blank" rel="noopener">RIVM</a>
-      <a href="https://3dbag.nl" target="_blank" rel="noopener">3D BAG</a>
-      <a href="https://www.wozwaardeloket.nl" target="_blank" rel="noopener">WOZ-waardeloket</a>
-      <a href="https://monumentenregister.cultureelerfgoed.nl/" target="_blank" rel="noopener">Rijksmonumentenregister (RCE)</a>
     </div>
   </div>
   <div class="voet-onder">
@@ -4384,7 +4372,7 @@ document.addEventListener('input',e=>{
 });
 
 bronReset();
-const MODEL_VERSIE = '2.80.1'; const MODEL_DATUM = '2026-12-01';
+const MODEL_VERSIE = '2.80.2'; const MODEL_DATUM = '2026-12-01';
 function maakDeelLink(adres, vraagprijs, status, datum) {
   const p=new URLSearchParams(); if(adres) p.set('q',adres); if(vraagprijs) p.set('vp',String(Math.round(vraagprijs))); if(status) p.set('st',status); if(datum) p.set('dt',datum);
   return location.pathname+'#'+p.toString(); }
@@ -4433,7 +4421,7 @@ function insluitCode(params,titel){ const basis=(location.origin&&location.origi
   const q=p.get('q'); if(q&&!location.hash.includes('q=')){ $('q').value=q.slice(0,200); $('q').oninput(); if(p.get('auto')==='1') $('btnGo').click(); }
  }catch(e){} })();
 function laadDeelLink() { try { const p=new URLSearchParams(location.hash.slice(1)); const q=p.get('q'); if(!q) return; $('q').value=q; $('q').oninput(); if(p.get('vp')) $('oVraagprijs').value=(+p.get('vp')).toLocaleString('nl-NL'); if(p.get('w')){ const w=+p.get('w'); if(w>=15&&w<=2000) $('oWonen').value=String(Math.round(w)); } if(p.get('pc')){ const x=+p.get('pc'); if(x>=15&&x<=100000) $('oPerceel').value=String(Math.round(x)); } if(p.get('st')) $('oStatus').value=p.get('st'); if(p.get('dt')) $('oPrijsdatum').value=p.get('dt'); $('btnGo').click(); } catch(e){} }
-if($('voetJaar')) $('voetJaar').textContent=new Date().getFullYear(); if($('voetVersie')) $('voetVersie').textContent='Model '+MODEL_VERSIE+' · '+MODEL_DATUM;
+if($('voetJaar')) $('voetJaar').textContent=new Date().getFullYear(); if($('voetVersie')) $('voetVersie').textContent='Model '+MODEL_VERSIE+' · '+new Date(MODEL_DATUM+'T12:00:00').toLocaleDateString('nl-NL',{day:'numeric',month:'long',year:'numeric'});
 laadDeelLink();
 })();
 </script>
