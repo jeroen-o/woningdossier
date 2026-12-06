@@ -2,6 +2,9 @@
 
 Ontstaan uit de oorspronkelijke README (28 november 2026). Nieuwste versie bovenaan. De huidige werking staat in [README.md](README.md); constanten van het waardemodel staan in `INDIC` in `index.html`.
 
+### 2.81.0 – Veelgestelde vragen uitgebreid
+- Acht nieuwe vragen over WOZ-waarde, funderingsrisico, controleren vóór een bod, bouwjaar en oppervlakte, energielabel en kosten, geluid en klimaat, de Funda-link en het verschil tussen indicatie, desktoptaxatie en taxatie; ook in de gestructureerde gegevens en llms.txt.
+
 ### 2.80.3 – Veelgestelde vragen ingeklapt
 - De startpagina toont de eerste drie veelgestelde vragen; de overige klappen uit met "Toon alle vragen".
 

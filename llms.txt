@@ -87,6 +87,30 @@ Naast de woningcheck zijn er negen gratis hulpmiddelen: een fotodossier van je w
 ### Welke diensten kun je via PandWise aanvragen?
 PandWise werkt samen met Fitrex. Via de dienstenpagina vraag je een taxatie op maat, desktoptaxatie, bouwtechnische keuring, funderingsquickscan, aankoopbegeleiding, energielabel, bankgarantie of notarisservice aan. Fitrex en de aangesloten partners voeren de diensten uit; PandWise voert ze niet uit en geeft geen advies.
 
+### Hoe vind ik de WOZ-waarde van een woning?
+De WOZ-waarde van een woning zoek je gratis op in het WOZ-waardeloket van de overheid, op adres. PandWise probeert de WOZ-waarden bij het adres op te halen; lukt dat niet, dan vul je ze zelf in vanuit het loket. PandWise zet ze naast de gemiddelde WOZ-waarde van de buurt (CBS). De WOZ-waarde is de waarde op de peildatum van 1 januari van het jaar ervoor en dus geen actuele marktwaarde.
+
+### Hoe weet ik of een huis een funderingsrisico heeft?
+PandWise geeft een funderingscijfer op basis van openbare gegevens: bouwjaar, bodem, hoogteligging, grondwater en de funderingsaandachtsgebieden van RVO, met de volledige rekentabel erbij. Het cijfer is een indicatie en geen funderingsonderzoek. Zekerheid geeft alleen een onderzoek ter plaatse door een deskundig bureau; vraag de verkoper ook naar bestaande funderingsrapporten.
+
+### Wat moet ik controleren voordat ik een bod doe op een huis?
+Controleer in elk geval de oppervlakte en het bouwjaar (BAG), de kadastrale percelen, het energielabel, de fundering, geluid en klimaatrisico's op de plek, vergunningen en bouwplannen in de buurt en, bij een appartement, de stukken van de VvE. PandWise zet deze punten in één dossier, met signalen die aandacht vragen en een checklist voor de bezichtiging. Het dossier vervangt geen bouwkundige keuring, taxatie of advies.
+
+### Hoe zie ik het bouwjaar en de oppervlakte van een woning?
+Bouwjaar, gebruiksoppervlakte en gebruiksdoel staan in de Basisregistratie Adressen en Gebouwen (BAG) van het Kadaster. PandWise haalt ze op bij het adres en toont ook de percelen uit de kadastrale kaart. De oppervlakte in de BAG kan afwijken van de meetstaat van de makelaar; je kunt de waarde in PandWise aanpassen.
+
+### Wat zegt het energielabel over de energiekosten?
+Het energielabel zegt hoe zuinig de woning is gebouwd en geïsoleerd, niet wat je werkelijk verbruikt; dat hangt ook af van het huishouden en het stookgedrag. PandWise toont het gemiddelde energieverbruik in de buurt (CBS) met een schatting van de kosten per maand, het energielabel en regelingen voor verduurzaming. De kosten zijn een schatting en geen voorspelling van je eigen rekening.
+
+### Hoe check ik geluid, wateroverlast en overstromingsrisico op een adres?
+PandWise toont per adres de geluidsbelasting van alle bronnen samen uit de geluidskaart van het RIVM en de klimaatrisico's uit openbare kaarten, zoals wateroverlast, overstroming en hitte, samengevat in een klimaatcijfer. Het zijn modelgegevens voor de plek en geen metingen aan de woning zelf.
+
+### Kan ik een Funda-link gebruiken in plaats van een adres?
+Ja. Plak de link van een Funda-woningpagina in het zoekveld; PandWise leest het adres uit de link en zoekt de gegevens daarbij op in de openbare registers. PandWise haalt geen gegevens van Funda zelf op; de vraagprijs vul je zelf in. Met de browserextensie gaan adres, vraagprijs en oppervlakten in één klik mee.
+
+### Wat is het verschil tussen een indicatie, een desktoptaxatie en een taxatie?
+De indicatie van PandWise is een rekenkundige benadering op basis van buurtgemiddelden, zonder dat iemand de woning beoordeelt. Bij een desktoptaxatie beoordeelt een taxateur de uitkomst van een rekenmodel op afstand, zonder bezoek; niet elke geldverstrekker accepteert dat. Bij een taxatie bezoekt een geregistreerde taxateur de woning en stelt een rapport op. Welke je nodig hebt voor een hypotheek, hoor je van je geldverstrekker of adviseur.
+
 ## Veelgestelde vragen: fotodossier van je woning
 
 ### Wat is een fotodossier van een woning?
