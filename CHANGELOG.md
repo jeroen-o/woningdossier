@@ -2,6 +2,9 @@
 
 Ontstaan uit de oorspronkelijke README (28 november 2026). Nieuwste versie bovenaan. De huidige werking staat in [README.md](README.md); constanten van het waardemodel staan in `INDIC` in `index.html`.
 
+### 2.81.2 – Postcode met spatie in het rapport
+- Het adres staat overal met een spatie in de postcode (8012 EE): in het rapport, het voorblad, de brieven en gedeelde teksten.
+
 ### 2.81.1 – Adresregel in het dossier
 - De postcode staat met een spatie (8012 EE) en er is meer ruimte tussen postcode en plaatsnaam.
 
