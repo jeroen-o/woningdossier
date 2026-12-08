@@ -515,7 +515,7 @@
   .bron span.busy{border-color:var(--accent);background:var(--warn-bg);color:var(--warn)}
   /* hero */
   .hero{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:flex-start}
-  .hero .adres{font-family:var(--head);font-size:26px;font-weight:800;color:var(--primary);margin:0;letter-spacing:-.01em;line-height:1.15}
+  .hero .adres{font-family:var(--head);font-size:26px;font-weight:800;color:var(--primary);margin:0;letter-spacing:-.01em;line-height:1.15;word-spacing:.12em}
   .hero .sub{color:var(--muted);margin:4px 0 0;font-size:14px}
   .hero .prijs{font-family:var(--head);font-size:26px;font-weight:800;color:var(--primary);text-align:right;line-height:1.1}
   .hero .prijs small{display:block;font-family:var(--body);font-weight:400;font-size:13px;color:var(--muted);margin-top:4px}
@@ -2430,7 +2430,7 @@ function render(d, idx){
   const hero=`<div class="panel" id="dossier-${idx}">
     ${sv?`<div class="gevel"><iframe src="${esc(streetviewSrc(sv))}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Street View van ${esc(adr.weergavenaam||'de woning')}" allowfullscreen></iframe><a class="gevel-link" href="${esc(streetviewLink(sv))}" target="_blank" rel="noopener">Open in Google Street View ↗</a></div>`:''}
     <div class="hero">
-      <div><span class="eyebrow">PandWise · Woningdossier</span><p class="adres">${esc(adr.weergavenaam||a.adres||'Onbekend adres')}</p>
+      <div><span class="eyebrow">PandWise · Woningdossier</span><p class="adres">${esc(adr.weergavenaam||a.adres||'Onbekend adres').replace(/\b(\d{4})\s?([A-Za-z]{2})\b/,'$1\u00a0$2')}</p>
       <p class="sub">${esc([adr.buurt,adr.gemeente,adr.provincie].filter(Boolean).join(' · '))}${a.url?` · <a href="${esc(a.url)}" target="_blank" rel="noopener">advertentie</a>`:''}</p>
       ${oordeel}</div>
       <div class="prijs">${a.vraagprijs?eur(a.vraagprijs):'<span class="small" style="font-weight:400">Geen vraagprijs ingevuld</span>'}<small>${an.prijsPerM2Bag?eur(an.prijsPerM2Bag)+' per m² op BAG-oppervlakte':''}</small>${(a.status||a.prijsdatum)?`<small>${a.status?esc({'te koop':'Te koop','onder bod':'Onder bod','verkocht ovb':'Verkocht onder voorbehoud','verkocht':'Verkocht','ingetrokken':'Ingetrokken'}[a.status]||a.status):'Prijs'}${a.prijsdatum?' · '+(a.status==='verkocht'||a.status==='verkocht ovb'?'verkocht op ':'aangeboden sinds ')+esc(a.prijsdatum):''} · bron: aangepaste gegevens</small>`:''}${an.bod?`<small style="margin-top:8px;color:var(--primary);font-weight:600">Bod ${eur(an.bod.bod)}${an.bod.verschilPct!=null?' · '+pct(an.bod.verschilPct)+' t.o.v. vraagprijs':''}</small>${an.bod.prijsPerM2Bag?`<small>${eur(an.bod.prijsPerM2Bag)} per m² op BAG-oppervlakte</small>`:''}`:''}</div>
@@ -4444,7 +4444,7 @@ document.addEventListener('input',e=>{
 });
 
 bronReset();
-const MODEL_VERSIE = '2.81.0'; const MODEL_DATUM = '2026-12-01';
+const MODEL_VERSIE = '2.81.1'; const MODEL_DATUM = '2026-12-01';
 function maakDeelLink(adres, vraagprijs, status, datum) {
   const p=new URLSearchParams(); if(adres) p.set('q',adres); if(vraagprijs) p.set('vp',String(Math.round(vraagprijs))); if(status) p.set('st',status); if(datum) p.set('dt',datum);
   return location.pathname+'#'+p.toString(); }

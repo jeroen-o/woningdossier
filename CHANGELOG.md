@@ -2,6 +2,9 @@
 
 Ontstaan uit de oorspronkelijke README (28 november 2026). Nieuwste versie bovenaan. De huidige werking staat in [README.md](README.md); constanten van het waardemodel staan in `INDIC` in `index.html`.
 
+### 2.81.1 – Adresregel in het dossier
+- De postcode staat met een spatie (8012 EE) en er is meer ruimte tussen postcode en plaatsnaam.
+
 ### 2.81.0 – Veelgestelde vragen uitgebreid
 - Acht nieuwe vragen over WOZ-waarde, funderingsrisico, controleren vóór een bod, bouwjaar en oppervlakte, energielabel en kosten, geluid en klimaat, de Funda-link en het verschil tussen indicatie, desktoptaxatie en taxatie; ook in de gestructureerde gegevens en llms.txt.
 
