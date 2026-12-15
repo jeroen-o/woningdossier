@@ -809,6 +809,8 @@
   .voet-klein{font-size:12.5px!important;opacity:.85}
   .voet-onder{border-top:1px solid rgba(255,255,255,.18);max-width:1180px;margin:0 auto;padding:14px 24px 22px;display:flex;justify-content:space-between;gap:10px 24px;flex-wrap:wrap;font-size:12.5px;color:#B9CFE5}
   .voet-onder a{color:#fff}
+  .voet-tip{max-width:1180px;margin:0 auto;padding:0 24px 16px;font-size:13px;line-height:1.55;color:#D5E2EE} .voet-tip b{display:block;color:#fff;font-family:var(--head);margin-bottom:2px} .voet-tip code{background:rgba(255,255,255,.12);color:#fff;border-radius:5px;padding:1px 6px;font-size:12.5px;white-space:nowrap}
+  @media(max-width:560px){.voet-tip{padding:0 18px 14px}.voet-tip code{white-space:normal;word-break:break-all}}
   @media(max-width:1100px){.voet-wrap{grid-template-columns:1fr 1fr}}
 @media(max-width:900px){.voet-wrap{grid-template-columns:1fr 1fr}}
   @media(max-width:560px){.voet-wrap{grid-template-columns:1fr;padding:26px 18px 14px}.voet-onder{padding:14px 18px 20px}}
@@ -1009,6 +1011,7 @@
       <a class="hulp-blok" href="fitrex.html#energielabel"><b>Energielabel</b><span>Een adviseur stelt het label vast en registreert het.</span></a>
       <a class="hulp-blok" href="fitrex.html#bankgarantie"><b>Bankgarantie</b><span>Voor de waarborgsom bij de koop, digitaal aan te vragen.</span></a>
       <a class="hulp-blok" href="fitrex.html#notaris"><b>Notarisservice</b><span>Leveringsakte, hypotheekakte of testament via een landelijk netwerk.</span></a>
+      <a class="hulp-blok" href="woning-verduurzamen/#energielabel"><b>Energielabel aanvragen</b><span>Bekijk de prijs voor je woning en vraag het label aan bij Positief Wonen.</span></a>
       <a class="hulp-blok" href="woning-verduurzamen/"><b>Woning verduurzamen</b><span>Reken uit wat isolatie, een warmtepomp of zonnepanelen kosten en opleveren, en vraag een gratis consult aan.</span></a>
     </div>
   </section>
@@ -1073,8 +1076,13 @@
       <a href="fitrex.html#energielabel">Energielabel</a>
       <a href="fitrex.html#bankgarantie">Bankgarantie</a>
       <a href="fitrex.html#notaris">Notarisservice</a>
+      <a href="woning-verduurzamen/#energielabel">Energielabel aanvragen</a>
       <a href="woning-verduurzamen/">Woning verduurzamen</a>
     </div>
+  </div>
+  <div class="voet-tip">
+    <b>Direct naar een dossier via het webadres</b>
+    <span>Zet de postcode en het huisnummer achter het webadres: <code>pandwise.nl/1234AB+12</code>. Met een toevoeging: <code>pandwise.nl/1234AB+12+A</code>. Voor de rekenhulp Woning verduurzamen: <code>pandwise.nl/woning-verduurzamen/1234AB+12</code>.</span>
   </div>
   <div class="voet-onder">
     <span>© <span id="voetJaar"></span> PandWise</span>
@@ -4211,6 +4219,7 @@ const Duur=(function(){
     p.set('adres',adr); p.set('type',B.type); if(B.bj) p.set('bj',B.bj); p.set('label',B.label); p.set('labelbron',B.labelBron); if(B.waarde) p.set('waarde',Math.round(B.waarde));
     if(B.uit3d){ p.set('gl',B.m2.glasLeef); p.set('gs',B.m2.glasSlaap); p.set('dak',B.m2.dak); p.set('sp',B.m2.spouw); p.set('kr',B.m2.kruip); }
     if(B.meld.length) p.set('meld',B.meld.join('|'));
+    { const A=d.registers.adres||{}; if(A.postcode&&A.huisnummer){ p.set('pc',String(A.postcode).replace(/\s+/g,'')); p.set('hn',A.huisnummer); const tv=String(A.huisletter||'')+String(A.toevoeging||A.huisnummertoevoeging||''); if(tv) p.set('tv',tv); } { const vo=+((d.advertentie||{}).wonen||(d.registers.verblijfsobject||{}).oppervlakte||0); if(vo>0) p.set('opp',Math.round(vo)); } if(B.app) p.set('app','1'); }
     { const A=d.registers.adres||{}, sv=d.streetview; if(A.lat&&A.lon){ p.set('lat',(+A.lat).toFixed(6)); p.set('lon',(+A.lon).toFixed(6)); } if(sv&&sv.lat){ p.set('svlat',sv.lat.toFixed(6)); p.set('svlon',sv.lon.toFixed(6)); if(sv.heading!=null) p.set('svh',Math.round(sv.heading)); } }
     try{ const A=advProfiel(); [['an',A.naam],['ak',A.bedrijf],['aa',[A.adres,A.plaats].filter(Boolean).join(', ')],['at',A.tel],['ae',A.email],['aw',A.web],['av',A.kvk],['al',/^https:/i.test(A.logo||'')?A.logo:'']].forEach(([k,v])=>{ if(v) p.set(k,v); }); }catch(e){}
     return u+'#'+p.toString();
@@ -4578,7 +4587,7 @@ document.addEventListener('input',e=>{
 });
 
 bronReset();
-const MODEL_VERSIE = '2.85.7'; const MODEL_DATUM = '2026-12-01';
+const MODEL_VERSIE = '2.85.8'; const MODEL_DATUM = '2026-12-01';
 function maakDeelLink(adres, vraagprijs, status, datum) {
   const p=new URLSearchParams(); if(adres) p.set('q',adres); if(vraagprijs) p.set('vp',String(Math.round(vraagprijs))); if(status) p.set('st',status); if(datum) p.set('dt',datum);
   return location.pathname+'#'+p.toString(); }
