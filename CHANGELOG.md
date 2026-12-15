@@ -2,6 +2,12 @@
 
 Ontstaan uit de oorspronkelijke README (28 november 2026). Nieuwste versie bovenaan. De huidige werking staat in [README.md](README.md); constanten van het waardemodel staan in `INDIC` in `index.html`.
 
+### 2.85.4
+- Woning verduurzamen: formulier om direct een afspraak voor een gratis consult aan te vragen (e-mail aan info@positiefwonen.nl), met bedankmelding.
+- Woning verduurzamen: samenvatting te mailen, via WhatsApp te delen of te kopiëren, met een link naar de rekenhulp voor hetzelfde adres.
+- Woning verduurzamen: adviseursgegevens en logo zijn te bewaren als bestand en weer in te laden.
+- Woning verduurzamen: het logo van de adviseur kan in het rapport; het blok "Opgesteld door" staat nu bovenaan.
+
 ### 2.85.3
 - Woning verduurzamen: een adviseur kan naam, kantoor, adres, telefoon, e-mail, website en KvK- of AFM-nummer in het rapport zetten (blok "Opgesteld door"); vanuit het dossier worden ze overgenomen.
 - Woning verduurzamen: kop van het blok over Positief Wonen is nu "Meer weten en een gratis consult".
