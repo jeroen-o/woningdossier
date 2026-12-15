@@ -1199,7 +1199,15 @@ var tariefHandmatig=false;
 /* ---------- Voorinvullen vanuit het PandWise-dossier (gegevens staan na # en gaan niet naar een server) ---------- */
 (function(){
   var P; try{ P=new URLSearchParams(location.hash.replace(/^#/,"")); }catch(e){ return; }
-  if(!P.get("adres")) return;
+  if(!P.get("adres")){
+    // adres in de link: #pc=1234AB&hn=12&tv=A (of dezelfde namen na ?) zoekt de woning direct op
+    var Q; try{ Q=new URLSearchParams(location.search); }catch(e){ Q=null; }
+    var uit=function(k){ return P.get(k)||(Q&&Q.get(k))||""; };
+    var pc0=uit("pc")||uit("postcode"), hn0=uit("hn")||uit("huisnummer"), tv0=uit("tv")||uit("toevoeging");
+    if(pc0&&hn0){ document.getElementById("aPc").value=pc0; document.getElementById("aHn").value=hn0; document.getElementById("aTv").value=tv0;
+      setTimeout(function(){ document.getElementById("aZoek").click(); },0); }
+    return;
+  }
   var g=function(k){ var v=P.get(k); return v==null||v===""?null:v; }, n=function(k){ var v=parseFloat(g(k)); return isFinite(v)?v:null; };
   var t=g("type"); if(t && CFG.m2.dak[t]) document.getElementById("type").value=t;
   zetStandaardM2(true);
