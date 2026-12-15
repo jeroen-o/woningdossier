@@ -1031,7 +1031,7 @@
 <footer class="voet noembed" id="overPandwise">
   <div class="voet-wrap">
     <div class="voet-kol voet-merk">
-      <div class="voet-logo"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 30 32 8l24 22v26H8z" fill="#E5A138"/><path d="M26 56V38h12v18z" fill="#003057"/><circle cx="32" cy="27" r="5" fill="#003057"/></svg><span>Pand<b>Wise</b></span></div>
+      <div class="voet-logo"><svg viewBox="0 0 64 64" width="30" height="30" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#fff"/><path d="M11 31.5 32 12l21 19.5V51a3 3 0 0 1-3 3H14a3 3 0 0 1-3-3z" fill="#003057"/><path d="M21.5 37.5l8 8L43.5 29" fill="none" stroke="#E5A138" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Pand<b>Wise</b></span></div>
       <p>Gratis feitencheck voor een woning: fundering, klimaat, geluid en een herleidbare waarde-indicatie op open data.</p>
       <p class="voet-klein" id="bedrijfsregel"></p>
     </div>
@@ -1781,7 +1781,7 @@ function secPrint(sec){
     body{background:#fff;padding:18px;max-width:900px;margin:0 auto}.pkop{margin:0 0 12px}.pknop{margin:0 0 14px;display:flex;gap:8px}.panel.sec{box-shadow:none}
     @media print{.pknop{display:none!important}body{padding:0}}</style></head><body>
     <div class="pknop"><button onclick="window.print()">Afdrukken / opslaan als PDF</button><button class="sec-btn" onclick="window.close()">Sluiten</button></div>
-    <p class="pkop"><b>PandWise</b>${adres?' · '+esc(adres):''} · ${new Date().toLocaleDateString('nl-NL')}</p>${k.outerHTML}
+    <p class="pkop"><span style="font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-weight:800;font-size:17px;color:#003057;white-space:nowrap"><svg viewBox="0 0 64 64" width="22" height="22" aria-hidden="true" style="vertical-align:-.28em;margin-right:.3em"><rect width="64" height="64" rx="14" fill="#0A4A80"/><path d="M11 31.5 32 12l21 19.5V51a3 3 0 0 1-3 3H14a3 3 0 0 1-3-3z" fill="#fff"/><path d="M21.5 37.5l8 8L43.5 29" fill="none" stroke="#E5A138" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Pand<span style="color:#E5A138">Wise</span></span>${adres?' · '+esc(adres):''} · ${new Date().toLocaleDateString('nl-NL')}</p>${k.outerHTML}
     <p class="small">Indicatie op basis van open data. Geen taxatie, waardebepaling of financieel advies. pandwise.nl</p></body></html>`);
   w.document.close();
 }
@@ -3900,7 +3900,7 @@ function rapportAfdrukken(i,tabOverride){
   @media print{.noprint{display:none!important}}
 </style></head><body><main>
   <div class="noprint"><button onclick="window.print()">Afdrukken / opslaan als PDF</button><button class="sec-btn" onclick="window.close()">Sluiten</button></div>
-  <div class="rap-kop"><div><h1>${esc(titels[tab])}</h1><p>${esc(adres)}</p></div><p>PandWise · opgesteld ${esc(datum)} · model ${MODEL_VERSIE}</p></div>
+  <div class="rap-kop"><div><h1>${esc(titels[tab])}</h1><p>${esc(adres)}</p></div><p style="text-align:right"><span style="font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-weight:800;font-size:20px;color:#003057;white-space:nowrap"><svg viewBox="0 0 64 64" width="26" height="26" aria-hidden="true" style="vertical-align:-.28em;margin-right:.3em"><rect width="64" height="64" rx="14" fill="#0A4A80"/><path d="M11 31.5 32 12l21 19.5V51a3 3 0 0 1-3 3H14a3 3 0 0 1-3-3z" fill="#fff"/><path d="M21.5 37.5l8 8L43.5 29" fill="none" stroke="#E5A138" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Pand<span style="color:#E5A138">Wise</span></span><br>opgesteld ${esc(datum)} · model ${MODEL_VERSIE}</p></div>
   ${advies?adviesVoorblad(d):''}
   ${c.innerHTML}
   ${advies?uitgangspuntenPaneel():''}
@@ -4205,7 +4205,7 @@ const Duur=(function(){
     if(B.uit3d){ p.set('gl',B.m2.glasLeef); p.set('gs',B.m2.glasSlaap); p.set('dak',B.m2.dak); p.set('sp',B.m2.spouw); p.set('kr',B.m2.kruip); }
     if(B.meld.length) p.set('meld',B.meld.join('|'));
     { const A=d.registers.adres||{}, sv=d.streetview; if(A.lat&&A.lon){ p.set('lat',(+A.lat).toFixed(6)); p.set('lon',(+A.lon).toFixed(6)); } if(sv&&sv.lat){ p.set('svlat',sv.lat.toFixed(6)); p.set('svlon',sv.lon.toFixed(6)); if(sv.heading!=null) p.set('svh',Math.round(sv.heading)); } }
-    try{ const c=advContactRegel(advProfiel()); if(c) p.set('adviseur',c); }catch(e){}
+    try{ const A=advProfiel(); [['an',A.naam],['ak',A.bedrijf],['aa',[A.adres,A.plaats].filter(Boolean).join(', ')],['at',A.tel],['ae',A.email],['aw',A.web],['av',A.kvk]].forEach(([k,v])=>{ if(v) p.set(k,v); }); }catch(e){}
     return u+'#'+p.toString();
   }
   const open=i=>{ const w=window.open(link(dossiers[i]||null),'_blank'); if(!w) location.href=link(dossiers[i]||null); };
@@ -4571,7 +4571,7 @@ document.addEventListener('input',e=>{
 });
 
 bronReset();
-const MODEL_VERSIE = '2.85.2'; const MODEL_DATUM = '2026-12-01';
+const MODEL_VERSIE = '2.85.3'; const MODEL_DATUM = '2026-12-01';
 function maakDeelLink(adres, vraagprijs, status, datum) {
   const p=new URLSearchParams(); if(adres) p.set('q',adres); if(vraagprijs) p.set('vp',String(Math.round(vraagprijs))); if(status) p.set('st',status); if(datum) p.set('dt',datum);
   return location.pathname+'#'+p.toString(); }
@@ -4627,7 +4627,10 @@ function insluitCode(params,titel){ const basis=(location.origin&&location.origi
   advVernieuw();
   const q=p.get('q'); if(q&&!location.hash.includes('q=')){ $('q').value=q.slice(0,200); $('q').oninput(); if(p.get('auto')==='1') $('btnGo').click(); }
  }catch(e){} })();
-function laadDeelLink() { try { const p=new URLSearchParams(location.hash.slice(1)); const q=p.get('q'); if(!q) return; $('q').value=q; $('q').oninput(); if(p.get('vp')) $('oVraagprijs').value=(+p.get('vp')).toLocaleString('nl-NL'); if(p.get('w')){ const w=+p.get('w'); if(w>=15&&w<=2000) $('oWonen').value=String(Math.round(w)); } if(p.get('pc')){ const x=+p.get('pc'); if(x>=15&&x<=100000) $('oPerceel').value=String(Math.round(x)); } if(p.get('st')) $('oStatus').value=p.get('st'); if(p.get('dt')) $('oPrijsdatum').value=p.get('dt'); $('btnGo').click(); } catch(e){} }
+function adresUitLink(p){ const pc=String(p.get('postcode')||p.get('pc')||'').toUpperCase().replace(/\s+/g,''), hn=String(p.get('huisnummer')||p.get('hn')||'').replace(/\D/g,''), tv=String(p.get('toevoeging')||p.get('tv')||'').replace(/[^0-9A-Za-z]/g,'').slice(0,6);
+  return /^\d{4}[A-Z]{2}$/.test(pc)&&hn ? pc.slice(0,4)+' '+pc.slice(4)+' '+hn+(tv?' '+tv:'') : ''; }
+function laadDeelLink() { try { const p=new URLSearchParams(location.hash.slice(1)); let q=p.get('q');
+  if(!q){ q=adresUitLink(p)||adresUitLink(new URLSearchParams(location.search)); if(!q) return; $('q').value=q; $('q').oninput(); $('btnGo').click(); return; } $('q').value=q; $('q').oninput(); if(p.get('vp')) $('oVraagprijs').value=(+p.get('vp')).toLocaleString('nl-NL'); if(p.get('w')){ const w=+p.get('w'); if(w>=15&&w<=2000) $('oWonen').value=String(Math.round(w)); } if(p.get('pc')){ const x=+p.get('pc'); if(x>=15&&x<=100000) $('oPerceel').value=String(Math.round(x)); } if(p.get('st')) $('oStatus').value=p.get('st'); if(p.get('dt')) $('oPrijsdatum').value=p.get('dt'); $('btnGo').click(); } catch(e){} }
 if($('voetJaar')) $('voetJaar').textContent=new Date().getFullYear(); if($('voetVersie')) $('voetVersie').textContent='Model '+MODEL_VERSIE+' · '+new Date(MODEL_DATUM+'T12:00:00').toLocaleDateString('nl-NL',{day:'numeric',month:'long',year:'numeric'});
 laadDeelLink();
 })();

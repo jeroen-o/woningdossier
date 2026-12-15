@@ -2,6 +2,14 @@
 
 Ontstaan uit de oorspronkelijke README (28 november 2026). Nieuwste versie bovenaan. De huidige werking staat in [README.md](README.md); constanten van het waardemodel staan in `INDIC` in `index.html`.
 
+### 2.85.3
+- Woning verduurzamen: een adviseur kan naam, kantoor, adres, telefoon, e-mail, website en KvK- of AFM-nummer in het rapport zetten (blok "Opgesteld door"); vanuit het dossier worden ze overgenomen.
+- Woning verduurzamen: kop van het blok over Positief Wonen is nu "Meer weten en een gratis consult".
+- Woning verduurzamen: onder de grafieken staat dat woningwaarde, comfort en milieu ook meetellen.
+- Woningcheck: een link met `#postcode=1234AB&huisnummer=12&toevoeging=A` (of `pc`, `hn`, `tv`) opent het dossier direct.
+- Woning verduurzamen: een link met postcode, huisnummer en toevoeging (`#pc=1234AB&hn=12&tv=A`) zoekt de woning direct op.
+- Logo met icoon in de rapporten van de woningcheck en de hulppagina's, in losse blokafdrukken en in de voettekst.
+
 ### 2.85.2
 - Logo: het PandWise-icoon met woordmerk (Pand wit, Wise in accentkleur) staat in de kop van de woningcheck, Woning verduurzamen en de hulppagina's.
 - Dossier: bouwlagen, daktype, grondvlak, dak, buitengevel en inhoud zijn aan te passen bij "Aangepaste woningdata".
