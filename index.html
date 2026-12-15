@@ -4205,7 +4205,7 @@ const Duur=(function(){
     if(B.uit3d){ p.set('gl',B.m2.glasLeef); p.set('gs',B.m2.glasSlaap); p.set('dak',B.m2.dak); p.set('sp',B.m2.spouw); p.set('kr',B.m2.kruip); }
     if(B.meld.length) p.set('meld',B.meld.join('|'));
     { const A=d.registers.adres||{}, sv=d.streetview; if(A.lat&&A.lon){ p.set('lat',(+A.lat).toFixed(6)); p.set('lon',(+A.lon).toFixed(6)); } if(sv&&sv.lat){ p.set('svlat',sv.lat.toFixed(6)); p.set('svlon',sv.lon.toFixed(6)); if(sv.heading!=null) p.set('svh',Math.round(sv.heading)); } }
-    try{ const A=advProfiel(); [['an',A.naam],['ak',A.bedrijf],['aa',[A.adres,A.plaats].filter(Boolean).join(', ')],['at',A.tel],['ae',A.email],['aw',A.web],['av',A.kvk]].forEach(([k,v])=>{ if(v) p.set(k,v); }); }catch(e){}
+    try{ const A=advProfiel(); [['an',A.naam],['ak',A.bedrijf],['aa',[A.adres,A.plaats].filter(Boolean).join(', ')],['at',A.tel],['ae',A.email],['aw',A.web],['av',A.kvk],['al',/^https:/i.test(A.logo||'')?A.logo:'']].forEach(([k,v])=>{ if(v) p.set(k,v); }); }catch(e){}
     return u+'#'+p.toString();
   }
   const open=i=>{ const w=window.open(link(dossiers[i]||null),'_blank'); if(!w) location.href=link(dossiers[i]||null); };
@@ -4571,7 +4571,7 @@ document.addEventListener('input',e=>{
 });
 
 bronReset();
-const MODEL_VERSIE = '2.85.3'; const MODEL_DATUM = '2026-12-01';
+const MODEL_VERSIE = '2.85.4'; const MODEL_DATUM = '2026-12-01';
 function maakDeelLink(adres, vraagprijs, status, datum) {
   const p=new URLSearchParams(); if(adres) p.set('q',adres); if(vraagprijs) p.set('vp',String(Math.round(vraagprijs))); if(status) p.set('st',status); if(datum) p.set('dt',datum);
   return location.pathname+'#'+p.toString(); }
