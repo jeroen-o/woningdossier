@@ -523,6 +523,7 @@
   .pill{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;padding:6px 12px;border-radius:99px}
   .pill.rood{background:var(--err-bg);color:var(--err)} .pill.geel{background:var(--warn-bg);color:var(--warn)} .pill.groen{background:var(--ok-bg);color:var(--ok)} .pill.grijs{background:var(--bg);color:var(--muted)}
   .pill i{width:8px;height:8px;border-radius:50%;background:currentColor;display:inline-block}
+  .geen-woon{margin:10px 0 0;padding:10px 14px;border-radius:10px;background:#FFF4DD;color:#8A5A00;font-size:14px}
   .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:12px;margin:18px 0 6px;grid-auto-flow:dense}
   .kpi{background:var(--bg);border-radius:10px;padding:14px 14px 12px;position:relative}
   .kpi .lab{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
@@ -1930,7 +1931,8 @@ async function bag3d(pandId){
   const echt=A.b3_bouwlagen!=null&&A.b3_bouwlagen>0;
   const lagen=echt?Math.round(A.b3_bouwlagen):(dakMediaan?Math.max(1,Math.round(dakMediaan/2.8)):null);
   if(!lagen&&!hoogte) return null;
-  return {hoogte, dakMediaan, schuin, lagen, bron:echt?'3D BAG (bouwlagen)':'3D BAG (hoogte gedeeld door 2,8 m)'};
+  const opp=x=>(typeof x==='number'&&x>0)?Math.round(x):null;
+  return {hoogte, dakMediaan, schuin, lagen, grond:opp(A.b3_opp_grond), dakPlat:opp(A.b3_opp_dak_plat), dakSchuin:opp(A.b3_opp_dak_schuin), gevel:opp(A.b3_opp_buitenmuur), bron:echt?'3D BAG (bouwlagen)':'3D BAG (hoogte gedeeld door 2,8 m)'};
 }
 /* Trefwoordcontrole op geplakte advertentietekst: signaleert, oordeelt niet */
 const AD_TREFWOORDEN=[
@@ -2445,14 +2447,19 @@ function render(d, idx){
       ${b&&b.wozGem?`<div class="kpi"><span class="lab">WOZ buurt</span><b>${eur(b.wozGem).replace('€ ','€ ')}</b><span class="src"><em>CBS</em> gemiddelde ${b.wozJaar} · peildatum 1-1-${b.wozPeiljaar}</span></div>`:''}
       ${b&&b.woningM2?`<div class="kpi"><span class="lab">Woning m² buurt</span><b>${m2(b.woningM2.gemiddelde)}</b><span class="src"><em>BAG</em> gemiddelde · mediaan ${m2(b.woningM2.mediaan)}</span></div>`:''}
       ${r.gebouw?`<div class="kpi"><span class="lab">Gebouw</span><b>${r.gebouw.lagen||'–'} bouwla${r.gebouw.lagen===1?'ag':'gen'}</b><span class="src"><em>3D BAG</em>${r.gebouw.hoogte?' · '+(r.gebouw.schuin?'tot nok ca. ':'hoogte ca. ')+num(r.gebouw.hoogte,1)+' m':''}${r.gebouw.schuin&&r.gebouw.lagen<=4?' · schuin dak, zolder kan meetellen':''}${a.verdieping?' · '+esc(a.verdieping):''}</span></div>`:''}
+      ${(()=>{ const g=r.gebouw; if(!g) return ''; const heel=(pand.aantal_verblijfsobjecten>1)?' · hele pand':'', dak=(g.dakPlat||0)+(g.dakSchuin||0);
+        return (g.grond?`<div class="kpi"><span class="lab">Grondvlak</span><b>${m2(g.grond)}</b><span class="src"><em>3D BAG</em>${heel}</span></div>`:'')
+          +(dak?`<div class="kpi"><span class="lab">Dak</span><b>${m2(dak)}</b><span class="src"><em>3D BAG</em> schuin ${num(g.dakSchuin||0,0)} · plat ${num(g.dakPlat||0,0)} m²${heel}</span></div>`:'')
+          +(g.gevel?`<div class="kpi"><span class="lab">Buitengevel</span><b>${m2(g.gevel)}</b><span class="src"><em>3D BAG</em> incl. ramen${heel}</span></div>`:''); })()}
       ${(()=>{ try{ const kb=d.fundering?Klim.bereken(d):null; if(!kb||!kb.lab||kb.lab.label==='Onbekend') return ''; const L=kb.lab; return `<div class="kpi"><span class="lab">Energielabel</span><b>${esc(L.label)}</b><span class="src">${L.bron==='EP-online'?'<em>EP-online</em> geregistreerd':L.bron==='handmatig'?'handmatig ingevoerd':'geschat uit bouwjaar'+(L.periode?' · '+esc(L.periode):'')}</span></div>`; }catch(e){ return ''; } })()}
-      ${(d.fundering&&d.fundering.woningtype)?`<div class="kpi"><span class="lab">Woningtype</span><b class="small">${esc(d.fundering.woningtype.naam)}</b><span class="src">${d.fundering.woningtype.handmatig?'opgegeven door de gebruiker':'<em>BAG</em> indicatie uit pandgeometrie'}</span></div>`:''}
+      ${(d.fundering&&d.fundering.woningtype)?`<div class="kpi"><span class="lab">Woningtype</span><b class="small">${esc(d.fundering.woningtype.naam)}</b><span class="src">${d.fundering.woningtype.handmatig?'opgegeven door de gebruiker':'<em>BAG</em> indicatie uit pandgeometrie'+(typeof d.fundering.woningtype.buren==='number'?' · '+d.fundering.woningtype.buren+' aangrenzend'+(d.fundering.woningtype.buren===1?' pand':'e panden'):'')+(d.fundering.woningtype.vbo?' · '+d.fundering.woningtype.vbo+(d.fundering.woningtype.vbo===1?' adres':' adressen')+' in pand':'')}</span></div>`:''}
       ${r.leefbaar?`<div class="kpi"><span class="lab">Leefbaarheid</span><b class="small">${esc(r.leefbaar.label)}</b><span class="src"><em>Leefbaarometer</em> ${r.leefbaar.klasse} van 9 · ${r.leefbaar.jaar} · ${esc(r.leefbaar.schaal)}</span></div>`:''}
       ${r.geluid?`<div class="kpi"><span class="lab">Geluid (Lden)</span><b>${r.geluid.db} dB</b><span class="src"><em>RIVM</em> alle bronnen · modelwaarde</span></div>`:''}
       ${Fund.kpi(d,idx)}
       ${Klim.kpi(d,idx)}
       <div class="kpi kpi-ind" id="ik-${idx}">${indicKpi(d)}</div>
     </div>
+    ${vbo.gebruiksdoel&&!/woonfunctie/i.test(vbo.gebruiksdoel)?`<p class="geen-woon">Dit adres heeft volgens de BAG geen woonfunctie.</p>`:''}
     <div class="hero-act nodruk"><button class="printbtn" data-print="${idx}" title="Drukt het dossier met funderingscijfer en klimaatcijfer af">Rapport afdrukken</button><button class="printbtn" data-print="${idx}" data-tab="advies" title="Volledig adviseursrapport met voorblad en samenvatting">Adviseursrapport</button><button class="printbtn" data-print="${idx}" data-tab="adviesKort" title="Kort rapport: voorblad, samenvatting, signalen, indicatie en checklist">Kort rapport</button><button class="printbtn" data-deel="${idx}">Deel link</button></div>
     ${advChips.length?`<div class="chip-facts">${advChips.map(c=>`<span>${esc(c)}</span>`).join('')}</div>`:''}
   </div>`;
@@ -4444,7 +4451,7 @@ document.addEventListener('input',e=>{
 });
 
 bronReset();
-const MODEL_VERSIE = '2.81.2'; const MODEL_DATUM = '2026-12-01';
+const MODEL_VERSIE = '2.82.0'; const MODEL_DATUM = '2026-12-01';
 function maakDeelLink(adres, vraagprijs, status, datum) {
   const p=new URLSearchParams(); if(adres) p.set('q',adres); if(vraagprijs) p.set('vp',String(Math.round(vraagprijs))); if(status) p.set('st',status); if(datum) p.set('dt',datum);
   return location.pathname+'#'+p.toString(); }
