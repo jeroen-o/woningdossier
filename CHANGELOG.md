@@ -2,6 +2,15 @@
 
 Ontstaan uit de oorspronkelijke README (28 november 2026). Nieuwste versie bovenaan. De huidige werking staat in [README.md](README.md); constanten van het waardemodel staan in `INDIC` in `index.html`.
 
+### 2.83.0 – Woning verduurzamen
+- Nieuw onderdeel "Woning verduurzamen" onder het dossier, met een knop in het hoofdmenu. De berekening is overgenomen uit de Rekentool duurzaam wonen: per maatregel de investering, subsidie (ISDE), besparing en maandlast, met financiering via hypotheek, krediet of Warmtefonds en een indicatief energielabel.
+- Woningtype, bouwjaar, energielabel en de oppervlakten (3D BAG) komen uit het dossier; je vult alleen verbruik, maatregelen en financiering aan.
+- De woningwaarde is vooringevuld met de indicatie bij staat goed binnen en buiten.
+- Eigen rapport via "Rapport afdrukken".
+
+### 2.82.1 – Maten in het adviseursrapport
+- De samenvatting van het adviseursrapport toont grondvlak, dak en buitengevel uit 3D BAG.
+
 ### 2.82.0 – Grondvlak, dak en buitengevel
 - Nieuwe tegels in het dossier uit 3D BAG: grondvlak, dakoppervlak (schuin en plat) en buitengevel inclusief ramen; bij meerdere adressen in het pand staat erbij dat het om het hele pand gaat.
 - Bij het woningtype staat waarop de herkenning rust (aangrenzende panden en adressen in het pand).

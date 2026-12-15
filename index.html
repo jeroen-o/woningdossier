@@ -523,6 +523,17 @@
   .pill{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;padding:6px 12px;border-radius:99px}
   .pill.rood{background:var(--err-bg);color:var(--err)} .pill.geel{background:var(--warn-bg);color:var(--warn)} .pill.groen{background:var(--ok-bg);color:var(--ok)} .pill.grijs{background:var(--bg);color:var(--muted)}
   .pill i{width:8px;height:8px;border-radius:50%;background:currentColor;display:inline-block}
+  .du-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px 14px;margin:8px 0}
+  .du-grid label{display:block;font-size:13px;font-weight:600;margin-bottom:4px}.du-grid input,.du-grid select{width:100%}.du-grid .src{display:block;font-size:12px;color:var(--muted);margin-top:3px}
+  .du-mts{display:grid;gap:10px}.du-mt{border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:#fff}.du-mt.aan{border-color:var(--primary-2)}
+  .du-mtkop{display:flex;align-items:center;gap:8px;flex-wrap:wrap;cursor:pointer;min-height:32px}.du-mtkop input,.du-chk input{width:18px;height:18px;accent-color:var(--primary)}
+  .du-badge{font-size:12px;padding:2px 8px;border-radius:99px;background:#E4F3E8;color:#1E7B3A}.du-badge.niet{background:#FFF4DD;color:#8A5A00}
+  .du-warn{color:#8A5A00;margin:4px 0 0}.du-warn:empty{display:none}.du-chk{display:flex;align-items:flex-start;gap:8px;margin:8px 0;font-size:14px;cursor:pointer;white-space:normal;overflow-wrap:anywhere}.du-chk input,.du-mtkop input{flex:none}.duur{overflow-wrap:anywhere}
+  .du-uit{margin:10px 0}.du-uit summary{cursor:pointer;font-weight:700;color:var(--primary);min-height:32px}
+  .du-tabel{width:100%}.du-tabel .num{text-align:right;white-space:nowrap}.du-tabel tfoot td{font-weight:700;border-top:2px solid var(--primary)}.du-sub{display:block;font-size:12px;color:var(--muted);font-weight:400}
+  .du-twee{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:8px}@media(max-width:800px){.du-twee{grid-template-columns:1fr}}
+  .du-kv{display:grid;grid-template-columns:1fr auto;gap:6px 14px;font-size:14px}.du-kv>div:nth-child(even){text-align:right;font-weight:700;white-space:nowrap}.du-tot{border-top:1px solid var(--line);padding-top:6px}
+  .du-lbox{display:inline-block;padding:2px 10px;border-radius:4px;font-weight:800}.du-link{background:none;border:0;padding:0;color:var(--primary-2);text-decoration:underline;font:inherit;cursor:pointer}
   .geen-woon{margin:10px 0 0;padding:10px 14px;border-radius:10px;background:#FFF4DD;color:#8A5A00;font-size:14px}
   .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:12px;margin:18px 0 6px;grid-auto-flow:dense}
   .kpi{background:var(--bg);border-radius:10px;padding:14px 14px 12px;position:relative}
@@ -839,6 +850,7 @@
       <button type="button" class="navbtn" id="navHome">Home</button>
       <button type="button" class="navbtn" id="navBied">Biedstrategie</button>
       <button type="button" class="navbtn" id="navVerkoop">Verkoopstrategie</button>
+      <button type="button" class="navbtn" id="navDuur">Woning verduurzamen</button>
       <button type="button" class="navbtn" id="navAdviseur">Voor adviseurs</button>
       <button type="button" class="navbtn" id="navOver">Over ons</button>
       <button type="button" class="navbtn" id="navDisclaimer">Disclaimer</button>
@@ -3668,6 +3680,7 @@ function samenvatting(d){
     leefbaar:r.leefbaar?{label:r.leefbaar.label,klasse:r.leefbaar.klasse}:null, geluid:r.geluid?r.geluid.db:null, indic:ib&&ib.hoofd?[ib.hoofd.laag,ib.hoofd.hoog]:null, indicMidden:ib&&ib.hoofd?ib.hoofd.midden:null, anker:ib&&ib.anker?ib.anker.waarde:null, betrouwbaarheid:ib?ib.betrouwbaarheid.label+' ('+ib.betrouwbaarheid.score.toLocaleString('nl-NL')+' van 5)':null, indicPositie:ib&&ib.hoofd&&ib.hoofd.positie?ib.hoofd.positie.t:null,
     rood:sig.filter(x=>x.niveau==='rood').length, geel:sig.filter(x=>x.niveau==='geel').length, groen:sig.filter(x=>x.niveau==='groen').length,
     gebouw:(r.gebouw&&r.gebouw.lagen?r.gebouw.lagen+' bouwlagen'+(r.gebouw.hoogte?' ('+(r.gebouw.schuin?'tot nok ca. ':'ca. ')+r.gebouw.hoogte.toLocaleString('nl-NL')+' m, 3D BAG'+(r.gebouw.schuin&&r.gebouw.lagen<=4?', schuin dak: zolder kan meetellen':'')+')':' (3D BAG)'):null), verdieping:a.verdieping||null,
+    maten:(()=>{ const g=r.gebouw; if(!g) return null; const f=x=>x.toLocaleString('nl-NL')+' m²', dak=(g.dakPlat||0)+(g.dakSchuin||0); const l=[g.grond?'grondvlak '+f(g.grond):null, dak?'dak '+f(dak)+' (schuin '+(g.dakSchuin||0).toLocaleString('nl-NL')+' · plat '+(g.dakPlat||0).toLocaleString('nl-NL')+')':null, g.gevel?'buitengevel '+f(g.gevel)+' incl. ramen':null].filter(Boolean); return l.length?l.join(' · ')+' (3D BAG'+(((r.pand||{}).aantal_verblijfsobjecten>1)?', hele pand':'')+')':null; })(),
     rvo:!!(d.fundering&&d.fundering.rvo&&d.fundering.rvo.gevonden), erfpacht:/erfpacht/i.test(a.eigendom||'') };
 }
 function uitgangspuntenHtml(){
@@ -3695,6 +3708,7 @@ function adviesVoorblad(d){
     <div class="tabwrap"><table>
       ${kv('Bouwjaar / woningtype',esc([sm.bouwjaar,sm.woningtype].filter(Boolean).join(' · ')))}
       ${kv('Gebouw en verdieping',esc([sm.gebouw,sm.verdieping&&sm.verdieping+' (opgegeven)'].filter(Boolean).join(' · ')))}
+      ${sm.maten?kv('Grondvlak, dak en gevel',esc(sm.maten)):''}
       ${kv('Vraagprijs',sm.vraagprijs?eur(sm.vraagprijs)+(sm.prijsM2?` (${eur(sm.prijsM2)} per m² BAG)`:''):null)}
       ${kv('Indicatieve woningwaarde (geen taxatie)',!sm.indic?'Nog niet berekend: de gegevens zijn niet bevestigd':(sm.indicMidden?eur(sm.indicMidden)+' (midden bij de gekozen staat), ':'')+'bandbreedte '+eur(sm.indic[0])+' tot '+eur(sm.indic[1])+(sm.indicPositie?' · vraagprijs '+esc(sm.indicPositie):''))}
       ${kv('Eigen WOZ, geïndexeerd (anker 2)',sm.anker?eur(sm.anker):null)}
@@ -4093,6 +4107,206 @@ function indicUit(d){
   <div class="tol" style="margin-top:4px"><span><i style="background:rgba(0,48,87,.25)"></i>bandbreedte</span><span><i style="background:var(--primary)"></i>midden</span><span><i style="background:var(--accent)"></i>vraagprijs</span></div>`;
 }
 
+/* ============ Woning verduurzamen (rekenhulp; overgenomen uit de Rekentool duurzaam wonen) ============
+   Prijzen incl. btw, subsidie en besparing zijn richtbedragen en aannames; pas ze hier aan. */
+const Duur=(function(){
+  const CFG={
+    m2:{glasLeef:{tussen:10,hoek:13,geschakeld:16,vrijstaand:18},glasSlaap:{tussen:10,hoek:13,geschakeld:16,vrijstaand:18},dak:{tussen:36,hoek:51,geschakeld:65,vrijstaand:80},spouw:{tussen:36,hoek:86,geschakeld:145,vrijstaand:182},kruip:{tussen:32,hoek:40,geschakeld:54,vrijstaand:70}},
+    prijs:{glas:{start:615.86,perM2:282.91},dak:{start:615.86,perM2:63.19},spouw:{start:603.14,perM2:31.76},bodem:{start:615.86,perM2:47.39},vloer:{start:615.86,perM2:54.87}},
+    wpPrijs:{hybride:{6:11945.64,9:12619.65,12:12923.01},elektrisch:{6:15157.98,9:15832.01,12:16135.36}},
+    wpSubsidie:{6:2550,9:2850,12:3150},
+    zonString:{4:2952.10,5:3690.12,6:4422.93,7:4833.15,8:5243.36,9:5790.78,10:6336.81,11:7252.92,12:7569.39,13:7897.00,14:8168.96,15:8549.43,16:9114.94,17:9684.62,18:10254.31,19:10823.99,20:11393.68,21:11963.36,22:12533.04,23:13102.73,24:13672.41,25:14242.09,26:14811.78,27:15381.46,28:15951.15,29:16520.83,30:17090.51},
+    zonMicro:{4:4065.10,5:5081.38,6:5936.54,7:6389.64,8:6842.74,9:7295.83,10:8305.43,11:8758.53,12:9211.63,13:9664.72,14:10223.55,15:10676.65,16:11388.35,17:12100.13,18:12811.90,19:13523.67,20:14235.44,21:14947.21,22:15658.99,23:16370.76,24:17082.53,25:17794.30,26:18506.07,27:19217.85,28:19929.62,29:20641.39,30:21353.16},
+    isde:{glas:{perM2:46,min:8},dak:{perM2:30,min:20},spouw:{perM2:8,min:10},bodem:{perM2:6,min:20},vloer:{perM2:11,min:20}},
+    besparing:{glasLeef:0.25,glasSlaap:0.20,dak:0.35,spouw:0.25,kruip:0.15,hybride:0.70},
+    minUitvoering:{glas:5,dak:40,spouw:40,kruip:40},
+    labelPunten:{glas:1,dak:1,spouw:1,kruip:1,wp:2},
+    gemiddeld:{1:[1800,1100],2:[2700,1200],3:[3500,1500],4:[4500,1700],5:[5000,1900]},
+    glasAandeel:0.18, staatWaarde:4
+  };
+  const LABELS=['G','F','E','D','C','B','A'];
+  const LABELKLEUR={G:'#e30613',F:'#ef7d00',E:'#fbba00',D:'#ffed00',C:'#c8d400',B:'#52ae32',A:'#009640'};
+  const MT=[
+    {id:'glasLeef',naam:'Isolatieglas HR++ leefruimtes',m2:true,grens:2000},
+    {id:'glasSlaap',naam:'Isolatieglas HR++ slaapruimtes',m2:true,grens:2000},
+    {id:'dak',naam:'Dakisolatie (schuin dak, binnenzijde)',m2:true,grens:1974},
+    {id:'spouw',naam:'Spouwmuurisolatie',m2:true,grens:1974},
+    {id:'kruip',naam:'Kruipruimte-isolatie',m2:true,grens:1983},
+    {id:'wp',naam:'Warmtepomp',grens:null},
+    {id:'zon',naam:'Zonnepanelen',grens:null}
+  ];
+  const f=(n,d)=>isFinite(n)?n.toLocaleString('nl-NL',{minimumFractionDigits:d||0,maximumFractionDigits:d||0}):'–';
+  const e2=(n,d)=>isFinite(n)?(n<0?'- ':'')+'€ '+f(Math.abs(n),d||0):'–';
+  const pmt=(rJaar,n,P)=>{ if(P<=0||n<=0) return 0; const r=rJaar/12; return r===0?P/n:P*r/(1-Math.pow(1+r,-n)); };
+  const lbox=l=>`<span class="du-lbox" style="background:${LABELKLEUR[l]||'#999'};color:${/[CDE]/.test(l)?'#313131':'#fff'}">${l}</span>`;
+
+  /* Wat het dossier al weet: type, bouwjaar, label, oppervlakten (3D BAG) en de indicatieve woningwaarde bij staat goed/goed */
+  function basis(d){
+    const r=d.registers||{}, a=d.advertentie||{}, pand=r.pand||{}, vbo=r.verblijfsobject||{}, g=r.gebouw||null;
+    const wt=(d.fundering&&d.fundering.woningtype)||null, nm=String((wt&&wt.naam)||'');
+    const app=/appartement|meergezins/i.test(nm), woon=!vbo.gebruiksdoel||/woonfunctie/i.test(vbo.gebruiksdoel);
+    const type=/vrijstaand/i.test(nm)?'vrijstaand':/tussen/i.test(nm)?'tussen':/hoek|twee|2-onder/i.test(nm)?'hoek':'tussen';
+    const bj=+(a.bouwjaar||pand.bouwjaar)||null;
+    let label=null, labelBron='geschat uit bouwjaar';
+    try{ const kb=d.fundering?Klim.bereken(d):null; if(kb&&kb.lab&&kb.lab.label&&kb.lab.label!=='Onbekend'){ const tk=(String(kb.lab.label).match(/A\+{0,4}|[B-G]/g)||[]).map(t=>t[0]); if(tk.length){ label=tk.sort((x,y)=>LABELS.indexOf(x)-LABELS.indexOf(y))[0]; labelBron=kb.lab.bron==='EP-online'?'geregistreerd (EP-online)':kb.lab.bron==='handmatig'?'handmatig ingevoerd':'geschat uit bouwjaar'; } } }catch(e){}
+    if(!label&&bj) label=LABELS[bj<=1945?0:bj<=1964?1:bj<=1974?3:bj<=1987?4:bj<=1999?5:6];
+    if(!label) label='E';
+    const m2=Object.fromEntries(Object.keys(CFG.m2).map(k=>[k,CFG.m2[k][type]])); const meld=[]; let uit3d=false;
+    if(!woon) meld.push('Dit adres heeft volgens de BAG geen woonfunctie; de rekenhulp is gemaakt voor woningen.');
+    else if(app) meld.push('Appartement: de rekenhulp is gemaakt voor grondgebonden woningen. Dak, gevel en vloer horen bij het hele gebouw (VvE); de oppervlakten zijn daarom standaardwaarden.');
+    else if(g&&g.grond>400) meld.push('Het pand is erg groot ('+f(g.grond)+' m² grondvlak); de oppervlakten zijn standaardwaarden. Pas ze zelf aan.');
+    else if(g&&g.gevel&&(!wt||!wt.vbo||wt.vbo<=2)){
+      const glas=g.gevel*CFG.glasAandeel; m2.glasLeef=Math.round(glas/2); m2.glasSlaap=Math.round(glas/2); m2.spouw=Math.round(g.gevel-glas); if(g.grond) m2.kruip=g.grond; uit3d=true;
+      if((g.dakSchuin||0)>=10) m2.dak=g.dakSchuin; else if(g.dakPlat>0){ m2.dak=g.dakPlat; meld.push('Het dak is (grotendeels) plat. De prijs voor dakisolatie gaat uit van een schuin dak aan de binnenzijde; voor een plat dak: op aanvraag.'); }
+    }
+    if(bj&&bj<1920) meld.push('Bouwjaar vóór 1920: waarschijnlijk massieve muren zonder spouw.');
+    let waarde=null;
+    try{ const st=indicInit(d), ob=st.binnen, ou=st.buiten; st.binnen=CFG.staatWaarde; st.buiten=CFG.staatWaarde; let ib=null; try{ ib=indicBereken(d); }finally{ st.binnen=ob; st.buiten=ou; } if(ib&&ib.hoofd&&ib.hoofd.midden) waarde=ib.hoofd.midden; }catch(e){}
+    return {type,typeNaam:nm||'onbekend (gerekend als tussenwoning)',bj,label,labelBron,m2,uit3d,meld,waarde,app,woon};
+  }
+  function staat(d){
+    const B=basis(d);
+    if(!d.duur){ const aan={}; MT.forEach(m=>{ aan[m.id]=m.grens===null?true:!(B.bj&&B.bj>m.grens); });
+      d.duur={bew:3,stroom:null,gas:null,pS:0.3949,pG:1.3872,aan,m2:{},kruipV:'bodem',wpType:'hybride',wpKw:'auto',zonN:12,zonOmv:'string',rente:4,looptijd:360,wfAan:true,wfMax:27000,wfRente:0,wfLooptijd:240,subAftrek:false,tap:80,cop:4.5,kwhm3:9.6,wp:430,opbr:0.8,saldering:false,eigen:30,terug:0.0696,ws:107,waarde:null,naam:''}; }
+    return {S:d.duur,B};
+  }
+  function reken(d){
+    const {S,B}=staat(d), t=B.type, bewN=Math.min(5,Math.max(1,S.bew));
+    const stroom=S.stroom!=null?S.stroom:CFG.gemiddeld[bewN][0], gas=S.gas!=null?S.gas:CFG.gemiddeld[bewN][1];
+    const pS=S.pS, pG=S.pG, tap=Math.min(gas,S.bew*S.tap), gasVerw=Math.max(0,gas-tap), cop=Math.max(0.1,S.cop);
+    const aan=id=>!!S.aan[id], m2=id=>Math.max(0,S.m2[id]!=null?S.m2[id]:B.m2[id]);
+    let cat=0; if(aan('glasLeef')||aan('glasSlaap')) cat++; ['dak','spouw','kruip','wp'].forEach(k=>{ if(aan(k)) cat++; });
+    const isdeFactor=cat>=2?1:0.5, rijen=[], warn={};
+    const isolatie=(id,naam,pk,ik,mk)=>{ const opp=m2(id), p=CFG.prijs[pk], bruto=opp>0?p.start+opp*p.perM2:0, s=CFG.isde[ik], sub=opp>=s.min?opp*s.perM2*isdeFactor:0, w=[];
+      if(opp>0&&opp<s.min) w.push('Onder de minimale oppervlakte voor subsidie ('+s.min+' m²).');
+      if(opp>0&&opp<CFG.minUitvoering[mk]) w.push('Onder de minimale oppervlakte voor uitvoering ('+CFG.minUitvoering[mk]+' m²); prijs mogelijk afwijkend.');
+      warn[id]=w.join(' '); return {id,naam,bruto,sub:Math.min(sub,bruto),m3:0,kwh:0,eur:0}; };
+    let rest=gasVerw;
+    [['kruip',()=>isolatie('kruip',S.kruipV==='bodem'?'Bodemisolatie kruipruimte':'Vloerisolatie',S.kruipV,S.kruipV,'kruip')],['spouw',()=>isolatie('spouw','Spouwmuurisolatie','spouw','spouw','spouw')],['dak',()=>isolatie('dak','Dakisolatie','dak','dak','dak')],['glasSlaap',()=>isolatie('glasSlaap','HR++ glas slaapruimtes','glas','glas','glas')],['glasLeef',()=>isolatie('glasLeef','HR++ glas leefruimtes','glas','glas','glas')]]
+      .forEach(([id,fn])=>{ if(!aan(id)) return; const r=fn(), b=rest*CFG.besparing[id]; rest-=b; r.m3=b; r.eur=b*pG; rijen.push(r); });
+    let extraKwh=0, hint={};
+    if(aan('wp')){ const type=S.wpType, aandeel=type==='hybride'?CFG.besparing.hybride:1, kwB=(gasVerw*aandeel*S.kwhm3)/1600, advies=kwB<7?6:kwB<10?9:kwB<14?12:'maatwerk', kw=S.wpKw==='auto'?advies:+S.wpKw;
+      hint.wp='Advies o.b.v. huidig gasverbruik: '+(advies==='maatwerk'?'maatwerk (> 12 kW)':advies+' kW')+' (± '+f(kwB,1)+' kW warmtevraag)';
+      const r={id:'wp',naam:(type==='hybride'?'Hybride warmtepomp':'Volledig elektrische warmtepomp')+(kw==='maatwerk'?' (maatwerk)':' '+kw+' kW'),m3:0,kwh:0,eur:0};
+      if(kw==='maatwerk'){ r.bruto=NaN; r.sub=NaN; } else { r.bruto=CFG.wpPrijs[type][kw]; r.sub=CFG.wpSubsidie[kw]; }
+      const b=type==='hybride'?rest*aandeel:rest+tap, kwh=b*S.kwhm3/cop; r.m3=b; r.kwh=-kwh; extraKwh=kwh; r.eur=b*pG-kwh*pS; rest-=type==='hybride'?b:rest;
+      warn.wp='Extra stroomverbruik warmtepomp: ± '+f(kwh)+' kWh per jaar ('+e2(kwh*pS/12)+' per maand); dit is al verrekend in de besparing.'; rijen.push(r); }
+    const wpP=Math.max(1,S.wp), advPanelen=Math.ceil((stroom+extraKwh)/(wpP*S.opbr));
+    hint.zon='Advies o.b.v. stroomverbruik'+(extraKwh>0?' incl. warmtepomp':'')+': ± '+advPanelen+' panelen (4 t/m 30 mogelijk)';
+    if(aan('zon')){ const n=Math.round(S.zonN), tab=S.zonOmv==='string'?CFG.zonString:CFG.zonMicro, r={id:'zon',naam:n+' zonnepanelen ('+(S.zonOmv==='string'?'stringomvormer':'micro-omvormers')+')',sub:0,m3:0};
+      if(!tab[n]){ r.bruto=NaN; warn.zon='Prijs voor '+n+' panelen: op aanvraag (tabel loopt van 4 t/m 30).'; } else r.bruto=tab[n];
+      const op=n*wpP*S.opbr, verbruik=stroom+extraKwh; let ez;
+      if(S.saldering){ const gs=Math.min(op,verbruik); ez=gs*pS+(op-gs)*S.terug; } else { const eg=Math.min(op*S.eigen/100,verbruik); ez=eg*pS+(op-eg)*S.terug; }
+      r.kwh=op; r.eur=ez; rijen.push(r); }
+    const tot={bruto:0,sub:0,eur:0,m3:0}; let opAanvraag=false;
+    rijen.forEach(r=>{ if(isFinite(r.bruto)){ tot.bruto+=r.bruto; tot.sub+=r.sub; } else opAanvraag=true; tot.eur+=r.eur; tot.m3+=r.m3; });
+    const netto=tot.bruto-tot.sub, teFin=S.subAftrek?netto:tot.bruto, wfDeel=S.wfAan?Math.min(teFin,S.wfMax):0, hypDeel=teFin-wfDeel;
+    const wfMnd=pmt(S.wfRente/100,Math.round(S.wfLooptijd),wfDeel), hypMnd=pmt(S.rente/100,Math.round(S.looptijd),hypDeel), lastMnd=wfMnd+hypMnd, bespMnd=tot.eur/12;
+    const huidigJaar=stroom*pS+gas*pG, nieuwJaar=huidigJaar-tot.eur;
+    let punten=0; if(aan('glasLeef')||aan('glasSlaap')) punten+=1; ['dak','spouw','kruip'].forEach(k=>{ if(aan(k)) punten+=1; }); if(aan('wp')) punten+=2; if(aan('zon')){ const nz=Math.round(S.zonN); punten+=nz>=12?2:(nz>=6?1:0); }
+    const si=LABELS.indexOf(B.label), waarde=S.waarde!=null?S.waarde:(B.waarde||0), stijging=tot.bruto*S.ws/100;
+    return {S,B,rijen,tot,netto,teFin,wfDeel,hypDeel,wfMnd,hypMnd,lastMnd,bespMnd,voordeel:bespMnd-lastMnd,huidigJaar,nieuwJaar,huidigLabel:LABELS[si],nieuwLabel:LABELS[Math.min(6,si+punten)],waarde,stijging,terugverdien:tot.eur>0?netto/tot.eur:NaN,opAanvraag,isdeFactor,stroom,gas,warn,hint,bewN,m2,aan,noot:Object.assign({waarde:S.waarde!=null?'zelf ingevuld':B.waarde?'ingevuld uit het dossier (staat goed binnen en buiten)':'niet beschikbaar; vul zelf in'},Object.fromEntries(Object.keys(CFG.m2).map(k=>['m2.'+k,S.m2[k]!=null?'zelf ingevuld':B.uit3d?'uit 3D BAG; controleer bij de opname':'standaard voor dit woningtype'])))};
+  }
+  function tabel(R){
+    let h='<thead><tr><th>Maatregel</th><th class="num">Investering</th><th class="num">Subsidie</th><th class="num">Netto</th><th class="num">Besparing p/m</th><th class="num">Maandlast</th></tr></thead><tbody>';
+    if(!R.rijen.length) h+='<tr><td colspan="6">Kies één of meer maatregelen.</td></tr>';
+    R.rijen.forEach(r=>{ const deel=R.tot.bruto>0&&isFinite(r.bruto)?r.bruto/R.tot.bruto:0;
+      const sub=r.id==='zon'?`± ${f(r.kwh)} kWh/jaar`:r.id==='wp'?`± ${f(r.m3)} m³ gas minder, ${f(-r.kwh)} kWh stroom meer`:r.m3?`± ${f(r.m3)} m³ gas/jaar`:'';
+      h+=`<tr><td>${esc(r.naam)}${sub?`<span class="du-sub">${sub}</span>`:''}</td><td class="num">${isFinite(r.bruto)?e2(r.bruto):'op aanvraag'}</td><td class="num">${isFinite(r.sub)?e2(r.sub):'op aanvraag'}</td><td class="num">${isFinite(r.bruto)?e2(r.bruto-r.sub):'op aanvraag'}</td><td class="num">${e2(r.eur/12)}</td><td class="num">${e2(R.lastMnd*deel)}</td></tr>`; });
+    return h+`</tbody><tfoot><tr><td>Totaal</td><td class="num">${e2(R.tot.bruto)}</td><td class="num">${e2(R.tot.sub)}</td><td class="num">${e2(R.netto)}</td><td class="num">${e2(R.bespMnd)}</td><td class="num">${e2(R.lastMnd)}</td></tr></tfoot>`;
+  }
+  function uitHtml(R){
+    const S=R.S, kv=(k,v,t)=>`<div${t?' class="du-tot"':''}>${k}</div><div${t?' class="du-tot"':''}>${v}</div>`;
+    return `<div class="kpis" style="margin-top:0">
+      <div class="kpi"><span class="lab">Besparing energie per maand</span><b>${e2(R.bespMnd)}</b></div>
+      <div class="kpi"><span class="lab">Maandlast financiering</span><b>${e2(R.lastMnd)}</b></div>
+      <div class="kpi"><span class="lab">Netto ${R.voordeel>=0?'voordeel':'nadeel'} per maand</span><b style="color:${R.voordeel>=0?'#1E7B3A':'#B3261E'}">${e2(Math.abs(R.voordeel))}</b></div>
+      <div class="kpi"><span class="lab">Indicatief energielabel</span><b>${lbox(R.huidigLabel)} → ${lbox(R.nieuwLabel)}</b></div></div>
+      <div class="tabwrap"><table class="du-tabel">${tabel(R)}</table></div>
+      <div class="du-twee"><div><h3>Financiering en maandlasten</h3><div class="du-kv">
+        ${kv('Totale investering',e2(R.tot.bruto))}${kv('Indicatieve subsidie (ISDE)'+(R.tot.sub>0?` <span class="du-sub">${R.isdeFactor===1?'bij 2 of meer maatregelen':'bij 1 maatregel: 50%'}</span>`:''),e2(R.tot.sub))}${kv('Netto investering na subsidie',e2(R.netto))}${kv('Te financieren',e2(R.teFin),1)}
+        ${S.wfAan?kv(`Via Warmtefonds (${f(S.wfRente,2)}%, ${Math.round(S.wfLooptijd)} mnd)`,e2(R.wfDeel)+' → '+e2(R.wfMnd)+' p/m'):''}${kv(`Via hypotheek of krediet (${f(S.rente,2)}%, ${Math.round(S.looptijd)} mnd)`,e2(R.hypDeel)+' → '+e2(R.hypMnd)+' p/m')}${kv('Maandlast financiering (bruto)',e2(R.lastMnd,2),1)}${kv('Terugverdientijd netto investering',isFinite(R.terugverdien)&&R.terugverdien>0?'± '+f(R.terugverdien,1)+' jaar':'–')}</div>
+        ${R.opAanvraag?'<p class="small" style="color:#8A5A00">Eén of meer maatregelen zijn op aanvraag en niet meegeteld in de totalen.</p>':''}</div>
+      <div><h3>Energierekening en woning</h3><div class="du-kv">
+        ${kv('Huidige energiekosten per maand <span class="du-sub">variabele kosten, excl. vastrecht</span>',e2(R.huidigJaar/12))}${kv('Indicatieve energiekosten na verduurzaming',e2(R.nieuwJaar/12))}${kv('Indicatieve woningwaarde nu',R.waarde?e2(R.waarde):'–')}${kv('Indicatieve waardestijging',e2(R.stijging))}${kv('Indicatieve woningwaarde na verduurzaming',R.waarde?e2(R.waarde+R.stijging):'–',1)}</div>
+        ${R.aan('zon')?`<p class="small">Zonnepanelen: ${S.saldering?'berekend mét salderingsregeling (stopt per 1-1-2027).':'berekend zonder saldering: '+f(S.eigen)+'% direct eigen verbruik, rest tegen terugleververgoeding.'}</p>`:''}</div></div>`;
+  }
+  function verbruikNoot(R,i){ const S=R.S, G=CFG.gemiddeld[R.bewN]; return (S.stroom==null&&S.gas==null?`Ingevuld is het gemiddelde verbruik bij ${S.bew>=6?'5 of meer':S.bew} ${S.bew===1?'bewoner':'bewoners'} (${f(G[0])} kWh en ${f(G[1])} m³). Vul bij voorkeur het verbruik van de jaarafrekening in.`:`<button type="button" class="du-link" data-dureset="${i}">Gebruik weer het gemiddelde verbruik</button>`)+' De tarieven zijn standaardwaarden; vervang ze door je eigen tarieven.'; }
+  const DISC=`<b>Indicatie, geen offerte en geen advies.</b> Prijzen, besparingen, subsidies en het energielabel zijn schattingen op basis van gemiddelden; er kunnen geen rechten aan worden ontleend. Het energielabel is indicatief en geldt alleen als alle gekozen maatregelen worden uitgevoerd; het definitieve label stelt een EPA-adviseur vast. Subsidie (ISDE): controleer de actuele bedragen en voorwaarden op rvo.nl/isde. Warmtefonds: rente en maximum hangen af van inkomen en voorwaarden; zie warmtefonds.nl. De maandlast is een rekenvoorbeeld en geen aanbod of advies over een hypotheek of krediet. De woningwaarde is een rekenkundige indicatie en geen taxatie; de waardestijging is een aanname.`;
+  function html(d,i){
+    const R=reken(d), S=R.S, B=R.B;
+    const inp=(k,v,dec,cls)=>`<input type="text" inputmode="decimal" data-du="${k}" data-dec="${dec||0}" value="${v==null?'':f(v,dec||0)}"${cls?` class="${cls}"`:''}>`;
+    const chk=(k,v,l)=>`<label class="du-chk"><input type="checkbox" data-du="${k}"${v?' checked':''}> ${l}</label>`;
+    const sel=(k,v,o)=>`<select data-du="${k}">${o.map(([w,t])=>`<option value="${w}"${String(v)===String(w)?' selected':''}>${t}</option>`).join('')}</select>`;
+    const mt=MT.map(m=>{ const on=R.aan(m.id), aanw=m.grens!==null&&B.bj&&B.bj>m.grens; let b='';
+      if(m.id==='kruip') b+=`<div><label>Uitvoering</label>${sel('kruipV',S.kruipV,[['bodem','Bodemisolatie (EPS-parels)'],['vloer','Vloerisolatie (PIF onderzijde vloer)']])}</div>`;
+      if(m.m2) b+=`<div><label>Oppervlakte (m²)</label>${inp('m2.'+m.id,R.m2(m.id),0)}<span class="src" data-dun="m2.${m.id}">${esc(R.noot['m2.'+m.id])}</span></div>`;
+      if(m.id==='wp') b+=`<div><label>Type</label>${sel('wpType',S.wpType,[['hybride','Hybride warmtepomp'],['elektrisch','Volledig elektrische warmtepomp']])}</div><div><label>Vermogen</label>${sel('wpKw',S.wpKw,[['auto','Automatisch (advies)'],['6','6 kW'],['9','9 kW'],['12','12 kW']])}<span class="src" data-duh="wp">${esc(R.hint.wp||'')}</span></div>`;
+      if(m.id==='zon') b+=`<div><label>Aantal panelen</label>${inp('zonN',S.zonN,0)}<span class="src" data-duh="zon">${esc(R.hint.zon||'')}</span></div><div><label>Omvormer</label>${sel('zonOmv',S.zonOmv,[['string','Stringomvormer'],['micro','Micro-omvormers']])}</div>`;
+      return `<div class="du-mt${on?' aan':''}"><label class="du-mtkop"><input type="checkbox" data-du="aan.${m.id}"${on?' checked':''}> <b>${m.naam}</b><span class="du-badge${aanw?'':' niet'}">${aanw?'waarschijnlijk aanwezig (bouwjaar)':'waarschijnlijk niet aanwezig'}</span></label>${on?`<div class="du-grid">${b}</div><p class="small du-warn" data-duw="${m.id}">${esc(R.warn[m.id]||'')}</p>`:''}</div>`; }).join('');
+    return `<div class="panel duur" id="duur-${i}" data-i="${i}"><div class="strat-head"><h2>Woning verduurzamen</h2><button class="printbtn" type="button" data-duprint="${i}">Rapport afdrukken</button></div>
+      <p class="small" style="margin-top:0">Wat de registers al weten is ingevuld. Vul alleen het verbruik, de maatregelen en de financiering aan; je ziet per maatregel de investering, subsidie, besparing en maandlast.</p>
+      <div class="kpis" style="margin-top:0">
+        <div class="kpi"><span class="lab">Woningtype</span><b class="small">${esc(B.typeNaam)}</b><span class="src">gerekend als ${({tussen:'tussenwoning',hoek:'hoekwoning of 2-onder-1-kap',geschakeld:'geschakelde woning',vrijstaand:'vrijstaande woning'})[B.type]}</span></div>
+        <div class="kpi"><span class="lab">Bouwjaar</span><b>${B.bj||'–'}</b><span class="src"><em>BAG</em></span></div>
+        <div class="kpi"><span class="lab">Energielabel nu</span><b>${lbox(B.label)}</b><span class="src">${esc(B.labelBron)}</span></div>
+        <div class="kpi"><span class="lab">Indicatieve woningwaarde</span><b>${B.waarde?e2(B.waarde):'–'}</b><span class="src">bij staat goed binnen en buiten · geen taxatie</span></div></div>
+      ${B.meld.map(m=>`<p class="geen-woon">${esc(m)}</p>`).join('')}
+      <h3>Energieverbruik en tarieven</h3>
+      <div class="du-grid">
+        <div><label>Aantal bewoners</label>${sel('bew',S.bew,[[1,'1 persoon'],[2,'2 personen'],[3,'3 personen'],[4,'4 personen'],[5,'5 personen'],[6,'6 of meer personen']])}</div>
+        <div><label>Stroomverbruik per jaar (kWh)</label>${inp('stroom',R.stroom,0)}</div>
+        <div><label>Gasverbruik per jaar (m³)</label>${inp('gas',R.gas,0)}</div>
+        <div><label>Stroomprijs per kWh (€)</label>${inp('pS',S.pS,4)}</div>
+        <div><label>Gasprijs per m³ (€)</label>${inp('pG',S.pG,4)}</div>
+        <div><label>Indicatieve woningwaarde (€)</label>${inp('waarde',R.waarde||null,0,'eur')}<span class="src" data-dun="waarde">${esc(R.noot.waarde)}</span></div></div>
+      <p class="small" data-duverbruik>${verbruikNoot(R,i)}</p>
+      <h3>Maatregelen</h3><div class="du-mts">${mt}</div>
+      <h3>Financiering</h3>
+      <div class="du-grid">
+        <div><label>Rente hypotheek of krediet (%)</label>${inp('rente',S.rente,2)}</div><div><label>Looptijd (maanden)</label>${inp('looptijd',S.looptijd,0)}</div>
+        ${S.wfAan?`<div><label>Maximum Warmtefonds (€)</label>${inp('wfMax',S.wfMax,0,'eur')}</div><div><label>Rente Warmtefonds (%)</label>${inp('wfRente',S.wfRente,2)}</div><div><label>Looptijd Warmtefonds (maanden)</label>${inp('wfLooptijd',S.wfLooptijd,0)}</div>`:''}</div>
+      ${chk('wfAan',S.wfAan,'Deels financieren via het Nationaal Warmtefonds')}${chk('subAftrek',S.subAftrek,'Subsidie in mindering brengen op de financiering')}
+      <p class="small">Standaard uit: de ISDE-subsidie wordt pas na de uitvoering uitgekeerd, dus het brutobedrag wordt gefinancierd.</p>
+      <details class="du-uit"${S._uit?' open':''} data-duuit><summary>Rekenuitgangspunten</summary><div class="du-grid">
+        <div><label>Gas voor warm water per persoon (m³)</label>${inp('tap',S.tap,0)}</div><div><label>Rendement warmtepomp (COP)</label>${inp('cop',S.cop,1)}</div><div><label>Energie-inhoud gas (kWh/m³)</label>${inp('kwhm3',S.kwhm3,1)}</div>
+        <div><label>Vermogen per zonnepaneel (Wp)</label>${inp('wp',S.wp,0)}</div><div><label>Opbrengst per Wp per jaar (kWh)</label>${inp('opbr',S.opbr,2)}</div><div><label>Direct eigen verbruik zonnestroom (%)</label>${inp('eigen',S.eigen,0)}</div>
+        <div><label>Terugleververgoeding per kWh (€)</label>${inp('terug',S.terug,4)}</div><div><label>Waardestijging t.o.v. investering (%)</label>${inp('ws',S.ws,0)}</div></div>
+        ${chk('saldering',S.saldering,'Salderingsregeling toepassen (stopt per 1 januari 2027)')}</details>
+      <h3>Uitkomst (indicatief)</h3><div data-duuitkomst>${uitHtml(R)}</div>
+      <p class="small notice" style="margin-top:14px">${DISC}</p></div>`;
+  }
+  function zet(d,k,el){
+    const S=staat(d).S, num=()=>{ const v=nlNum(el.value); return v==null?null:v; };
+    if(el.type==='checkbox'){ if(k.startsWith('aan.')) S.aan[k.slice(4)]=el.checked; else S[k]=el.checked; return; }
+    if(el.tagName==='SELECT'){ S[k]=(k==='bew')?+el.value:el.value; return; }
+    const v=num();
+    if(k.startsWith('m2.')){ S.m2[k.slice(3)]=v; return; }
+    if(k==='stroom'||k==='gas'){ if(v==null){ S[k]=null; return; } const g=CFG.gemiddeld[Math.min(5,Math.max(1,S.bew))]; if(S.stroom==null) S.stroom=g[0]; if(S.gas==null) S.gas=g[1]; S[k]=v; return; }
+    if(k==='waarde'){ S.waarde=v; return; }
+    if(v!=null) S[k]=v;
+  }
+  function ververs(i,heel){
+    const d=dossiers[i], p=$('duur-'+i); if(!d||!p) return;
+    if(heel){ const y=window.scrollY; p.outerHTML=html(d,i); window.scrollTo(0,y); return; }
+    const R=reken(d), u=p.querySelector('[data-duuitkomst]'); if(u) u.innerHTML=uitHtml(R);
+    p.querySelectorAll('[data-duw]').forEach(x=>x.textContent=R.warn[x.dataset.duw]||''); p.querySelectorAll('[data-duh]').forEach(x=>x.textContent=R.hint[x.dataset.duh]||''); p.querySelectorAll('[data-dun]').forEach(x=>x.textContent=R.noot[x.dataset.dun]||''); const vn=p.querySelector('[data-duverbruik]'); if(vn) vn.innerHTML=verbruikNoot(R,i);
+  }
+  function print(i){
+    const d=dossiers[i]; if(!d) return; const R=reken(d), B=R.B, adr=(d.registers.adres&&d.registers.adres.weergavenaam)||d.adres||'';
+    const dat=new Date().toLocaleDateString('nl-NL',{day:'numeric',month:'long',year:'numeric'}); let adv=''; try{ adv=advContactRegel(advProfiel())||''; }catch(e){}
+    const css='body{font-family:system-ui,-apple-system,Segoe UI,Arial,sans-serif;color:#313131;margin:0;font-size:12px}.kop{background:#003057;color:#fff;padding:16px 22px}.kop h1{margin:0;font-size:20px}.inh{padding:16px 22px}h3{color:#003057;font-size:14px;margin:18px 0 6px}table{border-collapse:collapse;width:100%}th,td{padding:5px 6px;border-bottom:1px solid #dde2e8;text-align:left}.num{text-align:right}thead th{background:#003057;color:#fff}tfoot td{font-weight:700;border-top:2px solid #003057}.du-sub{display:block;font-size:10px;color:#666}.du-kv{display:grid;grid-template-columns:1fr auto;gap:3px 12px}.du-kv div:nth-child(even){text-align:right;font-weight:700}.du-tot{border-top:1px solid #dde2e8;padding-top:3px}.du-lbox{display:inline-block;padding:2px 8px;border-radius:3px;font-weight:800}.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}.kpi{border:1px solid #dde2e8;border-radius:6px;padding:8px}.kpi .lab{display:block;font-size:10px;text-transform:uppercase;color:#666}.kpi b{font-size:16px}.du-twee{display:grid;grid-template-columns:1fr 1fr;gap:18px}.disc{font-size:10px;color:#555;border-left:3px solid #E5A138;padding:6px 10px;margin-top:16px}.meta{display:grid;grid-template-columns:auto 1fr;gap:2px 12px}.small{font-size:10.5px;color:#555}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}@page{margin:12mm}@media screen and (max-width:600px){.du-twee,.kpis{grid-template-columns:1fr}}';
+    const h=`<!doctype html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Indicatie verduurzaming – ${esc(adr)}</title><style>${css}</style></head><body><div class="kop"><h1>Indicatie verduurzaming woning</h1><div>PandWise · ${dat}</div></div><div class="inh"><div class="meta"><b>Adres</b><span>${esc(adr)}</span>${adv?`<b>Opgesteld door</b><span>${esc(adv)}</span>`:''}<b>Woning</b><span>${esc(B.typeNaam)}, bouwjaar ${B.bj||'onbekend'}, label ${R.huidigLabel} (${esc(B.labelBron)})</span><b>Verbruik</b><span>${f(R.stroom)} kWh en ${f(R.gas)} m³ per jaar · € ${f(R.S.pS,4)} per kWh · € ${f(R.S.pG,4)} per m³</span></div>${uitHtml(R)}<div class="disc">${DISC}</div></div><script>window.onload=function(){setTimeout(function(){window.print()},300)}<\/script></body></html>`;
+    const w=window.open('','_blank'); if(!w){ alert('Sta pop-ups toe om het rapport te openen.'); return; } w.document.open(); w.document.write(h); w.document.close();
+  }
+  document.addEventListener('input',e=>{ const el=e.target, p=el.closest&&el.closest('.duur'); if(!p||!el.dataset.du||el.type==='checkbox'||el.tagName==='SELECT') return; const i=+p.dataset.i; zet(dossiers[i],el.dataset.du,el); ververs(i,false); });
+  document.addEventListener('change',e=>{ const el=e.target, p=el.closest&&el.closest('.duur'); if(!p||!el.dataset.du) return; const i=+p.dataset.i; zet(dossiers[i],el.dataset.du,el); if(el.type==='checkbox'||el.tagName==='SELECT'){ ververs(i,true); return; } const v=nlNum(el.value); if(v!=null) el.value=f(v,+el.dataset.dec||0); ververs(i,false); });
+  document.addEventListener('toggle',e=>{ const el=e.target; if(el.matches&&el.matches('[data-duuit]')){ const p=el.closest('.duur'); if(p&&dossiers[+p.dataset.i]) staat(dossiers[+p.dataset.i]).S._uit=el.open; } },true);
+  document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('[data-duprint],[data-dureset]'); if(!b) return; if(b.dataset.duprint!=null) print(+b.dataset.duprint); else { const i=+b.dataset.dureset, S=staat(dossiers[i]).S; S.stroom=null; S.gas=null; ververs(i,true); } });
+  return {html,reken,CFG};
+})();
+
+
 function verversIndicatie(d,i){ try{ const io=$('io-'+i); if(io) io.innerHTML=indicUit(d); const ik=$('ik-'+i); if(ik) ik.innerHTML=indicKpi(d); }catch(e){} }
 function renderResult(){
   const op=$('opties'); if(op&&$('optiesHome')) $('optiesHome').appendChild(op);
@@ -4102,7 +4316,8 @@ function renderResult(){
   if(window.__naarIndic){ window.__naarIndic=false; const ik=$('ik-0'); if(ik) setTimeout(()=>ik.scrollIntoView({behavior:'smooth',block:'start'}),60); }
   $('strat').innerHTML=dossiers.map((d,i)=>`<div class="dwrap" id="sw-${i}">
     <div class="panel" id="bied-${i}"><div class="strat-head"><h2>Biedstrategie</h2><button class="printbtn" data-print="${i}" data-tab="bied">Rapport afdrukken</button></div><div class="btabs" role="tablist"><button type="button" role="tab" data-biedtab="bied" data-scope="bied" data-i="${i}" aria-selected="true">Biedstrategie</button><button type="button" role="tab" data-biedtab="data" data-scope="bied" data-i="${i}" aria-selected="false">Aangepaste woningdata</button></div><div data-pane="bied">${biedHtml(d,i)}</div><div class="btab-data nodruk" data-pane="biedData" hidden></div></div>
-    <div class="panel" id="verkoop-${i}"><div class="strat-head"><h2>Verkoopstrategie</h2><button class="printbtn" data-print="${i}" data-tab="verkoop">Rapport afdrukken</button></div><div class="btabs" role="tablist"><button type="button" role="tab" data-biedtab="verkoop" data-scope="verkoop" data-i="${i}" aria-selected="true">Verkoopstrategie</button><button type="button" role="tab" data-biedtab="data" data-scope="verkoop" data-i="${i}" aria-selected="false">Aangepaste woningdata</button></div><div data-pane="verkoop">${verkoopHtml(d,i)}</div><div class="btab-data nodruk" data-pane="verkoopData" hidden></div></div></div>`).join('')+(dossiers.length?`<div class="notice wft-voet"><b>Geen advies in de zin van de Wft.</b> Het funderingscijfer is algemene informatie uit openbare registers, geen advies over een financieel product en geen officieel funderingsrapport. Gebruik je dit in een adviesgesprek, leg dan vast dat het een indicatie uit publieke bronnen is en dat funderingsonderzoek nodig is voordat er financiële conclusies aan worden verbonden.</div>`:'');
+    <div class="panel" id="verkoop-${i}"><div class="strat-head"><h2>Verkoopstrategie</h2><button class="printbtn" data-print="${i}" data-tab="verkoop">Rapport afdrukken</button></div><div class="btabs" role="tablist"><button type="button" role="tab" data-biedtab="verkoop" data-scope="verkoop" data-i="${i}" aria-selected="true">Verkoopstrategie</button><button type="button" role="tab" data-biedtab="data" data-scope="verkoop" data-i="${i}" aria-selected="false">Aangepaste woningdata</button></div><div data-pane="verkoop">${verkoopHtml(d,i)}</div><div class="btab-data nodruk" data-pane="verkoopData" hidden></div></div>
+    ${Duur.html(d,i)}</div>`).join('')+(dossiers.length?`<div class="notice wft-voet"><b>Geen advies in de zin van de Wft.</b> Het funderingscijfer is algemene informatie uit openbare registers, geen advies over een financieel product en geen officieel funderingsrapport. Gebruik je dit in een adviesgesprek, leg dan vast dat het een indicatie uit publieke bronnen is en dat funderingsonderzoek nodig is voordat er financiële conclusies aan worden verbonden.</div>`:'');
   const o0=op&&op.querySelector('#oType option[value=""]'); if(o0){ const dn=dossiers.length&&dossiers[0]._typeAuto&&dossiers[0]._typeAuto.naam; o0.textContent=dn||'— Automatisch —'; }
   if(op){ const slot=document.querySelector('#bied-0 .btab-data'); if(dossiers.length&&slot){ slot.appendChild(op); op.classList.remove('hidden'); } else op.classList.add('hidden'); }
   // Bronnen onderaan de pagina, net boven de Wft-melding (in het rapport blijven ze bij het dossier)
@@ -4451,18 +4666,19 @@ document.addEventListener('input',e=>{
 });
 
 bronReset();
-const MODEL_VERSIE = '2.82.0'; const MODEL_DATUM = '2026-12-01';
+const MODEL_VERSIE = '2.83.0'; const MODEL_DATUM = '2026-12-01';
 function maakDeelLink(adres, vraagprijs, status, datum) {
   const p=new URLSearchParams(); if(adres) p.set('q',adres); if(vraagprijs) p.set('vp',String(Math.round(vraagprijs))); if(status) p.set('st',status); if(datum) p.set('dt',datum);
   return location.pathname+'#'+p.toString(); }
 const BEDRIJF={naam:'', kvk:'', contact:''}; // vul in; lege velden worden niet getoond
-(function(){ const dlg={over:$('dlgOver'),disc:$('dlgDisclaimer')}; const nav=['navHome','navBied','navVerkoop','navOver','navDisclaimer'].map($);
+(function(){ const dlg={over:$('dlgOver'),disc:$('dlgDisclaimer')}; const nav=['navHome','navBied','navVerkoop','navDuur','navOver','navDisclaimer'].map($);
   const open=d=>{ if(!d) return; if(typeof d.showModal==='function'){ if(!d.open) d.showModal(); } else d.setAttribute('open',''); };
   const sluitAlles=()=>Object.values(dlg).forEach(d=>{ if(d&&d.open) d.close(); });
   const info=[BEDRIJF.naam,BEDRIJF.kvk&&'KvK '+BEDRIJF.kvk,BEDRIJF.contact].filter(Boolean).join(' · ');
   const bl=$('dlgBedrijf'); if(bl) bl.textContent=info; else null;
   if($('navHome')) $('navHome').onclick=()=>{ sluitAlles(); if(dossiers.length&&$('btnNieuw')) $('btnNieuw').click(); window.scrollTo({top:0,behavior:'smooth'}); };
   if($('navBied')) $('navBied').onclick=()=>{ sluitAlles(); const p=document.querySelector('[id^="bied-"]'); if(p){ p.scrollIntoView({behavior:'smooth',block:'start'}); } else { const m=$('msg'); if(m){ m.className='msg'; m.textContent='Zoek eerst een adres; daarna verschijnt de biedstrategie onder het resultaat.'; } window.scrollTo({top:0,behavior:'smooth'}); const q=$('q'); if(q) q.focus(); } };
+  if($('navDuur')) $('navDuur').onclick=()=>{ sluitAlles(); const p=document.querySelector('[id^="duur-"]'); if(p){ p.scrollIntoView({behavior:'smooth',block:'start'}); } else { const m=$('msg'); if(m){ m.className='msg'; m.textContent='Zoek eerst een adres; daarna verschijnt Woning verduurzamen onder het resultaat.'; } window.scrollTo({top:0,behavior:'smooth'}); const q=$('q'); if(q) q.focus(); } };
   if($('navVerkoop')) $('navVerkoop').onclick=()=>{ sluitAlles(); const p=document.querySelector('[id^="verkoop-"]'); if(p){ p.scrollIntoView({behavior:'smooth',block:'start'}); } else { const m=$('msg'); if(m){ m.className='msg'; m.textContent='Zoek eerst een adres; daarna verschijnt de verkoopstrategie onder het resultaat.'; } window.scrollTo({top:0,behavior:'smooth'}); const q=$('q'); if(q) q.focus(); } };
   if($('navOver')) $('navOver').onclick=()=>open(dlg.over);
   if($('navAdviseur')) $('navAdviseur').onclick=()=>{ open($('dlgAdviseur')); if(typeof advVernieuw==='function') advVernieuw(); };
