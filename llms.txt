@@ -29,6 +29,7 @@ Taal: Nederlands. Prijs: gratis, geen account, geen cookies.
 - [Schade melden woning en inboedel](https://pandwise.nl/schade.html): Bereid je schademelding voor opstal en inboedel voor: wat er is gebeurd, wat er beschadigd is en de foto's erbij, als pdf of e-mailtekst.
 - [Dagwaarde berekenen](https://pandwise.nl/dagwaarde.html): Bereken gratis een indicatie van de dagwaarde van je spullen: nieuwwaarde met de CBS-prijsindex, min afschrijving. Voor schade en erfenis. Geen taxatie.
 - [Boedelbeschrijving maken](https://pandwise.nl/boedeltaxatie.html): Maak zelf een boedelbeschrijving met foto's, waarden en een verdeling. Voor erfenis, erfbelasting en scheiding, met uitleg wanneer een taxateur nodig is.
+- [Woning verduurzamen](https://pandwise.nl/woning-verduurzamen/): Rekenhulp die per maatregel (isolatieglas, dak-, spouw- en vloerisolatie, warmtepomp, zonnepanelen) de investering, indicatieve ISDE-subsidie, besparing en maandlast toont, met een indicatief energielabel. Indicatie, geen offerte en geen advies. In samenwerking met Positief Wonen, dat de uitvoering kan regelen.
 - [Meerjarenonderhoudsplan eigen woning](https://pandwise.nl/mjop.html): Maak gratis een meerjarenonderhoudsplan (MJOP) voor je eigen woning: onderhoud per jaar, kosten en hoeveel je per maand opzij zet. Geen keuring.
 - [Jaarkalender onderhoud woning](https://pandwise.nl/kalender.html): Gratis jaarkalender voor het onderhoud van je woning: klussen per maand, afvinken en met één bestand in je agenda (Google, Apple, Outlook).
 
