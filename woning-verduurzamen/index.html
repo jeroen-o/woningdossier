@@ -1352,6 +1352,21 @@ function elBericht(){
   document.getElementById("elType").addEventListener("change", function(){ this.dataset.hand="1"; elTotaal(); });
   document.getElementById("elOpp").addEventListener("input", function(){ this.dataset.hand="1"; elTotaal(); });
   ["elDienst","elSpoed","elSleutel"].forEach(function(id){ document.getElementById(id).addEventListener("change", elTotaal); });
+  // adres in het formulier ingevuld en nog geen woning bekend: zoek de pandgegevens op en vul ze in
+  var elZoekT=null, elZoek=function(){ clearTimeout(elZoekT); elZoekT=setTimeout(function(){
+    var pc=String(document.getElementById("elPc").value).toUpperCase().replace(/\s+/g,""), hn=String(document.getElementById("elHn").value).replace(/\D/g,""), tv=String(document.getElementById("elTv").value).trim();
+    if(!/^\d{4}[A-Z]{2}$/.test(pc)||!hn) return;
+    var d=window.__adr, P=new URLSearchParams(location.hash.replace(/^#/,""));
+    if(d&&String(d.postcode).replace(/\s+/g,"")===pc&&String(d.huisnummer)===hn) return;
+    if(P.get("adres")&&String(P.get("pc")||"").replace(/\s+/g,"")===pc&&String(P.get("hn")||"")===hn) return;
+    var m=document.getElementById("elMeld"); m.className="hint"; m.textContent="Pandgegevens ophalen uit de BAG…";
+    ["elType","elOpp"].forEach(function(id){ delete document.getElementById(id).dataset.hand; });
+    document.getElementById("aPc").value=pc; document.getElementById("aHn").value=hn; document.getElementById("aTv").value=tv;
+    var u=document.getElementById("uitDossier"), a=document.getElementById("adresKaart"); if(u&&a&&a.hidden){ a.hidden=false; u.hidden=true; }
+    document.getElementById("aZoek").click();
+    setTimeout(function(){ if(m.textContent.indexOf("ophalen")>-1) m.textContent=""; },6000);
+  },700); };
+  ["elPc","elHn","elTv"].forEach(function(id){ document.getElementById(id).addEventListener("change", elZoek); });
   document.getElementById("elPostGelijk").addEventListener("change", function(){ document.getElementById("elPostRij").hidden=this.checked; });
   elTotaal();
   var dank="Bedankt voor je aanvraag! ";
@@ -1494,7 +1509,7 @@ var tariefHandmatig=false;
     return;
   }
   var g=function(k){ var v=P.get(k); return v==null||v===""?null:v; }, n=function(k){ var v=parseFloat(g(k)); return isFinite(v)?v:null; };
-  var t=g("type"); if(t && CFG.m2.dak[t]) document.getElementById("type").value=t; try{ elVul(t,0); }catch(e){}
+  var t=g("type"); if(t && CFG.m2.dak[t]) document.getElementById("type").value=t; try{ if(g("pc")&&g("hn")){ document.getElementById("elPc").value=g("pc"); document.getElementById("elHn").value=g("hn"); document.getElementById("elTv").value=g("tv")||""; } elVul(g("app")==="1"?"app":t, n("opp")||0); }catch(e){}
   zetStandaardM2(true);
   if(n("bj")){ document.getElementById("bouwjaar").value=Math.round(n("bj")); zetStandaardAanwezig(); }
   var lb=g("label"); if(lb && LABELS.indexOf(lb)>-1){ document.getElementById("label").value=lb; labelHandmatig=true; document.getElementById("labelHint").textContent=g("labelbron")||"uit het dossier"; }

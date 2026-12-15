@@ -2,6 +2,11 @@
 
 Ontstaan uit de oorspronkelijke README (28 november 2026). Nieuwste versie bovenaan. De huidige werking staat in [README.md](README.md); constanten van het waardemodel staan in `INDIC` in `index.html`.
 
+### 2.85.8
+- Voettekst: uitleg hoe je met postcode en huisnummer in het webadres direct een dossier opent.
+- Startpagina: "Energielabel aanvragen" staat bij de Diensten en in de voettekst, met een link naar het aanvraagformulier.
+- Aanvraagformulier energielabel: adres, soort woning en woonoppervlakte worden automatisch ingevuld, ook vanuit het dossier en na het invullen van postcode en huisnummer in het formulier zelf.
+
 ### 2.85.7
 - Woning verduurzamen: volledig aanvraagformulier voor het energielabel in drie stappen (opnameadres, gegevens woning, contactgegevens), verstuurd per e-mail aan info@positiefwonen.nl.
 
