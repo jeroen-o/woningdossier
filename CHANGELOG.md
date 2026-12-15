@@ -2,6 +2,9 @@
 
 Ontstaan uit de oorspronkelijke README (28 november 2026). Nieuwste versie bovenaan. De huidige werking staat in [README.md](README.md); constanten van het waardemodel staan in `INDIC` in `index.html`.
 
+### 2.85.7
+- Woning verduurzamen: volledig aanvraagformulier voor het energielabel in drie stappen (opnameadres, gegevens woning, contactgegevens), verstuurd per e-mail aan info@positiefwonen.nl.
+
 ### 2.85.6
 - Woning verduurzamen: nieuw blok "Energielabel aanvragen" met werkwijze, tarieven van Positief Wonen en een eigen aanvraagformulier (e-mail aan info@positiefwonen.nl).
 - Startpagina: "Woning verduurzamen" staat bij de Diensten en in de voettekstkolom Diensten.
