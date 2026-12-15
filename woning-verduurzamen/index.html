@@ -710,7 +710,16 @@ function grafiekHTML(R,wA,wB){
   b+='<line class="kruis" x1="0" x2="0" y1="'+T+'" y2="'+py(0)+'" stroke="'+GK.as+'" stroke-width="1" visibility="hidden"/><rect class="vang" x="'+L+'" y="'+T+'" width="'+(BW-L-Rm)+'" height="'+(BH-T-B)+'" fill="transparent"/></svg>';
   var leg='<div class="gr-leg"><span><i style="background:'+GK.blauw+'"></i>Opgetelde besparing op energie</span><span><i style="background:'+GK.oranje+'"></i>Netto investering '+eur(R.netto)+'</span></div>';
   var nt='<p class="nt">'+(heeftTv?(tv<=N?'Na ongeveer <b>'+fmt(tv,1)+' jaar</b> is de netto investering terugverdiend.':'De netto investering is niet binnen '+N+' jaar terugverdiend.'):'Kies maatregelen met een besparing om de terugverdientijd te zien.')+' Gerekend met gelijkblijvende energieprijzen, zonder rente en onderhoud.</p>';
-  return '<div class="gr"><figure><figcaption>Per maand</figcaption>'+a+netto+'</figure><figure><figcaption>Terugverdientijd</figcaption>'+leg+b+nt+'</figure></div>';
+  return '<div class="gr"><figure><figcaption>Per maand</figcaption>'+a+netto+'</figure><figure><figcaption>Terugverdientijd</figcaption>'+leg+b+nt+'</figure></div>'+meerDanGeld(R);
+}
+function meerDanGeld(R){
+  var k=function(t,s){ return '<div style="flex:1 1 200px;border:1px solid #DDE4EB;border-left:4px solid #E5A138;border-radius:10px;padding:10px 12px;background:#fff"><b style="display:block;color:#003057;margin-bottom:2px">'+t+'</b><span style="font-size:13px;color:#3E4C59">'+s+'</span></div>'; };
+  var lab=R.nieuwLabel&&R.huidigLabel&&R.nieuwLabel!==R.huidigLabel;
+  return '<div style="margin-top:14px"><p style="margin:0 0 8px;font-weight:700;color:#003057">Verduurzamen levert meer op dan een lagere energierekening</p><div style="display:flex;flex-wrap:wrap;gap:10px">'+
+    k('Woningwaarde','Een beter geïsoleerde woning met een hoger energielabel is doorgaans meer waard en makkelijker te verkopen.'+(R.stijging>0?' In deze berekening: een indicatieve waardestijging van '+eur(R.stijging)+(lab?', label '+R.huidigLabel+' → '+R.nieuwLabel:'')+'. Geen taxatie of garantie.':''))+
+    k('Comfort','Minder tocht en koude vloeren en wanden, een gelijkmatigere temperatuur en minder geluid van buiten. In de zomer blijft de woning langer koel.')+
+    k('Milieu','Minder gas- en stroomverbruik betekent minder CO₂-uitstoot en een woning die minder afhankelijk is van aardgas.')+
+    '</div><p class="nt" style="margin-top:8px">Deze voordelen tellen niet mee in de terugverdientijd hierboven.</p></div>';
 }
 function tekenGrafiek(R){
   var el=document.getElementById("grafiek"); if(!el||!R) return; var w=el.clientWidth||900, smal=window.matchMedia("(max-width:860px)").matches;
