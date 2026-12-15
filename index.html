@@ -3668,6 +3668,7 @@ function samenvatting(d){
     leefbaar:r.leefbaar?{label:r.leefbaar.label,klasse:r.leefbaar.klasse}:null, geluid:r.geluid?r.geluid.db:null, indic:ib&&ib.hoofd?[ib.hoofd.laag,ib.hoofd.hoog]:null, indicMidden:ib&&ib.hoofd?ib.hoofd.midden:null, anker:ib&&ib.anker?ib.anker.waarde:null, betrouwbaarheid:ib?ib.betrouwbaarheid.label+' ('+ib.betrouwbaarheid.score.toLocaleString('nl-NL')+' van 5)':null, indicPositie:ib&&ib.hoofd&&ib.hoofd.positie?ib.hoofd.positie.t:null,
     rood:sig.filter(x=>x.niveau==='rood').length, geel:sig.filter(x=>x.niveau==='geel').length, groen:sig.filter(x=>x.niveau==='groen').length,
     gebouw:(r.gebouw&&r.gebouw.lagen?r.gebouw.lagen+' bouwlagen'+(r.gebouw.hoogte?' ('+(r.gebouw.schuin?'tot nok ca. ':'ca. ')+r.gebouw.hoogte.toLocaleString('nl-NL')+' m, 3D BAG'+(r.gebouw.schuin&&r.gebouw.lagen<=4?', schuin dak: zolder kan meetellen':'')+')':' (3D BAG)'):null), verdieping:a.verdieping||null,
+    maten:(()=>{ const g=r.gebouw; if(!g) return null; const f=x=>x.toLocaleString('nl-NL')+' m²', dak=(g.dakPlat||0)+(g.dakSchuin||0); const l=[g.grond?'grondvlak '+f(g.grond):null, dak?'dak '+f(dak)+' (schuin '+(g.dakSchuin||0).toLocaleString('nl-NL')+' · plat '+(g.dakPlat||0).toLocaleString('nl-NL')+')':null, g.gevel?'buitengevel '+f(g.gevel)+' incl. ramen':null].filter(Boolean); return l.length?l.join(' · ')+' (3D BAG'+(((r.pand||{}).aantal_verblijfsobjecten>1)?', hele pand':'')+')':null; })(),
     rvo:!!(d.fundering&&d.fundering.rvo&&d.fundering.rvo.gevonden), erfpacht:/erfpacht/i.test(a.eigendom||'') };
 }
 function uitgangspuntenHtml(){
@@ -3695,6 +3696,7 @@ function adviesVoorblad(d){
     <div class="tabwrap"><table>
       ${kv('Bouwjaar / woningtype',esc([sm.bouwjaar,sm.woningtype].filter(Boolean).join(' · ')))}
       ${kv('Gebouw en verdieping',esc([sm.gebouw,sm.verdieping&&sm.verdieping+' (opgegeven)'].filter(Boolean).join(' · ')))}
+      ${sm.maten?kv('Grondvlak, dak en gevel',esc(sm.maten)):''}
       ${kv('Vraagprijs',sm.vraagprijs?eur(sm.vraagprijs)+(sm.prijsM2?` (${eur(sm.prijsM2)} per m² BAG)`:''):null)}
       ${kv('Indicatieve woningwaarde (geen taxatie)',!sm.indic?'Nog niet berekend: de gegevens zijn niet bevestigd':(sm.indicMidden?eur(sm.indicMidden)+' (midden bij de gekozen staat), ':'')+'bandbreedte '+eur(sm.indic[0])+' tot '+eur(sm.indic[1])+(sm.indicPositie?' · vraagprijs '+esc(sm.indicPositie):''))}
       ${kv('Eigen WOZ, geïndexeerd (anker 2)',sm.anker?eur(sm.anker):null)}
@@ -4451,7 +4453,7 @@ document.addEventListener('input',e=>{
 });
 
 bronReset();
-const MODEL_VERSIE = '2.82.0'; const MODEL_DATUM = '2026-12-01';
+const MODEL_VERSIE = '2.82.1'; const MODEL_DATUM = '2026-12-01';
 function maakDeelLink(adres, vraagprijs, status, datum) {
   const p=new URLSearchParams(); if(adres) p.set('q',adres); if(vraagprijs) p.set('vp',String(Math.round(vraagprijs))); if(status) p.set('st',status); if(datum) p.set('dt',datum);
   return location.pathname+'#'+p.toString(); }
