@@ -323,7 +323,7 @@ footer a{color:var(--primary-2);font-weight:600}
     <div class="disclaimer" id="disclaimer">
       <p><strong>Let op: dit is een indicatie, geen offerte of advies.</strong> Prijzen, besparingen, subsidies en het energielabel zijn schattingen op basis van gemiddelden. Aan deze uitkomsten kunnen geen rechten worden ontleend.</p>
       <p>Het energielabel is puur indicatief en geldt alleen als alle gekozen maatregelen worden uitgevoerd. Het definitieve label wordt bepaald door een onafhankelijk EPA-adviseur.</p>
-      <p>Subsidie (ISDE): de bedragen voor isolatie en glas zijn die van RVO voor uitvoering in 2025 of later (stand december 2026); de bedragen voor de warmtepomp zijn richtbedragen. Het budget kan op raken en de regeling wijzigt per 1 januari 2027. Controleer de actuele bedragen en voorwaarden op rvo.nl/isde. Warmtefonds: de rente en het maximum hangen af van inkomen en voorwaarden; zie warmtefonds.nl.</p>
+      <p>Subsidie (ISDE): de bedragen voor isolatie en glas zijn die van RVO voor uitvoering in 2025 of later (stand december 2026); voor de lucht-water warmtepomp (hybride of volledig elektrisch) is gerekend met € 1.025 plus € 225 per kW, zonder de bonus van € 200 voor energielabel A+++. Het werkelijke bedrag hangt af van het apparaat; vanaf 2027 daalt het naar € 120 per kW. Het budget kan op raken en de regeling wijzigt per 1 januari 2027. Controleer de actuele bedragen en voorwaarden op rvo.nl/isde. Warmtefonds: de rente en het maximum hangen af van inkomen en voorwaarden; zie warmtefonds.nl.</p>
       <p>Woningwaarde: rekenkundige schatting op basis van de gemiddelde WOZ-waarde in de buurt (CBS), de prijsindex en de woonoppervlakte. Geen taxatie en niet bruikbaar als onderpandwaarde.</p>
     </div>
   </div>
@@ -366,7 +366,8 @@ var CFG = {
     hybride:    {6:11945.64, 9:12619.65, 12:12923.01},
     elektrisch: {6:15157.98, 9:15832.01, 12:16135.36}
   },
-  wpSubsidie: {6:2550, 9:2850, 12:3150},
+  // RVO 2026, lucht-water: 1.025 + 225 per kW (pagina 'wat wijzigt er vanaf 2027', gecontroleerd 27 november 2026); zonder bonus energielabel A+++ (200)
+  wpSubsidie: {6:1025+6*225, 9:1025+9*225, 12:1025+12*225},
   // zonnepanelen incl. installatie (0% btw), per aantal panelen
   zonString: {4:2952.10,5:3690.12,6:4422.93,7:4833.15,8:5243.36,9:5790.78,10:6336.81,11:7252.92,12:7569.39,13:7897.00,14:8168.96,15:8549.43,16:9114.94,17:9684.62,18:10254.31,19:10823.99,20:11393.68,21:11963.36,22:12533.04,23:13102.73,24:13672.41,25:14242.09,26:14811.78,27:15381.46,28:15951.15,29:16520.83,30:17090.51},
   zonMicro:  {4:4065.10,5:5081.38,6:5936.54,7:6389.64,8:6842.74,9:7295.83,10:8305.43,11:8758.53,12:9211.63,13:9664.72,14:10223.55,15:10676.65,16:11388.35,17:12100.13,18:12811.90,19:13523.67,20:14235.44,21:14947.21,22:15658.99,23:16370.76,24:17082.53,25:17794.30,26:18506.07,27:19217.85,28:19929.62,29:20641.39,30:21353.16},
@@ -661,26 +662,57 @@ function printRapport(){
   var R=window.__R; if(!R) return;
   var naam=esc(document.getElementById("rNaam").value), adres=esc(document.getElementById("rAdres").value), adv=esc(document.getElementById("rAdviseur").value);
   var d=new Date().toLocaleDateString("nl-NL",{day:"numeric",month:"long",year:"numeric"});
-  var css='body{font-family:'+getComputedStyle(document.body).fontFamily+';color:#313131;margin:0;font-size:12px}'+
-    '.kop{background:linear-gradient(135deg,#003057 0%,#0A4A80 100%);color:#fff;padding:16px 22px}.kop h1{margin:0;font-size:20px;font-weight:800}'+
-    '.inh{padding:16px 22px}h2{color:#003057;font-size:14px;margin:18px 0 6px}table{border-collapse:collapse;width:100%}th,td{padding:5px 6px;border-bottom:1px solid #dde2e8;text-align:right}th:first-child,td:first-child{text-align:left}'+
-    'thead th{background:#003057;color:#fff}tfoot td{font-weight:700;border-top:2px solid #003057}.sub{display:block;font-size:10px;color:#666}'+
-    '.kv{display:grid;grid-template-columns:1fr auto;gap:3px 12px}.kv div:nth-child(even){text-align:right;font-weight:700}.tot{border-top:1px solid #dde2e8;padding-top:3px}'+
-    '.lbox{display:inline-block;padding:2px 8px;border-radius:3px;font-weight:800;-webkit-print-color-adjust:exact;print-color-adjust:exact}'+
-    '.disc{font-size:10px;color:#555;border-left:3px solid #E5A138;padding:6px 10px;margin-top:16px}.disc p{margin:0 0 4px}'+
-    '.meta{display:grid;grid-template-columns:auto 1fr;gap:2px 12px}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}@page{margin:12mm}';
+  var foto=document.querySelector("#woningFoto img"), fotoSrc=foto&&foto.src?foto.src:"";
+  var logo='<svg viewBox="0 0 64 64" width="34" height="34"><rect width="64" height="64" rx="14" fill="#fff"/><path d="M11 31.5 32 12l21 19.5V51a3 3 0 0 1-3 3H14a3 3 0 0 1-3-3z" fill="#003057"/><path d="M21.5 37.5l8 8L43.5 29" fill="none" stroke="#E5A138" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var css='*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}'+
+    'body{font-family:'+getComputedStyle(document.body).fontFamily+';color:#1F2933;margin:0;font-size:12px;line-height:1.45}'+
+    '.kop{background:linear-gradient(135deg,#0A4A80 0%,#003057 100%);color:#fff;padding:18px 24px;display:flex;justify-content:space-between;align-items:center;gap:16px;border-bottom:4px solid #E5A138}'+
+    '.merk{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px}.merk b{color:#E5A138}'+
+    '.kop h1{margin:0;font-size:21px;font-weight:800;text-align:right}.kop .dat{text-align:right;font-size:12px;color:#D5E2EE}'+
+    '.inh{padding:18px 24px}'+
+    '.intro{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:stretch;margin-bottom:14px}'+
+    '.meta{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-content:start;background:#F3F6F9;border:1px solid #DDE4EB;border-radius:10px;padding:12px 14px}.meta b{color:#003057}'+
+    '.foto{width:190px;height:118px;border-radius:10px;overflow:hidden;position:relative;border:1px solid #DDE4EB}.foto img{width:100%;height:100%;object-fit:cover;display:block}'+
+    '.foto i{position:absolute;left:50%;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:#E5A138;border:2px solid #fff}'+
+    '.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:6px}'+
+    '.kpi{border:1px solid #DDE4EB;border-radius:10px;padding:10px 12px;border-top:3px solid #003057}.kpi.pos{border-top-color:#1E7B3A;background:#EAF6EE}.kpi.neg{border-top-color:#B3261E;background:#FCEEEC}'+
+    '.kpi small{display:block;font-size:10px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:#5B6773}.kpi div{font-size:19px;font-weight:800;color:#003057;margin-top:2px}'+
+    'h2{color:#003057;font-size:14px;margin:18px 0 8px;padding-bottom:4px;border-bottom:2px solid #E5A138;display:inline-block}'+
+    'table{border-collapse:collapse;width:100%}th,td{padding:6px 8px;border-bottom:1px solid #DDE4EB;text-align:right}th:first-child,td:first-child{text-align:left}'+
+    'thead th{background:#003057;color:#fff;font-size:11px}thead th:first-child{border-radius:6px 0 0 0}thead th:last-child{border-radius:0 6px 0 0}'+
+    'tbody tr:nth-child(even) td{background:#F7F9FB}tfoot td{font-weight:800;color:#003057;border-top:2px solid #003057;border-bottom:0;background:#EAF2FB}'+
+    '.sub{display:block;font-size:10px;color:#5B6773}'+
+    '.twee{display:grid;grid-template-columns:1fr 1fr;gap:14px;break-inside:avoid;margin-top:14px}'+
+    '.blok{border:1px solid #DDE4EB;border-radius:10px;padding:4px 14px 12px;break-inside:avoid}'+
+    '.kv{display:grid;grid-template-columns:1fr auto;gap:4px 12px}.kv>div:nth-child(even){text-align:right;font-weight:700}.tot{border-top:1px solid #DDE4EB;padding-top:4px;margin-top:2px}'+
+    '.lbox{display:inline-block;padding:2px 9px;border-radius:4px;font-weight:800}'+
+    '.voet{font-size:10px;color:#5B6773;margin:8px 0 0}'+
+    '.pw{margin-top:16px;border:1px solid #E5A138;border-left:5px solid #E5A138;background:#FFF8EC;border-radius:10px;padding:12px 14px;break-inside:avoid}'+
+    '.pw h3{margin:0 0 4px;font-size:14px;color:#003057}.pw p{margin:0}.pw .url{display:inline-block;margin-top:8px;background:#003057;color:#fff;font-weight:700;padding:5px 12px;border-radius:6px}.pw .kl{font-size:10px;color:#5B6773;margin-top:6px}'+
+    '.disc{font-size:10px;color:#5B6773;border-top:1px solid #DDE4EB;padding-top:10px;margin-top:16px}.disc p{margin:0 0 4px}'+
+    '.eind{display:flex;justify-content:space-between;font-size:10px;color:#5B6773;margin-top:10px;border-top:2px solid #003057;padding-top:6px}.eind b{color:#003057}'+
+    '@page{margin:10mm}@media print{.kop{margin:0}}';
+  var tegels='<div class="kpi"><small>Besparing energie per maand</small><div>'+eur(R.bespMnd)+'</div></div>'+
+    '<div class="kpi"><small>Maandlast financiering</small><div>'+eur(R.lastMnd)+'</div></div>'+
+    '<div class="kpi '+(R.voordeel>=0?"pos":"neg")+'"><small>Netto '+(R.voordeel>=0?"voordeel":"nadeel")+' per maand</small><div>'+eur(Math.abs(R.voordeel))+'</div></div>'+
+    '<div class="kpi"><small>Indicatief energielabel</small><div>'+lbox(R.huidigLabel)+' → '+lbox(R.nieuwLabel)+'</div></div>';
   var h='<!doctype html><html lang="nl"><head><meta charset="utf-8"><title>Indicatie verduurzaming'+(naam?" – "+naam:"")+'</title><style>'+css+'</style></head><body>'+
-    '<div class="kop"><div><h1>Indicatie verduurzaming woning</h1><div>'+d+'</div></div></div><div class="inh">'+
-    '<div class="meta">'+(naam?'<b>Klant</b><span>'+naam+'</span>':'')+(adres?'<b>Adres</b><span>'+adres+'</span>':'')+(adv?'<b>Adviseur</b><span>'+adv+'</span>':'')+
+    '<div class="kop"><div class="merk">'+logo+'<span>Pand<b>Wise</b></span></div><div><h1>Indicatie verduurzaming woning</h1><div class="dat">'+d+'</div></div></div><div class="inh">'+
+    '<div class="intro"><div class="meta">'+(naam?'<b>Klant</b><span>'+naam+'</span>':'')+(adres?'<b>Adres</b><span>'+adres+'</span>':'')+(adv?'<b>Adviseur</b><span>'+adv+'</span>':'')+
     '<b>Woning</b><span>'+esc(document.getElementById("type").selectedOptions[0].text)+', bouwjaar '+esc(document.getElementById("bouwjaar").value)+', label '+R.huidigLabel+'</span>'+
-    '<b>Verbruik</b><span>'+fmt(R.stroom,0)+' kWh stroom, '+fmt(R.gas,0)+' m³ gas per jaar (tarieven € '+fmt(R.pS,4)+' / € '+fmt(R.pG,4)+')</span></div>'+
+    '<b>Verbruik</b><span>'+fmt(R.stroom,0)+' kWh stroom en '+fmt(R.gas,0)+' m³ gas per jaar</span>'+
+    '<b>Tarieven</b><span>€ '+fmt(R.pS,4)+' per kWh en € '+fmt(R.pG,4)+' per m³</span></div>'+
+    (fotoSrc?'<div class="foto"><img src="'+esc(fotoSrc)+'" alt="Luchtfoto"><i></i></div>':'')+'</div>'+
+    '<div class="kpis">'+tegels+'</div>'+
     '<h2>Maatregelen</h2><table>'+tabelHTML(R,true)+'</table>'+
-    '<h2>Financiering en maandlasten</h2><div class="kv">'+document.getElementById("fin").innerHTML+'</div>'+
-    '<h2>Energierekening en woning</h2><div class="kv"><div>Indicatief energielabel</div><div>'+lbox(R.huidigLabel)+' → '+lbox(R.nieuwLabel)+'</div>'+
-    document.getElementById("energie").innerHTML+'</div>'+
-    '<p style="font-size:10px;color:#555">* Subsidie: indicatie ISDE, '+(R.isdeFactor===1?"bij 2 of meer maatregelen":"bij 1 maatregel (50%)")+'. ** Maandlast: aandeel in de totale financieringslast (bruto).</p>'+
-    '<div class="disc">'+document.getElementById("disclaimer").innerHTML+'</div></div>'+
-    '<script>window.onload=function(){setTimeout(function(){window.print();},250);};<\/script></body></html>';
+    '<p class="voet">* Subsidie: indicatie ISDE, '+(R.isdeFactor===1?"bij 2 of meer maatregelen":"bij 1 maatregel (50%)")+'. ** Maandlast: aandeel in de totale financieringslast (bruto).</p>'+
+    '<div class="twee"><div class="blok"><h2>Financiering en maandlasten</h2><div class="kv">'+document.getElementById("fin").innerHTML+'</div></div>'+
+    '<div class="blok"><h2>Energierekening en woning</h2><div class="kv"><div>Indicatief energielabel</div><div>'+lbox(R.huidigLabel)+' → '+lbox(R.nieuwLabel)+'</div>'+
+    document.getElementById("energie").innerHTML+'</div></div></div>'+
+    '<div class="pw"><h3>Laten uitvoeren? In samenwerking met Positief Wonen</h3><p>PandWise werkt voor het verduurzamen samen met Positief Wonen. Positief Wonen kan alles voor je regelen: advies aan huis, begeleiding van de installatie en de aanvraag van subsidie, met één aanspreekpunt. Positief Wonen werkt ook voor diverse geldverstrekkers.</p><span class="url">positiefwonen.nl</span><div class="kl">Positief Wonen voert de dienst uit en stuurt de rekening. PandWise voert niets uit en geeft geen advies.</div></div>'+
+    '<div class="disc">'+document.getElementById("disclaimer").innerHTML+'</div>'+
+    '<div class="eind"><span><b>PandWise</b> · pandwise.nl/woning-verduurzamen</span><span>Indicatie, geen offerte of advies · '+d+'</span></div></div>'+
+    '<script>window.onload=function(){setTimeout(function(){window.print();},400);};<\/script></body></html>';
   var w=window.open("","_blank");
   if(!w){ alert("Pop-up geblokkeerd. Sta pop-ups toe om het rapport te printen."); return; }
   w.document.open(); w.document.write(h); w.document.close();
