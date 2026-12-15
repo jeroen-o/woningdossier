@@ -172,7 +172,7 @@ footer a{color:var(--primary-2);font-weight:600}
 </header>
 <div class="paginakop"><div class="hwrap2">
   <h1>Woning verduurzamen</h1>
-  <p>Vul een adres in: de woninggegevens komen uit de openbare registers (BAG en 3D BAG). Daarna zie je per maatregel de investering, subsidie, besparing en maandlasten. In samenwerking met <a href="https://positiefwonen.nl/" target="_blank" rel="noopener" style="color:var(--primary-2);text-decoration:underline">Positief Wonen</a>.</p>
+  <p>Vul een adres in: de woninggegevens komen uit de openbare registers (BAG en 3D BAG). Daarna zie je per maatregel de investering, subsidie, besparing en maandlasten.</p>
 </div></div>
 
 <main>
@@ -367,6 +367,54 @@ footer a{color:var(--primary-2);font-weight:600}
       <div class="acties"><button type="button" class="knop" id="print">Rapport printen / opslaan als PDF</button><button type="button" class="knop sec" id="deelMail">Mail samenvatting</button><button type="button" class="knop sec" id="deelWa">Deel via WhatsApp</button><button type="button" class="knop sec" id="deelKopie">Kopieer tekst</button></div>
       <div class="hint" id="deelMeld" role="status">Mailen en WhatsApp versturen een samenvatting in tekst met een link naar deze rekenhulp. Wil je het volledige rapport meesturen, sla het dan eerst op als PDF en voeg het zelf toe.</div>
       <div class="hint">Klant- en adviseursgegevens worden niet opgeslagen; ze staan alleen in deze pagina zolang die open is.</div>
+    </div>
+    <div class="kaart" id="energielabel" style="border-left:4px solid var(--accent)">
+      <h2>Energielabel aanvragen</h2>
+      <p style="margin:0 0 8px">Het energielabel laat zien hoe energiezuinig je woning is. Bij verkoop en verhuur is een geldig label verplicht. Positief Wonen laat het label vaststellen door een gecertificeerde energieadviseur.</p>
+      <div class="rij">
+        <div class="veld"><b style="display:block;color:#003057;margin-bottom:4px">Zo werkt het</b>
+          <ol style="margin:0;padding-left:20px;font-size:14px;line-height:1.5">
+            <li>Je bestelt en de afspraak wordt ingepland.</li>
+            <li>De adviseur komt langs; de opname duurt 1,5 tot 2 uur.</li>
+            <li>De adviseur registreert het label in EP-Online.</li>
+            <li>Je ontvangt het label als pdf. Het is 10 jaar geldig.</li>
+          </ol></div>
+        <div class="veld"><b style="display:block;color:#003057;margin-bottom:4px">Wat kost het voor deze woning?</b>
+          <label for="elType" class="sr-only" style="position:absolute;left:-9999px">Soort woning</label>
+          <select id="elType"><option value="0">Appartement</option><option value="1" selected>Tussenwoning, hoekwoning of 2-onder-1-kap</option><option value="2">Vrijstaande woning</option></select>
+          <div class="eenheid" style="margin-top:6px"><input type="text" inputmode="numeric" id="elOpp" aria-label="Woonoppervlakte in m²" placeholder="Woonoppervlakte"><span>m²</span></div>
+          <div id="elPrijs" role="status" style="margin-top:8px;font-size:15px"></div></div>
+      </div>
+      <details style="margin:8px 0"><summary style="cursor:pointer;font-weight:700;color:#003057">Alle tarieven per 1 januari 2026</summary>
+        <div style="overflow-x:auto"><table id="elTabel" style="margin-top:8px;min-width:420px"></table></div>
+        <div class="hint">Inclusief btw. Opslagen: spoed (binnen 5 werkdagen) € 150, sleutel ophalen € 25, maatwerkadvies € 199. Boven 400 m² komt er € 1 per m² bij.</div>
+      </details>
+      <form id="elForm" novalidate style="border:1px solid #DDE4EB;border-radius:10px;padding:12px 14px;background:#F8FAFC;margin:8px 0 10px">
+        <p style="margin:0 0 8px;font-weight:700;color:#003057">Energielabel aanvragen</p>
+        <div class="rij">
+          <div class="veld"><label for="elPc">Postcode</label><input type="text" id="elPc" maxlength="7" placeholder="1234 AB" autocomplete="postal-code"></div>
+          <div class="veld"><label for="elHn">Huisnummer</label><input type="text" id="elHn" maxlength="6" inputmode="numeric"></div>
+          <div class="veld"><label for="elTv">Toevoeging</label><input type="text" id="elTv" maxlength="6"></div>
+        </div>
+        <div class="rij">
+          <div class="veld"><label for="elVerw">Blokverwarming</label><select id="elVerw"><option>Nee</option><option>Ja, blokverwarming</option><option>Ja, andere centrale verwarming</option></select></div>
+          <div class="veld"><label for="elDienst">Dienst</label><select id="elDienst"><option value="0">Energielabel</option><option value="199">Energielabel met maatwerkadvies (+ € 199)</option></select></div>
+          <div class="veld"><label for="elWie">Wie maakt de afspraak?</label><select id="elWie"><option>Eigenaar of verkoper</option><option>Makelaar</option><option>Anders</option></select></div>
+        </div>
+        <label style="display:flex;gap:8px;align-items:flex-start;margin:6px 0;font-size:13px"><input type="checkbox" id="elSpoed" style="margin-top:3px"><span>Spoed: opname en afhandeling binnen 5 werkdagen (+ € 150)</span></label>
+        <label style="display:flex;gap:8px;align-items:flex-start;margin:6px 0;font-size:13px"><input type="checkbox" id="elSleutel" style="margin-top:3px"><span>Sleutel ophalen door de adviseur (+ € 25)</span></label>
+        <div class="rij">
+          <div class="veld"><label for="elNaam">Naam</label><input type="text" id="elNaam" maxlength="80" autocomplete="name"></div>
+          <div class="veld"><label for="elTel">Telefoon</label><input type="tel" id="elTel" maxlength="24" autocomplete="tel"></div>
+          <div class="veld"><label for="elMail">E-mail</label><input type="email" id="elMail" maxlength="120" autocomplete="email"></div>
+        </div>
+        <div class="veld"><label for="elOpm">Bijzonderheden (optioneel)</label><input type="text" id="elOpm" maxlength="300"></div>
+        <div id="elTotaal" role="status" style="margin:10px 0 6px;font-size:15px"></div>
+        <div class="acties"><button type="submit" class="knop">Energielabel aanvragen per e-mail</button><button type="button" class="knop sec" id="elKopie">Kopieer bericht</button><a class="knop sec" style="text-decoration:none" href="https://positiefwonen.nl/diensten/energielabel/" target="_blank" rel="noopener">Meer over het energielabel ↗</a></div>
+        <div class="hint" id="elMeld" role="status" aria-live="polite"></div>
+        <div class="hint">De knop opent je eigen e-mailprogramma met een ingevuld bericht aan <b>info@positiefwonen.nl</b>; je verstuurt het zelf. PandWise ontvangt of bewaart niets. Je gegevens gaan rechtstreeks naar Positief Wonen.</div>
+      </form>
+      <div class="hint" style="margin-top:8px">Tarieven overgenomen van positiefwonen.nl op 15 december 2026; de prijs die Positief Wonen bevestigt is leidend. Je bestelt en betaalt bij Positief Wonen. Dit is iets anders dan het indicatieve label in deze rekenhulp: dat is een schatting en geen geregistreerd energielabel.</div>
     </div>
     <div class="kaart" id="positiefWonen" style="border-left:4px solid var(--accent)">
       <h2>Meer weten en een gratis consult</h2>
@@ -1092,7 +1140,7 @@ function verwerkAdres(d){
   var res={adres:adresTekst, d:d}; window.__adr=d;
   // 1. verblijfsobject (oppervlakte, gebruiksdoel, gekoppelde panden)
   haalVbo(d.adresseerbaarobject_id).catch(function(){ res.vboFout=true; return null; }).then(function(v){
-    res.vbo=v;
+    res.vbo=v; try{ if(v&&v.oppervlakte) elVul(null,+v.oppervlakte); }catch(e){}
     var hrefs=(v && v["pand.href"]) || [];
     var pandIds = Promise.all(hrefs.slice(0,5).map(function(h){
       return haalJSON(h+(h.indexOf("?")>-1?"&":"?")+"f=json").then(function(j){ return j.properties && j.properties.identificatie; }).catch(function(){ return null; });
@@ -1141,6 +1189,7 @@ function toonResultaat(r){
 
   // ---- invullen in de rekentool
   if(bj){ document.getElementById("bouwjaar").value=bj; zetStandaardAanwezig(); }
+  try{ if(t) elVul(t.code,0); }catch(e){}
   if(t && t.code!=="app" && (!v.gebruiksdoel || /woonfunctie/.test(v.gebruiksdoel))){ document.getElementById("type").value=t.code; }
   zetStandaardM2(true);
   var app = t && t.code==="app";
@@ -1239,6 +1288,62 @@ document.getElementById("pwForm").addEventListener("submit", function(e){ e.prev
 document.getElementById("pwKopie").addEventListener("click", function(){ var b=pwBericht(); if(!b) return; var m=document.getElementById("pwMeld"), t="Aan: info@positiefwonen.nl\nOnderwerp: "+b.onderwerp+"\n\n"+b.tekst;
   var ok=function(){ m.className="melding ok"; m.textContent=PW_DANK+"Het bericht is gekopieerd. Plak het in een e-mail aan info@positiefwonen.nl; Positief Wonen neemt na ontvangst binnen 24 uur contact met je op."; }, nee=function(){ m.className="melding err"; m.textContent="Kopiëren is niet gelukt. Mail je gegevens zelf naar info@positiefwonen.nl."; };
   if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok,nee); else nee(); });
+
+/* ---------- Energielabel aanvragen: tarieven Positief Wonen per 1-1-2026 (incl. btw) ---------- */
+var EL={grens:[50,100,150,200,250,300,350,400], prijs:[[295,310,335],[320,335,360],[345,360,385],[370,385,410],[395,410,435],[420,435,460],[445,460,485],[470,485,510]], kop:["Appartement","Tussen, hoek, 2-onder-1-kap","Vrijstaand"]};
+function elPrijs(t,opp){ var i=0; while(i<EL.grens.length-1&&opp>EL.grens[i]) i++; return EL.prijs[i][t]+(opp>400?Math.round(opp-400):0); }
+function elToon(){
+  var t=+document.getElementById("elType").value, opp=parseFloat(String(document.getElementById("elOpp").value).replace(/\./g,"").replace(",",".")), el=document.getElementById("elPrijs");
+  if(!(opp>0)){ el.innerHTML='Vul de woonoppervlakte in. Tarieven vanaf <b>€ 295</b>.'; return; }
+  el.innerHTML='Energielabel voor deze woning: <b style="font-size:18px;color:#003057">'+eur(elPrijs(t,opp))+'</b> <span class="hint" style="display:inline">incl. btw, zonder opslagen</span>';
+}
+(function(){
+  var h='<thead><tr><th>Woonoppervlakte</th>'+EL.kop.map(function(k){ return '<th>'+k+'</th>'; }).join('')+'</tr></thead><tbody>';
+  EL.grens.forEach(function(g,i){ h+='<tr><td>'+(i?EL.grens[i-1]+1:0)+' - '+g+' m²</td>'+EL.prijs[i].map(function(p){ return '<td>'+eur(p)+'</td>'; }).join('')+'</tr>'; });
+  document.getElementById("elTabel").innerHTML=h+'</tbody>';
+  document.getElementById("elType").addEventListener("change", function(){ this.dataset.hand="1"; elToon(); });
+  document.getElementById("elOpp").addEventListener("input", function(){ this.dataset.hand="1"; elToon(); });
+  elToon();
+})();
+function elVul(type,opp){ var s=document.getElementById("elType"), o=document.getElementById("elOpp");
+  if(type&&!s.dataset.hand) s.value=type==="app"?"0":(type==="vrijstaand"?"2":"1");
+  if(opp>0&&!o.dataset.hand) o.value=String(Math.round(opp));
+  elToon(); try{ elTotaal(); var d=window.__adr; if(d&&d.postcode&&!document.getElementById('elPc').value){ document.getElementById('elPc').value=d.postcode; document.getElementById('elHn').value=d.huisnummer||''; document.getElementById('elTv').value=String(d.huisletter||'')+String(d.huisnummertoevoeging||''); } }catch(e){} }
+function elTotaal(){
+  var t=+document.getElementById("elType").value, opp=parseFloat(String(document.getElementById("elOpp").value).replace(/\./g,"").replace(",",".")), el=document.getElementById("elTotaal");
+  if(!(opp>0)){ el.textContent=""; return null; }
+  var basis=elPrijs(t,opp), d=+document.getElementById("elDienst").value, sp=document.getElementById("elSpoed").checked?150:0, sl=document.getElementById("elSleutel").checked?25:0, tot=basis+d+sp+sl;
+  el.innerHTML='Totaal volgens de tarieven: <b style="font-size:18px;color:#003057">'+eur(tot)+'</b> <span class="hint" style="display:inline">incl. btw</span>';
+  return {basis:basis,tot:tot,opp:Math.round(opp),type:EL.kop[t]};
+}
+function elBericht(){
+  var v=function(id){ return String(document.getElementById(id).value||"").trim(); }, m=document.getElementById("elMeld"), fout=function(t,id){ m.className="melding err"; m.textContent=t; document.getElementById(id).focus(); return null; };
+  var pc=v("elPc").toUpperCase().replace(/\s+/g,""), hn=v("elHn").replace(/\D/g,"");
+  if(!/^\d{4}[A-Z]{2}$/.test(pc)) return fout("Vul een geldige postcode in (1234 AB).","elPc");
+  if(!hn) return fout("Vul het huisnummer in.","elHn");
+  var T=elTotaal(); if(!T) return fout("Vul de woonoppervlakte in bij 'Wat kost het voor deze woning?'.","elOpp");
+  if(!v("elNaam")) return fout("Vul je naam in.","elNaam");
+  if(!/^[0-9+()\s-]{8,24}$/.test(v("elTel"))) return fout("Vul een geldig telefoonnummer in.","elTel");
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v("elMail"))) return fout("Vul een geldig e-mailadres in.","elMail");
+  var e=function(x){ return eur(x).replace(/\u00a0/g," "); }, adres=pc.slice(0,4)+" "+pc.slice(4)+" "+hn+(v("elTv")?" "+v("elTv"):"");
+  var L=["Beste Positief Wonen,","","Ik wil graag een energielabel aanvragen.","","Opnameadres: "+adres,"Soort woning: "+T.type,"Woonoppervlakte: "+T.opp+" m²","Blokverwarming: "+v("elVerw"),
+    "Dienst: "+document.getElementById("elDienst").selectedOptions[0].textContent,"Spoed: "+(document.getElementById("elSpoed").checked?"ja":"nee"),"Sleutel ophalen: "+(document.getElementById("elSleutel").checked?"ja":"nee"),
+    "Prijs volgens tarieven per 1-1-2026: "+e(T.tot)+" incl. btw (basis "+e(T.basis)+")","","Naam: "+v("elNaam"),"Telefoon: "+v("elTel"),"E-mail: "+v("elMail"),"Afspraak maken met: "+v("elWie")];
+  if(v("elOpm")) L.push("Bijzonderheden: "+v("elOpm"));
+  L.push(""); L.push("Graag ontvang ik een bevestiging met de definitieve prijs en de voorwaarden."); L.push(""); L.push("Met vriendelijke groet,"); L.push(v("elNaam"));
+  return {onderwerp:"Aanvraag energielabel - "+adres, tekst:L.join("\n")};
+}
+(function(){
+  ["elDienst","elSpoed","elSleutel","elType"].forEach(function(id){ document.getElementById(id).addEventListener("change", elTotaal); });
+  document.getElementById("elOpp").addEventListener("input", elTotaal);
+  var dank="Bedankt voor je aanvraag! ";
+  document.getElementById("elForm").addEventListener("submit", function(ev){ ev.preventDefault(); var b=elBericht(); if(!b) return; var m=document.getElementById("elMeld");
+    m.className="melding ok"; m.textContent=dank+"Je e-mailprogramma wordt geopend met het bericht aan info@positiefwonen.nl. Verstuur het daar; Positief Wonen neemt daarna binnen 24 uur contact met je op. Gebeurt er niets? Gebruik dan Kopieer bericht en mail het zelf.";
+    var a=document.createElement("a"); a.href="mailto:info@positiefwonen.nl?subject="+encodeURIComponent(b.onderwerp)+"&body="+encodeURIComponent(b.tekst); a.target="_top"; document.body.appendChild(a); a.click(); a.remove(); });
+  document.getElementById("elKopie").addEventListener("click", function(){ var b=elBericht(); if(!b) return; var m=document.getElementById("elMeld"), t="Aan: info@positiefwonen.nl\nOnderwerp: "+b.onderwerp+"\n\n"+b.tekst;
+    var ok=function(){ m.className="melding ok"; m.textContent=dank+"Het bericht is gekopieerd. Plak het in een e-mail aan info@positiefwonen.nl; Positief Wonen neemt na ontvangst binnen 24 uur contact met je op."; }, nee=function(){ m.className="melding err"; m.textContent="Kopiëren is niet gelukt. Mail je gegevens zelf naar info@positiefwonen.nl."; };
+    if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok,nee); else nee(); });
+})();
 
 /* logo van de adviseur: alleen in het geheugen van deze pagina */
 var advLogo="";
@@ -1371,7 +1476,7 @@ var tariefHandmatig=false;
     return;
   }
   var g=function(k){ var v=P.get(k); return v==null||v===""?null:v; }, n=function(k){ var v=parseFloat(g(k)); return isFinite(v)?v:null; };
-  var t=g("type"); if(t && CFG.m2.dak[t]) document.getElementById("type").value=t;
+  var t=g("type"); if(t && CFG.m2.dak[t]) document.getElementById("type").value=t; try{ elVul(t,0); }catch(e){}
   zetStandaardM2(true);
   if(n("bj")){ document.getElementById("bouwjaar").value=Math.round(n("bj")); zetStandaardAanwezig(); }
   var lb=g("label"); if(lb && LABELS.indexOf(lb)>-1){ document.getElementById("label").value=lb; labelHandmatig=true; document.getElementById("labelHint").textContent=g("labelbron")||"uit het dossier"; }

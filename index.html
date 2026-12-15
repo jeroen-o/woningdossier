@@ -1009,6 +1009,7 @@
       <a class="hulp-blok" href="fitrex.html#energielabel"><b>Energielabel</b><span>Een adviseur stelt het label vast en registreert het.</span></a>
       <a class="hulp-blok" href="fitrex.html#bankgarantie"><b>Bankgarantie</b><span>Voor de waarborgsom bij de koop, digitaal aan te vragen.</span></a>
       <a class="hulp-blok" href="fitrex.html#notaris"><b>Notarisservice</b><span>Leveringsakte, hypotheekakte of testament via een landelijk netwerk.</span></a>
+      <a class="hulp-blok" href="woning-verduurzamen/"><b>Woning verduurzamen</b><span>Reken uit wat isolatie, een warmtepomp of zonnepanelen kosten en opleveren, en vraag een gratis consult aan.</span></a>
     </div>
   </section>
 
@@ -1072,6 +1073,7 @@
       <a href="fitrex.html#energielabel">Energielabel</a>
       <a href="fitrex.html#bankgarantie">Bankgarantie</a>
       <a href="fitrex.html#notaris">Notarisservice</a>
+      <a href="woning-verduurzamen/">Woning verduurzamen</a>
     </div>
   </div>
   <div class="voet-onder">
@@ -2541,7 +2543,7 @@ function render(d, idx){
   const gegevensAangepast=(()=>{ try{ const rp=r.percelenTotaal||(r.perceel&&r.perceel.grootte)||null;
     return !!((a.wonen&&vbo.oppervlakte&&Math.round(a.wonen+(a.overigInpandig||0))!==Math.round(vbo.oppervlakte))||(a.overigInpandig>0)||(a.perceel&&rp&&Math.round(a.perceel)!==Math.round(rp))||(a.bouwjaar&&pand.bouwjaar&&+a.bouwjaar!==+pand.bouwjaar)); }catch(e){ return false; } })();
   const knopBlok=`<div class="panel dtabs" data-i="${idx}">
-      <div class="dt-rij dt-links">${duurzaamLink(adr)?`<a class="tab-link" href="${esc(duurzaamLink(adr))}" target="_blank" rel="noopener">Bekijk duurzaamheidsprofiel ↗</a>`:''}${leefbaarLink(adr)?`<a class="tab-link" href="${esc(leefbaarLink(adr))}" target="_blank" rel="noopener">Bekijk leefbaarheid ↗</a>`:''}${marktKnoppen(adr,'tab-link')}</div>
+      <div class="dt-rij dt-links"><a class="tab-link" href="${esc(verduurzaamLink(adr))}" target="_blank" rel="noopener">Woning verduurzamen ↗</a>${duurzaamLink(adr)?`<a class="tab-link" href="${esc(duurzaamLink(adr))}" target="_blank" rel="noopener">Bekijk duurzaamheidsprofiel ↗</a>`:''}${leefbaarLink(adr)?`<a class="tab-link" href="${esc(leefbaarLink(adr))}" target="_blank" rel="noopener">Bekijk leefbaarheid ↗</a>`:''}${marktKnoppen(adr,'tab-link')}</div>
     </div>`;
   return `<div class="dwrap" id="dw-${idx}">` + hero
     + `<div data-pane="dossier">`
@@ -3636,7 +3638,7 @@ const Klim = (()=>{
     // financiering
     const dp=duurzaamLink(adr)||'https://www.duurzaamheidsprofiel.nl/';
     const fin=[];
-    if(lab.score<=7) fin.push(['geel','EBV: extra hypotheekruimte voor energiemaatregelen','Voor energiebesparende voorzieningen (isolatie, warmtepomp, HR++-glas, zonnepanelen) mag boven de reguliere leennorm extra worden geleend. Het maximum is een normbedrag dat jaarlijks wijzigt; laat de adviseur de actuele norm toepassen.',[['Duurzaamheidsprofiel',dp],['Nationaal Warmtefonds','https://www.warmtefonds.nl']]]);
+    if(lab.score<=7) fin.push(['geel','EBV: extra hypotheekruimte voor energiemaatregelen','Voor energiebesparende voorzieningen (isolatie, warmtepomp, HR++-glas, zonnepanelen) mag boven de reguliere leennorm extra worden geleend. Het maximum is een normbedrag dat jaarlijks wijzigt; laat de adviseur de actuele norm toepassen.',[['Woning verduurzamen',verduurzaamLink(adr)],['Duurzaamheidsprofiel',dp],['Nationaal Warmtefonds','https://www.warmtefonds.nl']]]);
     if(scores.fundering<=5){ let t='Funderingsherstel is soms te financieren via een SVn-funderingsherstellening; looptijd, rente en beschikbaarheid verschillen per gemeente. RVO-richtprijs circa € 1.000 per m² begane grond.'; if(F.oppervlakte){ const bg=Math.round(F.oppervlakte*0.55); t+=' Bij ± '+num(bg)+' m² begane grond indicatief '+eur(bg*800)+' – '+eur(bg*1300)+'; zeer ruwe indicatie.'; } fin.push(['rood','Funderingsherstel: KCAF, SVn en RVO-richtprijs',t,[['KCAF','https://www.kcaf.nl'],['SVn','https://www.svn.nl'],['RVO funderingsproblematiek','https://www.rvo.nl/onderwerpen/funderingsproblematiek']]]); }
     if(scores.wateroverlast<=6||scores.droogte<=5) fin.push(['geel','Waterberging: subsidies gemeente en ISDE','Gemeenten vergoeden soms een deel van de aanlegkosten voor regenwatertonnen, infiltratie en groene daken.',[['RVO ISDE','https://www.rvo.nl/isde'],['SVn','https://www.svn.nl']]]);
     fin.push(['groen','Extra leenruimte bij gunstig energielabel','Bij aankoop van een energiezuinige woning kan afhankelijk van het label extra worden geleend. Bedragen en voorwaarden wijzigen jaarlijks; laat de adviseur de actuele normen toepassen.',[['Duurzaamheidsprofiel — dit adres',dp]]]);
@@ -3677,6 +3679,8 @@ function leefbaarLink(adr){
   const pc=String(adr.postcode).replace(/\s+/g,'').toUpperCase();
   return 'https://www.leefbaarometer.nl/kaart/?indicator=0&level=0&periode=8&referencemap=1&locatie='+encodeURIComponent(pc)+'+'+encodeURIComponent(adr.huisnummer)+'&latitude=&longitude=#kaart';
 }
+function verduurzaamLink(adr){ const b='https://pandwise.nl/woning-verduurzamen/'; if(!adr||!adr.postcode||!adr.huisnummer) return b;
+  const tv=String(adr.huisletter||'')+String(adr.toevoeging||adr.huisnummertoevoeging||''); return b+'#pc='+encodeURIComponent(String(adr.postcode).replace(/\s+/g,''))+'&hn='+encodeURIComponent(adr.huisnummer)+(tv?'&tv='+encodeURIComponent(tv):''); }
 function duurzaamLink(adr){
   // Prefill: ?postal_code=3825%20BK&house_number=1
   if(!adr||!adr.postcode||!adr.huisnummer) return null;
@@ -4574,7 +4578,7 @@ document.addEventListener('input',e=>{
 });
 
 bronReset();
-const MODEL_VERSIE = '2.85.5'; const MODEL_DATUM = '2026-12-01';
+const MODEL_VERSIE = '2.85.6'; const MODEL_DATUM = '2026-12-01';
 function maakDeelLink(adres, vraagprijs, status, datum) {
   const p=new URLSearchParams(); if(adres) p.set('q',adres); if(vraagprijs) p.set('vp',String(Math.round(vraagprijs))); if(status) p.set('st',status); if(datum) p.set('dt',datum);
   return location.pathname+'#'+p.toString(); }
