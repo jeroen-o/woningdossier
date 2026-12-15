@@ -114,6 +114,7 @@ th:first-child,td:first-child{text-align:left;white-space:normal}
 thead th{background:var(--navy);color:#fff;font-weight:600;font-size:12px}
 tfoot td{font-weight:800;border-top:2px solid var(--navy);border-bottom:0}
 .sub{display:block;font-size:12px;color:var(--tekst-l);font-weight:400}
+.fn{display:grid;grid-template-columns:1fr 1.25fr .9fr;gap:12px;align-items:stretch}.fn-kol{border:1px solid #DDE4EB;border-radius:10px;padding:12px 14px;background:#fff}.fn-kol h3{margin:0 0 6px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#5B6773}.fn-r{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid #EEF2F6;font-size:14px}.fn-r:last-child{border-bottom:0}.fn-r small{display:block;font-size:12px;color:#5B6773}.fn-r b{white-space:nowrap;font-variant-numeric:tabular-nums}.fn-r.min b{color:#1E7B3A}.fn-r.tot{border-top:2px solid #003057;border-bottom:0;margin-top:4px;padding-top:8px;font-weight:700;color:#003057}.fn-r.tot b{font-size:17px}.fn-len{display:flex;justify-content:space-between;gap:10px;align-items:center;background:#F3F6F9;border-radius:8px;padding:9px 11px;margin-top:8px;font-size:14px}.fn-len>div:first-child b{display:block;color:#003057;margin-bottom:3px}.fn-pil{display:inline-block;font-size:12px;font-weight:600;background:#fff;border:1px solid #DDE4EB;border-radius:99px;padding:1px 8px;margin:2px 4px 0 0;color:#1F2933}.fn-bed{text-align:right;white-space:nowrap}.fn-bed span{display:block;font-size:12px;color:#5B6773}.fn-bed b{font-size:17px;color:#003057}.fn-bed small{font-size:12px;font-weight:600}.fn-leeg{margin:8px 0 0;font-size:13px;color:#5B6773}.fn-uit{display:flex;flex-direction:column;gap:10px;border:0;padding:0;background:none}.fn-teg{flex:1;border:1px solid #DDE4EB;border-top:3px solid #003057;border-radius:10px;padding:10px 12px;background:#fff}.fn-teg small{display:block;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#5B6773}.fn-teg b{display:block;font-size:22px;color:#003057;margin-top:2px}@media(max-width:860px){.fn{grid-template-columns:1fr}.fn-uit{flex-direction:row}}@media(max-width:420px){.fn-uit{flex-direction:column}.fn-len{flex-direction:column;align-items:stretch}.fn-bed{text-align:left}}
 .kv{display:grid;grid-template-columns:1fr auto;gap:4px 12px;font-size:14px}
 .kv div:nth-child(even){text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
 .kv .tot{border-top:1px solid var(--rand);padding-top:4px}
@@ -298,7 +299,7 @@ footer a{color:var(--primary-2);font-weight:600}
     </div>
     <div class="kaart">
       <h2>Financiering en maandlasten</h2>
-      <div class="kv" id="fin"></div>
+      <div id="fin"></div>
     </div>
     <div class="kaart">
       <h2>Energierekening en woning</h2>
@@ -635,16 +636,20 @@ function render(R){
     '<div class="tegel"><div class="lbl">Indicatief energielabel</div><div class="val label-pijl">'+lbox(R.huidigLabel)+' → '+lbox(R.nieuwLabel)+'</div></div>';
   document.getElementById("tabel").innerHTML=tabelHTML(R);
 
-  var f='<div>Totale investering</div><div>'+eur(R.tot.bruto)+'</div>'+
-    '<div>Indicatieve subsidie (ISDE)'+(R.tot.sub>0?' <span class="sub">'+(R.isdeFactor===1?"bij 2 of meer maatregelen":"bij 1 maatregel: 50%")+'</span>':'')+'</div><div>'+eur(R.tot.sub)+'</div>'+
-    '<div>Netto investering na subsidie</div><div>'+eur(R.netto)+'</div>'+
-    '<div class="tot">Te financieren</div><div class="tot">'+eur(R.teFin)+'</div>';
-  if(R.wfAan) f+='<div>Via Warmtefonds ('+fmt(val("wfRente"),2)+'%, '+Math.round(val("wfLooptijd"))+' mnd)</div><div>'+eur(R.wfDeel)+' → '+eur(R.wfMnd)+' p/m</div>';
-  f+='<div>Via hypotheek / krediet ('+fmt(val("rente"),2)+'%, '+Math.round(val("looptijd"))+' mnd, '+R.vormTxt+')</div><div>'+eur(R.hypDeel)+' → '+eur(R.hypMnd)+' p/m</div>'+
-    '<div class="tot">Maandlast financiering (bruto)</div><div class="tot">'+eur(R.lastMnd,2)+'</div>'+
-    '<div>Terugverdientijd netto investering</div><div>'+(isFinite(R.terugverdien)&&R.terugverdien>0?"± "+fmt(R.terugverdien,1)+" jaar":"–")+'</div>';
-  if(R.teFin>0) f+='<div class="krediet" style="grid-column:1/-1;text-align:left;font-weight:400;border:2px solid #313131;border-radius:6px;padding:8px 12px;margin-top:8px;background:#fff;color:#313131"><b style="display:block;font-size:1.15em">Let op! Geld lenen kost geld.</b>De maandlast is een rekenvoorbeeld, geen aanbod en geen advies.</div>';
-  if(R.opAanvraag) f+='<div style="grid-column:1/-1;color:#a85f00;font-size:12px">Eén of meer maatregelen zijn op aanvraag en niet meegeteld in de totalen.</div>';
+  var rij=function(l,v,sub,kl){ return '<div class="fn-r'+(kl?' '+kl:'')+'"><span>'+l+(sub?'<small>'+sub+'</small>':'')+'</span><b>'+v+'</b></div>'; };
+  var lening=function(naam,rente,mnd,extra,deel,pm){ return '<div class="fn-len"><div><b>'+naam+'</b><span class="fn-pil">'+fmt(rente,2)+'% rente</span><span class="fn-pil">'+mnd+' maanden</span>'+(extra?'<span class="fn-pil">'+extra+'</span>':'')+'</div><div class="fn-bed"><span>'+eur(deel)+'</span><b>'+eur(pm)+' <small>p/m</small></b></div></div>'; };
+  var f='<div class="fn"><div class="fn-kol"><h3>Investering</h3>'+
+    rij('Totale investering',eur(R.tot.bruto))+
+    rij('Indicatieve subsidie (ISDE)',(R.tot.sub>0?'− ':'')+eur(R.tot.sub),R.tot.sub>0?(R.isdeFactor===1?"bij 2 of meer maatregelen":"bij 1 maatregel: 50%"):'','min')+
+    rij('Netto investering na subsidie',eur(R.netto),'','tot')+'</div>'+
+    '<div class="fn-kol"><h3>Financiering</h3>'+rij('Te financieren',eur(R.teFin),R.teFin>R.netto+0.5?'subsidie wordt achteraf uitgekeerd':'');
+  if(R.wfAan&&R.wfDeel>0) f+=lening('Warmtefonds',val("wfRente"),Math.round(val("wfLooptijd")),'',R.wfDeel,R.wfMnd);
+  if(R.hypDeel>0) f+=lening('Hypotheek of krediet',val("rente"),Math.round(val("looptijd")),R.vormTxt,R.hypDeel,R.hypMnd);
+  if(R.teFin<=0) f+='<p class="fn-leeg">Er is niets te financieren.</p>';
+  f+='</div><div class="fn-kol fn-uit"><div class="fn-teg"><small>Maandlast financiering (bruto)</small><b>'+eur(R.lastMnd,2)+'</b></div>'+
+    '<div class="fn-teg"><small>Terugverdientijd netto investering</small><b>'+(isFinite(R.terugverdien)&&R.terugverdien>0?"± "+fmt(R.terugverdien,1)+" jaar":"–")+'</b></div></div></div>';
+  if(R.teFin>0) f+='<div class="krediet" style="text-align:left;font-weight:400;border:2px solid #313131;border-radius:6px;padding:8px 12px;margin-top:10px;background:#fff;color:#313131"><b style="display:block;font-size:1.15em">Let op! Geld lenen kost geld.</b>De maandlast is een rekenvoorbeeld, geen aanbod en geen advies.</div>';
+  if(R.opAanvraag) f+='<div style="color:#a85f00;font-size:12px;margin-top:6px">Eén of meer maatregelen zijn op aanvraag en niet meegeteld in de totalen.</div>';
   document.getElementById("fin").innerHTML=f;
 
   var e='<div>Huidige energiekosten per maand <span class="sub">variabele kosten, excl. vastrecht</span></div><div>'+eur(R.huidigJaar/12)+'</div>'+
@@ -689,6 +694,7 @@ function printRapport(){
     '.blok{border:1px solid #DDE4EB;border-radius:10px;padding:4px 14px 12px;break-inside:avoid}'+
     '.kv{display:grid;grid-template-columns:1fr auto;gap:4px 12px}.kv>div:nth-child(even){text-align:right;font-weight:700}.tot{border-top:1px solid #DDE4EB;padding-top:4px;margin-top:2px}'+
     '.lbox{display:inline-block;padding:2px 9px;border-radius:4px;font-weight:800}'+
+    '.fn{display:grid;grid-template-columns:1fr 1.25fr .9fr;gap:12px;align-items:stretch}.fn-kol{border:1px solid #DDE4EB;border-radius:10px;padding:12px 14px;background:#fff}.fn-kol h3{margin:0 0 6px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#5B6773}.fn-r{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid #EEF2F6;font-size:14px}.fn-r:last-child{border-bottom:0}.fn-r small{display:block;font-size:12px;color:#5B6773}.fn-r b{white-space:nowrap;font-variant-numeric:tabular-nums}.fn-r.min b{color:#1E7B3A}.fn-r.tot{border-top:2px solid #003057;border-bottom:0;margin-top:4px;padding-top:8px;font-weight:700;color:#003057}.fn-r.tot b{font-size:17px}.fn-len{display:flex;justify-content:space-between;gap:10px;align-items:center;background:#F3F6F9;border-radius:8px;padding:9px 11px;margin-top:8px;font-size:14px}.fn-len>div:first-child b{display:block;color:#003057;margin-bottom:3px}.fn-pil{display:inline-block;font-size:12px;font-weight:600;background:#fff;border:1px solid #DDE4EB;border-radius:99px;padding:1px 8px;margin:2px 4px 0 0;color:#1F2933}.fn-bed{text-align:right;white-space:nowrap}.fn-bed span{display:block;font-size:12px;color:#5B6773}.fn-bed b{font-size:17px;color:#003057}.fn-bed small{font-size:12px;font-weight:600}.fn-leeg{margin:8px 0 0;font-size:13px;color:#5B6773}.fn-uit{display:flex;flex-direction:column;gap:10px;border:0;padding:0;background:none}.fn-teg{flex:1;border:1px solid #DDE4EB;border-top:3px solid #003057;border-radius:10px;padding:10px 12px;background:#fff}.fn-teg small{display:block;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#5B6773}.fn-teg b{display:block;font-size:22px;color:#003057;margin-top:2px}.fn-r,.fn-len{font-size:12px}.fn-pil,.fn-r small,.fn-bed span,.fn-teg small,.fn-kol h3{font-size:10px}.fn-teg b{font-size:18px}.fn-bed b,.fn-r.tot b{font-size:14px}'+
     '.voet{font-size:10px;color:#5B6773;margin:8px 0 0}'+
     '.pw{margin-top:16px;border:1px solid #E5A138;border-left:5px solid #E5A138;background:#FFF8EC;border-radius:10px;padding:12px 14px;break-inside:avoid}'+
     '.pw h3{margin:0 0 4px;font-size:14px;color:#003057}.pw p{margin:0}.pw .url{display:inline-block;margin-top:8px;background:#003057;color:#fff;font-weight:700;padding:5px 12px;border-radius:6px}.pw .kl{font-size:10px;color:#5B6773;margin-top:6px}'+
@@ -711,9 +717,9 @@ function printRapport(){
     '<div class="kpis">'+tegels+'</div>'+
     '<h2>Maatregelen</h2><table>'+tabelHTML(R,true)+'</table>'+
     '<p class="voet">* Subsidie: indicatie ISDE, '+(R.isdeFactor===1?"bij 2 of meer maatregelen":"bij 1 maatregel (50%)")+'. ** Maandlast: aandeel in de totale financieringslast (bruto).</p>'+
-    '<div class="twee"><div class="blok"><h2>Financiering en maandlasten</h2><div class="kv">'+document.getElementById("fin").innerHTML+'</div></div>'+
-    '<div class="blok"><h2>Energierekening en woning</h2><div class="kv"><div>Indicatief energielabel</div><div>'+lbox(R.huidigLabel)+' → '+lbox(R.nieuwLabel)+'</div>'+
-    document.getElementById("energie").innerHTML+'</div></div></div>'+
+    '<div class="blok" style="margin-top:14px"><h2>Financiering en maandlasten</h2><div>'+document.getElementById("fin").innerHTML+'</div></div>'+
+    '<div class="blok" style="margin-top:14px"><h2>Energierekening en woning</h2><div class="kv"><div>Indicatief energielabel</div><div>'+lbox(R.huidigLabel)+' → '+lbox(R.nieuwLabel)+'</div>'+
+    document.getElementById("energie").innerHTML+'</div></div>'+
     '<div class="pw"><h3>Laten uitvoeren? In samenwerking met Positief Wonen</h3><p>PandWise werkt voor het verduurzamen samen met Positief Wonen. Positief Wonen kan alles voor je regelen: advies aan huis, begeleiding van de installatie en de aanvraag van subsidie, met één aanspreekpunt. Positief Wonen werkt ook voor diverse geldverstrekkers.</p><span class="url">positiefwonen.nl</span><div class="kl">Positief Wonen voert de dienst uit en stuurt de rekening. PandWise voert niets uit en geeft geen advies.</div></div>'+
     '<div class="disc">'+document.getElementById("disclaimer").innerHTML+'</div>'+
     '<div class="eind"><span><b>PandWise</b> · pandwise.nl/woning-verduurzamen</span><span>Indicatie, geen offerte of advies · '+d+'</span></div></div>'+
