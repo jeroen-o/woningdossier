@@ -1301,6 +1301,16 @@ async function cbsWozFallback(pt){
   }
   return null;
 }
+/* Bedrijfsvestigingen per buurt en sector (CBS Kerncijfers wijken en buurten; aantallen afgerond op vijftallen) */
+const KWB_SECTOREN=[['GIHandelEnHoreca_98','Handel en horeca'],['MNZakelijkeDienstverlening_101','Zakelijke dienstverlening'],['OQOverheidOnderwijsEnZorg_102','Overheid, onderwijs en zorg'],['BFNijverheidEnEnergie_97','Nijverheid en energie'],['HJVervoerInformatieEnCommunicatie_99','Vervoer, informatie en communicatie'],['KLFinancieleDienstenOnroerendGoed_100','Financiële diensten en onroerend goed'],['RUCultuurRecreatieOverigeDiensten_103','Cultuur, recreatie en overige diensten'],['ALandbouwBosbouwEnVisserij_96','Landbouw, bosbouw en visserij']];
+async function kwbBedrijven(buurtcode){
+  if(!buurtcode) return null;
+  const t=KWB_WOZ_TABELLEN[0];
+  const r=await cbsOData(t.tabel, `WijkenEnBuurten eq '${buurtcode}'`, 'WijkenEnBuurten,AantalInwoners_5,BedrijfsvestigingenTotaal_95,'+KWB_SECTOREN.map(s=>s[0]).join(','));
+  const x=r[0]; if(!x||x.BedrijfsvestigingenTotaal_95==null) return null;
+  const tot=+x.BedrijfsvestigingenTotaal_95, inw=+x.AantalInwoners_5||0;
+  return {jaar:t.jaar, totaal:tot, per1000:inw>=50&&tot>0?tot/inw*1000:null, sectoren:KWB_SECTOREN.map(s=>({naam:s[1],n:x[s[0]]})).filter(s=>s.n!=null&&s.n>0).sort((a,b)=>b.n-a.n)};
+}
 async function kwbWozRecent(buurtcode){
   if(!buurtcode) return null;
   for(const t of KWB_WOZ_TABELLEN){
@@ -1830,7 +1840,8 @@ async function bouwDossier(input){
           if(w){ b.woningM2=w; bronStatus('cbs','ok',(b.buurt||'')+' · gem. '+m2(w.gemiddelde)); } })();
         const pZ = (async()=>{ const z=await kwbWozRecent(b.buurtcode); if(z){ b.wozGem2024=b.wozGem; b.wozGem=z.waarde; b.wozJaar=z.jaar; b.wozPeiljaar=z.peiljaar; } })();
         const pT = (async()=>{ try{ const j=await getJson("https://opendata.cbs.nl/ODataApi/odata/85592NED/TypedDataSet?$filter=Btw%20eq%20'A048944'"); const t=(j.value||[]).filter(x=>x.Transporttarief_1!=null&&x.Transporttarief_7!=null).sort((x,y)=>String(y.Perioden).localeCompare(String(x.Perioden)))[0]; if(t) d.registers.tarief=t; }catch(e){} })();
-        await Promise.all([pW,pZ,pT]);
+        const pB = (async()=>{ try{ const bv=await kwbBedrijven(b.buurtcode); if(bv) b.bedrijven=bv; }catch(e){ d.fouten.push('CBS bedrijven: '+e.message); } })();
+        await Promise.all([pW,pZ,pT,pB]);
         if(!b.wozGem){ try{ const fb=await cbsWozFallback(pt); if(fb){ b.wozGem=fb.waarde; b.wozBasis=fb.basis; b.wozBasisNaam=fb.naam; } }catch(e){ d.fouten.push('WOZ-terugval: '+e.message); } }
       } else bronStatus('cbs','fail','niet gevonden'); }
     catch(e){ d.fouten.push('CBS buurt: '+e.message); bronStatus('cbs','fail','fout'); }
@@ -1953,7 +1964,7 @@ async function bag3d(pandId){
   const lagen=echt?Math.round(A.b3_bouwlagen):(dakMediaan?Math.max(1,Math.round(dakMediaan/2.8)):null);
   if(!lagen&&!hoogte) return null;
   const opp=x=>(typeof x==='number'&&x>0)?Math.round(x):null;
-  return {hoogte, dakMediaan, schuin, lagen, grond:opp(A.b3_opp_grond), dakPlat:opp(A.b3_opp_dak_plat), dakSchuin:opp(A.b3_opp_dak_schuin), gevel:opp(A.b3_opp_buitenmuur), bron:echt?'3D BAG (bouwlagen)':'3D BAG (hoogte gedeeld door 2,8 m)'};
+  return {hoogte, dakMediaan, schuin, lagen, grond:opp(A.b3_opp_grond), dakPlat:opp(A.b3_opp_dak_plat), dakSchuin:opp(A.b3_opp_dak_schuin), gevel:opp(A.b3_opp_buitenmuur), volume:opp(A.b3_volume_lod22), bron:echt?'3D BAG (bouwlagen)':'3D BAG (hoogte gedeeld door 2,8 m)'};
 }
 /* Trefwoordcontrole op geplakte advertentietekst: signaleert, oordeelt niet */
 const AD_TREFWOORDEN=[
@@ -2322,6 +2333,7 @@ function render(d, idx){
         ${omg?`<div class="bcard"><h3>Bouwjaren in de omgeving (BAG)</h3>${stat('Panden binnen ±250 m',num(omg.aantal))}${stat('Mediaan bouwjaar',String(omg.mediaan))}${stat('Oudste / nieuwste',omg.oudste+' / '+omg.nieuwste)}${meterRow('Gebouwd vóór 1970',omg.pctVoor1970)}</div>`:''}
       <div class="bcard"><h3>Voorzieningen (gem. afstand)</h3>
         ${Object.entries(b.afstand).map(([k,v])=>stat(k,v!=null?num(v,1)+' km':null)).join('')}</div>
+        ${b.bedrijven?`<div class="bcard"><h3>Bedrijvigheid in de buurt (CBS, ${b.bedrijven.jaar})</h3>${stat('Bedrijfsvestigingen',num(b.bedrijven.totaal))}${b.bedrijven.per1000!=null?stat('Per 1.000 inwoners',num(b.bedrijven.per1000)):''}${b.bedrijven.totaal>0?b.bedrijven.sectoren.map(s=>meterRow(s.naam,Math.min(100,s.n/b.bedrijven.totaal*100))).join(''):''}<p class="small" style="margin:6px 0 0">${b.bedrijven.totaal>0?'Aandeel per sector in het aantal vestigingen. ':''}Vestigingen staan geregistreerd op een adres in de buurt, ook zzp'ers aan huis. Het CBS rondt af op vijftallen.</p></div>`:''}
         ${b.onderwijs&&(b.onderwijs.basis.n1!=null||b.onderwijs.basis.n3!=null)?`<div class="bcard"><h3>Scholen en opvang (gem. aantal, CBS)</h3>${stat('Basisscholen binnen 1 / 3 / 5 km',[b.onderwijs.basis.n1,b.onderwijs.basis.n3,b.onderwijs.basis.n5].map(v=>v!=null?num(v,1):'–').join(' / '))}${stat('Voortgezet onderwijs binnen 3 / 5 / 10 km',[b.onderwijs.vo.n3,b.onderwijs.vo.n5,b.onderwijs.vo.n10].map(v=>v!=null?num(v,1):'–').join(' / '))}${stat('Buitenschoolse opvang binnen 1 / 3 / 5 km',[b.onderwijs.bso.n1,b.onderwijs.bso.n3,b.onderwijs.bso.n5].map(v=>v!=null?num(v,1):'–').join(' / '))}</div>`:''}
         ${(b.gas||b.elektra||b.zonnestroom!=null)?`<div class="bcard"><h3>Energie (buurtgemiddelde)</h3>${stat('Gasverbruik',b.gas?num(b.gas)+' m³/jaar':null)}${stat('Elektriciteit',b.elektra?num(b.elektra)+' kWh/jaar':null)}${b.zonnestroom!=null?stat('Woningen met zonnepanelen',pctPlain(b.zonnestroom)):''}${(b.gas||b.elektra)?energieRegel(b,r.tarief):''}</div>`:''}
     </div>
@@ -2471,7 +2483,8 @@ function render(d, idx){
       ${(()=>{ const g=r.gebouw; if(!g) return ''; const heel=(pand.aantal_verblijfsobjecten>1)?' · hele pand':'', dak=(g.dakPlat||0)+(g.dakSchuin||0);
         return (g.grond?`<div class="kpi"><span class="lab">Grondvlak</span><b>${m2(g.grond)}</b><span class="src"><em>3D BAG</em>${heel}</span></div>`:'')
           +(dak?`<div class="kpi"><span class="lab">Dak</span><b>${m2(dak)}</b><span class="src"><em>3D BAG</em> schuin ${num(g.dakSchuin||0,0)} · plat ${num(g.dakPlat||0,0)} m²${heel}</span></div>`:'')
-          +(g.gevel?`<div class="kpi"><span class="lab">Buitengevel</span><b>${m2(g.gevel)}</b><span class="src"><em>3D BAG</em> incl. ramen${heel}</span></div>`:''); })()}
+          +(g.gevel?`<div class="kpi"><span class="lab">Buitengevel</span><b>${m2(g.gevel)}</b><span class="src"><em>3D BAG</em> incl. ramen${heel}</span></div>`:'')
+          +(g.volume?`<div class="kpi"><span class="lab">Inhoud</span><b>${num(g.volume,0)} m³</b><span class="src"><em>3D BAG</em> bruto, buitenmaten${heel}${heel&&vbo.oppervlakte?' · dit adres ca. '+num(vbo.oppervlakte*3,0)+' m³ (oppervlakte × 3 m, schatting)':''}</span></div>`:''); })()}
       ${(()=>{ try{ const kb=d.fundering?Klim.bereken(d):null; if(!kb||!kb.lab||kb.lab.label==='Onbekend') return ''; const L=kb.lab; return `<div class="kpi"><span class="lab">Energielabel</span><b>${esc(L.label)}</b><span class="src">${L.bron==='EP-online'?'<em>EP-online</em> geregistreerd':L.bron==='handmatig'?'handmatig ingevoerd':'geschat uit bouwjaar'+(L.periode?' · '+esc(L.periode):'')}</span></div>`; }catch(e){ return ''; } })()}
       ${(d.fundering&&d.fundering.woningtype)?`<div class="kpi"><span class="lab">Woningtype</span><b class="small">${esc(d.fundering.woningtype.naam)}</b><span class="src">${d.fundering.woningtype.handmatig?'opgegeven door de gebruiker':'<em>BAG</em> indicatie uit pandgeometrie'+(typeof d.fundering.woningtype.buren==='number'?' · '+d.fundering.woningtype.buren+' aangrenzend'+(d.fundering.woningtype.buren===1?' pand':'e panden'):'')+(d.fundering.woningtype.vbo?' · '+d.fundering.woningtype.vbo+(d.fundering.woningtype.vbo===1?' adres':' adressen')+' in pand':'')}</span></div>`:''}
       ${r.leefbaar?`<div class="kpi"><span class="lab">Leefbaarheid</span><b class="small">${esc(r.leefbaar.label)}</b><span class="src"><em>Leefbaarometer</em> ${r.leefbaar.klasse} van 9 · ${r.leefbaar.jaar} · ${esc(r.leefbaar.schaal)}</span></div>`:''}
@@ -3691,7 +3704,7 @@ function samenvatting(d){
     leefbaar:r.leefbaar?{label:r.leefbaar.label,klasse:r.leefbaar.klasse}:null, geluid:r.geluid?r.geluid.db:null, indic:ib&&ib.hoofd?[ib.hoofd.laag,ib.hoofd.hoog]:null, indicMidden:ib&&ib.hoofd?ib.hoofd.midden:null, anker:ib&&ib.anker?ib.anker.waarde:null, betrouwbaarheid:ib?ib.betrouwbaarheid.label+' ('+ib.betrouwbaarheid.score.toLocaleString('nl-NL')+' van 5)':null, indicPositie:ib&&ib.hoofd&&ib.hoofd.positie?ib.hoofd.positie.t:null,
     rood:sig.filter(x=>x.niveau==='rood').length, geel:sig.filter(x=>x.niveau==='geel').length, groen:sig.filter(x=>x.niveau==='groen').length,
     gebouw:(r.gebouw&&r.gebouw.lagen?r.gebouw.lagen+' bouwlagen'+(r.gebouw.hoogte?' ('+(r.gebouw.schuin?'tot nok ca. ':'ca. ')+r.gebouw.hoogte.toLocaleString('nl-NL')+' m, 3D BAG'+(r.gebouw.schuin&&r.gebouw.lagen<=4?', schuin dak: zolder kan meetellen':'')+')':' (3D BAG)'):null), verdieping:a.verdieping||null,
-    maten:(()=>{ const g=r.gebouw; if(!g) return null; const f=x=>x.toLocaleString('nl-NL')+' m²', dak=(g.dakPlat||0)+(g.dakSchuin||0); const l=[g.grond?'grondvlak '+f(g.grond):null, dak?'dak '+f(dak)+' (schuin '+(g.dakSchuin||0).toLocaleString('nl-NL')+' · plat '+(g.dakPlat||0).toLocaleString('nl-NL')+')':null, g.gevel?'buitengevel '+f(g.gevel)+' incl. ramen':null].filter(Boolean); return l.length?l.join(' · ')+' (3D BAG'+(((r.pand||{}).aantal_verblijfsobjecten>1)?', hele pand':'')+')':null; })(),
+    maten:(()=>{ const g=r.gebouw; if(!g) return null; const f=x=>x.toLocaleString('nl-NL')+' m²', dak=(g.dakPlat||0)+(g.dakSchuin||0); const l=[g.grond?'grondvlak '+f(g.grond):null, dak?'dak '+f(dak)+' (schuin '+(g.dakSchuin||0).toLocaleString('nl-NL')+' · plat '+(g.dakPlat||0).toLocaleString('nl-NL')+')':null, g.gevel?'buitengevel '+f(g.gevel)+' incl. ramen':null, g.volume?'inhoud '+g.volume.toLocaleString('nl-NL')+' m³ bruto':null].filter(Boolean); return l.length?l.join(' · ')+' (3D BAG'+(((r.pand||{}).aantal_verblijfsobjecten>1)?', hele pand':'')+')':null; })(),
     rvo:!!(d.fundering&&d.fundering.rvo&&d.fundering.rvo.gevonden), erfpacht:/erfpacht/i.test(a.eigendom||'') };
 }
 function uitgangspuntenHtml(){
@@ -3719,7 +3732,7 @@ function adviesVoorblad(d){
     <div class="tabwrap"><table>
       ${kv('Bouwjaar / woningtype',esc([sm.bouwjaar,sm.woningtype].filter(Boolean).join(' · ')))}
       ${kv('Gebouw en verdieping',esc([sm.gebouw,sm.verdieping&&sm.verdieping+' (opgegeven)'].filter(Boolean).join(' · ')))}
-      ${sm.maten?kv('Grondvlak, dak en gevel',esc(sm.maten)):''}
+      ${sm.maten?kv('Grondvlak, dak, gevel en inhoud',esc(sm.maten)):''}
       ${kv('Vraagprijs',sm.vraagprijs?eur(sm.vraagprijs)+(sm.prijsM2?` (${eur(sm.prijsM2)} per m² BAG)`:''):null)}
       ${kv('Indicatieve woningwaarde (geen taxatie)',!sm.indic?'Nog niet berekend: de gegevens zijn niet bevestigd':(sm.indicMidden?eur(sm.indicMidden)+' (midden bij de gekozen staat), ':'')+'bandbreedte '+eur(sm.indic[0])+' tot '+eur(sm.indic[1])+(sm.indicPositie?' · vraagprijs '+esc(sm.indicPositie):''))}
       ${kv('Eigen WOZ, geïndexeerd (anker 2)',sm.anker?eur(sm.anker):null)}
@@ -4520,7 +4533,7 @@ document.addEventListener('input',e=>{
 });
 
 bronReset();
-const MODEL_VERSIE = '2.85.0'; const MODEL_DATUM = '2026-12-01';
+const MODEL_VERSIE = '2.85.1'; const MODEL_DATUM = '2026-12-01';
 function maakDeelLink(adres, vraagprijs, status, datum) {
   const p=new URLSearchParams(); if(adres) p.set('q',adres); if(vraagprijs) p.set('vp',String(Math.round(vraagprijs))); if(status) p.set('st',status); if(datum) p.set('dt',datum);
   return location.pathname+'#'+p.toString(); }
@@ -4560,6 +4573,13 @@ function insluitCode(params,titel){ const basis=(location.origin&&location.origi
   const vraag=()=>{ try{ window.parent.postMessage({pandwise:'vraag'},'*'); }catch(e){} }; vraag(); const t=setInterval(()=>{ if(antwoord){ clearInterval(t); return; } vraag(); },700);
   setTimeout(()=>{ if(!antwoord){ d.innerHTML=dicht; } },4000); })();
 /* embed- en voorvulparameters in de query string (de hash blijft voor deellinks) */
+/* Menu van de hulppagina's: ?open=bied|verkoop|adviseur|over|disclaimer opent het bijbehorende onderdeel */
+(function(){ try{ const o=new URLSearchParams(location.search).get('open'); const m={bied:'navBied',verkoop:'navVerkoop',adviseur:'navAdviseur',over:'navOver',disclaimer:'navDisclaimer'}[o]; if(!m) return;
+  const klik=()=>{ const b=$(m); if(b) b.click(); };
+  if((o==='bied'||o==='verkoop')&&location.hash.includes('q=')){ let n=0; const t=setInterval(()=>{ if(document.querySelector('[id^="'+o+'-"]')||++n>60){ clearInterval(t); klik(); } },500); }
+  else setTimeout(klik,300);
+  history.replaceState(null,'',location.pathname+location.hash);
+}catch(e){} })();
 (function(){ try{ const p=new URLSearchParams(location.search);
   if(p.get('embed')==='1'){ document.body.classList.add('embed'); const mr=document.querySelector('meta[name=robots]')||document.head.appendChild(Object.assign(document.createElement('meta'),{name:'robots'})); mr.content='noindex,follow'; }
   const pv=(k,max)=>(p.get(k)||'').slice(0,max||120), zet=(id,w)=>{ if($(id)&&w) $(id).value=w; };
