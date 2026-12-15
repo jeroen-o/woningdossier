@@ -262,7 +262,8 @@ footer a{color:var(--primary-2);font-weight:600}
         <div class="veld"><label for="eigen">Direct eigen verbruik zonnestroom</label>
           <div class="eenheid"><input type="text" inputmode="numeric" id="eigen" value="30"><span>%</span></div></div>
         <div class="veld"><label for="terug">Terugleververgoeding per kWh</label>
-          <div class="eenheid euro"><span>€</span><input type="text" inputmode="decimal" id="terug" data-fmt="4" value="0,0696"></div></div>
+          <div class="eenheid euro"><span>€</span><input type="text" inputmode="decimal" id="terug" data-fmt="4" value="0,0696"></div>
+          <div class="hint" id="terugHint"></div></div>
         <div class="veld"><label for="wsFactor">Waardestijging woning t.o.v. investering</label>
           <div class="eenheid"><input type="text" inputmode="numeric" id="wsFactor" value="107"><span>%</span></div></div>
       </div>
@@ -319,6 +320,8 @@ footer a{color:var(--primary-2);font-weight:600}
 (function(){
 "use strict";
 var VERSIE = "1.1 (dec 2026)";
+/* Terugleververgoeding: vaste waarde, er is geen open bron om die automatisch op te halen. Werk waarde, peildatum en bron hier bij. */
+var TERUG = { waarde:0.0696, peil:"november 2023", bron:"gemiddelde van leveranciers, overgenomen uit de Rekentool duurzaam wonen" };
 
 /* =====================================================================
    CONFIGURATIE — consumentenprijzen incl. btw (afgeleid uit de Excel
@@ -998,6 +1001,8 @@ bouwMaatregelen();
 zetStandaardM2(true);
 zetStandaardAanwezig();
 document.getElementById("versie").textContent=VERSIE;
+document.getElementById("terug").value=TERUG.waarde.toLocaleString("nl-NL",{minimumFractionDigits:4,maximumFractionDigits:4});
+document.getElementById("terugHint").textContent="Vaste waarde, peildatum "+TERUG.peil+". Bron: "+TERUG.bron+". Wordt niet automatisch bijgewerkt; vul de vergoeding uit je eigen contract in. Terugleverkosten zijn niet meegeteld.";
 document.querySelectorAll("input[data-fmt]").forEach(formatteer);
 
 document.addEventListener("input", function(e){
