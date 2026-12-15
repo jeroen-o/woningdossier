@@ -2,6 +2,11 @@
 
 Ontstaan uit de oorspronkelijke README (28 november 2026). Nieuwste versie bovenaan. De huidige werking staat in [README.md](README.md); constanten van het waardemodel staan in `INDIC` in `index.html`.
 
+### 2.85.5
+- Korte links: `pandwise.nl/1234AB+12+A` opent het dossier en `pandwise.nl/woning-verduurzamen/1234AB+12` de rekenhulp (via een eigen 404-pagina).
+- Woning verduurzamen: de regel "Positief Wonen voert de dienst uit en stuurt de rekening…" is weg.
+- Woning verduurzamen: het dossierblok van de woningcheck (Street View, in één oogopslag, tegels, gegevens controleren en rapportknoppen) staat bovenaan voor hetzelfde adres.
+
 ### 2.85.4
 - Woning verduurzamen: formulier om direct een afspraak voor een gratis consult aan te vragen (e-mail aan info@positiefwonen.nl), met bedankmelding.
 - Woning verduurzamen: samenvatting te mailen, via WhatsApp te delen of te kopiëren, met een link naar de rekenhulp voor hetzelfde adres.

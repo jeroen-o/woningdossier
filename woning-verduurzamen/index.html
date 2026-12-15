@@ -180,6 +180,10 @@ footer a{color:var(--primary-2);font-weight:600}
   <!-- 0. Adres -->
   <div class="kaart sec" id="uitDossier" hidden></div>
   <div id="woningFoto" hidden></div>
+  <div id="dossierBlok" hidden style="margin:0 0 16px">
+    <p id="dossierLaad" class="hint" role="status" style="margin:0 0 8px">Woningdossier laden…</p>
+    <iframe id="dossierFrame" title="Woningdossier van PandWise voor dit adres" style="display:block;width:100%;height:0;border:0;border-radius:14px;background:#fff;box-shadow:0 1px 3px rgba(0,48,87,.08)" referrerpolicy="same-origin"></iframe>
+  </div>
   <div class="kaart sec" id="adresKaart">
     <h2><span class="nr">1</span>Adres opzoeken</h2>
     <form class="adres-rij" id="adresForm" autocomplete="off">
@@ -386,7 +390,6 @@ footer a{color:var(--primary-2);font-weight:600}
         <div class="hint">De knop opent je eigen e-mailprogramma met een ingevuld bericht aan <b>info@positiefwonen.nl</b>; je verstuurt het zelf. PandWise ontvangt of bewaart niets. Je gegevens gaan rechtstreeks naar Positief Wonen.</div>
       </form>
       <div class="acties"><a class="knop" style="text-decoration:none" href="https://positiefwonen.nl/" target="_blank" rel="noopener">Naar Positief Wonen ↗</a></div>
-      <div class="hint" style="margin-top:8px">Positief Wonen voert de dienst uit en stuurt de rekening. PandWise voert niets uit en geeft geen advies; prijs en voorwaarden hoor je van Positief Wonen.</div>
     </div>
     <div class="disclaimer" id="disclaimer">
       <p><strong>Let op: dit is een indicatie, geen offerte of advies.</strong> Prijzen, besparingen, subsidies en het energielabel zijn schattingen op basis van gemiddelden. Aan deze uitkomsten kunnen geen rechten worden ontleend.</p>
@@ -847,7 +850,7 @@ function printRapport(){
     '<div class="blok" style="margin-top:14px"><h2>Maandlasten en terugverdientijd in beeld</h2>'+grafiekHTML(R,280,400)+'</div>'+
     '<div class="blok" style="margin-top:14px"><h2>Energierekening en woning</h2><div class="kv"><div>Indicatief energielabel</div><div>'+lbox(R.huidigLabel)+' → '+lbox(R.nieuwLabel)+'</div>'+
     document.getElementById("energie").innerHTML+'</div></div>'+
-    '<div class="pw"><h3>Meer weten en een gratis consult</h3><p>PandWise werkt voor het verduurzamen samen met Positief Wonen. Positief Wonen kan alles voor je regelen: advies aan huis, begeleiding van de installatie en de aanvraag van subsidie, met één aanspreekpunt. Positief Wonen werkt ook voor diverse geldverstrekkers.</p><p><b>Direct starten - gratis consult.</b> Plan een gratis digitaal consult of maak een afspraak voor een huisbezoek.</p><span class="url">positiefwonen.nl</span><div class="kl">Positief Wonen voert de dienst uit en stuurt de rekening. PandWise voert niets uit en geeft geen advies.</div></div>'+
+    '<div class="pw"><h3>Meer weten en een gratis consult</h3><p>PandWise werkt voor het verduurzamen samen met Positief Wonen. Positief Wonen kan alles voor je regelen: advies aan huis, begeleiding van de installatie en de aanvraag van subsidie, met één aanspreekpunt. Positief Wonen werkt ook voor diverse geldverstrekkers.</p><p><b>Direct starten - gratis consult.</b> Plan een gratis digitaal consult of maak een afspraak voor een huisbezoek.</p><span class="url">positiefwonen.nl</span></div>'+
     '<div class="disc">'+document.getElementById("disclaimer").innerHTML+'</div>'+
     '<div class="eind"><span><b>PandWise</b> · pandwise.nl/woning-verduurzamen</span><span>Indicatie, geen offerte of advies · '+d+'</span></div></div>'+
     '<script>window.onload=function(){setTimeout(function(){window.print();},'+(svSrc?3500:400)+');};<\/script></body></html>';
@@ -1051,7 +1054,8 @@ var labelHandmatig=false;
 /* ---------- Foto van de woning: Street View (Google) en luchtfoto (PDOK) op het adrespunt ---------- */
 function toonFoto(lat, lon, adres, sv){
   var el=document.getElementById("woningFoto"); if(!el) return;
-  if(!(isFinite(lat)&&isFinite(lon))){ el.hidden=true; el.innerHTML=""; return; }
+  if(!(isFinite(lat)&&isFinite(lon))){ el.hidden=true; el.innerHTML=""; toonDossier(""); return; }
+  toonDossier(adres);
   var s=sv||{lat:lat,lon:lon,heading:null};
   var src="https://maps.google.com/maps?layer=c&cbll="+s.lat.toFixed(6)+","+s.lon.toFixed(6)+"&cbp=12,"+(s.heading!=null?s.heading:0)+",0,0,0&output=svembed";
   var dLat=0.00035, dLon=dLat/Math.cos(lat*Math.PI/180);
@@ -1061,6 +1065,19 @@ function toonFoto(lat, lon, adres, sv){
     '<div><img src="'+esc(lucht)+'" alt="Luchtfoto van '+esc(adres||"de woning")+'" loading="lazy" width="600" height="600"><i class="punt" aria-hidden="true"></i><span>Luchtfoto · PDOK</span></div></div>';
   el.hidden=false;
 }
+/* dossierblok uit de woningcheck (zelfde site) voor hetzelfde adres */
+function toonDossier(adres){
+  var blok=document.getElementById("dossierBlok"), fr=document.getElementById("dossierFrame"), foto=document.getElementById("woningFoto");
+  if(!adres){ blok.hidden=true; fr.removeAttribute("src"); fr.style.height="0"; foto.style.display=""; return; }
+  var src="/?embed=1&blok=kop#q="+encodeURIComponent(String(adres).replace(/,/g,""));
+  if(fr.dataset.src===src) return; fr.dataset.src=src; fr.style.height="0"; foto.style.display="";
+  document.getElementById("dossierLaad").hidden=false; blok.hidden=false; fr.src=src;
+}
+window.addEventListener("message", function(e){
+  var fr=document.getElementById("dossierFrame"); if(e.origin!==location.origin||e.source!==fr.contentWindow||!e.data||e.data.pandwise!=="hoogte") return;
+  var h=Math.max(0,Math.min(6000,+e.data.h||0)); if(!h) return;
+  fr.style.height=h+"px"; document.getElementById("dossierLaad").hidden=true; document.getElementById("woningFoto").style.display="none";
+});
 function toonInfo(html){ var el=document.getElementById("woninginfo"); el.innerHTML=html; el.classList.add("toon"); }
 function wi(k,v,s){ return '<div class="wi"><div class="k">'+k+'</div><div class="v">'+v+'</div>'+(s?'<div class="s">'+s+'</div>':'')+'</div>'; }
 function zetVeld(id, v){ var el=document.getElementById(id); if(el && v!=null && isFinite(v)){ el.value=fmt(Math.round(v),0); el.dataset.auto="0"; el.dataset.bron="3d"; } }

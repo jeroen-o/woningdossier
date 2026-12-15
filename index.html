@@ -815,6 +815,9 @@
   @media print{.voet{display:none!important}}
   .insluit pre{white-space:pre-wrap;word-break:break-all;background:#F3F6F9;border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:12.5px;margin:6px 0}
   body.embed header,body.embed .noembed{display:none!important}
+  body.alleenkop{background:transparent} body.alleenkop main{padding:0;margin:0;max-width:none}
+  body.alleenkop main>*:not(#result),body.alleenkop #result>.dwrap>*:not([id^="dossier-"]),body.alleenkop .voet,body.alleenkop .embedlink,body.alleenkop [data-naarduur],body.alleenkop .sprong,body.alleenkop .adv-balk{display:none!important}
+  body.alleenkop #result>.dwrap>[id^="dossier-"]{margin:0;box-shadow:none}
   .hulp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin-top:14px}.hulp-blok{display:block;padding:14px 16px;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;background:var(--white);text-decoration:none;color:inherit;transition:box-shadow .15s,transform .15s}.hulp-blok:hover,.hulp-blok:focus-visible{box-shadow:0 4px 14px rgba(0,48,87,.14);transform:translateY(-1px)}.hulp-blok b{display:block;color:var(--primary);font-size:16px;margin-bottom:4px}.hulp-blok span{display:block;font-size:14px;line-height:1.45;color:var(--muted,#5B6773)}
   .embedlink{display:none;text-align:center;font-size:13px;color:var(--muted,#5B6773);margin:18px 0 14px} body.embed .embedlink{display:block} .embedlink a{font-weight:700}
   ol.stappen{margin:0;padding-left:22px}
@@ -4571,7 +4574,7 @@ document.addEventListener('input',e=>{
 });
 
 bronReset();
-const MODEL_VERSIE = '2.85.4'; const MODEL_DATUM = '2026-12-01';
+const MODEL_VERSIE = '2.85.5'; const MODEL_DATUM = '2026-12-01';
 function maakDeelLink(adres, vraagprijs, status, datum) {
   const p=new URLSearchParams(); if(adres) p.set('q',adres); if(vraagprijs) p.set('vp',String(Math.round(vraagprijs))); if(status) p.set('st',status); if(datum) p.set('dt',datum);
   return location.pathname+'#'+p.toString(); }
@@ -4603,6 +4606,7 @@ function insluitCode(params,titel){ const basis=(location.origin&&location.origi
   return '<script src="'+att(new URL('embed.js',basis).href)+'" data-params="'+att(params)+'" data-titel="'+att(titel)+'" async></'+'script>\n<noscript><a href="https://pandwise.nl/">Woningcheck door PandWise</a></noscript>'; }
 /* ingesloten in een andere pagina: alleen werken als de bronvermelding (link naar pandwise.nl) er zichtbaar staat */
 (function(){ let ingesloten=false; try{ ingesloten=window.top!==window.self; }catch(e){ ingesloten=true; } if(!ingesloten) return;
+  try{ if(window.parent.location.origin===location.origin) return; }catch(e){}
   const d=document.createElement('div'); d.id='blPoort'; d.setAttribute('role','status'); d.style.cssText='position:fixed;inset:0;z-index:2147483000;background:#F3F6F9;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;font:16px/1.5 system-ui,Arial,sans-serif;color:#003057';
   const wacht='<p style="margin:0">Woningcheck laden…</p>', dicht='<div style="max-width:440px"><p style="margin:0 0 10px;font-weight:700;font-size:18px">Deze woningcheck is van PandWise</p><p style="margin:0 0 14px">Insluiten werkt alleen met de insluitcode van PandWise, met de zichtbare bronvermelding eronder.</p><p style="margin:0"><a href="https://pandwise.nl/" target="_blank" rel="noopener" style="display:inline-block;background:#003057;color:#fff;font-weight:700;text-decoration:none;padding:12px 18px;border-radius:10px">Open de woningcheck op pandwise.nl</a></p></div>';
   d.innerHTML=wacht; document.body.appendChild(d); let antwoord=false;
@@ -4619,6 +4623,9 @@ function insluitCode(params,titel){ const basis=(location.origin&&location.origi
   history.replaceState(null,'',location.pathname+location.hash);
 }catch(e){} })();
 (function(){ try{ const p=new URLSearchParams(location.search);
+  if(p.get('blok')==='kop'){ let eigen=false; try{ eigen=window.parent!==window&&window.parent.location.origin===location.origin; }catch(e){}
+    if(eigen){ document.body.classList.add('alleenkop'); let vorig=0; const meld=()=>{ const el=document.querySelector('#result [id^="dossier-"]'); const h=el?Math.ceil(el.getBoundingClientRect().bottom+window.scrollY)+16:0; if(h!==vorig){ vorig=h; window.parent.postMessage({pandwise:'hoogte',h:h},location.origin); } };
+      try{ new ResizeObserver(meld).observe(document.body); }catch(e){} setInterval(meld,800); } }
   if(p.get('embed')==='1'){ document.body.classList.add('embed'); const mr=document.querySelector('meta[name=robots]')||document.head.appendChild(Object.assign(document.createElement('meta'),{name:'robots'})); mr.content='noindex,follow'; }
   const pv=(k,max)=>(p.get(k)||'').slice(0,max||120), zet=(id,w)=>{ if($(id)&&w) $(id).value=w; };
   zet('avNaam',pv('adviseur',80)); zet('avBedrijf',pv('kantoor',80)); zet('avAdres',pv('adres',120)); zet('avKvk',pv('kvk',40));
