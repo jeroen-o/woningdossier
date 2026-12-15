@@ -8,8 +8,21 @@
 <link rel="canonical" href="https://pandwise.nl/woning-verduurzamen/">
 <meta property="og:type" content="website"><meta property="og:locale" content="nl_NL"><meta property="og:site_name" content="PandWise">
 <meta property="og:title" content="Woning verduurzamen: kosten, subsidie en besparing berekenen">
-<meta property="og:description" content="Bereken per maatregel de investering, ISDE-subsidie, besparing en maandlast van isolatie, warmtepomp en zonnepanelen.">
+<meta property="og:description" content="Bereken per maatregel de investering, ISDE-subsidie, besparing en maandlast van isolatie, warmtepomp en zonnepanelen. Gratis rekenhulp, geen advies.">
 <meta property="og:url" content="https://pandwise.nl/woning-verduurzamen/">
+<meta property="og:image" content="https://pandwise.nl/og-verduurzamen.jpg?v=1">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="PandWise: woning verduurzamen, wat kost het? Rekenhulp voor investering, subsidie, besparing en maandlast (fictief voorbeeld).">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Woning verduurzamen: kosten, subsidie en besparing berekenen">
+<meta name="twitter:description" content="Bereken per maatregel de investering, ISDE-subsidie, besparing en maandlast van isolatie, warmtepomp en zonnepanelen. Gratis rekenhulp, geen advies.">
+<meta name="twitter:image" content="https://pandwise.nl/og-verduurzamen.jpg?v=1">
+<meta name="theme-color" content="#003057">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Woning verduurzamen","url":"https://pandwise.nl/woning-verduurzamen/","applicationCategory":"FinanceApplication","operatingSystem":"Web","inLanguage":"nl","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"description":"Rekenhulp die per verduurzamingsmaatregel de investering, indicatieve ISDE-subsidie, besparing en maandlast toont. Indicatie, geen offerte en geen advies.","isPartOf":{"@type":"WebSite","name":"PandWise","url":"https://pandwise.nl/"},"dateModified":"2026-12-15"}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -310,7 +323,7 @@ footer a{color:var(--primary-2);font-weight:600}
     <div class="disclaimer" id="disclaimer">
       <p><strong>Let op: dit is een indicatie, geen offerte of advies.</strong> Prijzen, besparingen, subsidies en het energielabel zijn schattingen op basis van gemiddelden. Aan deze uitkomsten kunnen geen rechten worden ontleend.</p>
       <p>Het energielabel is puur indicatief en geldt alleen als alle gekozen maatregelen worden uitgevoerd. Het definitieve label wordt bepaald door een onafhankelijk EPA-adviseur.</p>
-      <p>Subsidie (ISDE): controleer de actuele bedragen en voorwaarden op rvo.nl/isde. Warmtefonds: de rente en het maximum hangen af van inkomen en voorwaarden; zie warmtefonds.nl.</p>
+      <p>Subsidie (ISDE): de bedragen voor isolatie en glas zijn die van RVO voor uitvoering in 2025 of later (stand december 2026); de bedragen voor de warmtepomp zijn richtbedragen. Het budget kan op raken en de regeling wijzigt per 1 januari 2027. Controleer de actuele bedragen en voorwaarden op rvo.nl/isde. Warmtefonds: de rente en het maximum hangen af van inkomen en voorwaarden; zie warmtefonds.nl.</p>
       <p>Woningwaarde: rekenkundige schatting op basis van de gemiddelde WOZ-waarde in de buurt (CBS), de prijsindex en de woonoppervlakte. Geen taxatie en niet bruikbaar als onderpandwaarde.</p>
     </div>
   </div>
@@ -359,11 +372,12 @@ var CFG = {
   zonMicro:  {4:4065.10,5:5081.38,6:5936.54,7:6389.64,8:6842.74,9:7295.83,10:8305.43,11:8758.53,12:9211.63,13:9664.72,14:10223.55,15:10676.65,16:11388.35,17:12100.13,18:12811.90,19:13523.67,20:14235.44,21:14947.21,22:15658.99,23:16370.76,24:17082.53,25:17794.30,26:18506.07,27:19217.85,28:19929.62,29:20641.39,30:21353.16},
   // ISDE-subsidie per m² bij 2 of meer maatregelen (bij 1 maatregel: 50%) en minimale oppervlakte
   isde: {
-    glas:  {perM2:46, min:8},
-    dak:   {perM2:30, min:20},
-    spouw: {perM2:8,  min:10},
-    bodem: {perM2:6,  min:20},
-    vloer: {perM2:11, min:20}
+    // RVO, "uitvoering in 2025 of later" (pagina gecontroleerd 2 december 2026); bedrag bij 2 of meer maatregelen = 2 x het enkele bedrag
+    glas:  {perM2:50,   min:3,  max:45},   // HR++ zonder nieuwe kozijnen: 25 per m2, alle glasmaatregelen samen max. 45 m2
+    dak:   {perM2:32.5, min:20, max:200},  // 16,25 per m2
+    spouw: {perM2:10.5, min:10, max:170},  // 5,25 per m2
+    bodem: {perM2:6,    min:20, max:130},  // 3 per m2
+    vloer: {perM2:11,   min:20, max:130}   // 5,50 per m2
   },
   // richtlijn besparing op het gas voor verwarming (cumulatief toegepast)
   besparing: { glasLeef:0.25, glasSlaap:0.20, dak:0.35, spouw:0.25, kruip:0.15, hybride:0.70 },
@@ -470,10 +484,13 @@ function bereken(){
   if(aan("dak")) cat++; if(aan("spouw")) cat++; if(aan("kruip")) cat++; if(aan("wp")) cat++;
   var isdeFactor = cat>=2 ? 1 : 0.5;
 
+  var isdeGebruikt={};
   function isolatie(id, naam, prijsKey, isdeKey, minKey){
     var opp=m2(id), w=document.getElementById("w_"+id), warn=[];
     var p=CFG.prijs[prijsKey], bruto = opp>0 ? p.start+opp*p.perM2 : 0;
-    var s=CFG.isde[isdeKey], sub = opp>=s.min ? opp*s.perM2*isdeFactor : 0;
+    var s=CFG.isde[isdeKey], vrij=Math.max(0,(s.max||1e9)-(isdeGebruikt[isdeKey]||0)), subOpp=Math.min(opp,vrij);
+    var sub = opp>=s.min ? subOpp*s.perM2*isdeFactor : 0;
+    if(opp>=s.min){ isdeGebruikt[isdeKey]=(isdeGebruikt[isdeKey]||0)+subOpp; if(subOpp<opp) warn.push("Subsidie over maximaal "+s.max+" m² ("+(isdeKey==="glas"?"alle glasmaatregelen samen":"per maatregel")+")."); }
     if(opp>0 && opp<s.min) warn.push("Onder de minimale oppervlakte voor subsidie ("+s.min+" m²).");
     if(opp>0 && opp<CFG.minUitvoering[minKey]) warn.push("Onder de minimale oppervlakte voor uitvoering ("+CFG.minUitvoering[minKey]+" m²); prijs mogelijk afwijkend.");
     w.textContent=warn.join(" ");
