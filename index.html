@@ -64,6 +64,16 @@
     "url": "https://pandwise.nl/kalender.html"
    },
    {
+    "@type": "WebApplication",
+    "name": "PandWise – Bezichtigingschecklist per adres",
+    "url": "https://pandwise.nl/bezichtiging.html"
+   },
+   {
+    "@type": "WebApplication",
+    "name": "PandWise – WOZ-waarde opzoeken",
+    "url": "https://pandwise.nl/woz-waarde.html"
+   },
+   {
     "@type": "WebPage",
     "name": "PandWise – Diensten via Fitrex",
     "url": "https://pandwise.nl/fitrex.html"
@@ -960,6 +970,8 @@
       <a class="hulp-blok" href="fotos.html"><b>Fotodossier</b><span>Leg je woning vast in foto's, met tijdstip en locatie per foto.</span></a>
       <a class="hulp-blok" href="woning-verduurzamen/"><b>Woning verduurzamen</b><span>Wat kosten isolatie, een warmtepomp en zonnepanelen, en wat leveren ze per maand op.</span></a>
       <a class="hulp-blok" href="mjop.html"><b>Onderhoudsplan (MJOP)</b><span>Welk onderhoud komt eraan, wat kost het en hoeveel zet je per maand opzij.</span></a>
+      <a class="hulp-blok" href="bezichtiging.html"><b>Bezichtigingschecklist</b><span>Waar let je op bij een bezichtiging, afgestemd op bouwjaar en woningtype.</span></a>
+      <a class="hulp-blok" href="woz-waarde.html"><b>WOZ-waarde opzoeken</b><span>Het verloop per jaar, per m² en naast het gemiddelde van de buurt.</span></a>
       <a class="hulp-blok" href="kalender.html"><b>Jaarkalender onderhoud</b><span>Klussen per maand, afvinken en in je eigen agenda zetten.</span></a>
       <a class="hulp-blok" href="herbouw.html"><b>Herbouwwaarde</b><span>Indicatie van wat herbouw van je woning kost, voor de opstalverzekering.</span></a>
       <a class="hulp-blok" href="inboedel.html"><b>Inboedelwaarde</b><span>Indicatie van de waarde van je inboedel met de puntenmethode.</span></a>
@@ -1025,6 +1037,8 @@
       <a href="fotos.html">Fotodossier</a>
       <a href="woning-verduurzamen/">Woning verduurzamen</a>
       <a href="mjop.html">Onderhoudsplan (MJOP)</a>
+      <a href="bezichtiging.html">Bezichtigingschecklist</a>
+      <a href="woz-waarde.html">WOZ-waarde opzoeken</a>
       <a href="kalender.html">Jaarkalender onderhoud</a>
       <a href="herbouw.html">Herbouwwaarde</a>
       <a href="inboedel.html">Inboedelwaarde</a>
@@ -1347,6 +1361,10 @@ async function wozOphalen(adr){
 function wozLoketLink(adr){
   if(!adr||!adr.postcode||!(adr.huis_nlt||adr.huisnummer)) return null;
   return 'https://www.wozwaardeloket.nl/?locatie='+encodeURIComponent(String(adr.postcode).replace(/\s+/g,'').toUpperCase()+' '+(adr.huis_nlt||adr.huisnummer));
+}
+function hulpLink(adr,pagina){
+  if(!adr||!adr.postcode||!adr.huisnummer) return '';
+  return pagina+'#pc='+encodeURIComponent(String(adr.postcode).replace(/\s+/g,'').toUpperCase())+'&hn='+encodeURIComponent(adr.huisnummer)+'&tv='+encodeURIComponent(String((adr.huisletter||'')+(adr.huisnummertoevoeging||'')));
 }
 function bagViewerLink(adr){
   // Formaat zoals de BAG Viewer het zelf toont: ?searchQuery=3825bg+38&objectId=<nummeraanduiding>&theme=BRT+Achtergrond&geometry.x=..&geometry.y=..&zoomlevel=15
@@ -2962,6 +2980,8 @@ function marktKnoppen(adr,cls){
     pl?L('https://www.funda.nl/zoeken/koop?selected_area='+encodeURIComponent('["'+pl.toLowerCase().replace(/\s+/g,'-')+'"]'),'Bekijk het aanbod op Funda in '+esc(pl)):'',
     L('https://www.kadaster.nl/producten/woning/koopsominformatie','Kadaster koopsominformatie (betaald)'),
     L(wozLoketLink(adr),'Open WOZ-waardeloket'),
+    L(hulpLink(adr,'woz-waarde.html'),'WOZ-verloop naast de buurt'),
+    L(hulpLink(adr,'bezichtiging.html'),'Bezichtigingschecklist voor dit adres'),
     L(bagViewerLink(adr),'Open BAG Viewer'),
     adr.weergavenaam?L('https://www.kadastralekaart.com/adres/'+encodeURIComponent((adr.weergavenaam||'').replace(/,.*/,'')),'Kadastralekaart.com'):''
   ].filter(Boolean).join('');
@@ -4500,7 +4520,7 @@ document.addEventListener('input',e=>{
 });
 
 bronReset();
-const MODEL_VERSIE = '2.84.5'; const MODEL_DATUM = '2026-12-01';
+const MODEL_VERSIE = '2.85.0'; const MODEL_DATUM = '2026-12-01';
 function maakDeelLink(adres, vraagprijs, status, datum) {
   const p=new URLSearchParams(); if(adres) p.set('q',adres); if(vraagprijs) p.set('vp',String(Math.round(vraagprijs))); if(status) p.set('st',status); if(datum) p.set('dt',datum);
   return location.pathname+'#'+p.toString(); }

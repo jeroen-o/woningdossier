@@ -2,6 +2,11 @@
 
 Ontstaan uit de oorspronkelijke README (28 november 2026). Nieuwste versie bovenaan. De huidige werking staat in [README.md](README.md); constanten van het waardemodel staan in `INDIC` in `index.html`.
 
+### 2.85.0
+- Nieuwe pagina: bezichtigingschecklist per adres, afgestemd op bouwjaar en woningtype.
+- Nieuwe pagina: WOZ-waarde opzoeken, met verloop per jaar en vergelijking met buurt, gemeente en Nederland (CBS).
+- Dossier: links naar beide pagina's met het adres al ingevuld.
+
 ### 2.84.5
 - Woning verduurzamen: Street View en luchtfoto groot in het rapport.
 
