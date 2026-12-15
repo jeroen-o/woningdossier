@@ -2,6 +2,9 @@
 
 Ontstaan uit de oorspronkelijke README (28 november 2026). Nieuwste versie bovenaan. De huidige werking staat in [README.md](README.md); constanten van het waardemodel staan in `INDIC` in `index.html`.
 
+### 2.84.1 – Woning verduurzamen: blokken onder elkaar
+- De invoer en de uitkomst staan onder elkaar in één kolom, even breed als de woningcheck.
+
 ### 2.84.0 – Woning verduurzamen op een eigen pagina
 - De rekenhulp staat nu op pandwise.nl/woning-verduurzamen en niet meer onder het dossier. Zonder dossier zoek je er zelf een adres op.
 - Knop "Woning verduurzamen" in de knoppenrij van het dossier en in het hoofdmenu; die opent de pagina met woningtype, bouwjaar, label, oppervlakten en de indicatieve woningwaarde (staat goed binnen en buiten) al ingevuld. De gegevens staan na het # in de link en gaan niet naar een server.
