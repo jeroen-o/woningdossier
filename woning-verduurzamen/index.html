@@ -15,6 +15,12 @@
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 [hidden]{display:none!important}
+.wfoto{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:10px;margin:0 0 12px}
+.wfoto>div{position:relative;height:300px;border-radius:10px;overflow:hidden;background:#E9EEF3}
+.wfoto iframe,.wfoto img{width:100%;height:100%;border:0;display:block;object-fit:cover}
+.wfoto span{position:absolute;left:8px;bottom:8px;background:rgba(0,48,87,.85);color:#fff;font-size:12px;font-weight:600;padding:4px 8px;border-radius:5px}
+.wfoto .punt{position:absolute;left:50%;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:#E5A138;border:2px solid #fff;box-shadow:0 0 0 2px rgba(0,48,87,.6);padding:0}
+@media (max-width:700px){.wfoto{grid-template-columns:minmax(0,1fr)}.wfoto>div{height:220px}}
 :root{
   --primary:#003057; --primary-2:#0A4A80; --accent:#E5A138; --accent-d:#c98a26;
   --bg:#F3F6F9; --tekst:#1F2933; --tekst-l:#5B6773; --rand:#DDE4EB; --wit:#fff;
@@ -139,6 +145,7 @@ footer a{color:var(--primary-2);font-weight:600}
 <section>
   <!-- 0. Adres -->
   <div class="kaart sec" id="uitDossier" hidden></div>
+  <div id="woningFoto" hidden></div>
   <div class="kaart sec" id="adresKaart">
     <h2><span class="nr">1</span>Adres opzoeken</h2>
     <form class="adres-rij" id="adresForm" autocomplete="off">
@@ -201,7 +208,7 @@ footer a{color:var(--primary-2);font-weight:600}
         <div class="eenheid euro"><span>€</span><input type="text" inputmode="decimal" id="pStroom" data-fmt="4" value="0,3949"></div></div>
       <div class="veld"><label for="pGas">Gasprijs per m³</label>
         <div class="eenheid euro"><span>€</span><input type="text" inputmode="decimal" id="pGas" data-fmt="4" value="1,3872"></div></div>
-      <div class="veld" style="grid-column:1/-1"><div class="hint" id="tariefHint">Standaardtarieven: gemiddelde variabele tarieven van leveranciers per november 2023. Vervang ze door de actuele tarieven van de klant.</div></div>
+      <div class="veld" style="grid-column:1/-1"><div class="hint" id="tariefHint">Standaardtarieven: gemiddelde variabele tarieven van leveranciers per november 2023. Vervang ze door de actuele tarieven van de klant. <a href="https://www.cbs.nl/nl-nl/cijfers/detail/85592NED" target="_blank" rel="noopener">Bekijk de tarieven bij het CBS ↗</a></div></div>
     </div>
     <div class="acties"><button type="button" class="knop" id="printBoven">Rapport afdrukken</button></div>
   </div>
@@ -844,6 +851,19 @@ function schatWaarde(d, eigenM2, lat, lon){
 }
 
 var labelHandmatig=false;
+/* ---------- Foto van de woning: Street View (Google) en luchtfoto (PDOK) op het adrespunt ---------- */
+function toonFoto(lat, lon, adres, sv){
+  var el=document.getElementById("woningFoto"); if(!el) return;
+  if(!(isFinite(lat)&&isFinite(lon))){ el.hidden=true; el.innerHTML=""; return; }
+  var s=sv||{lat:lat,lon:lon,heading:null};
+  var src="https://maps.google.com/maps?layer=c&cbll="+s.lat.toFixed(6)+","+s.lon.toFixed(6)+"&cbp=12,"+(s.heading!=null?s.heading:0)+",0,0,0&output=svembed";
+  var dLat=0.00035, dLon=dLat/Math.cos(lat*Math.PI/180);
+  var lucht="https://service.pdok.nl/hwh/luchtfotorgb/wms/v1_0?service=WMS&version=1.3.0&request=GetMap&layers=Actueel_orthoHR&styles=&crs=EPSG:4326&bbox="+
+    [lat-dLat,lon-dLon,lat+dLat,lon+dLon].map(function(x){return x.toFixed(7);}).join(",")+"&width=600&height=600&format=image/jpeg";
+  el.innerHTML='<div class="wfoto"><div><iframe src="'+esc(src)+'" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Street View van '+esc(adres||"de woning")+'" allowfullscreen></iframe><span>Street View · Google</span></div>'+
+    '<div><img src="'+esc(lucht)+'" alt="Luchtfoto van '+esc(adres||"de woning")+'" loading="lazy" width="600" height="600"><i class="punt" aria-hidden="true"></i><span>Luchtfoto · PDOK</span></div></div>';
+  el.hidden=false;
+}
 function toonInfo(html){ var el=document.getElementById("woninginfo"); el.innerHTML=html; el.classList.add("toon"); }
 function wi(k,v,s){ return '<div class="wi"><div class="k">'+k+'</div><div class="v">'+v+'</div>'+(s?'<div class="s">'+s+'</div>':'')+'</div>'; }
 function zetVeld(id, v){ var el=document.getElementById(id); if(el && v!=null && isFinite(v)){ el.value=fmt(Math.round(v),0); el.dataset.auto="0"; el.dataset.bron="3d"; } }
@@ -942,6 +962,7 @@ function toonResultaat(r){
     '</div><div class="hint">Bronnen: Kadaster (BAG) via PDOK en 3D BAG (TU Delft). Het woningtype is afgeleid uit de pandvorm en kan afwijken; pas het zo nodig aan.</div>';
   toonInfo(html);
   bereken();
+  (function(){ var mm=/POINT\(([-\d.]+) ([-\d.]+)\)/.exec(d.centroide_ll||""); if(mm) toonFoto(+mm[2],+mm[1],r.adres,null); })();
   var m=/POINT\(([-\d.]+) ([-\d.]+)\)/.exec(d.centroide_ll||"");
   if(!(v.gebruiksdoel && !/woonfunctie/.test(v.gebruiksdoel))) schatWaarde(d, v.oppervlakte, m?+m[2]:null, m?+m[1]:null);
   else document.getElementById("waardeInfo").innerHTML="";
@@ -1025,9 +1046,10 @@ var tariefHandmatig=false;
     var per=periodeTekst(String(r.Perioden).trim());
     var tekst="Standaardtarieven: gemiddeld variabel leveringstarief plus energiebelasting, incl. btw, "+per+" (CBS). ";
     var h=document.getElementById("tariefHint");
-    if(tariefHandmatig){ h.textContent=tekst+"Niet ingevuld omdat je de tarieven zelf hebt aangepast: € "+fmt(stroom,4)+" per kWh en € "+fmt(gas,4)+" per m³."; return; }
+    var cbs=' <a href="https://www.cbs.nl/nl-nl/cijfers/detail/85592NED" target="_blank" rel="noopener">Bekijk de tarieven bij het CBS ↗</a>';
+    if(tariefHandmatig){ h.innerHTML=esc(tekst+"Niet ingevuld omdat je de tarieven zelf hebt aangepast: € "+fmt(stroom,4)+" per kWh en € "+fmt(gas,4)+" per m³.")+cbs; return; }
     document.getElementById("pStroom").value=fmt(stroom,4); document.getElementById("pGas").value=fmt(gas,4);
-    h.textContent=tekst+"Vervang ze door de tarieven uit je eigen contract.";
+    h.innerHTML=esc(tekst+"Vervang ze door de tarieven uit je eigen contract.")+cbs;
     bereken();
   }).catch(function(){});
 })();
@@ -1048,7 +1070,8 @@ var tariefHandmatig=false;
   var u=document.getElementById("uitDossier"), a=document.getElementById("adresKaart");
   u.innerHTML='<h2>Gegevens uit het dossier</h2><p style="margin:0 0 6px"><strong>'+esc(g("adres"))+'</strong></p><div class="hint">Woningtype, bouwjaar, energielabel, oppervlakten en woningwaarde zijn overgenomen uit het PandWise-dossier. Vul alleen het verbruik, de maatregelen en de financiering aan.</div>'+meld+'<div class="links"><button type="button" class="knop sec klein" id="anderAdres">Ander adres opzoeken</button></div>';
   u.hidden=false; a.hidden=true;
-  document.getElementById("anderAdres").addEventListener("click", function(){ a.hidden=false; u.hidden=true; labelHandmatig=false; waardeHandmatig=false; });
+  if(n("lat")!=null&&n("lon")!=null) toonFoto(n("lat"),n("lon"),g("adres"),(n("svlat")!=null&&n("svlon")!=null)?{lat:n("svlat"),lon:n("svlon"),heading:n("svh")}:null);
+  document.getElementById("anderAdres").addEventListener("click", function(){ a.hidden=false; u.hidden=true; labelHandmatig=false; waardeHandmatig=false; toonFoto(NaN,NaN); });
 })();
 bereken();
 })();
