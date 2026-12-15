@@ -201,7 +201,7 @@ footer a{color:var(--primary-2);font-weight:600}
         <div class="eenheid euro"><span>€</span><input type="text" inputmode="decimal" id="pStroom" data-fmt="4" value="0,3949"></div></div>
       <div class="veld"><label for="pGas">Gasprijs per m³</label>
         <div class="eenheid euro"><span>€</span><input type="text" inputmode="decimal" id="pGas" data-fmt="4" value="1,3872"></div></div>
-      <div class="veld" style="grid-column:1/-1"><div class="hint">Standaardtarieven: gemiddelde variabele tarieven van leveranciers per november 2023. Vervang ze door de actuele tarieven van de klant.</div></div>
+      <div class="veld" style="grid-column:1/-1"><div class="hint" id="tariefHint">Standaardtarieven: gemiddelde variabele tarieven van leveranciers per november 2023. Vervang ze door de actuele tarieven van de klant.</div></div>
     </div>
     <div class="acties"><button type="button" class="knop" id="printBoven">Rapport afdrukken</button></div>
   </div>
@@ -1007,6 +1007,31 @@ document.getElementById("gemiddeld").addEventListener("click", function(){
 zetGemiddeld();
 document.getElementById("print").addEventListener("click", printRapport);
 document.getElementById("printBoven").addEventListener("click", printRapport);
+/* ---------- Actuele energietarieven (CBS StatLine 85592NED, maandelijks): variabel leveringstarief + energiebelasting (+ ODE), incl. btw.
+   Lukt het ophalen niet, dan blijven de vaste standaardtarieven staan. ---------- */
+var tariefHandmatig=false;
+["pStroom","pGas"].forEach(function(id){ document.getElementById(id).addEventListener("input", function(){ tariefHandmatig=true; }); });
+(function(){
+  var jr=new Date().getFullYear();
+  var url="https://opendata.cbs.nl/ODataApi/odata/85592NED/TypedDataSet?$format=json&$select=Perioden,VariabelLeveringstariefContractprijs_3,OpslagDuurzameEnergieODE_5,Energiebelasting_6,VariabelLeveringstariefContractprijs_9,OpslagDuurzameEnergieODE_13,Energiebelasting_14&$filter="+
+    encodeURIComponent("Btw eq 'A048944' and (substringof('"+jr+"MM',Perioden) or substringof('"+(jr-1)+"MM',Perioden))");
+  haalJSON(url, 10000).then(function(j){
+    var r=(j.value||[]).filter(function(x){ return x.VariabelLeveringstariefContractprijs_3>0 && x.VariabelLeveringstariefContractprijs_9>0; })
+      .sort(function(a,b){ return a.Perioden<b.Perioden?-1:1; }).pop();
+    if(!r) return;
+    var gas=r.VariabelLeveringstariefContractprijs_3+(r.OpslagDuurzameEnergieODE_5||0)+(r.Energiebelasting_6||0);
+    var stroom=r.VariabelLeveringstariefContractprijs_9+(r.OpslagDuurzameEnergieODE_13||0)+(r.Energiebelasting_14||0);
+    if(!(gas>0.3&&gas<6&&stroom>0.05&&stroom<2)) return;
+    var per=periodeTekst(String(r.Perioden).trim());
+    var tekst="Standaardtarieven: gemiddeld variabel leveringstarief plus energiebelasting, incl. btw, "+per+" (CBS). ";
+    var h=document.getElementById("tariefHint");
+    if(tariefHandmatig){ h.textContent=tekst+"Niet ingevuld omdat je de tarieven zelf hebt aangepast: € "+fmt(stroom,4)+" per kWh en € "+fmt(gas,4)+" per m³."; return; }
+    document.getElementById("pStroom").value=fmt(stroom,4); document.getElementById("pGas").value=fmt(gas,4);
+    h.textContent=tekst+"Vervang ze door de tarieven uit je eigen contract.";
+    bereken();
+  }).catch(function(){});
+})();
+
 /* ---------- Voorinvullen vanuit het PandWise-dossier (gegevens staan na # en gaan niet naar een server) ---------- */
 (function(){
   var P; try{ P=new URLSearchParams(location.hash.replace(/^#/,"")); }catch(e){ return; }

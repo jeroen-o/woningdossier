@@ -2,8 +2,9 @@
 
 Ontstaan uit de oorspronkelijke README (28 november 2026). Nieuwste versie bovenaan. De huidige werking staat in [README.md](README.md); constanten van het waardemodel staan in `INDIC` in `index.html`.
 
-### 2.84.2 – Woning verduurzamen: knop Rapport afdrukken
+### 2.84.2 – Woning verduurzamen: actuele tarieven en knop Rapport afdrukken
 - Extra knop "Rapport afdrukken" onder het blok Energieverbruik en tarieven.
+- De stroom- en gasprijs worden bij het openen opgehaald uit de maandcijfers van het CBS (gemiddeld variabel leveringstarief plus energiebelasting, incl. btw). Lukt dat niet, dan blijven de vaste standaardtarieven staan.
 
 ### 2.84.1 – Woning verduurzamen: blokken onder elkaar
 - De invoer en de uitkomst staan onder elkaar in één kolom, even breed als de woningcheck.
