@@ -2,6 +2,11 @@
 
 Ontstaan uit de oorspronkelijke README (28 november 2026). Nieuwste versie bovenaan. De huidige werking staat in [README.md](README.md); constanten van het waardemodel staan in `INDIC` in `index.html`.
 
+### 2.82.0 – Grondvlak, dak en buitengevel
+- Nieuwe tegels in het dossier uit 3D BAG: grondvlak, dakoppervlak (schuin en plat) en buitengevel inclusief ramen; bij meerdere adressen in het pand staat erbij dat het om het hele pand gaat.
+- Bij het woningtype staat waarop de herkenning rust (aangrenzende panden en adressen in het pand).
+- Melding onder de tegels als het adres volgens de BAG geen woonfunctie heeft.
+
 ### 2.81.2 – Postcode met spatie in het rapport
 - Het adres staat overal met een spatie in de postcode (8012 EE): in het rapport, het voorblad, de brieven en gedeelde teksten.
 
