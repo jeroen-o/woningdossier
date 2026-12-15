@@ -2,6 +2,9 @@
 
 Ontstaan uit de oorspronkelijke README (28 november 2026). Nieuwste versie bovenaan. De huidige werking staat in [README.md](README.md); constanten van het waardemodel staan in `INDIC` in `index.html`.
 
+### 2.85.3
+- Logo met icoon in de rapporten van de woningcheck en de hulppagina's, in losse blokafdrukken en in de voettekst.
+
 ### 2.85.2
 - Logo: het PandWise-icoon met woordmerk (Pand wit, Wise in accentkleur) staat in de kop van de woningcheck, Woning verduurzamen en de hulppagina's.
 - Dossier: bouwlagen, daktype, grondvlak, dak, buitengevel en inhoud zijn aan te passen bij "Aangepaste woningdata".
