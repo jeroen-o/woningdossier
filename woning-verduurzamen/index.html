@@ -1,0 +1,1030 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Woning verduurzamen: kosten, subsidie en besparing berekenen | PandWise</title>
+<meta name="description" content="Bereken per maatregel de investering, ISDE-subsidie, besparing en maandlast van isolatie, warmtepomp en zonnepanelen. Gratis rekenhulp, geen advies.">
+<link rel="canonical" href="https://pandwise.nl/woning-verduurzamen/">
+<meta property="og:type" content="website"><meta property="og:locale" content="nl_NL"><meta property="og:site_name" content="PandWise">
+<meta property="og:title" content="Woning verduurzamen: kosten, subsidie en besparing berekenen">
+<meta property="og:description" content="Bereken per maatregel de investering, ISDE-subsidie, besparing en maandlast van isolatie, warmtepomp en zonnepanelen.">
+<meta property="og:url" content="https://pandwise.nl/woning-verduurzamen/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Woning verduurzamen","url":"https://pandwise.nl/woning-verduurzamen/","applicationCategory":"FinanceApplication","operatingSystem":"Web","inLanguage":"nl","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"description":"Rekenhulp die per verduurzamingsmaatregel de investering, indicatieve ISDE-subsidie, besparing en maandlast toont. Indicatie, geen offerte en geen advies.","isPartOf":{"@type":"WebSite","name":"PandWise","url":"https://pandwise.nl/"},"dateModified":"2026-12-15"}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+[hidden]{display:none!important}
+:root{
+  --primary:#003057; --primary-2:#0A4A80; --accent:#E5A138; --accent-d:#c98a26;
+  --bg:#F3F6F9; --tekst:#1F2933; --tekst-l:#5B6773; --rand:#DDE4EB; --wit:#fff;
+  --ok:#1E7B3A; --ok-bg:#EAF6EE; --warn:#B26A00; --warn-bg:#FFF6E5; --rood:#B3261E; --err-bg:#FCEEEC; --info:#2F6FB5; --info-bg:#EAF2FB;
+  --head:"Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --font:"DM Sans", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --radius:12px; --shadow:0 1px 2px rgba(0,48,87,.06),0 6px 20px rgba(0,48,87,.06);
+  /* aliassen voor bestaande regels */
+  --groen:var(--ok); --groen-d:var(--ok); --groen-l:var(--ok-bg); --oranje:var(--accent); --oranje-l:var(--warn-bg);
+  --navy:var(--primary); --vlak:var(--bg);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:var(--font);color:var(--tekst);background:var(--vlak);font-size:15px;line-height:1.45}
+header{background:linear-gradient(135deg,#003057 0%,#0A4A80 100%);color:#fff}
+.hwrap{max-width:1240px;margin:0 auto;padding:26px 16px 22px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.logo svg{height:54px;width:auto;display:block}
+header h1{font-family:var(--head);font-size:28px;margin:0;font-weight:800;letter-spacing:-.01em;line-height:1.1}
+header p{margin:6px 0 0;font-size:14px;opacity:.85}
+.hwrap > div{flex:1 1 420px;min-width:0}
+.apiknop{flex:none;display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:999px;border:1.5px solid rgba(255,255,255,.55);color:#fff;text-decoration:none;font:700 14px var(--head)}
+.apiknop:hover{background:rgba(255,255,255,.12)}
+main{max-width:1240px;margin:0 auto;padding:16px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:16px;align-items:start}
+@media (max-width:900px){main{grid-template-columns:minmax(0,1fr)}}
+.kaart{background:var(--wit);border:1px solid var(--rand);border-radius:var(--radius);padding:18px 20px;margin-bottom:18px;box-shadow:var(--shadow)}
+.kaart.sec{border-left:5px solid var(--primary)}
+.kaart h2{font-family:var(--head);font-size:17px;font-weight:800;margin:0 0 12px;color:var(--primary);display:flex;align-items:center;gap:8px}
+.kaart h2 .nr{background:var(--primary);color:#fff;border-radius:50%;width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;font-size:13px;flex:none}
+.rij{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px}
+@media (max-width:480px){.rij{grid-template-columns:1fr}}
+label{display:block;font-size:13px;font-weight:600;margin-bottom:3px}
+.veld{min-width:0}
+input[type=text],input[type=number],select{width:100%;padding:8px 10px;border:1px solid var(--rand);border-radius:7px;font:inherit;font-size:14px;background:#fff;color:var(--tekst)}
+input:focus,select:focus{outline:2px solid var(--primary-2);outline-offset:0;border-color:var(--primary-2)}
+.eenheid{position:relative}
+.eenheid input{padding-right:46px}
+.eenheid span{position:absolute;right:10px;top:50%;transform:translateY(-50%);font-size:12px;color:var(--tekst-l);pointer-events:none}
+.eenheid.euro input{padding-left:24px;padding-right:10px}
+.eenheid.euro span{left:10px;right:auto}
+.hint{font-size:12px;color:var(--tekst-l);margin-top:3px}
+.knop{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;border:2px solid var(--primary);border-radius:8px;padding:8px 16px;font:inherit;font-weight:700;font-size:14px;cursor:pointer;background:var(--primary);color:#fff}
+.knop:disabled{opacity:.6;cursor:wait}
+.knop:hover{filter:brightness(.95)}
+.knop.sec{background:#fff;color:var(--primary);border:2px solid var(--primary-2)}
+.knop.klein{min-height:32px;padding:4px 10px;font-size:12px}
+/* maatregelen */
+.mt{border:1px solid var(--rand);border-radius:8px;padding:10px 12px;margin-bottom:8px}
+.mt.aan{border-color:var(--primary-2);background:#f7fafc;border-left:4px solid var(--ok)}
+.mt-kop{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.mt-kop input[type=checkbox]{width:18px;height:18px;accent-color:var(--primary);flex:none}
+.mt-kop strong{flex:1;min-width:140px;font-size:14px}
+.badge{font-size:12px;padding:2px 8px;border-radius:20px;background:#fff;border:1px solid var(--rand);color:var(--tekst-l);white-space:nowrap}
+.badge.niet{border-color:var(--accent);color:var(--warn);background:var(--warn-bg)}
+.badge.bron{border-color:var(--info);color:var(--info);background:var(--info-bg)}
+.mt-body{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;margin-top:8px}
+.mt:not(.aan) .mt-body{display:none}
+@media (max-width:480px){.mt-body{grid-template-columns:1fr}}
+.waarsch{color:var(--warn);font-size:12px;grid-column:1/-1}
+details.inst summary{cursor:pointer;font-weight:700;color:var(--navy)}
+details.inst .rij{margin-top:10px}
+/* resultaten */
+.sticky{position:sticky;top:12px}
+@media (max-width:900px){.sticky{position:static}}
+.tegels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.tegel{border-radius:8px;padding:12px;background:var(--vlak);border:1px solid var(--rand)}
+.tegel .lbl{font-size:12px;color:var(--tekst-l);font-weight:600}
+.tegel .val{font-family:var(--head);font-size:22px;font-weight:800;color:var(--primary);margin-top:2px;font-variant-numeric:tabular-nums}
+.tegel.pos{background:var(--groen-l);border-color:var(--groen)}
+.tegel.pos .val{color:var(--ok)}
+.tegel.neg{background:#fdecea;border-color:#f3b9b4}
+.tegel.neg .val{color:var(--rood)}
+.label-pijl{display:flex;align-items:center;gap:8px}
+.lbox{display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:28px;padding:0 8px;border-radius:4px;color:#fff;font-weight:800;font-size:16px}
+.tabelwrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--rand);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+th:first-child,td:first-child{text-align:left;white-space:normal}
+thead th{background:var(--navy);color:#fff;font-weight:600;font-size:12px}
+tfoot td{font-weight:800;border-top:2px solid var(--navy);border-bottom:0}
+.sub{display:block;font-size:12px;color:var(--tekst-l);font-weight:400}
+.kv{display:grid;grid-template-columns:1fr auto;gap:4px 12px;font-size:14px}
+.kv div:nth-child(even){text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.kv .tot{border-top:1px solid var(--rand);padding-top:4px}
+.disclaimer{font-size:12px;color:var(--tekst-l);background:var(--warn-bg);border-left:4px solid var(--accent);padding:10px 12px;border-radius:6px}
+.disclaimer p{margin:0 0 6px}
+.disclaimer p:last-child{margin:0}
+.acties{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.adres-rij{display:grid;grid-template-columns:1.2fr .8fr .8fr auto;gap:10px;align-items:end}
+@media (max-width:560px){.adres-rij{grid-template-columns:1fr 1fr}.adres-rij .knop{grid-column:1/-1}}
+.woninginfo{margin-top:14px;display:none}
+.woninginfo.toon{display:block}
+.wi-kop{font-family:var(--head);font-weight:800;font-size:16px;color:var(--primary);margin-bottom:8px}
+.wi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.wi{background:var(--bg);border:1px solid var(--rand);border-radius:8px;padding:8px 10px}
+.wi .k{font-size:12px;color:var(--tekst-l);font-weight:600;text-transform:uppercase;letter-spacing:.03em}
+.wi .v{font-weight:700;font-size:15px;margin-top:2px}
+.wi .s{font-size:12px;color:var(--tekst-l)}
+.melding{font-size:13px;border-radius:8px;padding:8px 12px;margin-top:10px}
+.melding.info{background:var(--info-bg);color:#1d4f86}
+.melding.warn{background:var(--warn-bg);color:var(--warn)}
+.melding.err{background:var(--err-bg);color:var(--rood)}
+.links{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.links a{font-size:13px;font-weight:600;color:var(--primary-2)}
+.eyebrow{font-family:var(--head);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+footer{max-width:1240px;margin:0 auto;padding:0 16px 24px;font-size:12px;color:var(--tekst-l)}
+footer a{color:var(--primary-2);font-weight:600}
+</style>
+</head>
+<body>
+<header>
+  <div class="hwrap">
+    <div>
+      <div class="eyebrow">PandWise</div>
+      <h1>Woning verduurzamen</h1>
+      <p>Vul een adres in: de woninggegevens komen uit de openbare registers (BAG en 3D BAG). Daarna zie je per maatregel de investering, subsidie, besparing en maandlasten. In samenwerking met <a href="https://positiefwonen.nl/" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">Positief Wonen</a>.</p>
+    </div>
+    <a class="apiknop" href="../">← Naar de woningcheck</a>
+  </div>
+</header>
+
+<main>
+<section>
+  <!-- 0. Adres -->
+  <div class="kaart sec" id="uitDossier" hidden></div>
+  <div class="kaart sec" id="adresKaart">
+    <h2><span class="nr">1</span>Adres opzoeken</h2>
+    <form class="adres-rij" id="adresForm" autocomplete="off">
+      <div class="veld"><label for="aPc">Postcode</label><input type="text" id="aPc" placeholder="1234 AB" maxlength="7"></div>
+      <div class="veld"><label for="aHn">Huisnummer</label><input type="text" inputmode="numeric" id="aHn" placeholder="12"></div>
+      <div class="veld"><label for="aTv">Toevoeging</label><input type="text" id="aTv" placeholder="A / bis"></div>
+      <button type="submit" class="knop" id="aZoek">Zoek woning</button>
+    </form>
+    <div id="aKeuze"></div>
+    <div class="woninginfo" id="woninginfo"></div>
+  </div>
+
+  <!-- 1. Woning -->
+  <div class="kaart">
+    <h2><span class="nr">2</span>Woning</h2>
+    <div class="rij">
+      <div class="veld"><label for="type">Type woning</label>
+        <select id="type">
+          <option value="tussen">Tussenwoning</option>
+          <option value="hoek" selected>Hoekwoning / 2-onder-1-kap</option>
+          <option value="geschakeld">Geschakelde woning</option>
+          <option value="vrijstaand">Vrijstaande woning</option>
+        </select></div>
+      <div class="veld"><label for="bouwjaar">Bouwjaar</label>
+        <input type="text" inputmode="numeric" id="bouwjaar" value="1965"></div>
+      <div class="veld"><label for="label">Huidig energielabel</label>
+        <select id="label">
+          <option>G</option><option>F</option><option selected>E</option><option>D</option><option>C</option><option>B</option><option>A</option>
+        </select>
+        <div class="hint" id="labelHint">Te controleren op ep-online.nl</div></div>
+      <div class="veld"><label for="waarde">Indicatieve woningwaarde</label>
+        <div class="eenheid euro"><span>€</span><input type="text" inputmode="decimal" id="waarde" data-fmt="0" value="400.000"></div></div>
+      <div class="veld" style="grid-column:1/-1" id="waardeInfo"></div>
+    </div>
+  </div>
+
+  <!-- 2. Verbruik -->
+  <div class="kaart">
+    <h2><span class="nr">3</span>Energieverbruik en tarieven</h2>
+    <div class="rij">
+      <div class="veld"><label for="bewoners">Aantal bewoners</label>
+        <select id="bewoners">
+          <option value="1">1 persoon</option>
+          <option value="2">2 personen</option>
+          <option value="3" selected>3 personen</option>
+          <option value="4">4 personen</option>
+          <option value="5">5 personen</option>
+          <option value="6">6 of meer personen</option>
+        </select></div>
+      <div class="veld"><label>&nbsp;</label><div class="hint" id="gemHint" style="margin-top:8px"></div></div>
+      <div class="veld"><label for="stroom">Stroomverbruik per jaar</label>
+        <div class="eenheid"><input type="text" inputmode="numeric" id="stroom" data-fmt="0" value="3.500"><span>kWh</span></div></div>
+      <div class="veld"><label for="gas">Gasverbruik per jaar</label>
+        <div class="eenheid"><input type="text" inputmode="numeric" id="gas" data-fmt="0" value="1.500"><span>m³</span></div></div>
+      <div class="veld" style="grid-column:1/-1">
+        <button type="button" class="knop sec klein" id="gemiddeld" style="display:none">Gebruik weer het gemiddelde verbruik</button>
+        <div class="hint">Zolang je het verbruik niet zelf invult, vult de tool het gemiddelde verbruik bij het aantal bewoners in (bron: Gaslicht.com, 2023). Vul bij voorkeur het werkelijke verbruik van de jaarafrekening in.</div>
+      </div>
+      <div class="veld"><label for="pStroom">Stroomprijs per kWh</label>
+        <div class="eenheid euro"><span>€</span><input type="text" inputmode="decimal" id="pStroom" data-fmt="4" value="0,3949"></div></div>
+      <div class="veld"><label for="pGas">Gasprijs per m³</label>
+        <div class="eenheid euro"><span>€</span><input type="text" inputmode="decimal" id="pGas" data-fmt="4" value="1,3872"></div></div>
+      <div class="veld" style="grid-column:1/-1"><div class="hint">Standaardtarieven: gemiddelde variabele tarieven van leveranciers per november 2023. Vervang ze door de actuele tarieven van de klant.</div></div>
+    </div>
+  </div>
+
+  <!-- 3. Maatregelen -->
+  <div class="kaart">
+    <h2><span class="nr">4</span>Maatregelen</h2>
+    <div id="maatregelen"></div>
+  </div>
+
+  <!-- 4. Financiering -->
+  <div class="kaart">
+    <h2><span class="nr">5</span>Financiering</h2>
+    <div class="rij">
+      <div class="veld"><label for="rente">Rente hypotheek / krediet</label>
+        <div class="eenheid"><input type="text" inputmode="decimal" id="rente" data-fmt="2" value="4,00"><span>%</span></div></div>
+      <div class="veld"><label for="looptijd">Looptijd hypotheek / krediet</label>
+        <div class="eenheid"><input type="text" inputmode="numeric" id="looptijd" value="360"><span>mnd</span></div></div>
+      <div class="veld" style="grid-column:1/-1">
+        <label><input type="checkbox" id="wfAan" checked style="accent-color:var(--primary)"> Deels financieren via het Nationaal Warmtefonds</label></div>
+      <div class="veld wf"><label for="wfMax">Maximum Warmtefonds</label>
+        <div class="eenheid euro"><span>€</span><input type="text" inputmode="decimal" id="wfMax" data-fmt="0" value="27.000"></div></div>
+      <div class="veld wf"><label for="wfRente">Rente Warmtefonds</label>
+        <div class="eenheid"><input type="text" inputmode="decimal" id="wfRente" data-fmt="2" value="0,00"><span>%</span></div></div>
+      <div class="veld wf"><label for="wfLooptijd">Looptijd Warmtefonds</label>
+        <div class="eenheid"><input type="text" inputmode="numeric" id="wfLooptijd" value="240"><span>mnd</span></div></div>
+      <div class="veld" style="grid-column:1/-1">
+        <label><input type="checkbox" id="subAftrek" style="accent-color:var(--primary)"> Subsidie in mindering brengen op de financiering</label>
+        <div class="hint">Standaard uit: ISDE-subsidie wordt pas na de uitvoering uitgekeerd, dus het brutobedrag wordt gefinancierd.</div></div>
+    </div>
+  </div>
+
+  <!-- 5. Instellingen -->
+  <div class="kaart">
+    <details class="inst">
+      <summary>Rekenuitgangspunten (voor de adviseur)</summary>
+      <div class="rij">
+        <div class="veld"><label for="tapwater">Gas voor warm water per persoon</label>
+          <div class="eenheid"><input type="text" inputmode="numeric" id="tapwater" value="80"><span>m³</span></div></div>
+        <div class="veld"><label for="cop">Rendement warmtepomp (COP)</label>
+          <input type="text" inputmode="decimal" id="cop" data-fmt="1" value="4,5"></div>
+        <div class="veld"><label for="kwhm3">Energie-inhoud gas</label>
+          <div class="eenheid"><input type="text" inputmode="decimal" id="kwhm3" data-fmt="1" value="9,6"><span>kWh/m³</span></div></div>
+        <div class="veld"><label for="wp">Vermogen per zonnepaneel</label>
+          <div class="eenheid"><input type="text" inputmode="numeric" id="wp" value="430"><span>Wp</span></div></div>
+        <div class="veld"><label for="opbrengst">Opbrengst per Wp per jaar</label>
+          <div class="eenheid"><input type="text" inputmode="decimal" id="opbrengst" data-fmt="2" value="0,80"><span>kWh</span></div></div>
+        <div class="veld" style="grid-column:1/-1">
+          <label><input type="checkbox" id="saldering" style="accent-color:var(--primary)"> Salderingsregeling toepassen</label>
+          <div class="hint">De salderingsregeling stopt per 1 januari 2027. Zonder saldering levert alleen het direct verbruikte deel de volle stroomprijs op; het teruggeleverde deel levert de terugleververgoeding op.</div></div>
+        <div class="veld"><label for="eigen">Direct eigen verbruik zonnestroom</label>
+          <div class="eenheid"><input type="text" inputmode="numeric" id="eigen" value="30"><span>%</span></div></div>
+        <div class="veld"><label for="terug">Terugleververgoeding per kWh</label>
+          <div class="eenheid euro"><span>€</span><input type="text" inputmode="decimal" id="terug" data-fmt="4" value="0,0696"></div></div>
+        <div class="veld"><label for="wsFactor">Waardestijging woning t.o.v. investering</label>
+          <div class="eenheid"><input type="text" inputmode="numeric" id="wsFactor" value="107"><span>%</span></div></div>
+      </div>
+    </details>
+  </div>
+</section>
+
+<!-- RESULTATEN -->
+<section>
+  <div class="sticky">
+    <div class="kaart">
+      <h2>Uitkomst (indicatief)</h2>
+      <div class="tegels" id="tegels"></div>
+      <div class="tabelwrap"><table id="tabel"></table></div>
+    </div>
+    <div class="kaart">
+      <h2>Financiering en maandlasten</h2>
+      <div class="kv" id="fin"></div>
+    </div>
+    <div class="kaart">
+      <h2>Energierekening en woning</h2>
+      <div class="kv" id="energie"></div>
+    </div>
+    <div class="kaart">
+      <h2>Rapport</h2>
+      <div class="rij">
+        <div class="veld"><label for="rNaam">Naam klant (optioneel)</label><input type="text" id="rNaam" autocomplete="off"></div>
+        <div class="veld"><label for="rAdres">Adres woning (optioneel)</label><input type="text" id="rAdres" autocomplete="off"></div>
+        <div class="veld"><label for="rAdviseur">Adviseur (optioneel)</label><input type="text" id="rAdviseur" autocomplete="off"></div>
+      </div>
+      <div class="acties"><button type="button" class="knop" id="print">Rapport printen / opslaan als PDF</button></div>
+      <div class="hint">Klantgegevens worden niet opgeslagen; ze staan alleen in deze pagina zolang die open is.</div>
+    </div>
+    <div class="kaart" id="positiefWonen" style="border-left:4px solid var(--accent)">
+      <h2>Laten uitvoeren? In samenwerking met Positief Wonen</h2>
+      <p style="margin:0 0 8px">PandWise werkt voor het verduurzamen samen met Positief Wonen. Positief Wonen kan alles voor je regelen: advies aan huis, begeleiding van de installatie en de aanvraag van subsidie, met één aanspreekpunt van begin tot eind. Positief Wonen werkt ook voor diverse geldverstrekkers.</p>
+      <div class="acties"><a class="knop" style="text-decoration:none" href="https://positiefwonen.nl/" target="_blank" rel="noopener">Naar Positief Wonen ↗</a></div>
+      <div class="hint" style="margin-top:8px">Positief Wonen voert de dienst uit en stuurt de rekening. PandWise voert niets uit en geeft geen advies; prijs en voorwaarden hoor je van Positief Wonen.</div>
+    </div>
+    <div class="disclaimer" id="disclaimer">
+      <p><strong>Let op: dit is een indicatie, geen offerte of advies.</strong> Prijzen, besparingen, subsidies en het energielabel zijn schattingen op basis van gemiddelden. Aan deze uitkomsten kunnen geen rechten worden ontleend.</p>
+      <p>Het energielabel is puur indicatief en geldt alleen als alle gekozen maatregelen worden uitgevoerd. Het definitieve label wordt bepaald door een onafhankelijk EPA-adviseur.</p>
+      <p>Subsidie (ISDE): controleer de actuele bedragen en voorwaarden op rvo.nl/isde. Warmtefonds: de rente en het maximum hangen af van inkomen en voorwaarden; zie warmtefonds.nl.</p>
+      <p>Woningwaarde: rekenkundige schatting op basis van de gemiddelde WOZ-waarde in de buurt (CBS), de prijsindex en de woonoppervlakte. Geen taxatie en niet bruikbaar als onderpandwaarde.</p>
+    </div>
+  </div>
+</section>
+</main>
+<footer>
+  <p>PandWise · Woning verduurzamen · prijzen incl. btw · versie <span id="versie"></span> · Bronnen: Kadaster (BAG), PDOK, © 3DBAG by tudelft3d and 3DGI, CBS · Lettertypen via Google Fonts · <a href="../">Naar de woningcheck</a></p>
+</footer>
+
+<script>
+(function(){
+"use strict";
+var VERSIE = "1.1 (dec 2026)";
+
+/* =====================================================================
+   CONFIGURATIE — consumentenprijzen incl. btw (afgeleid uit de Excel
+   "Rekentool duurzaam maatregelen Particulieren"). Pas hier aan.
+   ===================================================================== */
+var CFG = {
+  // standaard oppervlakte (m²) per woningtype: tussen, hoek, geschakeld, vrijstaand
+  m2: {
+    glasLeef:  {tussen:10, hoek:13, geschakeld:16, vrijstaand:18},
+    glasSlaap: {tussen:10, hoek:13, geschakeld:16, vrijstaand:18},
+    dak:       {tussen:36, hoek:51, geschakeld:65, vrijstaand:80},
+    spouw:     {tussen:36, hoek:86, geschakeld:145, vrijstaand:182},
+    kruip:     {tussen:32, hoek:40, geschakeld:54, vrijstaand:70}
+  },
+  // prijs = start + m² × perM2 (incl. btw)
+  prijs: {
+    glas:  {start:615.86, perM2:282.91},
+    dak:   {start:615.86, perM2:63.19},
+    spouw: {start:603.14, perM2:31.76},
+    bodem: {start:615.86, perM2:47.39},   // EPS-parels kruipruimte
+    vloer: {start:615.86, perM2:54.87}    // PIF onderzijde vloer
+  },
+  // warmtepomp incl. installatie en btw, per vermogen
+  wpPrijs: {
+    hybride:    {6:11945.64, 9:12619.65, 12:12923.01},
+    elektrisch: {6:15157.98, 9:15832.01, 12:16135.36}
+  },
+  wpSubsidie: {6:2550, 9:2850, 12:3150},
+  // zonnepanelen incl. installatie (0% btw), per aantal panelen
+  zonString: {4:2952.10,5:3690.12,6:4422.93,7:4833.15,8:5243.36,9:5790.78,10:6336.81,11:7252.92,12:7569.39,13:7897.00,14:8168.96,15:8549.43,16:9114.94,17:9684.62,18:10254.31,19:10823.99,20:11393.68,21:11963.36,22:12533.04,23:13102.73,24:13672.41,25:14242.09,26:14811.78,27:15381.46,28:15951.15,29:16520.83,30:17090.51},
+  zonMicro:  {4:4065.10,5:5081.38,6:5936.54,7:6389.64,8:6842.74,9:7295.83,10:8305.43,11:8758.53,12:9211.63,13:9664.72,14:10223.55,15:10676.65,16:11388.35,17:12100.13,18:12811.90,19:13523.67,20:14235.44,21:14947.21,22:15658.99,23:16370.76,24:17082.53,25:17794.30,26:18506.07,27:19217.85,28:19929.62,29:20641.39,30:21353.16},
+  // ISDE-subsidie per m² bij 2 of meer maatregelen (bij 1 maatregel: 50%) en minimale oppervlakte
+  isde: {
+    glas:  {perM2:46, min:8},
+    dak:   {perM2:30, min:20},
+    spouw: {perM2:8,  min:10},
+    bodem: {perM2:6,  min:20},
+    vloer: {perM2:11, min:20}
+  },
+  // richtlijn besparing op het gas voor verwarming (cumulatief toegepast)
+  besparing: { glasLeef:0.25, glasSlaap:0.20, dak:0.35, spouw:0.25, kruip:0.15, hybride:0.70 },
+  // minimale oppervlakte voor uitvoering
+  minUitvoering: { glas:5, dak:40, spouw:40, kruip:40 },
+  // punten voor indicatief energielabel
+  labelPunten: { glas:1, dak:1, spouw:1, kruip:1, wp:2 },
+  gemiddeld: {1:[1800,1100],2:[2700,1200],3:[3500,1500],4:[4500,1700],5:[5000,1900]}
+};
+var LABELS = ["G","F","E","D","C","B","A"];
+var LABELKLEUR = {G:"#e30613",F:"#ef7d00",E:"#fbba00",D:"#ffed00",C:"#c8d400",B:"#52ae32",A:"#009640"};
+
+/* ---------- Getalnotatie ---------- */
+function fmt(n, d){ if(!isFinite(n)) return "–"; return n.toLocaleString("nl-NL",{minimumFractionDigits:d,maximumFractionDigits:d}); }
+function eur(n, d){ if(d===undefined) d=0; if(!isFinite(n)) return "–"; return (n<0?"- ":"")+"€ "+fmt(Math.abs(n),d); }
+function parseNL(s){
+  if(typeof s!=="string") return Number(s)||0;
+  s=s.replace(/[€\s%]/g,"");
+  if(s.indexOf(",")>-1){ s=s.replace(/\./g,"").replace(",","."); }
+  else if(/^\d{1,3}(\.\d{3})+$/.test(s)){ s=s.replace(/\./g,""); }
+  var v=parseFloat(s); return isFinite(v)?v:0;
+}
+function val(id){ return parseNL(document.getElementById(id).value); }
+function pmt(rJaar, n, P){ if(P<=0||n<=0) return 0; var r=rJaar/12; return r===0 ? P/n : P*r/(1-Math.pow(1+r,-n)); }
+
+/* ---------- Maatregelen-UI ---------- */
+var MT = [
+  {id:"glasLeef", naam:"Isolatieglas HR++ leefruimtes", m2:true, grens:2000},
+  {id:"glasSlaap", naam:"Isolatieglas HR++ slaapruimtes", m2:true, grens:2000},
+  {id:"dak", naam:"Dakisolatie (schuin dak, binnenzijde)", m2:true, grens:1974},
+  {id:"spouw", naam:"Spouwmuurisolatie", m2:true, grens:1974},
+  {id:"kruip", naam:"Kruipruimte-isolatie", m2:true, grens:1983, variant:[["bodem","Bodemisolatie (EPS-parels)"],["vloer","Vloerisolatie (PIF onderzijde vloer)"]]},
+  {id:"wp", naam:"Warmtepomp", grens:null},
+  {id:"zon", naam:"Zonnepanelen", grens:null}
+];
+function bouwMaatregelen(){
+  var html="";
+  MT.forEach(function(m){
+    html+='<div class="mt aan" id="mt_'+m.id+'"><div class="mt-kop">'+
+      '<input type="checkbox" id="c_'+m.id+'" checked aria-label="'+m.naam+'">'+
+      '<strong>'+m.naam+'</strong><span class="badge" id="b_'+m.id+'"></span></div><div class="mt-body">';
+    if(m.variant){
+      html+='<div class="veld"><label for="v_'+m.id+'">Uitvoering</label><select id="v_'+m.id+'">'+
+        m.variant.map(function(v){return '<option value="'+v[0]+'">'+v[1]+'</option>';}).join("")+'</select></div>';
+    }
+    if(m.m2){
+      html+='<div class="veld"><label for="m_'+m.id+'">Oppervlakte</label><div class="eenheid"><input type="text" inputmode="numeric" id="m_'+m.id+'" data-auto="1"><span>m²</span></div>'+
+        '<div class="hint">Standaard voor dit woningtype; pas aan na opname</div></div>';
+    }
+    if(m.id==="wp"){
+      html+='<div class="veld"><label for="v_wp">Type</label><select id="v_wp"><option value="hybride">Hybride warmtepomp</option><option value="elektrisch">Volledig elektrische warmtepomp</option></select></div>'+
+        '<div class="veld"><label for="kw_wp">Vermogen</label><select id="kw_wp"><option value="auto">Automatisch (advies)</option><option value="6">6 kW</option><option value="9">9 kW</option><option value="12">12 kW</option></select><div class="hint" id="h_wp"></div></div>';
+    }
+    if(m.id==="zon"){
+      html+='<div class="veld"><label for="n_zon">Aantal panelen</label><input type="text" inputmode="numeric" id="n_zon" value="12"><div class="hint" id="h_zon"></div></div>'+
+        '<div class="veld"><label for="v_zon">Omvormer</label><select id="v_zon"><option value="string">Stringomvormer</option><option value="micro">Micro-omvormers</option></select></div>';
+    }
+    html+='<div class="waarsch" id="w_'+m.id+'"></div></div></div>';
+  });
+  document.getElementById("maatregelen").innerHTML=html;
+}
+
+function zetStandaardM2(force){
+  var t=document.getElementById("type").value;
+  ["glasLeef","glasSlaap","dak","spouw","kruip"].forEach(function(k){
+    var el=document.getElementById("m_"+k);
+    if(force || el.dataset.auto==="1"){ el.value=CFG.m2[k][t]; el.dataset.auto="1"; }
+  });
+}
+function zetStandaardAanwezig(){
+  var bj=val("bouwjaar");
+  MT.forEach(function(m){
+    if(m.grens===null) return;
+    var aanwezig = bj>m.grens;
+    document.getElementById("c_"+m.id).checked=!aanwezig;
+  });
+}
+
+/* ---------- Berekening ---------- */
+function bereken(){
+  var t=document.getElementById("type").value;
+  var bj=val("bouwjaar"), bew=Math.max(0,Math.round(val("bewoners")));
+  var stroom=val("stroom"), gas=val("gas");
+  var pS=val("pStroom"), pG=val("pGas");
+  var tap=Math.min(gas, bew*val("tapwater"));
+  var gasVerw=Math.max(0, gas-tap);             // gas voor verwarming
+  var cop=Math.max(0.1,val("cop")), kwhm3=val("kwhm3");
+  var aan=function(id){return document.getElementById("c_"+id).checked;};
+  var m2=function(id){return Math.max(0,val("m_"+id));};
+
+  // badges aanwezig
+  MT.forEach(function(m){
+    var b=document.getElementById("b_"+m.id);
+    document.getElementById("mt_"+m.id).classList.toggle("aan",aan(m.id));
+    if(m.grens===null){ b.textContent="waarschijnlijk niet aanwezig"; b.className="badge niet"; }
+    else if(bj>m.grens){ b.textContent="waarschijnlijk aanwezig (bouwjaar)"; b.className="badge"; }
+    else { b.textContent="waarschijnlijk niet aanwezig"; b.className="badge niet"; }
+  });
+
+  var rijen=[];
+  // aantal ISDE-categorieën (2+ = volledige subsidie)
+  var cat=0;
+  if(aan("glasLeef")||aan("glasSlaap")) cat++;
+  if(aan("dak")) cat++; if(aan("spouw")) cat++; if(aan("kruip")) cat++; if(aan("wp")) cat++;
+  var isdeFactor = cat>=2 ? 1 : 0.5;
+
+  function isolatie(id, naam, prijsKey, isdeKey, minKey){
+    var opp=m2(id), w=document.getElementById("w_"+id), warn=[];
+    var p=CFG.prijs[prijsKey], bruto = opp>0 ? p.start+opp*p.perM2 : 0;
+    var s=CFG.isde[isdeKey], sub = opp>=s.min ? opp*s.perM2*isdeFactor : 0;
+    if(opp>0 && opp<s.min) warn.push("Onder de minimale oppervlakte voor subsidie ("+s.min+" m²).");
+    if(opp>0 && opp<CFG.minUitvoering[minKey]) warn.push("Onder de minimale oppervlakte voor uitvoering ("+CFG.minUitvoering[minKey]+" m²); prijs mogelijk afwijkend.");
+    w.textContent=warn.join(" ");
+    return {id:id, naam:naam, bruto:bruto, sub:Math.min(sub,bruto), m3:0, kwh:0, eur:0};
+  }
+
+  // Volgorde: eerst isolatie (cumulatief), daarna de warmtepomp op de resterende warmtevraag
+  var rest=gasVerw;
+  var volgorde=[
+    ["kruip", function(){ var v=document.getElementById("v_kruip").value; return isolatie("kruip", v==="bodem"?"Bodemisolatie kruipruimte":"Vloerisolatie", v, v, "kruip"); }],
+    ["spouw", function(){ return isolatie("spouw","Spouwmuurisolatie","spouw","spouw","spouw"); }],
+    ["dak", function(){ return isolatie("dak","Dakisolatie","dak","dak","dak"); }],
+    ["glasSlaap", function(){ return isolatie("glasSlaap","HR++ glas slaapruimtes","glas","glas","glas"); }],
+    ["glasLeef", function(){ return isolatie("glasLeef","HR++ glas leefruimtes","glas","glas","glas"); }]
+  ];
+  volgorde.forEach(function(v){
+    var id=v[0];
+    if(!aan(id)){ document.getElementById("w_"+id).textContent=""; return; }
+    var r=v[1]();
+    var bespM3=rest*CFG.besparing[id]; rest-=bespM3;
+    r.m3=bespM3; r.eur=bespM3*pG; rijen.push(r);
+  });
+
+  // Warmtepomp
+  var extraKwh=0, wpOpAanvraag=false;
+  var hWp=document.getElementById("h_wp");
+  if(aan("wp")){
+    var type=document.getElementById("v_wp").value;
+    var aandeel = type==="hybride" ? CFG.besparing.hybride : 1;
+    var kwBerekend=(gasVerw*aandeel*kwhm3)/1600;
+    var advies = kwBerekend<7?6 : kwBerekend<10?9 : kwBerekend<14?12 : "maatwerk";
+    var keuze=document.getElementById("kw_wp").value;
+    var kw = keuze==="auto" ? advies : Number(keuze);
+    hWp.textContent="Advies o.b.v. huidig gasverbruik: "+(advies==="maatwerk"?"maatwerk (> 12 kW)":advies+" kW")+" (± "+fmt(kwBerekend,1)+" kW warmtevraag)";
+    var r={id:"wp", naam:(type==="hybride"?"Hybride warmtepomp":"Volledig elektrische warmtepomp")+(kw==="maatwerk"?" (maatwerk)":" "+kw+" kW"), m3:0,kwh:0,eur:0};
+    if(kw==="maatwerk"){ r.bruto=NaN; r.sub=NaN; wpOpAanvraag=true; }
+    else { r.bruto=CFG.wpPrijs[type][kw]; r.sub=CFG.wpSubsidie[kw]; }
+    var bespM3 = type==="hybride" ? rest*aandeel : rest+tap;
+    var kwh = bespM3*kwhm3/cop;
+    r.m3=bespM3; r.kwh=-kwh; extraKwh=kwh;
+    r.eur=bespM3*pG - kwh*pS;
+    rest-= type==="hybride" ? bespM3 : rest;
+    r.extraStroomEur=kwh*pS;
+    document.getElementById("w_wp").textContent="Extra stroomverbruik warmtepomp: ± "+fmt(kwh,0)+" kWh per jaar ("+eur(kwh*pS/12)+" per maand); dit is al verrekend in de besparing.";
+    rijen.push(r);
+  } else { hWp.textContent=""; document.getElementById("w_wp").textContent=""; }
+
+  // Zonnepanelen
+  var hZon=document.getElementById("h_zon");
+  var wpP=Math.max(1,val("wp")), opbr=val("opbrengst");
+  var advPanelen=Math.ceil((stroom+extraKwh)/(wpP*opbr));
+  hZon.textContent="Advies o.b.v. stroomverbruik"+(extraKwh>0?" incl. warmtepomp":"")+": ± "+advPanelen+" panelen (4 t/m 30 mogelijk)";
+  if(aan("zon")){
+    var n=Math.round(val("n_zon")), omv=document.getElementById("v_zon").value;
+    var tab = omv==="string" ? CFG.zonString : CFG.zonMicro;
+    var w=document.getElementById("w_zon");
+    var r2={id:"zon", naam:n+" zonnepanelen ("+(omv==="string"?"stringomvormer":"micro-omvormers")+")", sub:0, m3:0};
+    if(!tab[n]){ r2.bruto=NaN; w.textContent="Prijs voor "+n+" panelen: op aanvraag (tabel loopt van 4 t/m 30)."; }
+    else { r2.bruto=tab[n]; w.textContent=""; }
+    var opbrengst=n*wpP*opbr, verbruik=stroom+extraKwh;
+    var eurZon;
+    if(document.getElementById("saldering").checked){
+      var gesal=Math.min(opbrengst,verbruik);
+      eurZon=gesal*pS + (opbrengst-gesal)*val("terug");
+    } else {
+      var eigen=Math.min(opbrengst*val("eigen")/100, verbruik);
+      eurZon=eigen*pS + (opbrengst-eigen)*val("terug");
+    }
+    r2.kwh=opbrengst; r2.eur=eurZon;
+    rijen.push(r2);
+  } else { document.getElementById("w_zon").textContent=""; }
+
+  // Totalen
+  var tot={bruto:0,sub:0,eur:0,m3:0};
+  var opAanvraag=false;
+  rijen.forEach(function(r){
+    if(isFinite(r.bruto)){ tot.bruto+=r.bruto; tot.sub+=r.sub; } else opAanvraag=true;
+    tot.eur+=r.eur; tot.m3+=r.m3;
+  });
+  var netto=tot.bruto-tot.sub;
+
+  // Financiering
+  var teFin = document.getElementById("subAftrek").checked ? netto : tot.bruto;
+  var wfAan=document.getElementById("wfAan").checked;
+  var wfDeel = wfAan ? Math.min(teFin, val("wfMax")) : 0;
+  var hypDeel = teFin-wfDeel;
+  var wfMnd = pmt(val("wfRente")/100, Math.round(val("wfLooptijd")), wfDeel);
+  var hypMnd = pmt(val("rente")/100, Math.round(val("looptijd")), hypDeel);
+  var lastMnd = wfMnd+hypMnd;
+  var bespMnd = tot.eur/12;
+  var voordeel = bespMnd-lastMnd;
+
+  // Energie
+  var huidigJaar = stroom*pS + gas*pG;
+  var nieuwJaar = huidigJaar - tot.eur;
+
+  // Label
+  var startIdx=LABELS.indexOf(document.getElementById("label").value), punten=0;
+  if(aan("glasLeef")||aan("glasSlaap")) punten+=CFG.labelPunten.glas;
+  ["dak","spouw","kruip"].forEach(function(k){ if(aan(k)) punten+=CFG.labelPunten[k]; });
+  if(aan("wp")) punten+=CFG.labelPunten.wp;
+  if(aan("zon")){ var nz=Math.round(val("n_zon")); punten += nz>=12?2:(nz>=6?1:0); }
+  var nieuwLabel=LABELS[Math.min(6,startIdx+punten)], huidigLabel=LABELS[startIdx];
+
+  var waarde=val("waarde"), stijging=tot.bruto*val("wsFactor")/100;
+  var terugverdien = tot.eur>0 ? netto/tot.eur : NaN;
+
+  var R={rijen:rijen,tot:tot,netto:netto,teFin:teFin,wfAan:wfAan,wfDeel:wfDeel,hypDeel:hypDeel,wfMnd:wfMnd,hypMnd:hypMnd,lastMnd:lastMnd,
+    bespMnd:bespMnd,voordeel:voordeel,huidigJaar:huidigJaar,nieuwJaar:nieuwJaar,huidigLabel:huidigLabel,nieuwLabel:nieuwLabel,
+    waarde:waarde,stijging:stijging,terugverdien:terugverdien,opAanvraag:opAanvraag,isdeFactor:isdeFactor,cat:cat,
+    gas:gas,gasVerw:gasVerw,tap:tap,stroom:stroom,pS:pS,pG:pG,extraKwh:extraKwh,saldering:document.getElementById("saldering").checked};
+  render(R); window.__R=R;
+}
+
+/* ---------- Weergave ---------- */
+function lbox(l){ var c=LABELKLEUR[l]||"#999"; var dark=(l==="D"||l==="E"||l==="C"); return '<span class="lbox" style="background:'+c+';color:'+(dark?"#313131":"#fff")+'">'+l+'</span>'; }
+function prijsTxt(n){ return isFinite(n)? eur(n) : "op aanvraag"; }
+
+function tabelHTML(R, print){
+  var h='<thead><tr><th>Maatregel</th><th>Investering</th><th>Subsidie*</th><th>Netto</th><th>Besparing p/m</th><th>Maandlast**</th></tr></thead><tbody>';
+  if(!R.rijen.length) h+='<tr><td colspan="6">Kies één of meer maatregelen.</td></tr>';
+  R.rijen.forEach(function(r){
+    var aandeel = R.tot.bruto>0 && isFinite(r.bruto) ? r.bruto/R.tot.bruto : 0;
+    var sub = r.id==="zon" ? "" : (r.m3? '<span class="sub">± '+fmt(r.m3,0)+' m³ gas/jaar</span>' : "");
+    if(r.id==="zon") sub='<span class="sub">± '+fmt(r.kwh,0)+' kWh/jaar</span>';
+    if(r.id==="wp") sub='<span class="sub">± '+fmt(r.m3,0)+' m³ gas minder, '+fmt(-r.kwh,0)+' kWh stroom meer</span>';
+    h+='<tr><td>'+r.naam+sub+'</td><td>'+prijsTxt(r.bruto)+'</td><td>'+(isFinite(r.sub)?eur(r.sub):"op aanvraag")+'</td><td>'+(isFinite(r.bruto)?eur(r.bruto-r.sub):"op aanvraag")+'</td><td>'+eur(r.eur/12)+'</td><td>'+eur(R.lastMnd*aandeel)+'</td></tr>';
+  });
+  h+='</tbody><tfoot><tr><td>Totaal</td><td>'+eur(R.tot.bruto)+'</td><td>'+eur(R.tot.sub)+'</td><td>'+eur(R.netto)+'</td><td>'+eur(R.bespMnd)+'</td><td>'+eur(R.lastMnd)+'</td></tr></tfoot>';
+  return h;
+}
+
+function render(R){
+  document.getElementById("tegels").innerHTML=
+    '<div class="tegel"><div class="lbl">Besparing energie per maand</div><div class="val">'+eur(R.bespMnd)+'</div></div>'+
+    '<div class="tegel"><div class="lbl">Maandlast financiering</div><div class="val">'+eur(R.lastMnd)+'</div></div>'+
+    '<div class="tegel '+(R.voordeel>=0?"pos":"neg")+'"><div class="lbl">Netto '+(R.voordeel>=0?"voordeel":"nadeel")+' per maand</div><div class="val">'+eur(Math.abs(R.voordeel))+'</div></div>'+
+    '<div class="tegel"><div class="lbl">Indicatief energielabel</div><div class="val label-pijl">'+lbox(R.huidigLabel)+' → '+lbox(R.nieuwLabel)+'</div></div>';
+  document.getElementById("tabel").innerHTML=tabelHTML(R);
+
+  var f='<div>Totale investering</div><div>'+eur(R.tot.bruto)+'</div>'+
+    '<div>Indicatieve subsidie (ISDE)'+(R.tot.sub>0?' <span class="sub">'+(R.isdeFactor===1?"bij 2 of meer maatregelen":"bij 1 maatregel: 50%")+'</span>':'')+'</div><div>'+eur(R.tot.sub)+'</div>'+
+    '<div>Netto investering na subsidie</div><div>'+eur(R.netto)+'</div>'+
+    '<div class="tot">Te financieren</div><div class="tot">'+eur(R.teFin)+'</div>';
+  if(R.wfAan) f+='<div>Via Warmtefonds ('+fmt(val("wfRente"),2)+'%, '+Math.round(val("wfLooptijd"))+' mnd)</div><div>'+eur(R.wfDeel)+' → '+eur(R.wfMnd)+' p/m</div>';
+  f+='<div>Via hypotheek / krediet ('+fmt(val("rente"),2)+'%, '+Math.round(val("looptijd"))+' mnd)</div><div>'+eur(R.hypDeel)+' → '+eur(R.hypMnd)+' p/m</div>'+
+    '<div class="tot">Maandlast financiering (bruto)</div><div class="tot">'+eur(R.lastMnd,2)+'</div>'+
+    '<div>Terugverdientijd netto investering</div><div>'+(isFinite(R.terugverdien)&&R.terugverdien>0?"± "+fmt(R.terugverdien,1)+" jaar":"–")+'</div>';
+  if(R.teFin>0) f+='<div class="krediet" style="grid-column:1/-1;text-align:left;font-weight:400;border:2px solid #313131;border-radius:6px;padding:8px 12px;margin-top:8px;background:#fff;color:#313131"><b style="display:block;font-size:1.15em">Let op! Geld lenen kost geld.</b>De maandlast is een rekenvoorbeeld, geen aanbod en geen advies.</div>';
+  if(R.opAanvraag) f+='<div style="grid-column:1/-1;color:#a85f00;font-size:12px">Eén of meer maatregelen zijn op aanvraag en niet meegeteld in de totalen.</div>';
+  document.getElementById("fin").innerHTML=f;
+
+  var e='<div>Huidige energiekosten per maand <span class="sub">variabele kosten, excl. vastrecht</span></div><div>'+eur(R.huidigJaar/12)+'</div>'+
+    '<div>Indicatieve energiekosten na verduurzaming</div><div>'+eur(R.nieuwJaar/12)+'</div>'+
+    '<div>Indicatieve woningwaarde nu</div><div>'+eur(R.waarde)+'</div>'+
+    '<div>Indicatieve waardestijging</div><div>'+eur(R.stijging)+'</div>'+
+    '<div class="tot">Indicatieve woningwaarde na verduurzaming</div><div class="tot">'+eur(R.waarde+R.stijging)+'</div>';
+  if(document.getElementById("c_zon").checked) e+='<div style="grid-column:1/-1;font-size:12px;color:var(--tekst-l)">Zonnepanelen: '+(R.saldering?"berekend mét salderingsregeling (stopt per 1-1-2027).":"berekend zonder saldering: "+fmt(val("eigen"),0)+"% direct eigen verbruik, rest tegen terugleververgoeding.")+'</div>';
+  document.getElementById("energie").innerHTML=e;
+}
+
+/* ---------- Print (via window.open, werkt ook in Google Sites-iframe) ---------- */
+function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];}); }
+function printRapport(){
+  var R=window.__R; if(!R) return;
+  var naam=esc(document.getElementById("rNaam").value), adres=esc(document.getElementById("rAdres").value), adv=esc(document.getElementById("rAdviseur").value);
+  var d=new Date().toLocaleDateString("nl-NL",{day:"numeric",month:"long",year:"numeric"});
+  var css='body{font-family:'+getComputedStyle(document.body).fontFamily+';color:#313131;margin:0;font-size:12px}'+
+    '.kop{background:linear-gradient(135deg,#003057 0%,#0A4A80 100%);color:#fff;padding:16px 22px}.kop h1{margin:0;font-size:20px;font-weight:800}'+
+    '.inh{padding:16px 22px}h2{color:#003057;font-size:14px;margin:18px 0 6px}table{border-collapse:collapse;width:100%}th,td{padding:5px 6px;border-bottom:1px solid #dde2e8;text-align:right}th:first-child,td:first-child{text-align:left}'+
+    'thead th{background:#003057;color:#fff}tfoot td{font-weight:700;border-top:2px solid #003057}.sub{display:block;font-size:10px;color:#666}'+
+    '.kv{display:grid;grid-template-columns:1fr auto;gap:3px 12px}.kv div:nth-child(even){text-align:right;font-weight:700}.tot{border-top:1px solid #dde2e8;padding-top:3px}'+
+    '.lbox{display:inline-block;padding:2px 8px;border-radius:3px;font-weight:800;-webkit-print-color-adjust:exact;print-color-adjust:exact}'+
+    '.disc{font-size:10px;color:#555;border-left:3px solid #E5A138;padding:6px 10px;margin-top:16px}.disc p{margin:0 0 4px}'+
+    '.meta{display:grid;grid-template-columns:auto 1fr;gap:2px 12px}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}@page{margin:12mm}';
+  var h='<!doctype html><html lang="nl"><head><meta charset="utf-8"><title>Indicatie verduurzaming'+(naam?" – "+naam:"")+'</title><style>'+css+'</style></head><body>'+
+    '<div class="kop"><div><h1>Indicatie verduurzaming woning</h1><div>'+d+'</div></div></div><div class="inh">'+
+    '<div class="meta">'+(naam?'<b>Klant</b><span>'+naam+'</span>':'')+(adres?'<b>Adres</b><span>'+adres+'</span>':'')+(adv?'<b>Adviseur</b><span>'+adv+'</span>':'')+
+    '<b>Woning</b><span>'+esc(document.getElementById("type").selectedOptions[0].text)+', bouwjaar '+esc(document.getElementById("bouwjaar").value)+', label '+R.huidigLabel+'</span>'+
+    '<b>Verbruik</b><span>'+fmt(R.stroom,0)+' kWh stroom, '+fmt(R.gas,0)+' m³ gas per jaar (tarieven € '+fmt(R.pS,4)+' / € '+fmt(R.pG,4)+')</span></div>'+
+    '<h2>Maatregelen</h2><table>'+tabelHTML(R,true)+'</table>'+
+    '<h2>Financiering en maandlasten</h2><div class="kv">'+document.getElementById("fin").innerHTML+'</div>'+
+    '<h2>Energierekening en woning</h2><div class="kv"><div>Indicatief energielabel</div><div>'+lbox(R.huidigLabel)+' → '+lbox(R.nieuwLabel)+'</div>'+
+    document.getElementById("energie").innerHTML+'</div>'+
+    '<p style="font-size:10px;color:#555">* Subsidie: indicatie ISDE, '+(R.isdeFactor===1?"bij 2 of meer maatregelen":"bij 1 maatregel (50%)")+'. ** Maandlast: aandeel in de totale financieringslast (bruto).</p>'+
+    '<div class="disc">'+document.getElementById("disclaimer").innerHTML+'</div></div>'+
+    '<script>window.onload=function(){setTimeout(function(){window.print();},250);};<\/script></body></html>';
+  var w=window.open("","_blank");
+  if(!w){ alert("Pop-up geblokkeerd. Sta pop-ups toe om het rapport te printen."); return; }
+  w.document.open(); w.document.write(h); w.document.close();
+}
+
+/* ---------- Invoerformattering ---------- */
+function formatteer(el){
+  var d=el.dataset.fmt; if(d===undefined) return;
+  var v=parseNL(el.value); el.value=fmt(v, Number(d));
+}
+
+
+/* =====================================================================
+   ADRES OPZOEKEN — open data, rechtstreeks vanuit de browser:
+   PDOK Locatieserver (adres), BAG OGC API (verblijfsobject), BAG WFS (pand,
+   buren → woningtype) en 3D BAG / TU Delft (oppervlakten dak, gevel, grond).
+   Er wordt niets opgeslagen.
+   ===================================================================== */
+var BRON = {
+  loc: "https://api.pdok.nl/bzk/locatieserver/search/v3_1/free",
+  vbo: "https://api.pdok.nl/kadaster/bag/ogc/v2/collections/verblijfsobject/items",
+  wfs: "https://service.pdok.nl/lv/bag/wfs/v2_0",
+  bag3d: "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand."
+};
+// aandeel glas in de buitengevel (schatting voor HR++-oppervlak)
+var GLAS_AANDEEL = 0.18;
+
+function haalJSON(url, ms){
+  var ctrl = ("AbortController" in window) ? new AbortController() : null;
+  var tm = ctrl ? setTimeout(function(){ ctrl.abort(); }, ms||10000) : null;
+  return fetch(url, ctrl?{signal:ctrl.signal, headers:{Accept:"application/json"}}:{headers:{Accept:"application/json"}})
+    .then(function(r){ if(tm) clearTimeout(tm); if(!r.ok) throw new Error("HTTP "+r.status); return r.json(); });
+}
+function normPc(s){ return String(s||"").toUpperCase().replace(/\s+/g,""); }
+function huisLabel(d){ return String(d.huis_nlt || d.huisnummer || ""); }
+
+function zoekAdres(pc, hn){
+  var q = "postcode:"+pc+" and huisnummer:"+hn;
+  var url = BRON.loc+"?q="+encodeURIComponent(q)+"&fq=type:adres&rows=50"+
+    "&fl=weergavenaam,straatnaam,huisnummer,huisletter,huisnummertoevoeging,huis_nlt,postcode,woonplaatsnaam,gemeentecode,gemeentenaam,buurtcode,buurtnaam,wijkcode,wijknaam,centroide_ll,adresseerbaarobject_id,nummeraanduiding_id";
+  return haalJSON(url).then(function(j){ return (j.response && j.response.docs) || []; });
+}
+function haalVbo(id){
+  return haalJSON(BRON.vbo+"?f=json&identificatie="+encodeURIComponent(id)).then(function(j){
+    var f=(j.features||[])[0]; return f ? f.properties : null;
+  });
+}
+function haalPanden(lat, lon){
+  var d=0.0006; // ± 65 m
+  var url=BRON.wfs+"?service=WFS&version=2.0.0&request=GetFeature&typeName=bag:pand&outputFormat=application/json&srsName=EPSG:4326&count=300&bbox="+
+    (lat-d)+","+(lon-d)+","+(lat+d)+","+(lon+d)+",EPSG:4326";
+  return haalJSON(url, 12000).then(function(j){ return j.features||[]; });
+}
+function haal3D(pandId){
+  return haalJSON(BRON.bag3d+pandId, 9000).then(function(j){
+    var lijst=[];
+    (function zoek(o,diep){ if(!o||typeof o!=="object"||diep>7) return;
+      if(o.attributes&&typeof o.attributes==="object") lijst.push(o.attributes);
+      Object.keys(o).forEach(function(k){ zoek(o[k],diep+1); }); })(j,0);
+    var A={}; lijst.reverse().forEach(function(a){ for(var k in a) A[k]=a[k]; });
+    return A;
+  });
+}
+
+/* --- geometrie (lon/lat → meters rond de woning) --- */
+function ringen(g){
+  if(!g) return [];
+  if(g.type==="Polygon") return g.coordinates;
+  if(g.type==="MultiPolygon") return [].concat.apply([], g.coordinates);
+  return [];
+}
+function inPolygoon(lon, lat, g){
+  var rs=ringen(g); if(!rs.length) return false;
+  var binnen=false, ring=rs[0];
+  for(var i=0,j=ring.length-1;i<ring.length;j=i++){
+    var xi=ring[i][0],yi=ring[i][1],xj=ring[j][0],yj=ring[j][1];
+    if(((yi>lat)!==(yj>lat)) && (lon<(xj-xi)*(lat-yi)/(yj-yi)+xi)) binnen=!binnen;
+  }
+  return binnen;
+}
+function afstandPuntLijn(px,py,ax,ay,bx,by){
+  var dx=bx-ax, dy=by-ay, l=dx*dx+dy*dy, u= l? ((px-ax)*dx+(py-ay)*dy)/l : 0;
+  u=Math.max(0,Math.min(1,u)); var x=ax+u*dx-px, y=ay+u*dy-py; return Math.sqrt(x*x+y*y);
+}
+// gedeelde muur: minstens 2 hoekpunten van het ene pand liggen binnen 0,5 m van een rand van het andere
+function delenMuur(g1, g2, lat){
+  var kx=111320*Math.cos(lat*Math.PI/180), ky=110540;
+  function pts(g){ var u=[]; ringen(g).forEach(function(r){ r.forEach(function(c){ u.push([c[0]*kx,c[1]*ky]); }); }); return u; }
+  function randen(g){ var u=[]; ringen(g).forEach(function(r){ for(var i=1;i<r.length;i++) u.push([r[i-1][0]*kx,r[i-1][1]*ky,r[i][0]*kx,r[i][1]*ky]); }); return u; }
+  function telt(a,bR){ var n=0; a.forEach(function(p){ for(var i=0;i<bR.length;i++){ var s=bR[i]; if(afstandPuntLijn(p[0],p[1],s[0],s[1],s[2],s[3])<0.5){ n++; break; } } }); return n; }
+  var p1=pts(g1), p2=pts(g2);
+  return telt(p1, randen(g2))>=2 || telt(p2, randen(g1))>=2;
+}
+function opp(g, lat){
+  var kx=111320*Math.cos(lat*Math.PI/180), ky=110540, rs=ringen(g); if(!rs.length) return 0;
+  var r=rs[0], s=0; for(var i=0,j=r.length-1;i<r.length;j=i++) s+=(r[j][0]*kx)*(r[i][1]*ky)-(r[i][0]*kx)*(r[j][1]*ky);
+  return Math.abs(s/2);
+}
+function bepaalWoningtype(eigen, panden, lat){
+  var vbo = Number(eigen.properties.aantal_verblijfsobjecten)||0;
+  var buren=0;
+  panden.forEach(function(f){ if(f!==eigen && f.geometry && delenMuur(eigen.geometry, f.geometry, lat)) buren++; });
+  if(vbo>=3) return {code:"app", naam:"Appartement / meergezinspand", buren:buren, vbo:vbo};
+  if(buren===0) return {code:"vrijstaand", naam:"Vrijstaande woning", buren:buren, vbo:vbo};
+  if(buren===1) return {code:"hoek", naam:"Hoekwoning of 2-onder-1-kap", buren:buren, vbo:vbo};
+  return {code:"tussen", naam:"Tussenwoning", buren:buren, vbo:vbo};
+}
+// indicatief label op basis van bouwjaar (tabel uit de Excel)
+function labelUitBouwjaar(bj){
+  if(!bj) return null;
+  var pnt = bj<=1945?0 : bj<=1964?1 : bj<=1974?3 : bj<=1987?4 : bj<=1999?5 : 6;
+  return LABELS[pnt];
+}
+
+
+/* =====================================================================
+   WONINGWAARDE — schatting (geen taxatie):
+   gemiddelde WOZ-waarde van de buurt (CBS, via PDOK)
+   × prijsindex bestaande koopwoningen (CBS) van WOZ-peildatum tot nu
+   × correctie voor woonoppervlakte t.o.v. de woningen in de omgeving (BAG).
+   ===================================================================== */
+var WAARDE = { elasticiteit:0.7, minFactor:0.6, maxFactor:1.6, marge:0.15, jaren:[2025,2024,2023,2022] };
+var CBS_INDEX = "https://opendata.cbs.nl/ODataApi/odata/85773NED/TypedDataSet";
+function wbFilter(veld, code){
+  return encodeURIComponent('<Filter><PropertyIsEqualTo><PropertyName>'+veld+'</PropertyName><Literal>'+code+'</Literal></PropertyIsEqualTo></Filter>');
+}
+function gemWoz(niveau, veld, code){
+  // probeer de meest recente jaargang die een (openbaar) gemiddelde heeft
+  var jaren=WAARDE.jaren.slice();
+  function volgende(){
+    if(!jaren.length) return Promise.resolve(null);
+    var j=jaren.shift();
+    var url="https://service.pdok.nl/cbs/wijkenbuurten/"+j+"/wfs/v1_0?service=WFS&version=2.0.0&request=GetFeature&typeName="+niveau+"&outputFormat=application/json&count=1&filter="+wbFilter(veld,code);
+    return haalJSON(url, 9000).then(function(r){
+      var f=(r.features||[])[0], w=f&&f.properties&&f.properties.gemiddeldeWoningwaarde;
+      if(w>0) return {waarde:w*1000, jaar:j, naam:f.properties.buurtnaam||f.properties.wijknaam||f.properties.gemeentenaam||code};
+      return volgende();
+    }).catch(volgende);
+  }
+  return volgende();
+}
+function prijsIndex(){
+  var url=CBS_INDEX+"?$format=json&$select=Perioden,PrijsindexVerkoopprijzen_1&$filter="+encodeURIComponent("substringof('MM',Perioden)");
+  return haalJSON(url, 12000).then(function(j){
+    var m={}, laatste=null;
+    (j.value||[]).forEach(function(r){ if(r.PrijsindexVerkoopprijzen_1>0){ m[r.Perioden]=r.PrijsindexVerkoopprijzen_1; laatste=r.Perioden; } });
+    return {reeks:m, laatste:laatste};
+  });
+}
+function omgevingM2(lat, lon){
+  var d=0.0015;
+  var url=BRON.wfs+"?service=WFS&version=2.0.0&request=GetFeature&typeName=bag:verblijfsobject&outputFormat=application/json&srsName=EPSG:4326&count=1000&propertyName=oppervlakte,gebruiksdoel&bbox="+
+    (lat-d)+","+(lon-d)+","+(lat+d)+","+(lon+d)+",EPSG:4326";
+  return haalJSON(url, 12000).then(function(j){
+    var w=(j.features||[]).filter(function(f){ return /woonfunctie/.test(String(f.properties.gebruiksdoel)) && f.properties.oppervlakte>15 && f.properties.oppervlakte<1000; })
+      .map(function(f){ return f.properties.oppervlakte; }).sort(function(a,b){return a-b;});
+    if(w.length<10) return null;
+    return {mediaan:w[Math.floor(w.length/2)], n:w.length};
+  });
+}
+var MAANDEN=["januari","februari","maart","april","mei","juni","juli","augustus","september","oktober","november","december"];
+function periodeTekst(p){ var m=/^(\d{4})MM(\d{2})$/.exec(p||""); return m? MAANDEN[+m[2]-1]+" "+m[1] : p; }
+
+var waardeHandmatig=false;
+function schatWaarde(d, eigenM2, lat, lon){
+  var vak=document.getElementById("waardeInfo");
+  vak.innerHTML='<div class="melding info">Woningwaarde schatten…</div>';
+  var woz = gemWoz("buurten","buurtcode",d.buurtcode).then(function(r){
+      if(r){ r.niveau="buurt"; return r; }
+      return gemWoz("wijken","wijkcode",d.wijkcode).then(function(r2){
+        if(r2){ r2.niveau="wijk"; return r2; }
+        return gemWoz("gemeenten","gemeentecode","GM"+String(d.gemeentecode||"").padStart(4,"0")).then(function(r3){ if(r3) r3.niveau="gemeente"; return r3; });
+      });
+    });
+  return Promise.all([woz, prijsIndex().catch(function(){return null;}), (lat!=null?omgevingM2(lat,lon):Promise.resolve(null)).catch(function(){return null;})])
+  .then(function(x){
+    var w=x[0], idx=x[1], om=x[2];
+    if(!w){ vak.innerHTML='<div class="melding warn">Geen gemiddelde WOZ-waarde gevonden voor deze buurt; vul de woningwaarde handmatig in.</div>'; return; }
+    var peil=(w.jaar-1)+"MM01", fIdx=1, idxTxt="geen indexering (prijsindex niet bereikbaar)";
+    if(idx && idx.reeks[peil] && idx.laatste){ fIdx=idx.reeks[idx.laatste]/idx.reeks[peil]; idxTxt="× "+fmt(fIdx,3)+" prijsontwikkeling van 1 januari "+(w.jaar-1)+" tot "+periodeTekst(idx.laatste)+" (CBS)"; }
+    var fOpp=1, oppTxt="geen correctie voor oppervlakte";
+    if(om && eigenM2>0){
+      fOpp=Math.max(WAARDE.minFactor, Math.min(WAARDE.maxFactor, Math.pow(eigenM2/om.mediaan, WAARDE.elasticiteit)));
+      var begr=(fOpp===WAARDE.minFactor||fOpp===WAARDE.maxFactor);
+      oppTxt="× "+fmt(fOpp,2)+(begr?" (begrensd)":"")+" voor "+fmt(eigenM2,0)+" m² t.o.v. "+fmt(om.mediaan,0)+" m² (mediaan van "+om.n+" woningen in de omgeving, BAG)";
+    }
+    var s=Math.round(w.waarde*fIdx*fOpp/1000)*1000, lo=Math.round(s*(1-WAARDE.marge)/1000)*1000, hi=Math.round(s*(1+WAARDE.marge)/1000)*1000;
+    if(!waardeHandmatig){ document.getElementById("waarde").value=fmt(s,0); bereken(); }
+    vak.innerHTML='<div class="melding info"><strong>Geschatte woningwaarde: '+eur(s)+'</strong> (bandbreedte '+eur(lo)+' – '+eur(hi)+')'+
+      (waardeHandmatig?'<br>Niet ingevuld omdat je de woningwaarde zelf hebt aangepast. <button type="button" class="knop sec klein" id="waardeNeem">Neem schatting over</button>':'')+
+      '<div class="hint" style="margin-top:4px">Gemiddelde WOZ-waarde '+w.niveau+' '+esc(w.naam)+': '+eur(w.waarde)+' (CBS '+w.jaar+', peildatum 1 januari '+(w.jaar-1)+') '+idxTxt+' '+oppTxt+'. Indicatie, geen taxatie; de WOZ-waarde van het adres zelf staat in het WOZ-waardeloket.</div></div>';
+    var b=document.getElementById("waardeNeem");
+    if(b) b.addEventListener("click", function(){ document.getElementById("waarde").value=fmt(s,0); waardeHandmatig=false; bereken(); schatWaarde(d,eigenM2,lat,lon); });
+  });
+}
+
+var labelHandmatig=false;
+function toonInfo(html){ var el=document.getElementById("woninginfo"); el.innerHTML=html; el.classList.add("toon"); }
+function wi(k,v,s){ return '<div class="wi"><div class="k">'+k+'</div><div class="v">'+v+'</div>'+(s?'<div class="s">'+s+'</div>':'')+'</div>'; }
+function zetVeld(id, v){ var el=document.getElementById(id); if(el && v!=null && isFinite(v)){ el.value=fmt(Math.round(v),0); el.dataset.auto="0"; el.dataset.bron="3d"; } }
+
+function verwerkAdres(d){
+  var knop=document.getElementById("aZoek");
+  knop.disabled=true; knop.textContent="Bezig…";
+  document.getElementById("aKeuze").innerHTML="";
+  toonInfo('<div class="melding info">Gegevens ophalen bij BAG en 3D BAG…</div>');
+  var m=/POINT\(([-\d.]+) ([-\d.]+)\)/.exec(d.centroide_ll||""); var lon=m?+m[1]:null, lat=m?+m[2]:null;
+  var adresTekst=d.weergavenaam || (d.straatnaam+" "+huisLabel(d)+", "+d.postcode+" "+d.woonplaatsnaam);
+  var res={adres:adresTekst, d:d};
+  // 1. verblijfsobject (oppervlakte, gebruiksdoel, gekoppelde panden)
+  haalVbo(d.adresseerbaarobject_id).catch(function(){ res.vboFout=true; return null; }).then(function(v){
+    res.vbo=v;
+    var hrefs=(v && v["pand.href"]) || [];
+    var pandIds = Promise.all(hrefs.slice(0,5).map(function(h){
+      return haalJSON(h+(h.indexOf("?")>-1?"&":"?")+"f=json").then(function(j){ return j.properties && j.properties.identificatie; }).catch(function(){ return null; });
+    }));
+    // 2. panden rondom (voor geometrie en buren)
+    return Promise.all([pandIds, lat!=null ? haalPanden(lat,lon) : Promise.reject(new Error("geen coördinaat"))]);
+  }).then(function(x){
+    var ids=(x[0]||[]).filter(Boolean), panden=x[1], eigen=null;
+    var kandidaten=panden.filter(function(f){ return ids.indexOf(String(f.properties.identificatie))>-1; });
+    if(kandidaten.length){
+      // bij meerdere panden: het grootste (hoofdgebouw)
+      kandidaten.sort(function(a,b){ return opp(b.geometry,lat)-opp(a.geometry,lat); });
+      eigen=kandidaten[0];
+    } else {
+      for(var i=0;i<panden.length;i++){ if(panden[i].geometry && inPolygoon(lon,lat,panden[i].geometry)){ eigen=panden[i]; break; } }
+    }
+    if(!eigen) throw new Error("pand niet gevonden");
+    res.pand=eigen.properties; res.type=bepaalWoningtype(eigen,panden,lat); res.nPanden=ids.length;
+    return haal3D(eigen.properties.identificatie).then(function(A){ res.d3=A; }).catch(function(){ res.d3Fout=true; });
+  }).catch(function(){ res.pandFout=true; })
+  .then(function(){ toonResultaat(res); })
+  .then(function(){ knop.disabled=false; knop.textContent="Zoek woning"; }, function(){ knop.disabled=false; knop.textContent="Zoek woning"; });
+}
+
+function toonResultaat(r){
+  var d=r.d, v=r.vbo||{}, p=r.pand||{}, A=r.d3||{}, t=r.type;
+  var bj = parseInt(p.bouwjaar,10) || null;
+  var html='<div class="wi-kop">'+esc(r.adres)+'</div><div class="wi-grid">';
+  html+=wi("Bouwjaar", bj||"onbekend", "BAG");
+  html+=wi("Woonoppervlakte", v.oppervlakte? fmt(v.oppervlakte,0)+" m²":"onbekend", "BAG, gebruiksoppervlakte");
+  html+=wi("Gebruiksdoel", esc(v.gebruiksdoel||"onbekend"), "BAG");
+  html+=wi("Woningtype", t? esc(t.naam):"onbekend", t? "afgeleid: "+t.buren+" aangrenzende panden, "+t.vbo+" adres(sen) in pand":"");
+  if(A.b3_opp_grond!=null){
+    html+=wi("Grondvlak", fmt(A.b3_opp_grond,0)+" m²", "3D BAG");
+    html+=wi("Dak", fmt((A.b3_opp_dak_schuin||0)+(A.b3_opp_dak_plat||0),0)+" m²", "schuin "+fmt(A.b3_opp_dak_schuin||0,0)+" · plat "+fmt(A.b3_opp_dak_plat||0,0)+" m²");
+    html+=wi("Buitengevel", fmt(A.b3_opp_buitenmuur||0,0)+" m²", "3D BAG, incl. ramen");
+  }
+  html+='</div>';
+  var meld=[];
+  if(r.nPanden>1) meld.push(["info","Dit adres ligt in "+r.nPanden+" panden; de gegevens gaan uit van het grootste pand."]);
+  if(v.oppervlakte && A.b3_opp_grond && !(t&&t.code==="app") && v.oppervlakte>4*A.b3_opp_grond) meld.push(["warn","De woonoppervlakte ("+fmt(v.oppervlakte,0)+" m²) is veel groter dan het pand ("+fmt(A.b3_opp_grond,0)+" m² grondvlak). Mogelijk een afwijkende registratie; controleer de oppervlakten."]);
+  if(r.vboFout) meld.push(["warn","Verblijfsobject (oppervlakte) kon niet worden opgehaald."]);
+  if(r.pandFout) meld.push(["warn","Pand (bouwjaar, woningtype) kon niet worden opgehaald. Vul deze gegevens handmatig in."]);
+  if(r.d3Fout) meld.push(["warn","3D BAG is niet bereikbaar; de oppervlakten blijven op de standaardwaarden voor het woningtype."]);
+  if(v.gebruiksdoel && !/woonfunctie/.test(v.gebruiksdoel)) meld.push(["warn","Dit adres heeft volgens de BAG geen woonfunctie."]);
+
+  // ---- invullen in de rekentool
+  if(bj){ document.getElementById("bouwjaar").value=bj; zetStandaardAanwezig(); }
+  if(t && t.code!=="app" && (!v.gebruiksdoel || /woonfunctie/.test(v.gebruiksdoel))){ document.getElementById("type").value=t.code; }
+  zetStandaardM2(true);
+  var app = t && t.code==="app";
+  if(app){
+    meld.push(["warn","Appartement: de rekentool is gemaakt voor grondgebonden woningen. Dak, gevel en vloer horen bij het hele gebouw (VvE); de oppervlakten zijn daarom niet overgenomen."]);
+  } else if(v.gebruiksdoel && !/woonfunctie/.test(v.gebruiksdoel)){
+    /* geen woning: oppervlakten niet overnemen */
+  } else if(A.b3_opp_grond>400){
+    meld.push(["warn","Het pand is erg groot ("+fmt(A.b3_opp_grond,0)+" m² grondvlak); de oppervlakten zijn niet overgenomen. Vul ze handmatig in."]);
+  } else if(A.b3_opp_buitenmuur!=null && (!t || t.vbo<=2)){
+    var gevel=A.b3_opp_buitenmuur||0, glas=gevel*GLAS_AANDEEL;
+    var schuin=A.b3_opp_dak_schuin||0, plat=A.b3_opp_dak_plat||0;
+    zetVeld("m_glasLeef", glas/2); zetVeld("m_glasSlaap", glas/2);
+    zetVeld("m_spouw", gevel-glas);
+    zetVeld("m_kruip", A.b3_opp_grond);
+    if(schuin>=10){ zetVeld("m_dak", schuin); }
+    else if(plat>0){ zetVeld("m_dak", plat); meld.push(["warn","Het dak is (grotendeels) plat. De prijs voor dakisolatie is gebaseerd op een schuin dak aan de binnenzijde; voor een plat dak: op aanvraag."]); }
+    meld.push(["info","Oppervlakten per maatregel zijn ingevuld uit 3D BAG (glas ≈ "+Math.round(GLAS_AANDEEL*100)+"% van de gevel, spouwmuur = gevel min glas, kruipruimte = grondvlak). Controleer ze bij de opname."]);
+  }
+  if(bj && bj<1920) meld.push(["warn","Bouwjaar vóór 1920: waarschijnlijk massieve muren zonder spouw."]);
+  if(!labelHandmatig && bj){
+    var lb=labelUitBouwjaar(bj); document.getElementById("label").value=lb;
+    document.getElementById("labelHint").innerHTML='Indicatie op basis van bouwjaar. <a href="https://www.ep-online.nl/Energylabel/Search" target="_blank" rel="noopener">Controleer het geregistreerde label op ep-online.nl</a>';
+  }
+  if(!document.getElementById("rAdres").value) document.getElementById("rAdres").value=r.adres;
+
+  var pcNorm=normPc(d.postcode), hl=huisLabel(d);
+  html+=meld.map(function(x){ return '<div class="melding '+x[0]+'">'+x[1]+'</div>'; }).join("");
+  html+='<div class="links">'+
+    '<a href="https://www.wozwaardeloket.nl/?locatie='+encodeURIComponent(pcNorm+" "+hl)+'" target="_blank" rel="noopener">WOZ-waarde opzoeken ↗</a>'+
+    '<a href="https://www.ep-online.nl/Energylabel/Search" target="_blank" rel="noopener">Energielabel (EP-Online) ↗</a>'+
+    (d.nummeraanduiding_id?'<a href="https://bagviewer.kadaster.nl/lvbag/bag-viewer/?searchQuery='+encodeURIComponent(pcNorm+" "+hl)+'" target="_blank" rel="noopener">BAG-viewer ↗</a>':'')+
+    '</div><div class="hint">Bronnen: Kadaster (BAG) via PDOK en 3D BAG (TU Delft). Het woningtype is afgeleid uit de pandvorm en kan afwijken; pas het zo nodig aan.</div>';
+  toonInfo(html);
+  bereken();
+  var m=/POINT\(([-\d.]+) ([-\d.]+)\)/.exec(d.centroide_ll||"");
+  if(!(v.gebruiksdoel && !/woonfunctie/.test(v.gebruiksdoel))) schatWaarde(d, v.oppervlakte, m?+m[2]:null, m?+m[1]:null);
+  else document.getElementById("waardeInfo").innerHTML="";
+}
+
+document.getElementById("adresForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  var pc=normPc(document.getElementById("aPc").value), hn=String(document.getElementById("aHn").value).replace(/\D/g,""), tv=String(document.getElementById("aTv").value).toUpperCase().replace(/[\s-]/g,"");
+  if(!/^\d{4}[A-Z]{2}$/.test(pc) || !hn){ toonInfo('<div class="melding err">Vul een geldige postcode (1234 AB) en een huisnummer in.</div>'); return; }
+  var knop=document.getElementById("aZoek"); knop.disabled=true; knop.textContent="Bezig…";
+  zoekAdres(pc, hn).then(function(docs){
+    knop.disabled=false; knop.textContent="Zoek woning";
+    if(!docs.length){ toonInfo('<div class="melding err">Geen adres gevonden voor '+esc(pc)+' '+esc(hn)+'.</div>'); return; }
+    var match = docs.filter(function(d){ return huisLabel(d).toUpperCase().replace(/[\s-]/g,"")===hn+tv; });
+    if(match.length===1 || (!tv && docs.length===1)){ verwerkAdres(match[0]||docs[0]); return; }
+    // meerdere toevoegingen: laat kiezen
+    var opties=(match.length?match:docs).slice().sort(function(a,b){ return huisLabel(a).localeCompare(huisLabel(b),"nl",{numeric:true}); });
+    var el=document.getElementById("aKeuze");
+    el.innerHTML='<div class="melding info">Er zijn meerdere adressen op dit huisnummer. Kies het juiste adres:</div><div class="links">'+
+      opties.map(function(d,i){ return '<button type="button" class="knop sec klein" data-i="'+i+'">'+esc(d.weergavenaam||huisLabel(d))+'</button>'; }).join("")+'</div>';
+    el.querySelectorAll("button").forEach(function(b){ b.addEventListener("click", function(){ verwerkAdres(opties[+b.dataset.i]); }); });
+    document.getElementById("woninginfo").classList.remove("toon");
+  }).catch(function(){
+    knop.disabled=false; knop.textContent="Zoek woning";
+    toonInfo('<div class="melding err">Het adresregister is niet bereikbaar. Probeer het later opnieuw of vul de gegevens handmatig in.</div>');
+  });
+});
+document.getElementById("label").addEventListener("change", function(){ labelHandmatig=true; });
+document.getElementById("waarde").addEventListener("input", function(){ waardeHandmatig=true; });
+
+/* ---------- Init ---------- */
+bouwMaatregelen();
+zetStandaardM2(true);
+zetStandaardAanwezig();
+document.getElementById("versie").textContent=VERSIE;
+document.querySelectorAll("input[data-fmt]").forEach(formatteer);
+
+document.addEventListener("input", function(e){
+  if(e.target.id && e.target.id.indexOf("m_")===0) e.target.dataset.auto="0";
+  bereken();
+});
+document.addEventListener("change", function(e){
+  var id=e.target.id;
+  if(id==="type") zetStandaardM2(false);
+  if(id==="bouwjaar") zetStandaardAanwezig();
+  if(id==="wfAan") document.querySelectorAll(".wf").forEach(function(el){el.style.display=e.target.checked?"":"none";});
+  bereken();
+});
+document.addEventListener("blur", function(e){ if(e.target.matches && e.target.matches("input[data-fmt]")){ formatteer(e.target); } }, true);
+var verbruikHandmatig=false;
+function zetGemiddeld(){
+  var b=Math.min(5,Math.max(1,Math.round(val("bewoners"))));
+  document.getElementById("gemHint").textContent="Gemiddeld: "+fmt(CFG.gemiddeld[b][0],0)+" kWh en "+fmt(CFG.gemiddeld[b][1],0)+" m³ per jaar";
+  if(verbruikHandmatig) return;
+  document.getElementById("stroom").value=fmt(CFG.gemiddeld[b][0],0);
+  document.getElementById("gas").value=fmt(CFG.gemiddeld[b][1],0);
+}
+["stroom","gas"].forEach(function(id){ document.getElementById(id).addEventListener("input", function(){ verbruikHandmatig=true; document.getElementById("gemiddeld").style.display=""; }); });
+document.getElementById("bewoners").addEventListener("change", function(){ zetGemiddeld(); bereken(); });
+document.getElementById("gemiddeld").addEventListener("click", function(){
+  verbruikHandmatig=false; this.style.display="none"; zetGemiddeld(); bereken();
+});
+zetGemiddeld();
+document.getElementById("print").addEventListener("click", printRapport);
+/* ---------- Voorinvullen vanuit het PandWise-dossier (gegevens staan na # en gaan niet naar een server) ---------- */
+(function(){
+  var P; try{ P=new URLSearchParams(location.hash.replace(/^#/,"")); }catch(e){ return; }
+  if(!P.get("adres")) return;
+  var g=function(k){ var v=P.get(k); return v==null||v===""?null:v; }, n=function(k){ var v=parseFloat(g(k)); return isFinite(v)?v:null; };
+  var t=g("type"); if(t && CFG.m2.dak[t]) document.getElementById("type").value=t;
+  zetStandaardM2(true);
+  if(n("bj")){ document.getElementById("bouwjaar").value=Math.round(n("bj")); zetStandaardAanwezig(); }
+  var lb=g("label"); if(lb && LABELS.indexOf(lb)>-1){ document.getElementById("label").value=lb; labelHandmatig=true; document.getElementById("labelHint").textContent=g("labelbron")||"uit het dossier"; }
+  if(n("waarde")){ document.getElementById("waarde").value=fmt(Math.round(n("waarde")),0); waardeHandmatig=true; document.getElementById("waardeInfo").innerHTML='<div class="hint">Ingevuld uit het PandWise-dossier: de indicatie bij staat goed binnen en buiten. Geen taxatie.</div>'; }
+  [["gl","m_glasLeef"],["gs","m_glasSlaap"],["dak","m_dak"],["sp","m_spouw"],["kr","m_kruip"]].forEach(function(x){ if(n(x[0])!=null) zetVeld(x[1], n(x[0])); });
+  document.getElementById("rAdres").value=g("adres"); if(g("adviseur")) document.getElementById("rAdviseur").value=g("adviseur");
+  var meld=(g("meld")||"").split("|").filter(Boolean).map(function(m){ return '<div class="melding warn">'+esc(m)+'</div>'; }).join("");
+  var u=document.getElementById("uitDossier"), a=document.getElementById("adresKaart");
+  u.innerHTML='<h2>Gegevens uit het dossier</h2><p style="margin:0 0 6px"><strong>'+esc(g("adres"))+'</strong></p><div class="hint">Woningtype, bouwjaar, energielabel, oppervlakten en woningwaarde zijn overgenomen uit het PandWise-dossier. Vul alleen het verbruik, de maatregelen en de financiering aan.</div>'+meld+'<div class="links"><button type="button" class="knop sec klein" id="anderAdres">Ander adres opzoeken</button></div>';
+  u.hidden=false; a.hidden=true;
+  document.getElementById("anderAdres").addEventListener("click", function(){ a.hidden=false; u.hidden=true; labelHandmatig=false; waardeHandmatig=false; });
+})();
+bereken();
+})();
+</script>
+</body>
+</html>

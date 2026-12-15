@@ -2,6 +2,13 @@
 
 Ontstaan uit de oorspronkelijke README (28 november 2026). Nieuwste versie bovenaan. De huidige werking staat in [README.md](README.md); constanten van het waardemodel staan in `INDIC` in `index.html`.
 
+### 2.84.0 – Woning verduurzamen op een eigen pagina
+- De rekenhulp staat nu op pandwise.nl/woning-verduurzamen en niet meer onder het dossier. Zonder dossier zoek je er zelf een adres op.
+- Knop "Woning verduurzamen" in de knoppenrij van het dossier en in het hoofdmenu; die opent de pagina met woningtype, bouwjaar, label, oppervlakten en de indicatieve woningwaarde (staat goed binnen en buiten) al ingevuld. De gegevens staan na het # in de link en gaan niet naar een server.
+- Onder de maandlast staat "Let op! Geld lenen kost geld", op het scherm en in het rapport.
+- Blok over de samenwerking met Positief Wonen, met een link naar positiefwonen.nl.
+- Pagina opgenomen in de hulpmiddelen op de startpagina, de voettekst, de sitemap en llms.txt.
+
 ### 2.83.0 – Woning verduurzamen
 - Nieuw onderdeel "Woning verduurzamen" onder het dossier, met een knop in het hoofdmenu. De berekening is overgenomen uit de Rekentool duurzaam wonen: per maatregel de investering, subsidie (ISDE), besparing en maandlast, met financiering via hypotheek, krediet of Warmtefonds en een indicatief energielabel.
 - Woningtype, bouwjaar, energielabel en de oppervlakten (3D BAG) komen uit het dossier; je vult alleen verbruik, maatregelen en financiering aan.
