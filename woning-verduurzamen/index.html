@@ -663,6 +663,7 @@ function printRapport(){
   var naam=esc(document.getElementById("rNaam").value), adres=esc(document.getElementById("rAdres").value), adv=esc(document.getElementById("rAdviseur").value);
   var d=new Date().toLocaleDateString("nl-NL",{day:"numeric",month:"long",year:"numeric"});
   var foto=document.querySelector("#woningFoto img"), fotoSrc=foto&&foto.src?foto.src:"";
+  var svF=document.querySelector("#woningFoto iframe"), svSrc=svF&&svF.src?svF.src:"";
   var logo='<svg viewBox="0 0 64 64" width="34" height="34"><rect width="64" height="64" rx="14" fill="#fff"/><path d="M11 31.5 32 12l21 19.5V51a3 3 0 0 1-3 3H14a3 3 0 0 1-3-3z" fill="#003057"/><path d="M21.5 37.5l8 8L43.5 29" fill="none" stroke="#E5A138" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   var css='*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}'+
     'body{font-family:'+getComputedStyle(document.body).fontFamily+';color:#1F2933;margin:0;font-size:12px;line-height:1.45}'+
@@ -670,9 +671,11 @@ function printRapport(){
     '.merk{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px}.merk b{color:#E5A138}'+
     '.kop h1{margin:0;font-size:21px;font-weight:800;text-align:right}.kop .dat{text-align:right;font-size:12px;color:#D5E2EE}'+
     '.inh{padding:18px 24px}'+
-    '.intro{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:stretch;margin-bottom:14px}'+
+    '.intro{margin-bottom:14px}'+
     '.meta{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-content:start;background:#F3F6F9;border:1px solid #DDE4EB;border-radius:10px;padding:12px 14px}.meta b{color:#003057}'+
-    '.foto{width:190px;height:118px;border-radius:10px;overflow:hidden;position:relative;border:1px solid #DDE4EB}.foto img{width:100%;height:100%;object-fit:cover;display:block}'+
+    '.fotos{display:grid;grid-template-columns:1.6fr 1fr;gap:10px;margin-bottom:14px;break-inside:avoid}.fotos.een{grid-template-columns:1fr}'+
+    '.foto{height:230px;border-radius:10px;overflow:hidden;position:relative;border:1px solid #DDE4EB;background:#E9EEF3}.foto img,.foto iframe{width:100%;height:100%;object-fit:cover;display:block;border:0}'+
+    '.foto span{position:absolute;left:8px;bottom:8px;background:rgba(0,48,87,.85);color:#fff;font-size:10px;font-weight:600;padding:3px 7px;border-radius:5px}'+
     '.foto i{position:absolute;left:50%;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:#E5A138;border:2px solid #fff}'+
     '.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:6px}'+
     '.kpi{border:1px solid #DDE4EB;border-radius:10px;padding:10px 12px;border-top:3px solid #003057}.kpi.pos{border-top-color:#1E7B3A;background:#EAF6EE}.kpi.neg{border-top-color:#B3261E;background:#FCEEEC}'+
@@ -702,7 +705,9 @@ function printRapport(){
     '<b>Woning</b><span>'+esc(document.getElementById("type").selectedOptions[0].text)+', bouwjaar '+esc(document.getElementById("bouwjaar").value)+', label '+R.huidigLabel+'</span>'+
     '<b>Verbruik</b><span>'+fmt(R.stroom,0)+' kWh stroom en '+fmt(R.gas,0)+' m³ gas per jaar</span>'+
     '<b>Tarieven</b><span>€ '+fmt(R.pS,4)+' per kWh en € '+fmt(R.pG,4)+' per m³</span></div>'+
-    (fotoSrc?'<div class="foto"><img src="'+esc(fotoSrc)+'" alt="Luchtfoto"><i></i></div>':'')+'</div>'+
+    '</div>'+
+    (fotoSrc||svSrc?'<div class="fotos'+(fotoSrc&&svSrc?'':' een')+'">'+(svSrc?'<div class="foto"><iframe src="'+esc(svSrc)+'" title="Street View"></iframe><span>Street View · Google</span></div>':'')+
+      (fotoSrc?'<div class="foto"><img src="'+esc(fotoSrc)+'" alt="Luchtfoto"><i></i><span>Luchtfoto · PDOK</span></div>':'')+'</div>':'')+
     '<div class="kpis">'+tegels+'</div>'+
     '<h2>Maatregelen</h2><table>'+tabelHTML(R,true)+'</table>'+
     '<p class="voet">* Subsidie: indicatie ISDE, '+(R.isdeFactor===1?"bij 2 of meer maatregelen":"bij 1 maatregel (50%)")+'. ** Maandlast: aandeel in de totale financieringslast (bruto).</p>'+
@@ -712,7 +717,7 @@ function printRapport(){
     '<div class="pw"><h3>Laten uitvoeren? In samenwerking met Positief Wonen</h3><p>PandWise werkt voor het verduurzamen samen met Positief Wonen. Positief Wonen kan alles voor je regelen: advies aan huis, begeleiding van de installatie en de aanvraag van subsidie, met één aanspreekpunt. Positief Wonen werkt ook voor diverse geldverstrekkers.</p><span class="url">positiefwonen.nl</span><div class="kl">Positief Wonen voert de dienst uit en stuurt de rekening. PandWise voert niets uit en geeft geen advies.</div></div>'+
     '<div class="disc">'+document.getElementById("disclaimer").innerHTML+'</div>'+
     '<div class="eind"><span><b>PandWise</b> · pandwise.nl/woning-verduurzamen</span><span>Indicatie, geen offerte of advies · '+d+'</span></div></div>'+
-    '<script>window.onload=function(){setTimeout(function(){window.print();},400);};<\/script></body></html>';
+    '<script>window.onload=function(){setTimeout(function(){window.print();},'+(svSrc?3500:400)+');};<\/script></body></html>';
   var w=window.open("","_blank");
   if(!w){ alert("Pop-up geblokkeerd. Sta pop-ups toe om het rapport te printen."); return; }
   w.document.open(); w.document.write(h); w.document.close();

@@ -2,6 +2,9 @@
 
 Ontstaan uit de oorspronkelijke README (28 november 2026). Nieuwste versie bovenaan. De huidige werking staat in [README.md](README.md); constanten van het waardemodel staan in `INDIC` in `index.html`.
 
+### 2.84.5
+- Woning verduurzamen: Street View en luchtfoto groot in het rapport.
+
 ### 2.84.4
 - Woning verduurzamen: subsidie warmtepomp volgens RVO 2026 (€ 1.025 + € 225 per kW).
 - Woning verduurzamen: het rapport verwijst naar Positief Wonen.
