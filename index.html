@@ -4572,6 +4572,13 @@ function insluitCode(params,titel){ const basis=(location.origin&&location.origi
   const vraag=()=>{ try{ window.parent.postMessage({pandwise:'vraag'},'*'); }catch(e){} }; vraag(); const t=setInterval(()=>{ if(antwoord){ clearInterval(t); return; } vraag(); },700);
   setTimeout(()=>{ if(!antwoord){ d.innerHTML=dicht; } },4000); })();
 /* embed- en voorvulparameters in de query string (de hash blijft voor deellinks) */
+/* Menu van de hulppagina's: ?open=bied|verkoop|adviseur|over|disclaimer opent het bijbehorende onderdeel */
+(function(){ try{ const o=new URLSearchParams(location.search).get('open'); const m={bied:'navBied',verkoop:'navVerkoop',adviseur:'navAdviseur',over:'navOver',disclaimer:'navDisclaimer'}[o]; if(!m) return;
+  const klik=()=>{ const b=$(m); if(b) b.click(); };
+  if((o==='bied'||o==='verkoop')&&location.hash.includes('q=')){ let n=0; const t=setInterval(()=>{ if(document.querySelector('[id^="'+o+'-"]')||++n>60){ clearInterval(t); klik(); } },500); }
+  else setTimeout(klik,300);
+  history.replaceState(null,'',location.pathname+location.hash);
+}catch(e){} })();
 (function(){ try{ const p=new URLSearchParams(location.search);
   if(p.get('embed')==='1'){ document.body.classList.add('embed'); const mr=document.querySelector('meta[name=robots]')||document.head.appendChild(Object.assign(document.createElement('meta'),{name:'robots'})); mr.content='noindex,follow'; }
   const pv=(k,max)=>(p.get(k)||'').slice(0,max||120), zet=(id,w)=>{ if($(id)&&w) $(id).value=w; };

@@ -49,11 +49,18 @@
 html,body{margin:0;padding:0}
 body{font-family:var(--font);color:var(--tekst);background:var(--vlak);font-size:15px;line-height:1.45}
 header{background:linear-gradient(135deg,#003057 0%,#0A4A80 100%);color:#fff}
-.hwrap{max-width:1180px;margin:0 auto;padding:26px 16px 22px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.hwrap{max-width:1180px;margin:0 auto;padding:30px 16px 26px;display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+.merk{color:#fff;text-decoration:none;display:block}.merknaam{display:block;font-family:var(--head);font-weight:800;font-size:28px;line-height:1.1;letter-spacing:-.01em}.merksub{display:block;margin-top:6px;font-size:14px;opacity:.85}
+.hoofdnav{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto}
+.navbtn{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:99px;padding:8px 16px;font-size:14px;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;min-height:38px}
+.navbtn:hover,.navbtn:focus-visible{background:rgba(255,255,255,.24);border-color:#fff;outline:none}
+.navbtn[aria-current=page]{background:var(--accent);border-color:var(--accent);color:var(--primary)}
+@media(max-width:560px){.hoofdnav{margin-left:0;width:100%}.navbtn{flex:1 1 auto}}
+.paginakop{background:#fff;border-bottom:1px solid var(--rand)}.hwrap2{max-width:1180px;margin:0 auto;padding:18px 16px 16px}.paginakop h1{font-family:var(--head);font-size:26px;margin:0;font-weight:800;color:var(--primary);letter-spacing:-.01em;line-height:1.15}.paginakop p{margin:6px 0 0;font-size:14.5px;color:var(--tekst-l);max-width:90ch}
 .logo svg{height:54px;width:auto;display:block}
 header h1{font-family:var(--head);font-size:28px;margin:0;font-weight:800;letter-spacing:-.01em;line-height:1.1}
 header p{margin:6px 0 0;font-size:14px;opacity:.85}
-.hwrap > div{flex:1 1 420px;min-width:0}
+
 .apiknop{flex:none;display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:999px;border:1.5px solid rgba(255,255,255,.55);color:#fff;text-decoration:none;font:700 14px var(--head)}
 .apiknop:hover{background:rgba(255,255,255,.12)}
 main{max-width:1180px;margin:0 auto;padding:16px;display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-items:start}
@@ -146,15 +153,26 @@ footer a{color:var(--primary-2);font-weight:600}
 </head>
 <body>
 <header>
-  <div class="hwrap">
-    <div>
-      <div class="eyebrow">PandWise</div>
-      <h1>Woning verduurzamen</h1>
-      <p>Vul een adres in: de woninggegevens komen uit de openbare registers (BAG en 3D BAG). Daarna zie je per maatregel de investering, subsidie, besparing en maandlasten. In samenwerking met <a href="https://positiefwonen.nl/" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">Positief Wonen</a>.</p>
-    </div>
-    <a class="apiknop" href="../">← Naar de woningcheck</a>
+  <div class="hwrap kopbalk">
+    <a class="merk" href="/" aria-label="PandWise, naar de startpagina">
+      <span class="merknaam">PandWise</span>
+      <span class="merksub">Jouw complete woningdossier en woningwaarderapport</span>
+    </a>
+    <nav class="hoofdnav" aria-label="Hoofdmenu">
+      <a class="navbtn" id="navHome" href="/">Home</a>
+      <a class="navbtn" id="navBied" href="/?open=bied">Biedstrategie</a>
+      <a class="navbtn" id="navVerkoop" href="/?open=verkoop">Verkoopstrategie</a>
+      <a class="navbtn" href="/woning-verduurzamen/" aria-current="page">Woning verduurzamen</a>
+      <a class="navbtn" href="/?open=adviseur">Voor adviseurs</a>
+      <a class="navbtn" href="/?open=over">Over ons</a>
+      <a class="navbtn" href="/?open=disclaimer">Disclaimer</a>
+    </nav>
   </div>
 </header>
+<div class="paginakop"><div class="hwrap2">
+  <h1>Woning verduurzamen</h1>
+  <p>Vul een adres in: de woninggegevens komen uit de openbare registers (BAG en 3D BAG). Daarna zie je per maatregel de investering, subsidie, besparing en maandlasten. In samenwerking met <a href="https://positiefwonen.nl/" target="_blank" rel="noopener" style="color:var(--primary-2);text-decoration:underline">Positief Wonen</a>.</p>
+</div></div>
 
 <main>
 <section>
@@ -1194,6 +1212,7 @@ var tariefHandmatig=false;
   var u=document.getElementById("uitDossier"), a=document.getElementById("adresKaart");
   u.innerHTML='<h2>Gegevens uit het dossier</h2><p style="margin:0 0 6px"><strong>'+esc(g("adres"))+'</strong></p><div class="hint">Woningtype, bouwjaar, energielabel, oppervlakten en woningwaarde zijn overgenomen uit het PandWise-dossier. Vul alleen het verbruik, de maatregelen en de financiering aan.</div>'+meld+'<div class="links"><button type="button" class="knop sec klein" id="anderAdres">Ander adres opzoeken</button></div>';
   u.hidden=false; a.hidden=true;
+  (function(){ var q="#q="+encodeURIComponent(String(g("adres")).replace(/,/g,"")); document.getElementById("navHome").href="/"+q; document.getElementById("navBied").href="/?open=bied"+q; document.getElementById("navVerkoop").href="/?open=verkoop"+q; })();
   if(n("lat")!=null&&n("lon")!=null) toonFoto(n("lat"),n("lon"),g("adres"),(n("svlat")!=null&&n("svlon")!=null)?{lat:n("svlat"),lon:n("svlon"),heading:n("svh")}:null);
   document.getElementById("anderAdres").addEventListener("click", function(){ a.hidden=false; u.hidden=true; labelHandmatig=false; waardeHandmatig=false; toonFoto(NaN,NaN); });
 })();
