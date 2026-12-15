@@ -31,6 +31,8 @@ Taal: Nederlands. Prijs: gratis, geen account, geen cookies.
 - [Boedelbeschrijving maken](https://pandwise.nl/boedeltaxatie.html): Maak zelf een boedelbeschrijving met foto's, waarden en een verdeling. Voor erfenis, erfbelasting en scheiding, met uitleg wanneer een taxateur nodig is.
 - [Woning verduurzamen](https://pandwise.nl/woning-verduurzamen/): Rekenhulp die per maatregel (isolatieglas, dak-, spouw- en vloerisolatie, warmtepomp, zonnepanelen) de investering, indicatieve ISDE-subsidie, besparing en maandlast toont, met een indicatief energielabel. Indicatie, geen offerte en geen advies. In samenwerking met Positief Wonen, dat de uitvoering kan regelen.
 - [Meerjarenonderhoudsplan eigen woning](https://pandwise.nl/mjop.html): Maak gratis een meerjarenonderhoudsplan (MJOP) voor je eigen woning: onderhoud per jaar, kosten en hoeveel je per maand opzij zet. Geen keuring.
+- [Bezichtigingschecklist per adres](https://pandwise.nl/bezichtiging.html): Gratis checklist voor de bezichtiging van een huis, afgestemd op bouwjaar en woningtype: fundering, dak, vocht, installaties en vragen aan de makelaar. Geen keuring.
+- [WOZ-waarde opzoeken](https://pandwise.nl/woz-waarde.html): WOZ-waarde per jaar, per m² en naast het gemiddelde van buurt, gemeente en Nederland (CBS). De WOZ-waarde is geen marktwaarde of taxatie.
 - [Jaarkalender onderhoud woning](https://pandwise.nl/kalender.html): Gratis jaarkalender voor het onderhoud van je woning: klussen per maand, afvinken en met één bestand in je agenda (Google, Apple, Outlook).
 
 ## Samenwerking
