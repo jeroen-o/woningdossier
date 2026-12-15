@@ -115,6 +115,7 @@ thead th{background:var(--navy);color:#fff;font-weight:600;font-size:12px}
 tfoot td{font-weight:800;border-top:2px solid var(--navy);border-bottom:0}
 .sub{display:block;font-size:12px;color:var(--tekst-l);font-weight:400}
 .fn{display:grid;grid-template-columns:1fr 1.25fr .9fr;gap:12px;align-items:stretch}.fn-kol{border:1px solid #DDE4EB;border-radius:10px;padding:12px 14px;background:#fff}.fn-kol h3{margin:0 0 6px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#5B6773}.fn-r{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid #EEF2F6;font-size:14px}.fn-r:last-child{border-bottom:0}.fn-r small{display:block;font-size:12px;color:#5B6773}.fn-r b{white-space:nowrap;font-variant-numeric:tabular-nums}.fn-r.min b{color:#1E7B3A}.fn-r.tot{border-top:2px solid #003057;border-bottom:0;margin-top:4px;padding-top:8px;font-weight:700;color:#003057}.fn-r.tot b{font-size:17px}.fn-len{display:flex;justify-content:space-between;gap:10px;align-items:center;background:#F3F6F9;border-radius:8px;padding:9px 11px;margin-top:8px;font-size:14px}.fn-len>div:first-child b{display:block;color:#003057;margin-bottom:3px}.fn-pil{display:inline-block;font-size:12px;font-weight:600;background:#fff;border:1px solid #DDE4EB;border-radius:99px;padding:1px 8px;margin:2px 4px 0 0;color:#1F2933}.fn-bed{text-align:right;white-space:nowrap}.fn-bed span{display:block;font-size:12px;color:#5B6773}.fn-bed b{font-size:17px;color:#003057}.fn-bed small{font-size:12px;font-weight:600}.fn-leeg{margin:8px 0 0;font-size:13px;color:#5B6773}.fn-uit{display:flex;flex-direction:column;gap:10px;border:0;padding:0;background:none}.fn-teg{flex:1;border:1px solid #DDE4EB;border-top:3px solid #003057;border-radius:10px;padding:10px 12px;background:#fff}.fn-teg small{display:block;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#5B6773}.fn-teg b{display:block;font-size:22px;color:#003057;margin-top:2px}@media(max-width:860px){.fn{grid-template-columns:1fr}.fn-uit{flex-direction:row}}@media(max-width:420px){.fn-uit{flex-direction:column}.fn-len{flex-direction:column;align-items:stretch}.fn-bed{text-align:left}}
+.gr{display:grid;grid-template-columns:1fr 1.5fr;gap:14px}.gr figure{margin:0;border:1px solid #DDE4EB;border-radius:10px;padding:12px 14px;background:#fff;position:relative}.gr figcaption{font-size:12px;letter-spacing:.06em;text-transform:uppercase;font-weight:700;color:#5B6773;margin-bottom:6px}.gr svg{display:block;width:100%;height:auto;overflow:visible}.gr text{font-family:inherit;fill:#1F2933}.gr .as{fill:#5B6773;font-size:12px}.gr .wd{font-weight:700;font-size:14px}.gr .nt{font-size:13px;color:#5B6773;margin:6px 0 0}.gr .nt b{color:#1F2933}.gr-tip{position:absolute;pointer-events:none;background:#fff;border:1px solid #DDE4EB;border-radius:8px;box-shadow:0 4px 14px rgba(0,48,87,.15);padding:6px 9px;font-size:12px;line-height:1.4;white-space:nowrap;z-index:2}.gr-tip b{color:#003057}.gr-leg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:#1F2933;margin:0 0 4px}.gr-leg i{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-right:5px}@media(max-width:860px){.gr{grid-template-columns:1fr}}
 .kv{display:grid;grid-template-columns:1fr auto;gap:4px 12px;font-size:14px}
 .kv div:nth-child(even){text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
 .kv .tot{border-top:1px solid var(--rand);padding-top:4px}
@@ -300,6 +301,10 @@ footer a{color:var(--primary-2);font-weight:600}
     <div class="kaart">
       <h2>Financiering en maandlasten</h2>
       <div id="fin"></div>
+    </div>
+    <div class="kaart">
+      <h2>Maandlasten en terugverdientijd in beeld</h2>
+      <div id="grafiek"></div>
     </div>
     <div class="kaart">
       <h2>Energierekening en woning</h2>
@@ -651,6 +656,7 @@ function render(R){
   if(R.teFin>0) f+='<div class="krediet" style="text-align:left;font-weight:400;border:2px solid #313131;border-radius:6px;padding:8px 12px;margin-top:10px;background:#fff;color:#313131"><b style="display:block;font-size:1.15em">Let op! Geld lenen kost geld.</b>De maandlast is een rekenvoorbeeld, geen aanbod en geen advies.</div>';
   if(R.opAanvraag) f+='<div style="color:#a85f00;font-size:12px;margin-top:6px">Eén of meer maatregelen zijn op aanvraag en niet meegeteld in de totalen.</div>';
   document.getElementById("fin").innerHTML=f;
+  tekenGrafiek(R);
 
   var e='<div>Huidige energiekosten per maand <span class="sub">variabele kosten, excl. vastrecht</span></div><div>'+eur(R.huidigJaar/12)+'</div>'+
     '<div>Indicatieve energiekosten na verduurzaming</div><div>'+eur(R.nieuwJaar/12)+'</div>'+
@@ -659,6 +665,50 @@ function render(R){
     '<div class="tot">Indicatieve woningwaarde na verduurzaming</div><div class="tot">'+eur(R.waarde+R.stijging)+'</div>';
   if(document.getElementById("c_zon").checked) e+='<div style="grid-column:1/-1;font-size:12px;color:var(--tekst-l)">Zonnepanelen: '+(R.saldering?"berekend mét salderingsregeling (stopt per 1-1-2027).":"berekend zonder saldering: "+fmt(val("eigen"),0)+"% direct eigen verbruik, rest tegen terugleververgoeding.")+'</div>';
   document.getElementById("energie").innerHTML=e;
+}
+
+/* ---------- Grafieken: maandlasten en terugverdientijd (inline SVG) ---------- */
+var GK={blauw:"#2F6FB5",oranje:"#E5A138",raster:"#E3E9EF",as:"#8A97A5"};
+function grafiekHTML(R,wA,wB){
+  var bj=R.bespMnd*12, tv=R.terugverdien, heeftTv=isFinite(tv)&&tv>0;
+  if(!(R.tot.bruto>0)) return '<p class="nt" style="font-size:14px;color:#5B6773;margin:0">Kies één of meer maatregelen om de grafieken te zien.</p>';
+  var mx=Math.max(1,R.bespMnd,R.lastMnd), W=Math.round(wA||360), bw=W-96, rijen=[["Besparing energie",R.bespMnd,GK.blauw],["Maandlast financiering",R.lastMnd,GK.oranje]];
+  var a='<svg viewBox="0 0 '+W+' 118" role="img" aria-label="Besparing '+eur(R.bespMnd)+' per maand tegenover maandlast '+eur(R.lastMnd)+' per maand">';
+  rijen.forEach(function(r,i){ var y=6+i*56, w=Math.max(6,r[1]/mx*bw);
+    a+='<text x="0" y="'+(y+12)+'" font-size="13">'+r[0]+'</text><path d="M0 '+(y+20)+'h'+(w-4)+'a4 4 0 0 1 4 4v16a4 4 0 0 1-4 4h-'+(w-4)+'z" fill="'+r[2]+'"><title>'+r[0]+': '+eur(r[1])+' per maand</title></path><text class="wd" x="'+(w+8)+'" y="'+(y+37)+'">'+eur(r[1])+'</text>'; });
+  a+='<line x1="0" y1="20" x2="0" y2="108" stroke="'+GK.as+'" stroke-width="1"/></svg>';
+  var netto='<p class="nt">Netto '+(R.voordeel>=0?'voordeel':'nadeel')+': <b>'+eur(Math.abs(R.voordeel))+' per maand</b></p>';
+  var N=heeftTv?Math.min(40,Math.max(15,Math.ceil(tv*1.5/5)*5)):25, ymax=Math.max(R.netto,bj*N,1)*1.08;
+  var BW=Math.round(wB||520),BH=230,L=52,Rm=14,T=12,B=30, px=function(j){return L+j/N*(BW-L-Rm);}, py=function(v){return T+(1-v/ymax)*(BH-T-B);};
+  var stap=(function(m){ var k=Math.pow(10,Math.floor(Math.log10(m/4))); return [1,2,5,10].map(function(f){return f*k;}).filter(function(s){return m/s<=5;})[0]||k*10; })(ymax);
+  var b='<svg viewBox="0 0 '+BW+' '+BH+'" role="img" aria-label="Opgetelde energiebesparing per jaar tegenover de netto investering van '+eur(R.netto)+(heeftTv?'; terugverdiend na ongeveer '+fmt(tv,1)+' jaar':'')+'" data-n="'+N+'" data-bj="'+bj+'" data-netto="'+R.netto+'" data-l="'+L+'" data-r="'+Rm+'" data-bw="'+BW+'">';
+  for(var v=0;v<=ymax;v+=stap) b+='<line x1="'+L+'" x2="'+(BW-Rm)+'" y1="'+py(v)+'" y2="'+py(v)+'" stroke="'+(v===0?GK.as:GK.raster)+'" stroke-width="1"/><text class="as" x="'+(L-6)+'" y="'+(py(v)+4)+'" text-anchor="end">'+(v>=1000?'€ '+fmt(v/1000,0)+'k':'€ '+fmt(v,0))+'</text>';
+  for(var j=0;j<=N;j+=5) b+='<text class="as" x="'+px(j)+'" y="'+(BH-10)+'" text-anchor="middle">'+j+(j===N?' jaar':'')+'</text>';
+  b+='<line x1="'+L+'" x2="'+(BW-Rm)+'" y1="'+py(R.netto)+'" y2="'+py(R.netto)+'" stroke="'+GK.oranje+'" stroke-width="2"/>';
+  b+='<line x1="'+px(0)+'" y1="'+py(0)+'" x2="'+px(N)+'" y2="'+py(bj*N)+'" stroke="'+GK.blauw+'" stroke-width="2" stroke-linecap="round"/>';
+  if(heeftTv&&tv<=N){ var cx=px(tv), cy=py(R.netto), links=cx>BW-100;
+    b+='<line x1="'+cx+'" x2="'+cx+'" y1="'+cy+'" y2="'+py(0)+'" stroke="'+GK.as+'" stroke-width="1" stroke-dasharray="3 3"/><circle cx="'+cx+'" cy="'+cy+'" r="5" fill="'+GK.blauw+'" stroke="#fff" stroke-width="2"/>'+
+       '<text class="wd" x="'+(cx+(links?-10:10))+'" y="'+(cy+(links?-10:20))+'" text-anchor="'+(links?'end':'start')+'">± '+fmt(tv,1)+' jaar</text>'; }
+  b+='<line class="kruis" x1="0" x2="0" y1="'+T+'" y2="'+py(0)+'" stroke="'+GK.as+'" stroke-width="1" visibility="hidden"/><rect class="vang" x="'+L+'" y="'+T+'" width="'+(BW-L-Rm)+'" height="'+(BH-T-B)+'" fill="transparent"/></svg>';
+  var leg='<div class="gr-leg"><span><i style="background:'+GK.blauw+'"></i>Opgetelde besparing op energie</span><span><i style="background:'+GK.oranje+'"></i>Netto investering '+eur(R.netto)+'</span></div>';
+  var nt='<p class="nt">'+(heeftTv?(tv<=N?'Na ongeveer <b>'+fmt(tv,1)+' jaar</b> is de netto investering terugverdiend.':'De netto investering is niet binnen '+N+' jaar terugverdiend.'):'Kies maatregelen met een besparing om de terugverdientijd te zien.')+' Gerekend met gelijkblijvende energieprijzen, zonder rente en onderhoud.</p>';
+  return '<div class="gr"><figure><figcaption>Per maand</figcaption>'+a+netto+'</figure><figure><figcaption>Terugverdientijd</figcaption>'+leg+b+nt+'</figure></div>';
+}
+function tekenGrafiek(R){
+  var el=document.getElementById("grafiek"); if(!el||!R) return; var w=el.clientWidth||900, smal=window.matchMedia("(max-width:860px)").matches;
+  var a=smal?w-30:(w-14)*0.4-30, b=smal?w-30:(w-14)*0.6-30;
+  el.innerHTML=grafiekHTML(R,Math.max(220,Math.min(520,a)),Math.max(240,Math.min(640,b))); grafiekHover(el);
+}
+var grafiekTimer=null; window.addEventListener("resize",function(){ clearTimeout(grafiekTimer); grafiekTimer=setTimeout(function(){ tekenGrafiek(window.__R); },150); });
+function grafiekHover(el){
+  var svg=el.querySelector("svg[data-n]"); if(!svg) return; var fig=svg.parentNode, tip=document.createElement("div"); tip.className="gr-tip"; tip.hidden=true; fig.appendChild(tip);
+  var N=+svg.dataset.n, bj=+svg.dataset.bj, netto=+svg.dataset.netto, L=+svg.dataset.l, Rm=+svg.dataset.r, BW=+svg.dataset.bw, kr=svg.querySelector(".kruis");
+  var beweeg=function(e){ var r=svg.getBoundingClientRect(), x=(e.clientX-r.left)/r.width*BW, j=Math.max(0,Math.min(N,Math.round((x-L)/(BW-L-Rm)*N))), sx=L+j/N*(BW-L-Rm);
+    kr.setAttribute("x1",sx); kr.setAttribute("x2",sx); kr.setAttribute("visibility","visible");
+    var saldo=bj*j-netto; tip.innerHTML='<b>Na '+j+' jaar</b><br>Bespaard: '+eur(bj*j)+'<br>'+(saldo>=0?'Terugverdiend, plus '+eur(saldo):'Nog '+eur(-saldo)+' te gaan');
+    tip.hidden=false; var fr=fig.getBoundingClientRect(), tx=sx/BW*r.width+(r.left-fr.left)+10; if(tx+tip.offsetWidth>fr.width-6) tx-=tip.offsetWidth+20; tip.style.left=Math.max(4,tx)+"px"; tip.style.top=(r.top-fr.top+8)+"px"; };
+  var weg=function(){ tip.hidden=true; kr.setAttribute("visibility","hidden"); };
+  svg.addEventListener("pointermove",beweeg); svg.addEventListener("pointerdown",beweeg); svg.addEventListener("pointerleave",weg);
 }
 
 /* ---------- Print (via window.open, werkt ook in Google Sites-iframe) ---------- */
@@ -694,6 +744,7 @@ function printRapport(){
     '.blok{border:1px solid #DDE4EB;border-radius:10px;padding:4px 14px 12px;break-inside:avoid}'+
     '.kv{display:grid;grid-template-columns:1fr auto;gap:4px 12px}.kv>div:nth-child(even){text-align:right;font-weight:700}.tot{border-top:1px solid #DDE4EB;padding-top:4px;margin-top:2px}'+
     '.lbox{display:inline-block;padding:2px 9px;border-radius:4px;font-weight:800}'+
+    '.gr{display:grid;grid-template-columns:1fr 1.5fr;gap:14px}.gr figure{margin:0;border:1px solid #DDE4EB;border-radius:10px;padding:12px 14px;background:#fff;position:relative}.gr figcaption{font-size:12px;letter-spacing:.06em;text-transform:uppercase;font-weight:700;color:#5B6773;margin-bottom:6px}.gr svg{display:block;width:100%;height:auto;overflow:visible}.gr text{font-family:inherit;fill:#1F2933}.gr .as{fill:#5B6773;font-size:12px}.gr .wd{font-weight:700;font-size:14px}.gr .nt{font-size:13px;color:#5B6773;margin:6px 0 0}.gr .nt b{color:#1F2933}.gr-tip{position:absolute;pointer-events:none;background:#fff;border:1px solid #DDE4EB;border-radius:8px;box-shadow:0 4px 14px rgba(0,48,87,.15);padding:6px 9px;font-size:12px;line-height:1.4;white-space:nowrap;z-index:2}.gr-tip b{color:#003057}.gr-leg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:#1F2933;margin:0 0 4px}.gr-leg i{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-right:5px}.gr figure{break-inside:avoid}'+
     '.fn{display:grid;grid-template-columns:1fr 1.25fr .9fr;gap:12px;align-items:stretch}.fn-kol{border:1px solid #DDE4EB;border-radius:10px;padding:12px 14px;background:#fff}.fn-kol h3{margin:0 0 6px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#5B6773}.fn-r{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid #EEF2F6;font-size:14px}.fn-r:last-child{border-bottom:0}.fn-r small{display:block;font-size:12px;color:#5B6773}.fn-r b{white-space:nowrap;font-variant-numeric:tabular-nums}.fn-r.min b{color:#1E7B3A}.fn-r.tot{border-top:2px solid #003057;border-bottom:0;margin-top:4px;padding-top:8px;font-weight:700;color:#003057}.fn-r.tot b{font-size:17px}.fn-len{display:flex;justify-content:space-between;gap:10px;align-items:center;background:#F3F6F9;border-radius:8px;padding:9px 11px;margin-top:8px;font-size:14px}.fn-len>div:first-child b{display:block;color:#003057;margin-bottom:3px}.fn-pil{display:inline-block;font-size:12px;font-weight:600;background:#fff;border:1px solid #DDE4EB;border-radius:99px;padding:1px 8px;margin:2px 4px 0 0;color:#1F2933}.fn-bed{text-align:right;white-space:nowrap}.fn-bed span{display:block;font-size:12px;color:#5B6773}.fn-bed b{font-size:17px;color:#003057}.fn-bed small{font-size:12px;font-weight:600}.fn-leeg{margin:8px 0 0;font-size:13px;color:#5B6773}.fn-uit{display:flex;flex-direction:column;gap:10px;border:0;padding:0;background:none}.fn-teg{flex:1;border:1px solid #DDE4EB;border-top:3px solid #003057;border-radius:10px;padding:10px 12px;background:#fff}.fn-teg small{display:block;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#5B6773}.fn-teg b{display:block;font-size:22px;color:#003057;margin-top:2px}.fn-r,.fn-len{font-size:12px}.fn-pil,.fn-r small,.fn-bed span,.fn-teg small,.fn-kol h3{font-size:10px}.fn-teg b{font-size:18px}.fn-bed b,.fn-r.tot b{font-size:14px}'+
     '.voet{font-size:10px;color:#5B6773;margin:8px 0 0}'+
     '.pw{margin-top:16px;border:1px solid #E5A138;border-left:5px solid #E5A138;background:#FFF8EC;border-radius:10px;padding:12px 14px;break-inside:avoid}'+
@@ -718,6 +769,7 @@ function printRapport(){
     '<h2>Maatregelen</h2><table>'+tabelHTML(R,true)+'</table>'+
     '<p class="voet">* Subsidie: indicatie ISDE, '+(R.isdeFactor===1?"bij 2 of meer maatregelen":"bij 1 maatregel (50%)")+'. ** Maandlast: aandeel in de totale financieringslast (bruto).</p>'+
     '<div class="blok" style="margin-top:14px"><h2>Financiering en maandlasten</h2><div>'+document.getElementById("fin").innerHTML+'</div></div>'+
+    '<div class="blok" style="margin-top:14px"><h2>Maandlasten en terugverdientijd in beeld</h2>'+grafiekHTML(R,280,400)+'</div>'+
     '<div class="blok" style="margin-top:14px"><h2>Energierekening en woning</h2><div class="kv"><div>Indicatief energielabel</div><div>'+lbox(R.huidigLabel)+' → '+lbox(R.nieuwLabel)+'</div>'+
     document.getElementById("energie").innerHTML+'</div></div>'+
     '<div class="pw"><h3>Laten uitvoeren? In samenwerking met Positief Wonen</h3><p>PandWise werkt voor het verduurzamen samen met Positief Wonen. Positief Wonen kan alles voor je regelen: advies aan huis, begeleiding van de installatie en de aanvraag van subsidie, met één aanspreekpunt. Positief Wonen werkt ook voor diverse geldverstrekkers.</p><span class="url">positiefwonen.nl</span><div class="kl">Positief Wonen voert de dienst uit en stuurt de rekening. PandWise voert niets uit en geeft geen advies.</div></div>'+
