@@ -2,6 +2,10 @@
 
 Ontstaan uit de oorspronkelijke README (28 november 2026). Nieuwste versie bovenaan. De huidige werking staat in [README.md](README.md); constanten van het waardemodel staan in `INDIC` in `index.html`.
 
+### 2.84.4
+- Woning verduurzamen: subsidie warmtepomp volgens RVO 2026 (€ 1.025 + € 225 per kW).
+- Woning verduurzamen: het rapport verwijst naar Positief Wonen.
+
 ### 2.84.3 – Woning verduurzamen: terugleververgoeding met datum en bron
 - Bij de terugleververgoeding staan de peildatum en de bron, en dat de waarde niet automatisch wordt bijgewerkt.
 - ISDE-bedragen voor isolatie en glas bijgewerkt naar de bedragen van RVO voor uitvoering in 2025 of later (stand december 2026), met de minimale en maximale oppervlakte per maatregel.

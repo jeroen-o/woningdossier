@@ -323,7 +323,7 @@ footer a{color:var(--primary-2);font-weight:600}
     <div class="disclaimer" id="disclaimer">
       <p><strong>Let op: dit is een indicatie, geen offerte of advies.</strong> Prijzen, besparingen, subsidies en het energielabel zijn schattingen op basis van gemiddelden. Aan deze uitkomsten kunnen geen rechten worden ontleend.</p>
       <p>Het energielabel is puur indicatief en geldt alleen als alle gekozen maatregelen worden uitgevoerd. Het definitieve label wordt bepaald door een onafhankelijk EPA-adviseur.</p>
-      <p>Subsidie (ISDE): de bedragen voor isolatie en glas zijn die van RVO voor uitvoering in 2025 of later (stand december 2026); de bedragen voor de warmtepomp zijn richtbedragen. Het budget kan op raken en de regeling wijzigt per 1 januari 2027. Controleer de actuele bedragen en voorwaarden op rvo.nl/isde. Warmtefonds: de rente en het maximum hangen af van inkomen en voorwaarden; zie warmtefonds.nl.</p>
+      <p>Subsidie (ISDE): de bedragen voor isolatie en glas zijn die van RVO voor uitvoering in 2025 of later (stand december 2026); voor de lucht-water warmtepomp (hybride of volledig elektrisch) is gerekend met € 1.025 plus € 225 per kW, zonder de bonus van € 200 voor energielabel A+++. Het werkelijke bedrag hangt af van het apparaat; vanaf 2027 daalt het naar € 120 per kW. Het budget kan op raken en de regeling wijzigt per 1 januari 2027. Controleer de actuele bedragen en voorwaarden op rvo.nl/isde. Warmtefonds: de rente en het maximum hangen af van inkomen en voorwaarden; zie warmtefonds.nl.</p>
       <p>Woningwaarde: rekenkundige schatting op basis van de gemiddelde WOZ-waarde in de buurt (CBS), de prijsindex en de woonoppervlakte. Geen taxatie en niet bruikbaar als onderpandwaarde.</p>
     </div>
   </div>
@@ -366,7 +366,8 @@ var CFG = {
     hybride:    {6:11945.64, 9:12619.65, 12:12923.01},
     elektrisch: {6:15157.98, 9:15832.01, 12:16135.36}
   },
-  wpSubsidie: {6:2550, 9:2850, 12:3150},
+  // RVO 2026, lucht-water: 1.025 + 225 per kW (pagina 'wat wijzigt er vanaf 2027', gecontroleerd 27 november 2026); zonder bonus energielabel A+++ (200)
+  wpSubsidie: {6:1025+6*225, 9:1025+9*225, 12:1025+12*225},
   // zonnepanelen incl. installatie (0% btw), per aantal panelen
   zonString: {4:2952.10,5:3690.12,6:4422.93,7:4833.15,8:5243.36,9:5790.78,10:6336.81,11:7252.92,12:7569.39,13:7897.00,14:8168.96,15:8549.43,16:9114.94,17:9684.62,18:10254.31,19:10823.99,20:11393.68,21:11963.36,22:12533.04,23:13102.73,24:13672.41,25:14242.09,26:14811.78,27:15381.46,28:15951.15,29:16520.83,30:17090.51},
   zonMicro:  {4:4065.10,5:5081.38,6:5936.54,7:6389.64,8:6842.74,9:7295.83,10:8305.43,11:8758.53,12:9211.63,13:9664.72,14:10223.55,15:10676.65,16:11388.35,17:12100.13,18:12811.90,19:13523.67,20:14235.44,21:14947.21,22:15658.99,23:16370.76,24:17082.53,25:17794.30,26:18506.07,27:19217.85,28:19929.62,29:20641.39,30:21353.16},
@@ -679,6 +680,7 @@ function printRapport(){
     '<h2>Energierekening en woning</h2><div class="kv"><div>Indicatief energielabel</div><div>'+lbox(R.huidigLabel)+' → '+lbox(R.nieuwLabel)+'</div>'+
     document.getElementById("energie").innerHTML+'</div>'+
     '<p style="font-size:10px;color:#555">* Subsidie: indicatie ISDE, '+(R.isdeFactor===1?"bij 2 of meer maatregelen":"bij 1 maatregel (50%)")+'. ** Maandlast: aandeel in de totale financieringslast (bruto).</p>'+
+    '<h2>Laten uitvoeren? In samenwerking met Positief Wonen</h2><p style="margin:0">PandWise werkt voor het verduurzamen samen met Positief Wonen. Positief Wonen kan alles voor je regelen: advies aan huis, begeleiding van de installatie en de aanvraag van subsidie, met één aanspreekpunt. Positief Wonen werkt ook voor diverse geldverstrekkers. Meer informatie: <b>positiefwonen.nl</b></p><p style="font-size:10px;color:#555;margin:4px 0 0">Positief Wonen voert de dienst uit en stuurt de rekening. PandWise voert niets uit en geeft geen advies.</p>'+
     '<div class="disc">'+document.getElementById("disclaimer").innerHTML+'</div></div>'+
     '<script>window.onload=function(){setTimeout(function(){window.print();},250);};<\/script></body></html>';
   var w=window.open("","_blank");
