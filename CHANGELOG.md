@@ -5,6 +5,7 @@ Ontstaan uit de oorspronkelijke README (28 november 2026). Nieuwste versie boven
 ### 2.84.4
 - Woning verduurzamen: subsidie warmtepomp volgens RVO 2026 (€ 1.025 + € 225 per kW).
 - Woning verduurzamen: het rapport verwijst naar Positief Wonen.
+- Woning verduurzamen: rapport opnieuw opgemaakt (logo, kerncijfers, luchtfoto, twee kolommen).
 
 ### 2.84.3 – Woning verduurzamen: terugleververgoeding met datum en bron
 - Bij de terugleververgoeding staan de peildatum en de bron, en dat de waarde niet automatisch wordt bijgewerkt.
