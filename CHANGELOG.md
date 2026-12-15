@@ -2,6 +2,12 @@
 
 Ontstaan uit de oorspronkelijke README (28 november 2026). Nieuwste versie bovenaan. De huidige werking staat in [README.md](README.md); constanten van het waardemodel staan in `INDIC` in `index.html`.
 
+### 2.84.3 – Woning verduurzamen: terugleververgoeding met datum en bron
+- Bij de terugleververgoeding staan de peildatum en de bron, en dat de waarde niet automatisch wordt bijgewerkt.
+- ISDE-bedragen voor isolatie en glas bijgewerkt naar de bedragen van RVO voor uitvoering in 2025 of later (stand december 2026), met de minimale en maximale oppervlakte per maatregel.
+- Woning verduurzamen: favicon en eigen deelplaatje met titel en tekst voor LinkedIn, Facebook en WhatsApp.
+- Financiering: standaardrente 5%, keuze uit annuïtair (standaard), lineair of aflossingsvrij, en de looptijd is aan te passen; de gekozen vorm staat in de uitkomst en in het rapport.
+
 ### 2.84.2 – Woning verduurzamen: actuele tarieven en knop Rapport afdrukken
 - Extra knop "Rapport afdrukken" onder het blok Energieverbruik en tarieven.
 - De stroom- en gasprijs worden bij het openen opgehaald uit de maandcijfers van het CBS (gemiddeld variabel leveringstarief plus energiebelasting, incl. btw). Lukt dat niet, dan blijven de vaste standaardtarieven staan.
