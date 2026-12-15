@@ -224,9 +224,13 @@ footer a{color:var(--primary-2);font-weight:600}
     <h2><span class="nr">5</span>Financiering</h2>
     <div class="rij">
       <div class="veld"><label for="rente">Rente hypotheek / krediet</label>
-        <div class="eenheid"><input type="text" inputmode="decimal" id="rente" data-fmt="2" value="4,00"><span>%</span></div></div>
+        <div class="eenheid"><input type="text" inputmode="decimal" id="rente" data-fmt="2" value="5,00"><span>%</span></div>
+        <div class="hint">Standaard 5%; vul de rente van je eigen hypotheek of krediet in.</div></div>
+      <div class="veld"><label for="aflosvorm">Aflosvorm</label>
+        <select id="aflosvorm"><option value="ann" selected>Annuïtair</option><option value="lin">Lineair</option><option value="vrij">Aflossingsvrij</option></select></div>
       <div class="veld"><label for="looptijd">Looptijd hypotheek / krediet</label>
-        <div class="eenheid"><input type="text" inputmode="numeric" id="looptijd" value="360"><span>mnd</span></div></div>
+        <div class="eenheid"><input type="text" inputmode="numeric" id="looptijd" value="360"><span>mnd</span></div>
+        <div class="hint" id="looptijdHint"></div></div>
       <div class="veld" style="grid-column:1/-1">
         <label><input type="checkbox" id="wfAan" checked style="accent-color:var(--primary)"> Deels financieren via het Nationaal Warmtefonds</label></div>
       <div class="veld wf"><label for="wfMax">Maximum Warmtefonds</label>
@@ -557,7 +561,10 @@ function bereken(){
   var wfDeel = wfAan ? Math.min(teFin, val("wfMax")) : 0;
   var hypDeel = teFin-wfDeel;
   var wfMnd = pmt(val("wfRente")/100, Math.round(val("wfLooptijd")), wfDeel);
-  var hypMnd = pmt(val("rente")/100, Math.round(val("looptijd")), hypDeel);
+  var hypN=Math.max(1,Math.round(val("looptijd"))), hypR=val("rente")/100, vorm=document.getElementById("aflosvorm").value;
+  var hypMnd = hypDeel<=0 ? 0 : vorm==="lin" ? hypDeel/hypN+hypDeel*hypR/12 : vorm==="vrij" ? hypDeel*hypR/12 : pmt(hypR, hypN, hypDeel);
+  var vormTxt = vorm==="lin" ? "lineair, eerste maand" : vorm==="vrij" ? "aflossingsvrij, alleen rente" : "annuïtair";
+  document.getElementById("looptijdHint").textContent = hypN+" maanden is "+fmt(hypN/12, hypN%12?1:0)+" jaar";
   var lastMnd = wfMnd+hypMnd;
   var bespMnd = tot.eur/12;
   var voordeel = bespMnd-lastMnd;
@@ -577,7 +584,7 @@ function bereken(){
   var waarde=val("waarde"), stijging=tot.bruto*val("wsFactor")/100;
   var terugverdien = tot.eur>0 ? netto/tot.eur : NaN;
 
-  var R={rijen:rijen,tot:tot,netto:netto,teFin:teFin,wfAan:wfAan,wfDeel:wfDeel,hypDeel:hypDeel,wfMnd:wfMnd,hypMnd:hypMnd,lastMnd:lastMnd,
+  var R={rijen:rijen,tot:tot,netto:netto,teFin:teFin,wfAan:wfAan,wfDeel:wfDeel,hypDeel:hypDeel,wfMnd:wfMnd,hypMnd:hypMnd,vormTxt:vormTxt,lastMnd:lastMnd,
     bespMnd:bespMnd,voordeel:voordeel,huidigJaar:huidigJaar,nieuwJaar:nieuwJaar,huidigLabel:huidigLabel,nieuwLabel:nieuwLabel,
     waarde:waarde,stijging:stijging,terugverdien:terugverdien,opAanvraag:opAanvraag,isdeFactor:isdeFactor,cat:cat,
     gas:gas,gasVerw:gasVerw,tap:tap,stroom:stroom,pS:pS,pG:pG,extraKwh:extraKwh,saldering:document.getElementById("saldering").checked};
@@ -615,7 +622,7 @@ function render(R){
     '<div>Netto investering na subsidie</div><div>'+eur(R.netto)+'</div>'+
     '<div class="tot">Te financieren</div><div class="tot">'+eur(R.teFin)+'</div>';
   if(R.wfAan) f+='<div>Via Warmtefonds ('+fmt(val("wfRente"),2)+'%, '+Math.round(val("wfLooptijd"))+' mnd)</div><div>'+eur(R.wfDeel)+' → '+eur(R.wfMnd)+' p/m</div>';
-  f+='<div>Via hypotheek / krediet ('+fmt(val("rente"),2)+'%, '+Math.round(val("looptijd"))+' mnd)</div><div>'+eur(R.hypDeel)+' → '+eur(R.hypMnd)+' p/m</div>'+
+  f+='<div>Via hypotheek / krediet ('+fmt(val("rente"),2)+'%, '+Math.round(val("looptijd"))+' mnd, '+R.vormTxt+')</div><div>'+eur(R.hypDeel)+' → '+eur(R.hypMnd)+' p/m</div>'+
     '<div class="tot">Maandlast financiering (bruto)</div><div class="tot">'+eur(R.lastMnd,2)+'</div>'+
     '<div>Terugverdientijd netto investering</div><div>'+(isFinite(R.terugverdien)&&R.terugverdien>0?"± "+fmt(R.terugverdien,1)+" jaar":"–")+'</div>';
   if(R.teFin>0) f+='<div class="krediet" style="grid-column:1/-1;text-align:left;font-weight:400;border:2px solid #313131;border-radius:6px;padding:8px 12px;margin-top:8px;background:#fff;color:#313131"><b style="display:block;font-size:1.15em">Let op! Geld lenen kost geld.</b>De maandlast is een rekenvoorbeeld, geen aanbod en geen advies.</div>';

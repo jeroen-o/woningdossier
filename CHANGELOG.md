@@ -4,6 +4,7 @@ Ontstaan uit de oorspronkelijke README (28 november 2026). Nieuwste versie boven
 
 ### 2.84.3 – Woning verduurzamen: terugleververgoeding met datum en bron
 - Bij de terugleververgoeding staan de peildatum en de bron, en dat de waarde niet automatisch wordt bijgewerkt.
+- Financiering: standaardrente 5%, keuze uit annuïtair (standaard), lineair of aflossingsvrij, en de looptijd is aan te passen; de gekozen vorm staat in de uitkomst en in het rapport.
 
 ### 2.84.2 – Woning verduurzamen: actuele tarieven en knop Rapport afdrukken
 - Extra knop "Rapport afdrukken" onder het blok Energieverbruik en tarieven.
