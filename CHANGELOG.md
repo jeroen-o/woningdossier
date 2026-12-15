@@ -2,6 +2,13 @@
 
 Ontstaan uit de oorspronkelijke README (28 november 2026). Nieuwste versie bovenaan. De huidige werking staat in [README.md](README.md); constanten van het waardemodel staan in `INDIC` in `index.html`.
 
+### 2.85.6
+- Woning verduurzamen: nieuw blok "Energielabel aanvragen" met werkwijze, tarieven van Positief Wonen en een eigen aanvraagformulier (e-mail aan info@positiefwonen.nl).
+- Startpagina: "Woning verduurzamen" staat bij de Diensten en in de voettekstkolom Diensten.
+- Dossier: "Woning verduurzamen" is de eerste knop in de rij met links onder het dossier en opent in een nieuw tabblad.
+- Woning verduurzamen: "In samenwerking met Positief Wonen" staat niet meer in de inleiding bovenaan.
+- Dossier: bij "EBV: extra hypotheekruimte voor energiemaatregelen" staat een link naar Woning verduurzamen voor hetzelfde adres.
+
 ### 2.85.5
 - Korte links: `pandwise.nl/1234AB+12+A` opent het dossier en `pandwise.nl/woning-verduurzamen/1234AB+12` de rekenhulp (via een eigen 404-pagina).
 - Woning verduurzamen: de regel "Positief Wonen voert de dienst uit en stuurt de rekening…" is weg.
