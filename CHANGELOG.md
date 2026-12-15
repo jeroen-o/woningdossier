@@ -3,6 +3,7 @@
 Ontstaan uit de oorspronkelijke README (28 november 2026). Nieuwste versie bovenaan. De huidige werking staat in [README.md](README.md); constanten van het waardemodel staan in `INDIC` in `index.html`.
 
 ### 2.85.1
+- Dossier: tegel "Inhoud" in m³ uit 3D BAG, ook in het adviseursrapport.
 - Woning verduurzamen: dezelfde kop en hetzelfde hoofdmenu als de woningcheck.
 - Woning verduurzamen: grafieken van de maandlasten en de terugverdientijd, ook in het rapport.
 - Woning verduurzamen: subsidie standaard in mindering op de financiering.
