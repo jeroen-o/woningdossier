@@ -203,6 +203,7 @@ footer a{color:var(--primary-2);font-weight:600}
         <div class="eenheid euro"><span>€</span><input type="text" inputmode="decimal" id="pGas" data-fmt="4" value="1,3872"></div></div>
       <div class="veld" style="grid-column:1/-1"><div class="hint">Standaardtarieven: gemiddelde variabele tarieven van leveranciers per november 2023. Vervang ze door de actuele tarieven van de klant.</div></div>
     </div>
+    <div class="acties"><button type="button" class="knop" id="printBoven">Rapport afdrukken</button></div>
   </div>
 
   <!-- 3. Maatregelen -->
@@ -1005,6 +1006,7 @@ document.getElementById("gemiddeld").addEventListener("click", function(){
 });
 zetGemiddeld();
 document.getElementById("print").addEventListener("click", printRapport);
+document.getElementById("printBoven").addEventListener("click", printRapport);
 /* ---------- Voorinvullen vanuit het PandWise-dossier (gegevens staan na # en gaan niet naar een server) ---------- */
 (function(){
   var P; try{ P=new URLSearchParams(location.hash.replace(/^#/,"")); }catch(e){ return; }
