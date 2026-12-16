@@ -2,6 +2,9 @@
 
 Ontstaan uit de oorspronkelijke README (28 november 2026). Nieuwste versie bovenaan. De huidige werking staat in [README.md](README.md); constanten van het waardemodel staan in `INDIC` in `index.html`.
 
+### 2.87.0
+- Nieuwe pagina pandwise.nl/herbouwwaarde: herbouwwaarde berekenen op postcode en huisnummer, met dezelfde berekening als in het dossier.
+
 ### 2.86.1
 - Startpagina: het blok Herbouwwaarde verwijst naar de berekening in het dossier.
 - Herbouwwaarde: invulveld voor herinrichtingskosten van de tuin, met het deel boven 10% van het verzekerd bedrag.
