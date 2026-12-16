@@ -2,6 +2,9 @@
 
 Ontstaan uit de oorspronkelijke README (28 november 2026). Nieuwste versie bovenaan. De huidige werking staat in [README.md](README.md); constanten van het waardemodel staan in `INDIC` in `index.html`.
 
+### 2.87.2
+- Herbouwwaarde: bij de tuin staat nu het bedrag van de 10% en de uitleg dat je alleen een hoger bedrag invult.
+
 ### 2.87.1
 - De oude pagina herbouw.html verwijst door naar /herbouwwaarde/; alle links, de sitemap en llms.txt zijn bijgewerkt.
 
