@@ -2,6 +2,9 @@
 
 Ontstaan uit de oorspronkelijke README (28 november 2026). Nieuwste versie bovenaan. De huidige werking staat in [README.md](README.md); constanten van het waardemodel staan in `INDIC` in `index.html`.
 
+### 2.87.1
+- De oude pagina herbouw.html verwijst door naar /herbouwwaarde/; alle links, de sitemap en llms.txt zijn bijgewerkt.
+
 ### 2.87.0
 - Nieuwe pagina pandwise.nl/herbouwwaarde: herbouwwaarde berekenen op postcode en huisnummer, met dezelfde berekening als in het dossier.
 
