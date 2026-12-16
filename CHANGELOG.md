@@ -2,6 +2,9 @@
 
 Ontstaan uit de oorspronkelijke README (28 november 2026). Nieuwste versie bovenaan. De huidige werking staat in [README.md](README.md); constanten van het waardemodel staan in `INDIC` in `index.html`.
 
+### 2.87.3
+- Herbouwwaarderapport: nieuwe opmaak met Street View en luchtfoto en de gegevens van de woning uit de registers.
+
 ### 2.87.2
 - Herbouwwaarde: bij de tuin staat nu het bedrag van de 10% en de uitleg dat je alleen een hoger bedrag invult.
 
