@@ -601,6 +601,7 @@
   .kpi-herb .herb-flag b,.kpi-herb .herb-vw b{font-family:inherit;font-size:inherit;line-height:inherit;letter-spacing:0;font-weight:700;margin:0;white-space:normal}.kpi-herb .herb-vw b{display:inline;color:#333}
   .herb-vw{margin:10px 0 0;padding-left:18px;font-size:12.5px;line-height:1.55;color:#4A4A4A}
   .kpi-herb .herb-flag strong{font-weight:700;color:#003057}
+  .herb-tuin{margin:6px 0 0;background:#FDF6E8;border-left:4px solid #E5A138;border-radius:7px;padding:9px 12px;font-size:13.5px;line-height:1.5;color:#333}.herb-tuin strong{color:#003057;font-weight:700}
   @media(max-width:720px){.kpi-herb input[type=text],.kpi-herb select{font-size:16px;min-height:44px}.kpi-herb button{min-height:44px}.herb-toes label{grid-template-columns:24px minmax(0,1fr) 78px;padding:4px 0}.herb-toes input[type=checkbox]{width:22px;height:22px}.herb-act{display:grid!important;grid-template-columns:1fr 1fr;gap:8px}.herb-act button{margin:0;width:100%}.herb-act button:first-child{grid-column:1/-1}.kpi-herb .stap-grid{grid-template-columns:1fr!important}.herb-toes{grid-template-columns:1fr}.herb-uit .hb-b{font-size:26px}}
   .kpi b.band{font-size:21px}
   @media(max-width:560px){.kpi-ind{grid-column:auto}}
@@ -3811,6 +3812,9 @@ const Herb=(()=>{
     return `<div class="herb-uit"><span class="lab" style="color:#C9D8E5">Indicatieve herbouwwaarde (geen taxatie)</span><b class="hb-b">${eur(x.rond)}</b><span class="hb-s">effectief ${eur(eff)} per m³, inclusief btw</span><div class="herb-spec">${sp}</div><div class="herb-toets">${esc(tx)}</div></div>${tuin}${f}
       <ul class="herb-vw"><li><b>Indicatie, geen taxatie.</b> Een globale berekening met richtprijzen per m³ (peil 2026); vervangt geen opname ter plaatse of taxatie door een deskundige. De herbouwwaardemeter of opgave van je eigen verzekeraar is leidend en kan afwijken.</li><li><b>Inhoud.</b> De inhoud uit de 3D BAG is bruto volume tot het dakvlak en kan afwijken van de inhoud die een verzekeraar hanteert.</li><li><b>Niet meegerekend:</b> fundering en heiwerk (als die niet zijn meeverzekerd), de tuin (zie hierboven), zonnepanelen, meerkosten door bouwregelgeving, sloop- en saneringskosten boven de polislimiet, huurderving en vervangend onderdak.</li></ul>`;
   }
+  function tuinRegel(s){ const x=reken(s); if(!x||!s.inhoud) return 'Herinrichting van de tuin is vaak meeverzekerd tot 10% van het verzekerd bedrag.';
+    const lim=Math.round(x.rond*0.1), meer=Math.max(0,(s.tuin||0)-lim);
+    return `Vaak meeverzekerd tot 10% van het verzekerd bedrag: <strong>10% van ${eur(x.rond)} = ${eur(lim)}</strong>. Kost herinrichting van de tuin meer dan ${eur(lim)}? Vul dan hieronder het bedrag in.`+(s.tuin?(meer?` Je vulde ${eur(s.tuin)} in: <strong>${eur(meer)} boven de 10%</strong>, apart op te geven.`:` Je vulde ${eur(s.tuin)} in: dat blijft binnen de 10%.`):''); }
   function kpi(d,idx){
     const vbo=(d.registers&&d.registers.verblijfsobject)||{}; if(vbo.gebruiksdoel&&!/woonfunctie/i.test(vbo.gebruiksdoel)) return solo?`<div class="kpi kpi-herb" id="hk-${idx}"><span class="lab">Herbouwwaarde</span><b class="ind-kop" style="font-size:20px">Geen woonfunctie: geen berekening</b><span class="src ind-kopsub">Dit adres heeft volgens de BAG als gebruiksdoel "${esc(vbo.gebruiksdoel)}". PandWise berekent alleen voor woningen een herbouwwaarde.</span></div>`:'';
     const s=staat(d);
@@ -3836,9 +3840,10 @@ const Herb=(()=>{
       <div class="herb-toes">${TOES.map(x=>`<label><input type="checkbox" data-hbt="${x[0]}"${s.t[x[0]].on?' checked':''}><span>${x[1]}<small>${x[2]}</small></span><input type="text" data-hbp="${x[0]}" inputmode="decimal" value="${num(s.t[x[0]].p,s.t[x[0]].p%1?1:0)}" aria-label="${x[1]} in procenten"></label>`).join('')}</div>
       <div style="margin-top:10px"><label for="hbM-${idx}">Motivering overige toeslag</label><input type="text" id="hbM-${idx}" data-hb="motief" maxlength="140" value="${esc(s.motief||'')}" placeholder="Bijvoorbeeld: rieten kap op het bijgebouw, bijzondere gevelsteen"><span class="small">Komt bij de regel "Overige toeslag" in de uitkomst en in het rapport.</span></div>
       <span class="lab" style="display:block;margin-top:14px">Tuin (telt niet mee in de herbouwwaarde)</span>
+      <p class="herb-tuin" id="hbTl-${idx}">${tuinRegel(s)}</p>
       <div class="stap-grid" style="grid-template-columns:1fr 2fr">
-        <div><label for="hbTu-${idx}">Herinrichtingskosten tuin (€)</label><input type="text" id="hbTu-${idx}" data-hb="tuin" inputmode="numeric" value="${s.tuin?num(s.tuin,0):''}" placeholder="0"><span class="small">Wat het kost om de tuin opnieuw aan te leggen.</span></div>
-        <div><label for="hbTw-${idx}">Wat staat er in de tuin?</label><input type="text" id="hbTw-${idx}" data-hb="tuinWat" maxlength="140" value="${esc(s.tuinWat||'')}" placeholder="Bijvoorbeeld: zwembad, jacuzzi, vijver, overkapping"><span class="small">Vaak is de tuin tot 10% van het verzekerd bedrag meeverzekerd; het meerdere geef je apart op.</span></div>
+        <div><label for="hbTu-${idx}">Kosten herinrichting tuin (€)</label><input type="text" id="hbTu-${idx}" data-hb="tuin" inputmode="numeric" value="${s.tuin?num(s.tuin,0):''}" placeholder="0"><span class="small">Alleen invullen als de tuin meer kost dan de 10%. Vul het totale bedrag in; wat boven de 10% uitkomt, rekenen we voor je uit.</span></div>
+        <div><label for="hbTw-${idx}">Wat maakt de tuin duurder dan de 10%?</label><input type="text" id="hbTw-${idx}" data-hb="tuinWat" maxlength="140" value="${esc(s.tuinWat||'')}" placeholder="Bijvoorbeeld: zwembad, jacuzzi, vijver, overkapping"><span class="small">Komt in de uitkomst en in het rapport, zodat je het bij de verzekeraar kunt opgeven.</span></div>
       </div></div>
       <div id="hr-${idx}" aria-live="polite">${uit(s)}</div>
       <div class="btns nodruk herb-act" style="margin-top:12px"><button type="button" data-herbdruk="${idx}">Druk herbouwwaarderapport af</button><button type="button" class="sec-btn" data-herbdeel="mail" data-i="${idx}">Mail</button><button type="button" class="sec-btn" data-herbdeel="wa" data-i="${idx}">WhatsApp</button><button type="button" class="sec-btn" data-herbdeel="kopie" data-i="${idx}">Kopieer tekst</button></div></div>`;
@@ -3846,7 +3851,7 @@ const Herb=(()=>{
   function lees(el){ const i=+el.dataset.herb, d=dossiers[i]; if(!d) return; const s=staat(d);
     el.querySelectorAll('[data-hb]').forEach(x=>{ const k=x.dataset.hb; s[k]=(k==='type'||k==='afw')?x.value:(k==='motief'||k==='tuinWat')?String(x.value).slice(0,140).trim():Math.max(0,n0(x.value)); });
     el.querySelectorAll('[data-hbt]').forEach(x=>{ s.t[x.dataset.hbt].on=x.checked; }); el.querySelectorAll('[data-hbp]').forEach(x=>{ s.t[x.dataset.hbp].p=Math.max(-50,Math.min(100,n0(x.value))); });
-    if(!PRIJS[s.type]&&!GEEN[s.type]) s.type='rij'; if(s.afw!=='luxe') s.afw='standaard'; const r=$('hr-'+i); if(r) r.innerHTML=uit(s); }
+    if(!PRIJS[s.type]&&!GEEN[s.type]) s.type='rij'; if(s.afw!=='luxe') s.afw='standaard'; const r=$('hr-'+i); if(r) r.innerHTML=uit(s); const tl=$('hbTl-'+i); if(tl) tl.innerHTML=tuinRegel(s); }
   document.addEventListener('click',e=>{ const b=e.target.closest('[data-herbopen]'); if(!b) return; const i=+b.dataset.herbopen, d=dossiers[i]; if(!d) return; staat(d).open=true; const el=$('hk-'+i); if(el){ el.outerHTML=kpi(d,i); const r=$('hr-'+i); if(r) r.scrollIntoView({behavior:'smooth',block:'nearest'}); } });
   ['input','change'].forEach(ev=>document.addEventListener(ev,e=>{ const el=e.target.closest&&e.target.closest('[data-herb]'); if(!el) return; lees(el); if(ev==='change'&&e.target.dataset.hb==='tuin'){ const v=n0(e.target.value); e.target.value=v?num(v,0):''; } }));
   let wil=false, solo=false;
@@ -4724,7 +4729,7 @@ document.addEventListener('input',e=>{
 });
 
 bronReset();
-const MODEL_VERSIE = '2.87.1'; const MODEL_DATUM = '2026-12-01';
+const MODEL_VERSIE = '2.87.2'; const MODEL_DATUM = '2026-12-01';
 function maakDeelLink(adres, vraagprijs, status, datum) {
   const p=new URLSearchParams(); if(adres) p.set('q',adres); if(vraagprijs) p.set('vp',String(Math.round(vraagprijs))); if(status) p.set('st',status); if(datum) p.set('dt',datum);
   return location.pathname+'#'+p.toString(); }
