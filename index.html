@@ -579,7 +579,8 @@
   @media(max-width:960px){.ind3{grid-template-columns:repeat(3,minmax(0,1fr))}}
   @media(max-width:720px){.ind3{grid-template-columns:1fr}.ind3>div{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}.ind3 i{min-width:64px}.ind3 span{margin-left:auto;white-space:nowrap}}
   .kpi-ind{background:#FFF6E5;border:1px dashed var(--accent);grid-column:1/-1}
-  .kpi-herb{background:#F1F6FA;border:1px dashed #0A4A80;grid-column:1/-1}
+  .kpi-herb{background:#F1F6FA;border:1px dashed #0A4A80;grid-column:1/-1;margin-top:14px}
+  body.alleenkop .kpi-herb{display:none}
   @media(max-width:560px){.kpi-herb{grid-column:auto}}
   .herb-feit{display:flex;flex-wrap:wrap;gap:6px 8px;margin:8px 0 2px;font-size:13px}.herb-feit span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 10px}
   .herb-toes{display:grid;grid-template-columns:repeat(2,1fr);gap:6px 18px;margin-top:10px}
@@ -598,7 +599,8 @@
   .herb-flag.ok{background:#EEF5F0;border-color:#4A8F6B}
   .kpi-herb .herb-flag b,.kpi-herb .herb-vw b{font-family:inherit;font-size:inherit;line-height:inherit;letter-spacing:0;font-weight:700;margin:0;white-space:normal}.kpi-herb .herb-vw b{display:inline;color:#333}
   .herb-vw{margin:10px 0 0;padding-left:18px;font-size:12.5px;line-height:1.55;color:#4A4A4A}
-  @media(max-width:720px){.herb-toes{grid-template-columns:1fr}.herb-uit .hb-b{font-size:26px}}
+  .kpi-herb .herb-flag strong{font-weight:700;color:#003057}
+  @media(max-width:720px){.kpi-herb .stap-grid{grid-template-columns:1fr!important}.herb-toes{grid-template-columns:1fr}.herb-uit .hb-b{font-size:26px}}
   .kpi b.band{font-size:21px}
   @media(max-width:560px){.kpi-ind{grid-column:auto}}
   .bandbar{position:relative;height:14px;background:var(--bg);border-radius:99px;min-width:140px}
@@ -2555,10 +2557,10 @@ function render(d, idx){
       ${Fund.kpi(d,idx)}
       ${Klim.kpi(d,idx)}
       <div class="kpi kpi-ind" id="ik-${idx}">${indicKpi(d)}</div>
-      ${(()=>{ try{ return Herb.kpi(d,idx); }catch(e){ return ''; } })()}
     </div>
     ${vbo.gebruiksdoel&&!/woonfunctie/i.test(vbo.gebruiksdoel)?`<p class="geen-woon">Dit adres heeft volgens de BAG geen woonfunctie.</p>`:''}
     <div class="hero-act nodruk"><button class="printbtn" data-print="${idx}" title="Drukt het dossier met funderingscijfer en klimaatcijfer af">Rapport afdrukken</button><button class="printbtn" data-print="${idx}" data-tab="advies" title="Volledig adviseursrapport met voorblad en samenvatting">Adviseursrapport</button><button class="printbtn" data-print="${idx}" data-tab="adviesKort" title="Kort rapport: voorblad, samenvatting, signalen, indicatie en checklist">Kort rapport</button><button class="printbtn" type="button" data-naarduur="${idx}" title="Opent de rekenhulp voor verduurzaming met de gegevens van deze woning">Woning verduurzamen</button><button class="printbtn" data-deel="${idx}">Deel link</button></div>
+    ${(()=>{ try{ return Herb.kpi(d,idx); }catch(e){ return ''; } })()}
     ${advChips.length?`<div class="chip-facts">${advChips.map(c=>`<span>${esc(c)}</span>`).join('')}</div>`:''}
   </div>`;
 
@@ -3764,7 +3766,7 @@ const Herb=(()=>{
   const GEEN={app:['Appartement','Appartement: geen berekening','Bij een appartement stelt de Vereniging van Eigenaars (VvE) de herbouwwaarde van het gebouw vast en sluit zij een collectieve opstalverzekering af. PandWise berekent daarom geen herbouwwaarde. Vraag de VvE naar de verzekerde som en de laatste taxatie. Wat je zelf hebt verbeterd (keuken, badkamer, vloer) valt meestal onder het eigenaarsbelang; vraag je verzekeraar hoe dat is gedekt.'],
     bijz:['Monument of bijzonder pand','Monument of bijzonder pand: geen berekening','Bij een monument of een bijzonder pand (zoals een villa, landhuis, grachtenpand of woning met rieten dak) moet een erkend opstaltaxateur de herbouwwaarde bepalen. Richtprijzen per m³ zijn daarvoor niet geschikt; PandWise berekent daarom geen herbouwwaarde.']};
   const BIJ=491, CBS_EX=445, CBS_IN=Math.round(445*1.21);
-  const TOES=[['plat','Plat dak','De richtprijs gaat uit van een schuin dak',5],['dak','Bijzonder dak','Riet, leisteen, natuurlijke materialen',10],['bouw','Beperkte bouwplaats','Binnenstedelijk, slecht bereikbaar, belendingen',10],['kelder','Kelder of souterrain','Alleen als de inhoud niet al is meegeteld',5],['ov','Overige toeslag','Eigen motivering',0]];
+  const TOES=[['plat','Plat dak','De richtprijs gaat uit van een schuin dak; telt naar het aandeel plat dak',5],['dak','Bijzonder dak','Riet, leisteen, natuurlijke materialen',10],['bouw','Beperkte bouwplaats','Binnenstedelijk, slecht bereikbaar, belendingen',10],['kelder','Kelder of souterrain','Alleen als de inhoud niet al is meegeteld',5],['ov','Overige toeslag','Met eigen motivering, zie het tekstveld hieronder',0]];
   const n0=v=>{ const x=parseFloat(String(v==null?'':v).replace(/\./g,'').replace(/\s/g,'').replace(',','.').replace(/[^0-9.\-]/g,'')); return isFinite(x)?x:0; };
   function start(d){
     const r=d.registers||{}, a=d.advertentie||{}, vbo=r.verblijfsobject||{}, pand=r.pand||{}, g=gebouwEff(r,a)||{};
@@ -3773,14 +3775,16 @@ const Herb=(()=>{
     const mo=d.fundering&&d.fundering.monument, type=app?'app':(mo&&mo.gevonden)?'bijz':/vrijstaand/i.test(nm)?'vrij':(/twee|2-onder/i.test(nm)&&!/hoek/i.test(nm))?'twee':'rij';
     const inhoud=app?(opp?Math.round(opp*3):0):Math.round(g.volume||0);
     const bron=app?(opp?'schatting: oppervlakte × 3 m':''):(g.volume?(g.hand&&g.hand.has('volume')?'aangepast':'3D BAG, bruto buitenmaten'):'');
-    const t={}; TOES.forEach(x=>t[x[0]]={on:false,p:x[3]}); if(!app&&(g.dakPlat||0)>(g.dakSchuin||0)) t.plat.on=true;
-    return {open:false,type,afw:'standaard',inhoud,bij:0,t,opp,bj,bron,nm,twijfel:/hoek/i.test(nm)&&/twee|2-onder/i.test(nm)};
+    const dakS=app?0:Math.round(g.dakSchuin||0), dakP=app?0:Math.round(g.dakPlat||0);
+    const t={}; TOES.forEach(x=>t[x[0]]={on:false,p:x[3]}); if(dakP>0) t.plat.on=true;
+    return {open:false,type,afw:'standaard',inhoud,bij:0,dakS,dakP,motief:'',tuin:0,tuinWat:'',t,opp,bj,bron,nm,twijfel:/hoek/i.test(nm)&&/twee|2-onder/i.test(nm)};
   }
   function staat(d){ if(!d.herbouw) d.herbouw=start(d); else { const s=start(d); d.herbouw.opp=s.opp; d.herbouw.bj=s.bj; } return d.herbouw; }
   function reken(s){
     if(!PRIJS[s.type]) return null;
     const prijs=PRIJS[s.type][s.afw], basis=s.inhoud*prijs, bij=s.bij*BIJ, sub=basis+bij; let toes=0; const regels=[];
-    TOES.forEach(x=>{ const z=s.t[x[0]]; if(z.on&&z.p){ const b=sub*z.p/100; toes+=b; regels.push([x[1]+' ('+num(z.p,z.p%1?1:0)+'%)',b]); } });
+    const dt=(s.dakS||0)+(s.dakP||0), aand=dt>0?(s.dakP||0)/dt:1;
+    TOES.forEach(x=>{ const z=s.t[x[0]]; if(z.on&&z.p){ const k=x[0]==='plat'?aand:1, b=sub*z.p/100*k; if(!b) return; toes+=b; const pt=num(z.p,z.p%1?1:0)+'%'; regels.push([x[0]==='plat'&&dt>0&&aand<1?'Plat dak ('+pt+' over '+num(aand*100,0)+'% van het dak)':x[0]==='ov'&&s.motief?'Overige toeslag ('+pt+'): '+s.motief:x[1]+' ('+pt+')',b]); } });
     const tot=sub+toes; return {prijs,basis,bij,sub,regels,tot,rond:Math.round(tot/1000)*1000};
   }
   function uit(s){
@@ -3797,9 +3801,11 @@ const Herb=(()=>{
     if(s.bj){ if(s.bj<1945) f+='<div class="herb-flag"><b>Bouwjaar vóór 1945</b>Hoge plafonds drijven de inhoud op bij gelijke oppervlakte. Beoordeel of de afwerking luxe is en of er monumentale details zijn.</div>';
       else if(s.bj<=1994) f+=`<div class="herb-flag"><b>Bouwjaar ${s.bj}: asbestrisico</b>Houd rekening met saneringskosten vóór herbouw. Controleer de limiet voor opruimingskosten in de polis.</div>`;
       if(s.bj<2021) f+='<div class="herb-flag"><b>Meerkosten bouwregelgeving</b>Herbouw moet voldoen aan de eisen van nu (constructie, brandveiligheid, BENG). Controleer de limiet voor kosten op voorschrift van de overheid in de polisvoorwaarden.</div>'; }
+    const lim=Math.round(x.rond*0.1), meer=Math.max(0,(s.tuin||0)-lim);
+    const tuin=`<div class="herb-flag${s.tuin&&!meer?' ok':''}"><b>Tuin: herinrichtingskosten</b>Herinrichting van de tuin is op een opstalverzekering vaak meeverzekerd tot 10% van het verzekerd bedrag; bij deze uitkomst is dat ${eur(lim)}. Wat de tuin meer kost, moet je apart opgeven bij de verzekeraar. Denk aan een zwembad, jacuzzi, vijver, tuinhuis, overkapping, buitenkeuken of dure bestrating.${s.tuin?` Opgegeven${s.tuinWat?' ('+esc(s.tuinWat)+')':''}: <strong>${eur(s.tuin)}</strong>. ${meer?'Apart op te geven: <strong>'+eur(meer)+'</strong> boven de 10%.':'Dat blijft binnen de 10%.'}`:' Vul hierboven in wat herinrichting van de tuin ongeveer kost.'} Het percentage verschilt per verzekeraar; controleer de polisvoorwaarden.</div>`;
     if(!f) f='<div class="herb-flag ok"><b>Geen signalen</b>Geen bijzonderheden op basis van deze gegevens. Beoordeel de uitgangspunten altijd zelf.</div>';
-    return `<div class="herb-uit"><span class="lab" style="color:#C9D8E5">Indicatieve herbouwwaarde (geen taxatie)</span><b class="hb-b">${eur(x.rond)}</b><span class="hb-s">effectief ${eur(eff)} per m³, inclusief btw</span><div class="herb-spec">${sp}</div><div class="herb-toets">${esc(tx)}</div></div>${f}
-      <ul class="herb-vw"><li><b>Indicatie, geen taxatie.</b> Een globale berekening met richtprijzen per m³ (peil 2026); vervangt geen opname ter plaatse of taxatie door een deskundige. De herbouwwaardemeter of opgave van je eigen verzekeraar is leidend en kan afwijken.</li><li><b>Inhoud.</b> De inhoud uit de 3D BAG is bruto volume tot het dakvlak en kan afwijken van de inhoud die een verzekeraar hanteert.</li><li><b>Niet meegerekend:</b> fundering en heiwerk (als die niet zijn meeverzekerd), tuin, terras, erfafscheiding en bestrating, zonnepanelen, meerkosten door bouwregelgeving, sloop- en saneringskosten boven de polislimiet, huurderving en vervangend onderdak.</li></ul>`;
+    return `<div class="herb-uit"><span class="lab" style="color:#C9D8E5">Indicatieve herbouwwaarde (geen taxatie)</span><b class="hb-b">${eur(x.rond)}</b><span class="hb-s">effectief ${eur(eff)} per m³, inclusief btw</span><div class="herb-spec">${sp}</div><div class="herb-toets">${esc(tx)}</div></div>${tuin}${f}
+      <ul class="herb-vw"><li><b>Indicatie, geen taxatie.</b> Een globale berekening met richtprijzen per m³ (peil 2026); vervangt geen opname ter plaatse of taxatie door een deskundige. De herbouwwaardemeter of opgave van je eigen verzekeraar is leidend en kan afwijken.</li><li><b>Inhoud.</b> De inhoud uit de 3D BAG is bruto volume tot het dakvlak en kan afwijken van de inhoud die een verzekeraar hanteert.</li><li><b>Niet meegerekend:</b> fundering en heiwerk (als die niet zijn meeverzekerd), de tuin (zie hierboven), zonnepanelen, meerkosten door bouwregelgeving, sloop- en saneringskosten boven de polislimiet, huurderving en vervangend onderdak.</li></ul>`;
   }
   function kpi(d,idx){
     const vbo=(d.registers&&d.registers.verblijfsobject)||{}; if(vbo.gebruiksdoel&&!/woonfunctie/i.test(vbo.gebruiksdoel)) return '';
@@ -3815,17 +3821,47 @@ const Herb=(()=>{
         <div><label for="hbA-${idx}">Afwerkingsniveau</label><select id="hbA-${idx}" data-hb="afw"><option value="standaard"${s.afw==='standaard'?' selected':''}>Standaard</option><option value="luxe"${s.afw==='luxe'?' selected':''}>Luxe</option></select><span class="small">Eigen inschatting; niet uit open data af te leiden.</span></div>
         <div><label for="hbB-${idx}">Losse bijgebouwen (m³)</label><input type="text" id="hbB-${idx}" data-hb="bij" inputmode="numeric" value="${s.bij?num(s.bij,0):''}" placeholder="0"><span class="small">Vrijstaande garage, schuur, tuinhuis: ${eur(BIJ)} per m³.</span></div>
       </div>
+      <div class="stap-grid">
+        <div><label for="hbDS-${idx}">Dak schuin (m²)</label><input type="text" id="hbDS-${idx}" data-hb="dakS" inputmode="numeric" value="${s.dakS?num(s.dakS,0):''}" placeholder="0"></div>
+        <div><label for="hbDP-${idx}">Dak plat (m²)</label><input type="text" id="hbDP-${idx}" data-hb="dakP" inputmode="numeric" value="${s.dakP?num(s.dakP,0):''}" placeholder="0"></div>
+        <div><span class="small" style="display:block;margin-top:22px">Uit de 3D BAG; pas aan als het dak anders is. De toeslag voor een plat dak telt alleen over het platte deel.</span></div>
+      </div>
       <span class="lab" style="display:block;margin-top:12px">Toeslagen (over woning en bijgebouwen; de percentages zijn richtinggevend en aan te passen)</span>
-      <div class="herb-toes">${TOES.map(x=>`<label><input type="checkbox" data-hbt="${x[0]}"${s.t[x[0]].on?' checked':''}><span>${x[1]}<small>${x[2]}</small></span><input type="text" data-hbp="${x[0]}" inputmode="decimal" value="${num(s.t[x[0]].p,s.t[x[0]].p%1?1:0)}" aria-label="${x[1]} in procenten"></label>`).join('')}</div></div>
-      <div id="hr-${idx}" aria-live="polite">${uit(s)}</div></div>`;
+      <div class="herb-toes">${TOES.map(x=>`<label><input type="checkbox" data-hbt="${x[0]}"${s.t[x[0]].on?' checked':''}><span>${x[1]}<small>${x[2]}</small></span><input type="text" data-hbp="${x[0]}" inputmode="decimal" value="${num(s.t[x[0]].p,s.t[x[0]].p%1?1:0)}" aria-label="${x[1]} in procenten"></label>`).join('')}</div>
+      <div style="margin-top:10px"><label for="hbM-${idx}">Motivering overige toeslag</label><input type="text" id="hbM-${idx}" data-hb="motief" maxlength="140" value="${esc(s.motief||'')}" placeholder="Bijvoorbeeld: rieten kap op het bijgebouw, bijzondere gevelsteen"><span class="small">Komt bij de regel "Overige toeslag" in de uitkomst en in het rapport.</span></div>
+      <span class="lab" style="display:block;margin-top:14px">Tuin (telt niet mee in de herbouwwaarde)</span>
+      <div class="stap-grid" style="grid-template-columns:1fr 2fr">
+        <div><label for="hbTu-${idx}">Herinrichtingskosten tuin (€)</label><input type="text" id="hbTu-${idx}" data-hb="tuin" inputmode="numeric" value="${s.tuin?num(s.tuin,0):''}" placeholder="0"><span class="small">Wat het kost om de tuin opnieuw aan te leggen.</span></div>
+        <div><label for="hbTw-${idx}">Wat staat er in de tuin?</label><input type="text" id="hbTw-${idx}" data-hb="tuinWat" maxlength="140" value="${esc(s.tuinWat||'')}" placeholder="Bijvoorbeeld: zwembad, jacuzzi, vijver, overkapping"><span class="small">Vaak is de tuin tot 10% van het verzekerd bedrag meeverzekerd; het meerdere geef je apart op.</span></div>
+      </div></div>
+      <div id="hr-${idx}" aria-live="polite">${uit(s)}</div>
+      <div class="btns nodruk herb-act" style="margin-top:12px"><button type="button" data-herbdruk="${idx}">Druk herbouwwaarderapport af</button><button type="button" class="sec-btn" data-herbdeel="mail" data-i="${idx}">Mail</button><button type="button" class="sec-btn" data-herbdeel="wa" data-i="${idx}">WhatsApp</button><button type="button" class="sec-btn" data-herbdeel="kopie" data-i="${idx}">Kopieer tekst</button></div></div>`;
   }
   function lees(el){ const i=+el.dataset.herb, d=dossiers[i]; if(!d) return; const s=staat(d);
-    el.querySelectorAll('[data-hb]').forEach(x=>{ const k=x.dataset.hb; s[k]=(k==='inhoud'||k==='bij')?Math.max(0,n0(x.value)):x.value; });
+    el.querySelectorAll('[data-hb]').forEach(x=>{ const k=x.dataset.hb; s[k]=(k==='type'||k==='afw')?x.value:(k==='motief'||k==='tuinWat')?String(x.value).slice(0,140).trim():Math.max(0,n0(x.value)); });
     el.querySelectorAll('[data-hbt]').forEach(x=>{ s.t[x.dataset.hbt].on=x.checked; }); el.querySelectorAll('[data-hbp]').forEach(x=>{ s.t[x.dataset.hbp].p=Math.max(-50,Math.min(100,n0(x.value))); });
     if(!PRIJS[s.type]&&!GEEN[s.type]) s.type='rij'; if(s.afw!=='luxe') s.afw='standaard'; const r=$('hr-'+i); if(r) r.innerHTML=uit(s); }
   document.addEventListener('click',e=>{ const b=e.target.closest('[data-herbopen]'); if(!b) return; const i=+b.dataset.herbopen, d=dossiers[i]; if(!d) return; staat(d).open=true; const el=$('hk-'+i); if(el){ el.outerHTML=kpi(d,i); const r=$('hr-'+i); if(r) r.scrollIntoView({behavior:'smooth',block:'nearest'}); } });
-  ['input','change'].forEach(ev=>document.addEventListener(ev,e=>{ const el=e.target.closest&&e.target.closest('[data-herb]'); if(el) lees(el); }));
-  return {kpi,reken,start};
+  ['input','change'].forEach(ev=>document.addEventListener(ev,e=>{ const el=e.target.closest&&e.target.closest('[data-herb]'); if(!el) return; lees(el); if(ev==='change'&&e.target.dataset.hb==='tuin'){ const v=n0(e.target.value); e.target.value=v?num(v,0):''; } }));
+  function adresVan(d){ const a=(d.registers&&d.registers.adres)||{}; return String(a.weergavenaam||'').replace(/\b(\d{4})([A-Z]{2})\b/,'$1 $2'); }
+  function kan(d){ const s=staat(d); if(GEEN[s.type]){ toonMsg('Voor dit woningtype berekent PandWise geen herbouwwaarde.'); return null; } if(!s.inhoud){ toonMsg('Vul eerst de inhoud in m³ in.'); return null; } return s; }
+  function tekst(d){ const s=staat(d), x=reken(s), a=(d.registers&&d.registers.adres)||{};
+    const link='https://pandwise.nl/#pc='+String(a.postcode||'').replace(/\s/g,'')+'&hn='+(a.huisnummer||'')+((a.huisletter||a.toevoeging)?'&tv='+encodeURIComponent(String(a.huisletter||'')+String(a.toevoeging||'')):'');
+    return ['Indicatieve herbouwwaarde'+(adresVan(d)?' '+adresVan(d):''),'','Uitkomst: '+eur(x.rond)+' (afgerond op € 1.000, inclusief btw)',PRIJS[s.type].naam+', '+s.afw+': '+num(s.inhoud,0)+' m³ × '+eur(x.prijs)+' = '+eur(x.basis)].concat(x.bij?['Bijgebouwen: '+num(s.bij,0)+' m³ × '+eur(BIJ)+' = '+eur(x.bij)]:[],x.regels.map(r=>r[0]+': '+eur(r[1])),s.tuin?['','Tuin'+(s.tuinWat?' ('+s.tuinWat+')':'')+': herinrichting '+eur(s.tuin)+'. Vaak meeverzekerd tot 10% van het verzekerd bedrag ('+eur(Math.round(x.rond*0.1))+'); apart op te geven: '+eur(Math.max(0,s.tuin-Math.round(x.rond*0.1)))+'.']:[],['','Indicatie met richtprijzen per m³ (peil 2026), geen taxatie. De herbouwwaardemeter of opgave van je eigen verzekeraar is leidend.','','Dossier: '+link]).join('\n'); }
+  function druk(d){ const s=kan(d); if(!s) return; const x=reken(s), adr=adresVan(d)||'Adres onbekend', datum=new Date().toLocaleDateString('nl-NL',{day:'numeric',month:'long',year:'numeric'});
+    const rij=(k,v)=>`<tr><td>${k}</td><td>${v}</td></tr>`;
+    const css='*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}body{font-family:"DM Sans",Arial,Helvetica,sans-serif;color:#333;font-size:11pt;line-height:1.5;margin:0;padding:28px;max-width:820px;margin:0 auto}.kop{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#003057;color:#fff;border-radius:10px;padding:12px 16px;border-bottom:4px solid #E5A138}.kop b{font-size:17px;font-weight:800}.kop b i{font-style:normal;color:#E5A138}.kop span{font-size:10pt;color:#C9D8E5;text-align:right}h1{color:#003057;font-size:18pt;margin:18px 0 2px}h2{color:#003057;font-size:12pt;margin:18px 0 6px}.sub{color:#4A4A4A;font-size:10pt;margin:0}table{width:100%;border-collapse:collapse}td{padding:4px 0;border-bottom:1px solid #E3EAF0;vertical-align:top}td:last-child{text-align:right}.lab{display:block;font-size:9pt;text-transform:uppercase;letter-spacing:.6px}.herb-uit{background:#003057;color:#fff;border-radius:10px;padding:16px 18px}.hb-b{display:block;font-size:26pt;font-weight:800;color:#E5A138;line-height:1.1}.hb-s{display:block;font-size:9.5pt;color:#C9D8E5}.herb-spec{margin-top:10px;border-top:1px solid rgba(255,255,255,.3);padding-top:8px;font-size:10.5pt}.herb-spec div{display:flex;justify-content:space-between;gap:12px;padding:2px 0}.herb-spec div.tot{border-top:1px solid rgba(255,255,255,.3);margin-top:6px;padding-top:7px;font-weight:700}.herb-toets{margin-top:10px;background:rgba(255,255,255,.1);border-radius:7px;padding:8px 11px;font-size:9.5pt}.herb-flag{margin-top:8px;background:#FDF6E8;border-left:4px solid #E5A138;border-radius:6px;padding:8px 11px;font-size:10pt;break-inside:avoid}.herb-flag.ok{background:#EEF5F0;border-color:#4A8F6B}.herb-flag b{display:block;color:#003057}.herb-flag strong{color:#003057}.herb-vw{padding-left:17px;font-size:9.5pt;color:#4A4A4A}.ft{margin-top:20px;border-top:1px solid #D7E1E8;padding-top:8px;font-size:8.5pt;color:#4A4A4A}@media print{body{padding:0}}';
+    const logo=((document.querySelector('.logo-ico')||{}).outerHTML||'').replace('class="logo-ico"','width="24" height="24" style="vertical-align:-.3em;margin-right:6px"');
+    const html='<!doctype html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Herbouwwaarde '+esc(adr)+'</title><style>'+css+'</style></head><body><div class="kop"><b>'+logo+'Pand<i>Wise</i></b><span>Indicatieve herbouwwaarde<br>'+esc(datum)+'</span></div><h1>'+esc(adr)+'</h1><p class="sub">Indicatie op basis van inhoud en woningtype, geen taxatie.</p><h2>Uitgangspunten</h2><table>'
+      +rij('Woningtype',esc(PRIJS[s.type].naam))+rij('Afwerkingsniveau',s.afw==='luxe'?'Luxe':'Standaard')+(s.bj?rij('Bouwjaar',s.bj):'')+rij('Inhoud woning',num(s.inhoud,0)+' m³'+(s.bron?' ('+esc(s.bron)+')':''))+(s.opp?rij('Gebruiksoppervlakte',num(s.opp,0)+' m²'):'')+((s.dakS||s.dakP)?rij('Dak','schuin '+num(s.dakS||0,0)+' m² · plat '+num(s.dakP||0,0)+' m²'):'')+(s.bij?rij('Losse bijgebouwen',num(s.bij,0)+' m³'):'')+(s.tuin?rij('Herinrichtingskosten tuin',eur(s.tuin)+(s.tuinWat?' ('+esc(s.tuinWat)+')':'')):'')
+      +'</table><h2>Uitkomst</h2>'+uit(s)+'<p class="ft">PandWise · pandwise.nl · '+esc(datum)+' · Indicatie, geen taxatie of advies.</p><script>window.onload=function(){setTimeout(function(){window.print();},300);};<\/script></body></html>';
+    const w=window.open('','_blank'); if(!w){ toonMsg('Sta pop-ups toe om het rapport te openen.'); return; } w.document.open(); w.document.write(html); w.document.close(); }
+  document.addEventListener('click',e=>{ const b=e.target.closest('[data-herbdruk]'); if(b){ const d=dossiers[+b.dataset.herbdruk]; if(d) druk(d); return; }
+    const c=e.target.closest('[data-herbdeel]'); if(!c) return; const d=dossiers[+c.dataset.i]; if(!d||!kan(d)) return; const t=tekst(d), soort=c.dataset.herbdeel;
+    if(soort==='mail') location.href='mailto:?subject='+encodeURIComponent('Indicatieve herbouwwaarde '+adresVan(d))+'&body='+encodeURIComponent(t);
+    else if(soort==='wa') window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank','noopener');
+    else if(navigator.clipboard&&window.isSecureContext) navigator.clipboard.writeText(t).then(()=>toonMsg('Tekst gekopieerd.')).catch(()=>prompt('Kopieer:',t)); else prompt('Kopieer:',t); });
+  return {kpi,reken,start,tekst};
 })();
 function gebouwEff(r,a){
   const g0=(r&&r.gebouw)||null, h=(a&&a.gebouwHandmatig)||null; if(!h) return g0;
