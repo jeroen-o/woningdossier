@@ -1012,7 +1012,7 @@
       <a class="hulp-blok" href="bezichtiging.html"><b>Bezichtigingschecklist</b><span>Waar let je op bij een bezichtiging, afgestemd op bouwjaar en woningtype.</span></a>
       <a class="hulp-blok" href="woz-waarde.html"><b>WOZ-waarde opzoeken</b><span>Het verloop per jaar, per m² en naast het gemiddelde van de buurt.</span></a>
       <a class="hulp-blok" href="kalender.html"><b>Jaarkalender onderhoud</b><span>Klussen per maand, afvinken en in je eigen agenda zetten.</span></a>
-      <a class="hulp-blok" href="herbouw.html"><b>Herbouwwaarde</b><span>Indicatie van wat herbouw van je woning kost, voor de opstalverzekering.</span></a>
+      <a class="hulp-blok" href="#herbouw" data-naarherb><b>Herbouwwaarde</b><span>Vul een adres in en bereken in het dossier wat herbouw van de woning kost, voor de opstalverzekering.</span></a>
       <a class="hulp-blok" href="inboedel.html"><b>Inboedelwaarde</b><span>Indicatie van de waarde van je inboedel met de puntenmethode.</span></a>
       <a class="hulp-blok" href="vastleggen.html"><b>Inboedel vastleggen</b><span>Eén lijst van je spullen met prijs, staat, foto's en bonnen.</span></a>
       <a class="hulp-blok" href="dagwaarde.html"><b>Dagwaarde</b><span>Wat je spullen nu nog waard zijn: nieuwwaarde min afschrijving.</span></a>
@@ -1081,7 +1081,7 @@
       <a href="bezichtiging.html">Bezichtigingschecklist</a>
       <a href="woz-waarde.html">WOZ-waarde opzoeken</a>
       <a href="kalender.html">Jaarkalender onderhoud</a>
-      <a href="herbouw.html">Herbouwwaarde</a>
+      <a href="#herbouw" data-naarherb>Herbouwwaarde</a>
       <a href="inboedel.html">Inboedelwaarde</a>
       <a href="vastleggen.html">Inboedel vastleggen</a>
       <a href="dagwaarde.html">Dagwaarde</a>
@@ -3810,6 +3810,7 @@ const Herb=(()=>{
   function kpi(d,idx){
     const vbo=(d.registers&&d.registers.verblijfsobject)||{}; if(vbo.gebruiksdoel&&!/woonfunctie/i.test(vbo.gebruiksdoel)) return '';
     const s=staat(d);
+    if(wil&&idx===0){ wil=false; s.open=true; setTimeout(()=>{ const el=$('hk-0'); if(el) el.scrollIntoView({behavior:'smooth',block:'start'}); },400); }
     const feit=[s.inhoud?'Inhoud '+num(s.inhoud,0)+' m³'+(s.bron?' ('+s.bron+')':''):'Inhoud onbekend',s.nm?esc(s.nm):'',s.opp?num(s.opp,0)+' m²':'',s.bj?'bouwjaar '+s.bj:''].filter(Boolean);
     if(!s.open&&GEEN[s.type]) return `<div class="kpi kpi-herb nodruk" id="hk-${idx}"><span class="lab">Herbouwwaarde</span><b class="ind-kop" style="font-size:20px">${GEEN[s.type][1]}</b><span class="src ind-kopsub">${GEEN[s.type][2]}</span><div class="btns" style="margin-top:10px"><button type="button" class="sec-btn" data-herbopen="${idx}">Klopt het woningtype niet? Pas het aan</button></div></div>`;
     if(!s.open) return `<div class="kpi kpi-herb nodruk" id="hk-${idx}"><span class="lab">Herbouwwaarde</span><b class="ind-kop" style="font-size:20px">Wat kost het om deze woning opnieuw te bouwen?</b><span class="src ind-kopsub">Rekent de inhoud en het woningtype uit het blok hierboven om naar een indicatieve herbouwwaarde, voor de opstalverzekering.</span><div class="herb-feit">${feit.map(x=>`<span>${x}</span>`).join('')}</div><div class="btns" style="margin-top:10px"><button type="button" data-herbopen="${idx}">Bereken herbouwwaarde</button></div></div>`;
@@ -3843,6 +3844,10 @@ const Herb=(()=>{
     if(!PRIJS[s.type]&&!GEEN[s.type]) s.type='rij'; if(s.afw!=='luxe') s.afw='standaard'; const r=$('hr-'+i); if(r) r.innerHTML=uit(s); }
   document.addEventListener('click',e=>{ const b=e.target.closest('[data-herbopen]'); if(!b) return; const i=+b.dataset.herbopen, d=dossiers[i]; if(!d) return; staat(d).open=true; const el=$('hk-'+i); if(el){ el.outerHTML=kpi(d,i); const r=$('hr-'+i); if(r) r.scrollIntoView({behavior:'smooth',block:'nearest'}); } });
   ['input','change'].forEach(ev=>document.addEventListener(ev,e=>{ const el=e.target.closest&&e.target.closest('[data-herb]'); if(!el) return; lees(el); if(ev==='change'&&e.target.dataset.hb==='tuin'){ const v=n0(e.target.value); e.target.value=v?num(v,0):''; } }));
+  let wil=false;
+  document.addEventListener('click',e=>{ const a=e.target.closest('[data-naarherb]'); if(!a) return; e.preventDefault();
+    if(dossiers[0]&&$('hk-0')){ const b=document.querySelector('#hk-0 [data-herbopen]'); if(b) b.click(); $('hk-0').scrollIntoView({behavior:'smooth',block:'start'}); return; }
+    wil=true; const q=$('q'); if(q){ q.scrollIntoView({behavior:'smooth',block:'center'}); setTimeout(()=>q.focus({preventScroll:true}),350); } toonMsg('Vul een adres in en klik op Analyseren. Daarna opent het blok Herbouwwaarde in het dossier.'); });
   function adresVan(d){ const a=(d.registers&&d.registers.adres)||{}; return String(a.weergavenaam||'').replace(/\b(\d{4})([A-Z]{2})\b/,'$1 $2'); }
   function kan(d){ const s=staat(d); if(GEEN[s.type]){ toonMsg('Voor dit woningtype berekent PandWise geen herbouwwaarde.'); return null; } if(!s.inhoud){ toonMsg('Vul eerst de inhoud in m³ in.'); return null; } return s; }
   function tekst(d){ const s=staat(d), x=reken(s), a=(d.registers&&d.registers.adres)||{};

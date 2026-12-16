@@ -3,6 +3,7 @@
 Ontstaan uit de oorspronkelijke README (28 november 2026). Nieuwste versie bovenaan. De huidige werking staat in [README.md](README.md); constanten van het waardemodel staan in `INDIC` in `index.html`.
 
 ### 2.86.1
+- Startpagina: het blok Herbouwwaarde verwijst naar de berekening in het dossier.
 - Herbouwwaarde: invulveld voor herinrichtingskosten van de tuin, met het deel boven 10% van het verzekerd bedrag.
 - Herbouwwaarde: eigen rapport afdrukken en de uitkomst delen via e-mail, WhatsApp of kopiëren.
 - Herbouwwaarde: dak schuin en plat in m² aanpasbaar, toeslag plat dak naar rato; tekstveld voor de motivering van de overige toeslag.
