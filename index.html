@@ -598,6 +598,7 @@
   .herb-toets{margin-top:10px;background:rgba(255,255,255,.08);border-radius:7px;padding:9px 12px;font-size:12.5px;line-height:1.5;color:#E6EEF4}
   .herb-flag{margin-top:8px;background:#FDF6E8;border-left:4px solid #E5A138;border-radius:7px;padding:9px 12px;font-size:13px;line-height:1.5;color:#333}.herb-flag b{display:block;color:#003057}
   .herb-flag.ok{background:#EEF5F0;border-color:#4A8F6B}
+  @media(max-width:720px){.herb-mon{display:grid;grid-template-columns:1fr;gap:8px}.herb-mon button{min-height:44px}}
   .kpi-herb .herb-flag b,.kpi-herb .herb-vw b{font-family:inherit;font-size:inherit;line-height:inherit;letter-spacing:0;font-weight:700;margin:0;white-space:normal}.kpi-herb .herb-vw b{display:inline;color:#333}
   .herb-vw{margin:10px 0 0;padding-left:18px;font-size:12.5px;line-height:1.55;color:#4A4A4A}
   .kpi-herb .herb-flag strong{font-weight:700;color:#003057}
@@ -3777,14 +3778,15 @@ const Herb=(()=>{
     const r=d.registers||{}, a=d.advertentie||{}, vbo=r.verblijfsobject||{}, pand=r.pand||{}, g=gebouwEff(r,a)||{};
     const wt=(d.fundering&&d.fundering.woningtype)||null, nm=String((wt&&wt.naam)||''), app=/appartement|meergezins/i.test(nm)||(wt&&wt.vbo>2);
     const opp=+(a.wonen||vbo.oppervlakte)||0, bj=+(a.bouwjaar||pand.bouwjaar)||0;
-    const mo=d.fundering&&d.fundering.monument, type=app?'app':(mo&&mo.gevonden)?'bijz':/vrijstaand/i.test(nm)?'vrij':(/twee|2-onder/i.test(nm)&&!/hoek/i.test(nm))?'twee':'rij';
+    const mo=d.fundering&&d.fundering.monument, gz=d.fundering&&d.fundering.gezicht, type=app?'app':/vrijstaand/i.test(nm)?'vrij':(/twee|2-onder/i.test(nm)&&!/hoek/i.test(nm))?'twee':'rij';
     const inhoud=app?(opp?Math.round(opp*3):0):Math.round(g.volume||0);
     const bron=app?(opp?'schatting: oppervlakte × 3 m':''):(g.volume?(g.hand&&g.hand.has('volume')?'aangepast':'3D BAG, bruto buitenmaten'):'');
     const dakS=app?0:Math.round(g.dakSchuin||0), dakP=app?0:Math.round(g.dakPlat||0);
     const t={}; TOES.forEach(x=>t[x[0]]={on:false,p:x[3]}); if(dakP>0) t.plat.on=true;
-    return {open:false,type,afw:'standaard',inhoud,bij:0,dakS,dakP,motief:'',tuin:0,tuinWat:'',t,opp,bj,bron,nm,twijfel:/hoek/i.test(nm)&&/twee|2-onder/i.test(nm)};
+    const mon=(mo&&mo.gevonden)?{nummer:/^\d+$/.test(String(mo.nummer||''))?String(mo.nummer):'',afstand:mo.afstand!=null?Math.round(mo.afstand):null}:null, gez=(gz&&gz.gevonden)?(String(gz.naam||'').slice(0,80)||'ja'):'';
+    return {open:false,type,afw:'standaard',inhoud,bij:0,dakS,dakP,motief:'',tuin:0,tuinWat:'',t,opp,bj,bron,nm,mon,monAntw:null,gez,twijfel:/hoek/i.test(nm)&&/twee|2-onder/i.test(nm)};
   }
-  function staat(d){ if(!d.herbouw) d.herbouw=start(d); else { const s=start(d); d.herbouw.opp=s.opp; d.herbouw.bj=s.bj; } return d.herbouw; }
+  function staat(d){ if(!d.herbouw) d.herbouw=start(d); else { const s=start(d); d.herbouw.opp=s.opp; d.herbouw.bj=s.bj; d.herbouw.mon=s.mon; d.herbouw.gez=s.gez; } return d.herbouw; }
   function reken(s){
     if(!PRIJS[s.type]) return null;
     const prijs=PRIJS[s.type][s.afw], basis=s.inhoud*prijs, bij=s.bij*BIJ, sub=basis+bij; let toes=0; const regels=[];
@@ -3792,6 +3794,11 @@ const Herb=(()=>{
     TOES.forEach(x=>{ const z=s.t[x[0]]; if(z.on&&z.p){ const k=x[0]==='plat'?aand:1, b=sub*z.p/100*k; if(!b) return; toes+=b; const pt=num(z.p,z.p%1?1:0)+'%'; regels.push([x[0]==='plat'&&dt>0&&aand<1?'Plat dak ('+pt+' over '+num(aand*100,0)+'% van het dak)':x[0]==='ov'&&s.motief?'Overige toeslag ('+pt+'): '+s.motief:x[1]+' ('+pt+')',b]); } });
     const tot=sub+toes; return {prijs,basis,bij,sub,regels,tot,rond:Math.round(tot/1000)*1000};
   }
+  const gezNaam=s=>s.gez&&s.gez!=='ja'?' ('+esc(s.gez)+')':'';
+  function erf(s){ let f='';
+    if(s.gez) f+=`<div class="herb-flag"><b>Rijksbeschermd stads- of dorpsgezicht${gezNaam(s)}</b>Herbouw moet hier passen in het beschermde straatbeeld. De gemeente kan eisen stellen aan gevel, kap, materialen en kozijnen, en er geldt vaak een vergunningplicht. Dat kan herbouw duurder maken dan de richtprijs per m³; die meerkosten zitten niet in deze uitkomst. Vraag de regels op bij de gemeente en bespreek met je verzekeraar of een taxatie door een erkend opstaltaxateur nodig is.</div>`;
+    if(s.mon&&s.monAntw==='nee') f+=`<div class="herb-flag"><b>Rijksmonument naast dit adres</b>Je gaf aan dat deze woning zelf geen monument is; daarom is er gerekend. Is de woning wel een rijks-, provinciaal of gemeentelijk monument, dan moet een erkend opstaltaxateur de herbouwwaarde bepalen. Gemeentelijke en provinciale monumenten herkent PandWise niet.</div>`;
+    return f; }
   function uit(s){
     if(GEEN[s.type]) return `<div class="herb-flag"><b>${GEEN[s.type][1]}</b>${GEEN[s.type][2]}</div>`;
     if(!s.inhoud) return '<div class="herb-flag"><b>Vul de inhoud in</b>Zonder inhoud in m³ is er geen herbouwwaarde te berekenen.</div>';
@@ -3806,6 +3813,7 @@ const Herb=(()=>{
     if(s.bj){ if(s.bj<1945) f+='<div class="herb-flag"><b>Bouwjaar vóór 1945</b>Hoge plafonds drijven de inhoud op bij gelijke oppervlakte. Beoordeel of de afwerking luxe is en of er monumentale details zijn.</div>';
       else if(s.bj<=1994) f+=`<div class="herb-flag"><b>Bouwjaar ${s.bj}: asbestrisico</b>Houd rekening met saneringskosten vóór herbouw. Controleer de limiet voor opruimingskosten in de polis.</div>`;
       if(s.bj<2021) f+='<div class="herb-flag"><b>Meerkosten bouwregelgeving</b>Herbouw moet voldoen aan de eisen van nu (constructie, brandveiligheid, BENG). Controleer de limiet voor kosten op voorschrift van de overheid in de polisvoorwaarden.</div>'; }
+    f=erf(s)+f;
     const lim=Math.round(x.rond*0.1), meer=Math.max(0,(s.tuin||0)-lim);
     const tuin=`<div class="herb-flag${s.tuin&&!meer?' ok':''}"><b>Tuin: herinrichtingskosten</b>Herinrichting van de tuin is op een opstalverzekering vaak meeverzekerd tot 10% van het verzekerd bedrag; bij deze uitkomst is dat ${eur(lim)}. Wat de tuin meer kost, moet je apart opgeven bij de verzekeraar. Denk aan een zwembad, jacuzzi, vijver, tuinhuis, overkapping, buitenkeuken of dure bestrating.${s.tuin?` Opgegeven${s.tuinWat?' ('+esc(s.tuinWat)+')':''}: <strong>${eur(s.tuin)}</strong>. ${meer?'Apart op te geven: <strong>'+eur(meer)+'</strong> boven de 10%.':'Dat blijft binnen de 10%.'}`:' Vul hierboven in wat herinrichting van de tuin ongeveer kost.'} Het percentage verschilt per verzekeraar; controleer de polisvoorwaarden.</div>`;
     if(!f) f='<div class="herb-flag ok"><b>Geen signalen</b>Geen bijzonderheden op basis van deze gegevens. Beoordeel de uitgangspunten altijd zelf.</div>';
@@ -3820,6 +3828,7 @@ const Herb=(()=>{
     const s=staat(d);
     if(solo&&idx===0) s.open=true;
     if(wil&&idx===0){ wil=false; s.open=true; setTimeout(()=>{ const el=$('hk-0'); if(el) el.scrollIntoView({behavior:'smooth',block:'start'}); },400); }
+    if(s.mon&&s.monAntw==null&&PRIJS[s.type]) return `<div class="kpi kpi-herb nodruk" id="hk-${idx}"><span class="lab">Herbouwwaarde</span><b class="ind-kop" style="font-size:20px">Is deze woning zelf een monument?</b><span class="src ind-kopsub">Op of naast dit adres staat een rijksmonument${s.mon.nummer?' (monumentnummer '+s.mon.nummer+')':''}${s.mon.afstand!=null?', op ongeveer '+num(s.mon.afstand,0)+' meter van het adrespunt':''}. Het register werkt met punten, dus het kan ook het pand van de buren zijn. Bij een monument moet een erkend opstaltaxateur de herbouwwaarde bepalen; dan rekent PandWise niet.</span>${s.gez?`<div class="herb-flag"><b>Rijksbeschermd stads- of dorpsgezicht${gezNaam(s)}</b>Dit adres ligt ook in een beschermd gezicht.</div>`:''}<div class="btns herb-mon" style="margin-top:10px"><button type="button" data-herbmon="ja" data-i="${idx}">Ja, deze woning is een monument</button><button type="button" class="sec-btn" data-herbmon="nee" data-i="${idx}">Nee, bereken de herbouwwaarde</button></div><span class="small" style="display:block;margin-top:8px">Twijfel je? Kijk in het <a href="${s.mon.nummer?'https://monumentenregister.cultureelerfgoed.nl/monumenten/'+s.mon.nummer:'https://monumentenregister.cultureelerfgoed.nl/'}" target="_blank" rel="noopener">monumentenregister</a> of vraag het de gemeente.</span></div>`;
     const feit=[s.inhoud?'Inhoud '+num(s.inhoud,0)+' m³'+(s.bron?' ('+s.bron+')':''):'Inhoud onbekend',s.nm?esc(s.nm):'',s.opp?num(s.opp,0)+' m²':'',s.bj?'bouwjaar '+s.bj:''].filter(Boolean);
     if(!s.open&&GEEN[s.type]) return `<div class="kpi kpi-herb nodruk" id="hk-${idx}"><span class="lab">Herbouwwaarde</span><b class="ind-kop" style="font-size:20px">${GEEN[s.type][1]}</b><span class="src ind-kopsub">${GEEN[s.type][2]}</span><div class="btns" style="margin-top:10px"><button type="button" class="sec-btn" data-herbopen="${idx}">Klopt het woningtype niet? Pas het aan</button></div></div>`;
     if(!s.open) return `<div class="kpi kpi-herb nodruk" id="hk-${idx}"><span class="lab">Herbouwwaarde</span><b class="ind-kop" style="font-size:20px">Wat kost het om deze woning opnieuw te bouwen?</b><span class="src ind-kopsub">Rekent de inhoud en het woningtype uit het blok hierboven om naar een indicatieve herbouwwaarde, voor de opstalverzekering.</span><div class="herb-feit">${feit.map(x=>`<span>${x}</span>`).join('')}</div><div class="btns" style="margin-top:10px"><button type="button" data-herbopen="${idx}">Bereken herbouwwaarde</button></div></div>`;
@@ -3852,6 +3861,7 @@ const Herb=(()=>{
     el.querySelectorAll('[data-hb]').forEach(x=>{ const k=x.dataset.hb; s[k]=(k==='type'||k==='afw')?x.value:(k==='motief'||k==='tuinWat')?String(x.value).slice(0,140).trim():Math.max(0,n0(x.value)); });
     el.querySelectorAll('[data-hbt]').forEach(x=>{ s.t[x.dataset.hbt].on=x.checked; }); el.querySelectorAll('[data-hbp]').forEach(x=>{ s.t[x.dataset.hbp].p=Math.max(-50,Math.min(100,n0(x.value))); });
     if(!PRIJS[s.type]&&!GEEN[s.type]) s.type='rij'; if(s.afw!=='luxe') s.afw='standaard'; const r=$('hr-'+i); if(r) r.innerHTML=uit(s); const tl=$('hbTl-'+i); if(tl) tl.innerHTML=tuinRegel(s); }
+  document.addEventListener('click',e=>{ const b=e.target.closest('[data-herbmon]'); if(!b) return; const i=+b.dataset.i, d=dossiers[i]; if(!d) return; const s=staat(d); s.monAntw=b.dataset.herbmon==='ja'?'ja':'nee'; if(s.monAntw==='ja') s.type='bijz'; else s.open=true; const el=$('hk-'+i); if(el) el.outerHTML=kpi(d,i); });
   document.addEventListener('click',e=>{ const b=e.target.closest('[data-herbopen]'); if(!b) return; const i=+b.dataset.herbopen, d=dossiers[i]; if(!d) return; staat(d).open=true; const el=$('hk-'+i); if(el){ el.outerHTML=kpi(d,i); const r=$('hr-'+i); if(r) r.scrollIntoView({behavior:'smooth',block:'nearest'}); } });
   ['input','change'].forEach(ev=>document.addEventListener(ev,e=>{ const el=e.target.closest&&e.target.closest('[data-herb]'); if(!el) return; lees(el); if(ev==='change'&&e.target.dataset.hb==='tuin'){ const v=n0(e.target.value); e.target.value=v?num(v,0):''; } }));
   let wil=false, solo=false;
@@ -3862,7 +3872,7 @@ const Herb=(()=>{
   function kan(d){ const s=staat(d); if(GEEN[s.type]){ toonMsg('Voor dit woningtype berekent PandWise geen herbouwwaarde.'); return null; } if(!s.inhoud){ toonMsg('Vul eerst de inhoud in m³ in.'); return null; } return s; }
   function tekst(d){ const s=staat(d), x=reken(s), a=(d.registers&&d.registers.adres)||{};
     const link='https://pandwise.nl/#pc='+String(a.postcode||'').replace(/\s/g,'')+'&hn='+(a.huisnummer||'')+((a.huisletter||a.toevoeging)?'&tv='+encodeURIComponent(String(a.huisletter||'')+String(a.toevoeging||'')):'');
-    return ['Indicatieve herbouwwaarde'+(adresVan(d)?' '+adresVan(d):''),'','Uitkomst: '+eur(x.rond)+' (afgerond op € 1.000, inclusief btw)',PRIJS[s.type].naam+', '+s.afw+': '+num(s.inhoud,0)+' m³ × '+eur(x.prijs)+' = '+eur(x.basis)].concat(x.bij?['Bijgebouwen: '+num(s.bij,0)+' m³ × '+eur(BIJ)+' = '+eur(x.bij)]:[],x.regels.map(r=>r[0]+': '+eur(r[1])),s.tuin?['','Tuin'+(s.tuinWat?' ('+s.tuinWat+')':'')+': herinrichting '+eur(s.tuin)+'. Vaak meeverzekerd tot 10% van het verzekerd bedrag ('+eur(Math.round(x.rond*0.1))+'); apart op te geven: '+eur(Math.max(0,s.tuin-Math.round(x.rond*0.1)))+'.']:[],['','Indicatie met richtprijzen per m³ (peil 2026), geen taxatie. De herbouwwaardemeter of opgave van je eigen verzekeraar is leidend.','','Dossier: '+link]).join('\n'); }
+    return ['Indicatieve herbouwwaarde'+(adresVan(d)?' '+adresVan(d):''),'','Uitkomst: '+eur(x.rond)+' (afgerond op € 1.000, inclusief btw)',PRIJS[s.type].naam+', '+s.afw+': '+num(s.inhoud,0)+' m³ × '+eur(x.prijs)+' = '+eur(x.basis)].concat(x.bij?['Bijgebouwen: '+num(s.bij,0)+' m³ × '+eur(BIJ)+' = '+eur(x.bij)]:[],x.regels.map(r=>r[0]+': '+eur(r[1])),s.tuin?['','Tuin'+(s.tuinWat?' ('+s.tuinWat+')':'')+': herinrichting '+eur(s.tuin)+'. Vaak meeverzekerd tot 10% van het verzekerd bedrag ('+eur(Math.round(x.rond*0.1))+'); apart op te geven: '+eur(Math.max(0,s.tuin-Math.round(x.rond*0.1)))+'.']:[],(s.gez?['','Let op: het adres ligt in een rijksbeschermd stads- of dorpsgezicht'+(s.gez!=='ja'?' ('+s.gez+')':'')+'. Herbouw is daar aan extra eisen en vaak een vergunning gebonden; meerkosten zijn niet meegerekend.']:[]),(s.mon&&s.monAntw==='nee'?['Naast dit adres staat een rijksmonument; volgens opgave is deze woning zelf geen monument.']:[]),['','Indicatie met richtprijzen per m³ (peil 2026), geen taxatie. De herbouwwaardemeter of opgave van je eigen verzekeraar is leidend.','','Dossier: '+link]).join('\n'); }
   function druk(d){ const s=kan(d); if(!s) return; const adr=adresVan(d)||'Adres onbekend', datum=new Date().toLocaleDateString('nl-NL',{day:'numeric',month:'long',year:'numeric'});
     const i=dossiers.indexOf(d), ra=(d.registers&&d.registers.adres)||{};
     const rij=(k,v)=>`<tr><td>${k}</td><td>${v}</td></tr>`;
@@ -4381,7 +4391,10 @@ const Duur=(function(){
     const B=basis(d), adr=(d.registers.adres&&d.registers.adres.weergavenaam)||d.adres||'', p=new URLSearchParams();
     p.set('adres',adr); p.set('type',B.type); if(B.bj) p.set('bj',B.bj); p.set('label',B.label); p.set('labelbron',B.labelBron); if(B.waarde) p.set('waarde',Math.round(B.waarde));
     if(B.uit3d){ p.set('gl',B.m2.glasLeef); p.set('gs',B.m2.glasSlaap); p.set('dak',B.m2.dak); p.set('sp',B.m2.spouw); p.set('kr',B.m2.kruip); }
-    if(B.meld.length) p.set('meld',B.meld.join('|'));
+    { const F=d.fundering||{}, M=B.meld.slice();
+      if(F.gezicht&&F.gezicht.gevonden) M.push('Rijksbeschermd stads- of dorpsgezicht'+(F.gezicht.naam?' ('+F.gezicht.naam+')':'')+': voor zonnepanelen, kozijnen, glas en buitenisolatie gelden vaak extra regels en een vergunningplicht. Vraag de regels op bij de gemeente voordat je investeert.');
+      if(F.monument&&F.monument.gevonden) M.push('Op of naast dit adres staat een rijksmonument. Is deze woning zelf het monument, dan is voor vrijwel elke maatregel een vergunning nodig en gelden andere subsidies; de prijzen en subsidies in deze rekenhulp passen dan niet.');
+      if(M.length) p.set('meld',M.join('|')); }
     { const A=d.registers.adres||{}; if(A.postcode&&A.huisnummer){ p.set('pc',String(A.postcode).replace(/\s+/g,'')); p.set('hn',A.huisnummer); const tv=String(A.huisletter||'')+String(A.toevoeging||A.huisnummertoevoeging||''); if(tv) p.set('tv',tv); } { const vo=+((d.advertentie||{}).wonen||(d.registers.verblijfsobject||{}).oppervlakte||0); if(vo>0) p.set('opp',Math.round(vo)); } if(B.app) p.set('app','1'); }
     { const A=d.registers.adres||{}, sv=d.streetview; if(A.lat&&A.lon){ p.set('lat',(+A.lat).toFixed(6)); p.set('lon',(+A.lon).toFixed(6)); } if(sv&&sv.lat){ p.set('svlat',sv.lat.toFixed(6)); p.set('svlon',sv.lon.toFixed(6)); if(sv.heading!=null) p.set('svh',Math.round(sv.heading)); } }
     try{ const A=advProfiel(); [['an',A.naam],['ak',A.bedrijf],['aa',[A.adres,A.plaats].filter(Boolean).join(', ')],['at',A.tel],['ae',A.email],['aw',A.web],['av',A.kvk],['al',/^https:/i.test(A.logo||'')?A.logo:'']].forEach(([k,v])=>{ if(v) p.set(k,v); }); }catch(e){}
@@ -4750,7 +4763,7 @@ document.addEventListener('input',e=>{
 });
 
 bronReset();
-const MODEL_VERSIE = '2.87.3'; const MODEL_DATUM = '2026-12-01';
+const MODEL_VERSIE = '2.87.4'; const MODEL_DATUM = '2026-12-01';
 function maakDeelLink(adres, vraagprijs, status, datum) {
   const p=new URLSearchParams(); if(adres) p.set('q',adres); if(vraagprijs) p.set('vp',String(Math.round(vraagprijs))); if(status) p.set('st',status); if(datum) p.set('dt',datum);
   return location.pathname+'#'+p.toString(); }

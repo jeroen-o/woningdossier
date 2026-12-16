@@ -1235,10 +1235,27 @@ function toonResultaat(r){
     '</div><div class="hint">Bronnen: Kadaster (BAG) via PDOK en 3D BAG (TU Delft). Het woningtype is afgeleid uit de pandvorm en kan afwijken; pas het zo nodig aan.</div>';
   toonInfo(html);
   bereken();
+  erfgoedCheck(d);
   (function(){ var mm=/POINT\(([-\d.]+) ([-\d.]+)\)/.exec(d.centroide_ll||""); if(mm) toonFoto(+mm[2],+mm[1],r.adres,null); })();
   var m=/POINT\(([-\d.]+) ([-\d.]+)\)/.exec(d.centroide_ll||"");
   if(!(v.gebruiksdoel && !/woonfunctie/.test(v.gebruiksdoel))) schatWaarde(d, v.oppervlakte, m?+m[2]:null, m?+m[1]:null);
   else document.getElementById("waardeInfo").innerHTML="";
+}
+
+/* ---------- Erfgoed (RCE): beschermd gezicht en rijksmonument ---------- */
+function erfgoedCheck(d){
+  var m=/POINT\(([-\d.]+) ([-\d.]+)\)/.exec(d.centroide_ll||""); if(!m) return; var lon=+m[1], lat=+m[2], mijn=d;
+  function bbox(k){ return (lat-k)+","+(lon-k)+","+(lat+k)+","+(lon+k)+",urn:ogc:def:crs:EPSG::4326"; }
+  function voeg(tekst){ if(window.__adr!==mijn) return; var el=document.getElementById("woninginfo"); if(!el) return; var x=document.createElement("div"); x.className="melding warn"; x.textContent=tekst; el.appendChild(x); }
+  function haal(u){ return fetch(u).then(function(r){ if(!r.ok) throw 0; return r.json(); }); }
+  haal("https://services.rce.geovoorziening.nl/rce/wfs?service=WFS&version=2.0.0&request=GetFeature&typeName=rce:Townscapes&outputFormat=application/json&srsName=EPSG:4326&count=3&bbox="+bbox(0.00003)).then(function(j){
+    var f=j&&j.features&&j.features[0]; if(!f) return; var nm=String((f.properties||{}).NAAM||"").slice(0,80);
+    voeg("Rijksbeschermd stads- of dorpsgezicht"+(nm?" ("+nm+")":"")+": voor zonnepanelen, kozijnen, glas en buitenisolatie gelden vaak extra regels en een vergunningplicht. Vraag de regels op bij de gemeente voordat je investeert.");
+  }).catch(function(){});
+  haal("https://data.geo.cultureelerfgoed.nl/openbaar/wfs?service=WFS&version=2.0.0&request=GetFeature&typeName=openbaar:rijksmonumentpunten&outputFormat=application/json&srsName=EPSG:4326&count=3&bbox="+bbox(0.0002)).then(function(j){
+    if(!(j&&j.features&&j.features.length)) return;
+    voeg("Op of naast dit adres staat een rijksmonument. Is deze woning zelf het monument, dan is voor vrijwel elke maatregel een vergunning nodig en gelden andere subsidies; de prijzen en subsidies in deze rekenhulp passen dan niet.");
+  }).catch(function(){});
 }
 
 /* ---------- Delen: samenvatting in tekst via e-mail of WhatsApp ---------- */
