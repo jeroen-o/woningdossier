@@ -11,7 +11,7 @@
    Het adres wordt omgezet naar #pc=…&hn=…&tv=… en blijft daarna in de browser. */
 (function(){
   var pad; try{ pad=decodeURIComponent(location.pathname); }catch(e){ pad=location.pathname; }
-  var m=/^\/(woning-verduurzamen\/)?(\d{4})[\s+_-]*([A-Za-z]{2})[\s+_\/-]+(\d{1,5})(?:[\s+_\/-]*([0-9A-Za-z]{1,6}))?\/?$/.exec(pad);
+  var m=/^\/(woning-verduurzamen\/|herbouwwaarde\/)?(\d{4})[\s+_-]*([A-Za-z]{2})[\s+_\/-]+(\d{1,5})(?:[\s+_\/-]*([0-9A-Za-z]{1,6}))?\/?$/.exec(pad);
   if(!m) return;
   var doel="/"+(m[1]||"")+"#pc="+m[2]+m[3].toUpperCase()+"&hn="+m[4]+(m[5]?"&tv="+encodeURIComponent(m[5]):"");
   location.replace(doel);

@@ -584,7 +584,8 @@
   @media(max-width:560px){.kpi-herb{grid-column:auto}}
   .herb-feit{display:flex;flex-wrap:wrap;gap:6px 8px;margin:8px 0 2px;font-size:13px}.herb-feit span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 10px}
   .herb-toes{display:grid;grid-template-columns:repeat(2,1fr);gap:6px 18px;margin-top:10px}
-  .herb-toes label{display:grid;grid-template-columns:20px 1fr 74px;gap:8px;align-items:center;font-size:13.5px;font-weight:600;margin:0}
+  .herb-toes label>span{min-width:0;white-space:normal;overflow-wrap:anywhere}
+  .herb-toes label{display:grid;grid-template-columns:20px minmax(0,1fr) 74px;gap:8px;align-items:center;font-size:13.5px;font-weight:600;margin:0}
   .herb-toes label small{display:block;font-weight:400;font-size:12px;color:var(--muted,#5B6773)}
   .herb-toes input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:#003057}
   .herb-toes input[type=text]{padding:6px 8px;text-align:right}
@@ -600,7 +601,7 @@
   .kpi-herb .herb-flag b,.kpi-herb .herb-vw b{font-family:inherit;font-size:inherit;line-height:inherit;letter-spacing:0;font-weight:700;margin:0;white-space:normal}.kpi-herb .herb-vw b{display:inline;color:#333}
   .herb-vw{margin:10px 0 0;padding-left:18px;font-size:12.5px;line-height:1.55;color:#4A4A4A}
   .kpi-herb .herb-flag strong{font-weight:700;color:#003057}
-  @media(max-width:720px){.kpi-herb .stap-grid{grid-template-columns:1fr!important}.herb-toes{grid-template-columns:1fr}.herb-uit .hb-b{font-size:26px}}
+  @media(max-width:720px){.kpi-herb input[type=text],.kpi-herb select{font-size:16px;min-height:44px}.kpi-herb button{min-height:44px}.herb-toes label{grid-template-columns:24px minmax(0,1fr) 78px;padding:4px 0}.herb-toes input[type=checkbox]{width:22px;height:22px}.herb-act{display:grid!important;grid-template-columns:1fr 1fr;gap:8px}.herb-act button{margin:0;width:100%}.herb-act button:first-child{grid-column:1/-1}.kpi-herb .stap-grid{grid-template-columns:1fr!important}.herb-toes{grid-template-columns:1fr}.herb-uit .hb-b{font-size:26px}}
   .kpi b.band{font-size:21px}
   @media(max-width:560px){.kpi-ind{grid-column:auto}}
   .bandbar{position:relative;height:14px;background:var(--bg);border-radius:99px;min-width:140px}
@@ -842,6 +843,9 @@
   body.alleenkop{background:transparent} body.alleenkop main{padding:0;margin:0;max-width:none}
   body.alleenkop main>*:not(#result),body.alleenkop #result>.dwrap>*:not([id^="dossier-"]),body.alleenkop .voet,body.alleenkop .embedlink,body.alleenkop [data-naarduur],body.alleenkop .sprong,body.alleenkop .adv-balk{display:none!important}
   body.alleenkop #result>.dwrap>[id^="dossier-"]{margin:0;box-shadow:none}
+  body.alleenherb{background:transparent} body.alleenherb main{padding:0;margin:0;max-width:none}
+  body.alleenherb main>*:not(#result),body.alleenherb #result>.dwrap>*:not([id^="dossier-"]),body.alleenherb #result>.dwrap>[id^="dossier-"]>*:not(.kpi-herb),body.alleenherb .voet,body.alleenherb .embedlink,body.alleenherb .sprong,body.alleenherb .adv-balk,body.alleenherb header{display:none!important}
+  body.alleenherb #result>.dwrap>[id^="dossier-"]{margin:0;padding:0;box-shadow:none;border:0;background:transparent} body.alleenherb .kpi-herb{margin-top:0}
   .hulp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin-top:14px}.hulp-blok{display:block;padding:14px 16px;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;background:var(--white);text-decoration:none;color:inherit;transition:box-shadow .15s,transform .15s}.hulp-blok:hover,.hulp-blok:focus-visible{box-shadow:0 4px 14px rgba(0,48,87,.14);transform:translateY(-1px)}.hulp-blok b{display:block;color:var(--primary);font-size:16px;margin-bottom:4px}.hulp-blok span{display:block;font-size:14px;line-height:1.45;color:var(--muted,#5B6773)}
   .embedlink{display:none;text-align:center;font-size:13px;color:var(--muted,#5B6773);margin:18px 0 14px} body.embed .embedlink{display:block} .embedlink a{font-weight:700}
   ol.stappen{margin:0;padding-left:22px}
@@ -1081,7 +1085,7 @@
       <a href="bezichtiging.html">Bezichtigingschecklist</a>
       <a href="woz-waarde.html">WOZ-waarde opzoeken</a>
       <a href="kalender.html">Jaarkalender onderhoud</a>
-      <a href="#herbouw" data-naarherb>Herbouwwaarde</a>
+      <a href="herbouwwaarde/">Herbouwwaarde</a>
       <a href="inboedel.html">Inboedelwaarde</a>
       <a href="vastleggen.html">Inboedel vastleggen</a>
       <a href="dagwaarde.html">Dagwaarde</a>
@@ -1104,7 +1108,7 @@
   </div>
   <div class="voet-tip">
     <b>Direct naar een dossier via het webadres</b>
-    <span>Zet de postcode en het huisnummer achter het webadres: <code>pandwise.nl/1234AB+12</code>. Met een toevoeging: <code>pandwise.nl/1234AB+12+A</code>. Voor de rekenhulp Woning verduurzamen: <code>pandwise.nl/woning-verduurzamen/1234AB+12</code>.</span>
+    <span>Zet de postcode en het huisnummer achter het webadres: <code>pandwise.nl/1234AB+12</code>. Met een toevoeging: <code>pandwise.nl/1234AB+12+A</code>. Voor de rekenhulp Woning verduurzamen: <code>pandwise.nl/woning-verduurzamen/1234AB+12</code>. Voor de herbouwwaarde: <code>pandwise.nl/herbouwwaarde/1234AB+12</code>.</span>
   </div>
   <div class="voet-onder">
     <span>© <span id="voetJaar"></span> PandWise</span>
@@ -3808,8 +3812,9 @@ const Herb=(()=>{
       <ul class="herb-vw"><li><b>Indicatie, geen taxatie.</b> Een globale berekening met richtprijzen per m³ (peil 2026); vervangt geen opname ter plaatse of taxatie door een deskundige. De herbouwwaardemeter of opgave van je eigen verzekeraar is leidend en kan afwijken.</li><li><b>Inhoud.</b> De inhoud uit de 3D BAG is bruto volume tot het dakvlak en kan afwijken van de inhoud die een verzekeraar hanteert.</li><li><b>Niet meegerekend:</b> fundering en heiwerk (als die niet zijn meeverzekerd), de tuin (zie hierboven), zonnepanelen, meerkosten door bouwregelgeving, sloop- en saneringskosten boven de polislimiet, huurderving en vervangend onderdak.</li></ul>`;
   }
   function kpi(d,idx){
-    const vbo=(d.registers&&d.registers.verblijfsobject)||{}; if(vbo.gebruiksdoel&&!/woonfunctie/i.test(vbo.gebruiksdoel)) return '';
+    const vbo=(d.registers&&d.registers.verblijfsobject)||{}; if(vbo.gebruiksdoel&&!/woonfunctie/i.test(vbo.gebruiksdoel)) return solo?`<div class="kpi kpi-herb" id="hk-${idx}"><span class="lab">Herbouwwaarde</span><b class="ind-kop" style="font-size:20px">Geen woonfunctie: geen berekening</b><span class="src ind-kopsub">Dit adres heeft volgens de BAG als gebruiksdoel "${esc(vbo.gebruiksdoel)}". PandWise berekent alleen voor woningen een herbouwwaarde.</span></div>`:'';
     const s=staat(d);
+    if(solo&&idx===0) s.open=true;
     if(wil&&idx===0){ wil=false; s.open=true; setTimeout(()=>{ const el=$('hk-0'); if(el) el.scrollIntoView({behavior:'smooth',block:'start'}); },400); }
     const feit=[s.inhoud?'Inhoud '+num(s.inhoud,0)+' m³'+(s.bron?' ('+s.bron+')':''):'Inhoud onbekend',s.nm?esc(s.nm):'',s.opp?num(s.opp,0)+' m²':'',s.bj?'bouwjaar '+s.bj:''].filter(Boolean);
     if(!s.open&&GEEN[s.type]) return `<div class="kpi kpi-herb nodruk" id="hk-${idx}"><span class="lab">Herbouwwaarde</span><b class="ind-kop" style="font-size:20px">${GEEN[s.type][1]}</b><span class="src ind-kopsub">${GEEN[s.type][2]}</span><div class="btns" style="margin-top:10px"><button type="button" class="sec-btn" data-herbopen="${idx}">Klopt het woningtype niet? Pas het aan</button></div></div>`;
@@ -3844,7 +3849,7 @@ const Herb=(()=>{
     if(!PRIJS[s.type]&&!GEEN[s.type]) s.type='rij'; if(s.afw!=='luxe') s.afw='standaard'; const r=$('hr-'+i); if(r) r.innerHTML=uit(s); }
   document.addEventListener('click',e=>{ const b=e.target.closest('[data-herbopen]'); if(!b) return; const i=+b.dataset.herbopen, d=dossiers[i]; if(!d) return; staat(d).open=true; const el=$('hk-'+i); if(el){ el.outerHTML=kpi(d,i); const r=$('hr-'+i); if(r) r.scrollIntoView({behavior:'smooth',block:'nearest'}); } });
   ['input','change'].forEach(ev=>document.addEventListener(ev,e=>{ const el=e.target.closest&&e.target.closest('[data-herb]'); if(!el) return; lees(el); if(ev==='change'&&e.target.dataset.hb==='tuin'){ const v=n0(e.target.value); e.target.value=v?num(v,0):''; } }));
-  let wil=false;
+  let wil=false, solo=false;
   document.addEventListener('click',e=>{ const a=e.target.closest('[data-naarherb]'); if(!a) return; e.preventDefault();
     if(dossiers[0]&&$('hk-0')){ const b=document.querySelector('#hk-0 [data-herbopen]'); if(b) b.click(); $('hk-0').scrollIntoView({behavior:'smooth',block:'start'}); return; }
     wil=true; const q=$('q'); if(q){ q.scrollIntoView({behavior:'smooth',block:'center'}); setTimeout(()=>q.focus({preventScroll:true}),350); } toonMsg('Vul een adres in en klik op Analyseren. Daarna opent het blok Herbouwwaarde in het dossier.'); });
@@ -3866,7 +3871,7 @@ const Herb=(()=>{
     if(soort==='mail') location.href='mailto:?subject='+encodeURIComponent('Indicatieve herbouwwaarde '+adresVan(d))+'&body='+encodeURIComponent(t);
     else if(soort==='wa') window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank','noopener');
     else if(navigator.clipboard&&window.isSecureContext) navigator.clipboard.writeText(t).then(()=>toonMsg('Tekst gekopieerd.')).catch(()=>prompt('Kopieer:',t)); else prompt('Kopieer:',t); });
-  return {kpi,reken,start,tekst};
+  return {kpi,reken,start,tekst,solo:()=>{solo=true;}};
 })();
 function gebouwEff(r,a){
   const g0=(r&&r.gebouw)||null, h=(a&&a.gebouwHandmatig)||null; if(!h) return g0;
@@ -4719,7 +4724,7 @@ document.addEventListener('input',e=>{
 });
 
 bronReset();
-const MODEL_VERSIE = '2.86.1'; const MODEL_DATUM = '2026-12-01';
+const MODEL_VERSIE = '2.87.0'; const MODEL_DATUM = '2026-12-01';
 function maakDeelLink(adres, vraagprijs, status, datum) {
   const p=new URLSearchParams(); if(adres) p.set('q',adres); if(vraagprijs) p.set('vp',String(Math.round(vraagprijs))); if(status) p.set('st',status); if(datum) p.set('dt',datum);
   return location.pathname+'#'+p.toString(); }
@@ -4768,6 +4773,9 @@ function insluitCode(params,titel){ const basis=(location.origin&&location.origi
   history.replaceState(null,'',location.pathname+location.hash);
 }catch(e){} })();
 (function(){ try{ const p=new URLSearchParams(location.search);
+  if(p.get('blok')==='herbouw'){ let eigen=false; try{ eigen=window.parent!==window&&window.parent.location.origin===location.origin; }catch(e){}
+    if(eigen){ document.body.classList.add('alleenherb'); Herb.solo(); let vorig=0; const meld=()=>{ const el=document.querySelector('#result .kpi-herb'); const h=el?Math.ceil(el.getBoundingClientRect().bottom+window.scrollY)+8:0; if(h!==vorig){ vorig=h; window.parent.postMessage({pandwise:'hoogte',h:h},location.origin); } };
+      try{ new ResizeObserver(meld).observe(document.body); }catch(e){} setInterval(meld,600); } }
   if(p.get('blok')==='kop'){ let eigen=false; try{ eigen=window.parent!==window&&window.parent.location.origin===location.origin; }catch(e){}
     if(eigen){ document.body.classList.add('alleenkop'); let vorig=0; const meld=()=>{ const el=document.querySelector('#result [id^="dossier-"]'); const h=el?Math.ceil(el.getBoundingClientRect().bottom+window.scrollY)+16:0; if(h!==vorig){ vorig=h; window.parent.postMessage({pandwise:'hoogte',h:h},location.origin); } };
       try{ new ResizeObserver(meld).observe(document.body); }catch(e){} setInterval(meld,800); } }

@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Herbouwwaarde berekenen op postcode en huisnummer | PandWise</title>
+<meta name="description" content="Bereken gratis een indicatie van de herbouwwaarde van je woning met postcode en huisnummer. Inhoud en woningtype komen uit de BAG en 3D BAG. Indicatie, geen taxatie.">
+<link rel="canonical" href="https://pandwise.nl/herbouwwaarde/">
+<meta property="og:type" content="website"><meta property="og:locale" content="nl_NL"><meta property="og:site_name" content="PandWise">
+<meta property="og:title" content="Herbouwwaarde berekenen op postcode en huisnummer">
+<meta property="og:description" content="Bereken gratis een indicatie van de herbouwwaarde van je woning met postcode en huisnummer. Inhoud en woningtype komen uit de BAG en 3D BAG. Indicatie, geen taxatie.">
+<meta property="og:url" content="https://pandwise.nl/herbouwwaarde/">
+<meta property="og:image" content="https://pandwise.nl/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#003057">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Herbouwwaarde berekenen", "url": "https://pandwise.nl/herbouwwaarde/", "applicationCategory": "FinanceApplication", "operatingSystem": "Web", "inLanguage": "nl", "description": "Bereken gratis een indicatie van de herbouwwaarde van je woning met postcode en huisnummer. Inhoud en woningtype komen uit de BAG en 3D BAG. Indicatie, geen taxatie.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "publisher": {"@type": "Organization", "name": "PandWise", "url": "https://pandwise.nl/"}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+[hidden]{display:none!important}
+.wfoto{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:10px;margin:0 0 12px}
+.wfoto>div{position:relative;height:300px;border-radius:10px;overflow:hidden;background:#E9EEF3}
+.wfoto iframe,.wfoto img{width:100%;height:100%;border:0;display:block;object-fit:cover}
+.wfoto span{position:absolute;left:8px;bottom:8px;background:rgba(0,48,87,.85);color:#fff;font-size:12px;font-weight:600;padding:4px 8px;border-radius:5px}
+.wfoto .punt{position:absolute;left:50%;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:#E5A138;border:2px solid #fff;box-shadow:0 0 0 2px rgba(0,48,87,.6);padding:0}
+@media (max-width:700px){.wfoto{grid-template-columns:minmax(0,1fr)}.wfoto>div{height:220px}}
+:root{
+  --primary:#003057; --primary-2:#0A4A80; --accent:#E5A138; --accent-d:#c98a26;
+  --bg:#F3F6F9; --tekst:#1F2933; --tekst-l:#5B6773; --rand:#DDE4EB; --wit:#fff;
+  --ok:#1E7B3A; --ok-bg:#EAF6EE; --warn:#B26A00; --warn-bg:#FFF6E5; --rood:#B3261E; --err-bg:#FCEEEC; --info:#2F6FB5; --info-bg:#EAF2FB;
+  --head:"Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --font:"DM Sans", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --radius:12px; --shadow:0 1px 2px rgba(0,48,87,.06),0 6px 20px rgba(0,48,87,.06);
+  /* aliassen voor bestaande regels */
+  --groen:var(--ok); --groen-d:var(--ok); --groen-l:var(--ok-bg); --oranje:var(--accent); --oranje-l:var(--warn-bg);
+  --navy:var(--primary); --vlak:var(--bg);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:var(--font);color:var(--tekst);background:var(--vlak);font-size:15px;line-height:1.45}
+header{background:linear-gradient(135deg,#003057 0%,#0A4A80 100%);color:#fff}
+.hwrap{max-width:1180px;margin:0 auto;padding:30px 16px 26px;display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+.logo-ico{width:1.25em;height:1.25em;vertical-align:-.28em;margin-right:.32em;flex:none}.logo-w{color:#E5A138}.merk{color:#fff;text-decoration:none;display:block}.merknaam{display:block;font-family:var(--head);font-weight:800;font-size:28px;line-height:1.1;letter-spacing:-.01em}.merksub{display:block;margin-top:6px;font-size:14px;opacity:.85}
+.hoofdnav{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto}
+.navbtn{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:99px;padding:8px 16px;font-size:14px;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;min-height:38px}
+.navbtn:hover,.navbtn:focus-visible{background:rgba(255,255,255,.24);border-color:#fff;outline:none}
+.navbtn[aria-current=page]{background:var(--accent);border-color:var(--accent);color:var(--primary)}
+@media(max-width:560px){.hoofdnav{margin-left:0;width:100%}.navbtn{flex:1 1 auto}}
+.paginakop{background:#fff;border-bottom:1px solid var(--rand)}.hwrap2{max-width:1180px;margin:0 auto;padding:18px 16px 16px}.paginakop h1{font-family:var(--head);font-size:26px;margin:0;font-weight:800;color:var(--primary);letter-spacing:-.01em;line-height:1.15}.paginakop p{margin:6px 0 0;font-size:14.5px;color:var(--tekst-l);max-width:90ch}
+.logo svg{height:54px;width:auto;display:block}
+header h1{font-family:var(--head);font-size:28px;margin:0;font-weight:800;letter-spacing:-.01em;line-height:1.1}
+header p{margin:6px 0 0;font-size:14px;opacity:.85}
+
+.apiknop{flex:none;display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:999px;border:1.5px solid rgba(255,255,255,.55);color:#fff;text-decoration:none;font:700 14px var(--head)}
+.apiknop:hover{background:rgba(255,255,255,.12)}
+main{max-width:1180px;margin:0 auto;padding:16px;display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:900px){main{grid-template-columns:minmax(0,1fr)}}
+.kaart{background:var(--wit);border:1px solid var(--rand);border-radius:var(--radius);padding:18px 20px;margin-bottom:18px;box-shadow:var(--shadow)}
+.kaart.sec{border-left:5px solid var(--primary)}
+.kaart h2{font-family:var(--head);font-size:17px;font-weight:800;margin:0 0 12px;color:var(--primary);display:flex;align-items:center;gap:8px}
+.kaart h2 .nr{background:var(--primary);color:#fff;border-radius:50%;width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;font-size:13px;flex:none}
+.rij{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px}
+@media (max-width:480px){.rij{grid-template-columns:1fr}}
+label{display:block;font-size:13px;font-weight:600;margin-bottom:3px}
+.veld{min-width:0}
+input[type=text],input[type=number],input[type=tel],input[type=email],select{width:100%;padding:8px 10px;border:1px solid var(--rand);border-radius:7px;font:inherit;font-size:14px;background:#fff;color:var(--tekst)}
+input:focus,select:focus{outline:2px solid var(--primary-2);outline-offset:0;border-color:var(--primary-2)}
+.eenheid{position:relative}
+.eenheid input{padding-right:46px}
+.eenheid span{position:absolute;right:10px;top:50%;transform:translateY(-50%);font-size:12px;color:var(--tekst-l);pointer-events:none}
+.eenheid.euro input{padding-left:24px;padding-right:10px}
+.eenheid.euro span{left:10px;right:auto}
+.hint{font-size:12px;color:var(--tekst-l);margin-top:3px}
+.knop{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;border:2px solid var(--primary);border-radius:8px;padding:8px 16px;font:inherit;font-weight:700;font-size:14px;cursor:pointer;background:var(--primary);color:#fff}
+.knop:disabled{opacity:.6;cursor:wait}
+.knop:hover{filter:brightness(.95)}
+.knop.sec{background:#fff;color:var(--primary);border:2px solid var(--primary-2)}
+.knop.klein{min-height:32px;padding:4px 10px;font-size:12px}
+/* maatregelen */
+.mt{border:1px solid var(--rand);border-radius:8px;padding:10px 12px;margin-bottom:8px}
+.mt.aan{border-color:var(--primary-2);background:#f7fafc;border-left:4px solid var(--ok)}
+.mt-kop{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.mt-kop input[type=checkbox]{width:18px;height:18px;accent-color:var(--primary);flex:none}
+.mt-kop strong{flex:1;min-width:140px;font-size:14px}
+.badge{font-size:12px;padding:2px 8px;border-radius:20px;background:#fff;border:1px solid var(--rand);color:var(--tekst-l);white-space:nowrap}
+.badge.niet{border-color:var(--accent);color:var(--warn);background:var(--warn-bg)}
+.badge.bron{border-color:var(--info);color:var(--info);background:var(--info-bg)}
+.mt-body{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;margin-top:8px}
+.mt:not(.aan) .mt-body{display:none}
+@media (max-width:480px){.mt-body{grid-template-columns:1fr}}
+.waarsch{color:var(--warn);font-size:12px;grid-column:1/-1}
+details.inst summary{cursor:pointer;font-weight:700;color:var(--navy)}
+details.inst .rij{margin-top:10px}
+/* resultaten */
+.sticky{position:static}
+@media (max-width:900px){.sticky{position:static}}
+.tegels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.tegel{border-radius:8px;padding:12px;background:var(--vlak);border:1px solid var(--rand)}
+.tegel .lbl{font-size:12px;color:var(--tekst-l);font-weight:600}
+.tegel .val{font-family:var(--head);font-size:22px;font-weight:800;color:var(--primary);margin-top:2px;font-variant-numeric:tabular-nums}
+.tegel.pos{background:var(--groen-l);border-color:var(--groen)}
+.tegel.pos .val{color:var(--ok)}
+.tegel.neg{background:#fdecea;border-color:#f3b9b4}
+.tegel.neg .val{color:var(--rood)}
+.label-pijl{display:flex;align-items:center;gap:8px}
+.lbox{display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:28px;padding:0 8px;border-radius:4px;color:#fff;font-weight:800;font-size:16px}
+.tabelwrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--rand);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+th:first-child,td:first-child{text-align:left;white-space:normal}
+thead th{background:var(--navy);color:#fff;font-weight:600;font-size:12px}
+tfoot td{font-weight:800;border-top:2px solid var(--navy);border-bottom:0}
+.sub{display:block;font-size:12px;color:var(--tekst-l);font-weight:400}
+.fn{display:grid;grid-template-columns:1fr 1.25fr .9fr;gap:12px;align-items:stretch}.fn-kol{border:1px solid #DDE4EB;border-radius:10px;padding:12px 14px;background:#fff}.fn-kol h3{margin:0 0 6px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#5B6773}.fn-r{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid #EEF2F6;font-size:14px}.fn-r:last-child{border-bottom:0}.fn-r small{display:block;font-size:12px;color:#5B6773}.fn-r b{white-space:nowrap;font-variant-numeric:tabular-nums}.fn-r.min b{color:#1E7B3A}.fn-r.tot{border-top:2px solid #003057;border-bottom:0;margin-top:4px;padding-top:8px;font-weight:700;color:#003057}.fn-r.tot b{font-size:17px}.fn-len{display:flex;justify-content:space-between;gap:10px;align-items:center;background:#F3F6F9;border-radius:8px;padding:9px 11px;margin-top:8px;font-size:14px}.fn-len>div:first-child b{display:block;color:#003057;margin-bottom:3px}.fn-pil{display:inline-block;font-size:12px;font-weight:600;background:#fff;border:1px solid #DDE4EB;border-radius:99px;padding:1px 8px;margin:2px 4px 0 0;color:#1F2933}.fn-bed{text-align:right;white-space:nowrap}.fn-bed span{display:block;font-size:12px;color:#5B6773}.fn-bed b{font-size:17px;color:#003057}.fn-bed small{font-size:12px;font-weight:600}.fn-leeg{margin:8px 0 0;font-size:13px;color:#5B6773}.fn-uit{display:flex;flex-direction:column;gap:10px;border:0;padding:0;background:none}.fn-teg{flex:1;border:1px solid #DDE4EB;border-top:3px solid #003057;border-radius:10px;padding:10px 12px;background:#fff}.fn-teg small{display:block;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#5B6773}.fn-teg b{display:block;font-size:22px;color:#003057;margin-top:2px}@media(max-width:860px){.fn{grid-template-columns:1fr}.fn-uit{flex-direction:row}}@media(max-width:420px){.fn-uit{flex-direction:column}.fn-len{flex-direction:column;align-items:stretch}.fn-bed{text-align:left}}
+.gr{display:grid;grid-template-columns:1fr 1.5fr;gap:14px}.gr figure{margin:0;border:1px solid #DDE4EB;border-radius:10px;padding:12px 14px;background:#fff;position:relative}.gr figcaption{font-size:12px;letter-spacing:.06em;text-transform:uppercase;font-weight:700;color:#5B6773;margin-bottom:6px}.gr svg{display:block;width:100%;height:auto;overflow:visible}.gr text{font-family:inherit;fill:#1F2933}.gr .as{fill:#5B6773;font-size:12px}.gr .wd{font-weight:700;font-size:14px}.gr .nt{font-size:13px;color:#5B6773;margin:6px 0 0}.gr .nt b{color:#1F2933}.gr-tip{position:absolute;pointer-events:none;background:#fff;border:1px solid #DDE4EB;border-radius:8px;box-shadow:0 4px 14px rgba(0,48,87,.15);padding:6px 9px;font-size:12px;line-height:1.4;white-space:nowrap;z-index:2}.gr-tip b{color:#003057}.gr-leg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:#1F2933;margin:0 0 4px}.gr-leg i{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-right:5px}@media(max-width:860px){.gr{grid-template-columns:1fr}}
+.kv{display:grid;grid-template-columns:1fr auto;gap:4px 12px;font-size:14px}
+.kv div:nth-child(even){text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.kv .tot{border-top:1px solid var(--rand);padding-top:4px}
+.disclaimer{font-size:12px;color:var(--tekst-l);background:var(--warn-bg);border-left:4px solid var(--accent);padding:10px 12px;border-radius:6px}
+.disclaimer p{margin:0 0 6px}
+.disclaimer p:last-child{margin:0}
+.acties{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.adres-rij{display:grid;grid-template-columns:1.2fr .8fr .8fr auto;gap:10px;align-items:end}
+@media (max-width:560px){.adres-rij{grid-template-columns:1fr 1fr}.adres-rij .knop{grid-column:1/-1}}
+.woninginfo{margin-top:14px;display:none}
+.woninginfo.toon{display:block}
+.wi-kop{font-family:var(--head);font-weight:800;font-size:16px;color:var(--primary);margin-bottom:8px}
+.wi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.wi{background:var(--bg);border:1px solid var(--rand);border-radius:8px;padding:8px 10px}
+.wi .k{font-size:12px;color:var(--tekst-l);font-weight:600;text-transform:uppercase;letter-spacing:.03em}
+.wi .v{font-weight:700;font-size:15px;margin-top:2px}
+.wi .s{font-size:12px;color:var(--tekst-l)}
+.melding{font-size:13px;border-radius:8px;padding:8px 12px;margin-top:10px}
+.melding.info{background:var(--info-bg);color:#1d4f86}
+.melding.warn{background:var(--warn-bg);color:var(--warn)}
+.melding.ok{background:#E7F5EC;color:#14693A}
+.melding.err{background:var(--err-bg);color:var(--rood)}
+.links{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.links a{font-size:13px;font-weight:600;color:var(--primary-2)}
+.eyebrow{font-family:var(--head);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+footer{max-width:1180px;margin:0 auto;padding:0 16px 24px;font-size:12px;color:var(--tekst-l)}
+footer a{color:var(--primary-2);font-weight:600}
+</style>
+<style>
+.hb-keuze{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.hb-keuze button{background:#fff;color:#003057;border:1.5px solid #DDE4EB;border-radius:8px;padding:9px 12px;font:inherit;font-weight:600;cursor:pointer;min-height:44px}
+.hb-keuze button:hover{border-color:#003057}
+#hbFrame{display:block;width:100%;height:0;border:0}
+.hb-uitleg li{margin-bottom:6px}
+</style>
+</head>
+<body>
+<header>
+  <div class="hwrap kopbalk">
+    <a class="merk" href="/" aria-label="PandWise, naar de startpagina">
+      <span class="merknaam"><svg class="logo-ico" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect width="64" height="64" rx="14" fill="#fff"/><path d="M11 31.5 32 12l21 19.5V51a3 3 0 0 1-3 3H14a3 3 0 0 1-3-3z" fill="#003057"/><path d="M21.5 37.5l8 8L43.5 29" fill="none" stroke="#E5A138" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Pand<span class="logo-w">Wise</span></span>
+      <span class="merksub">Jouw complete woningdossier en woningwaarderapport</span>
+    </a>
+    <nav class="hoofdnav" aria-label="Hoofdmenu">
+      <a class="navbtn" id="navHome" href="/">Home</a>
+      <a class="navbtn" id="navBied" href="/?open=bied">Biedstrategie</a>
+      <a class="navbtn" id="navVerkoop" href="/?open=verkoop">Verkoopstrategie</a>
+      <a class="navbtn" href="/woning-verduurzamen/">Woning verduurzamen</a>
+      <a class="navbtn" href="/?open=adviseur">Voor adviseurs</a>
+      <a class="navbtn" href="/?open=over">Over ons</a>
+      <a class="navbtn" href="/?open=disclaimer">Disclaimer</a>
+    </nav>
+  </div>
+</header>
+<div class="paginakop"><div class="hwrap2">
+  <h1>Herbouwwaarde berekenen</h1>
+  <p>Vul postcode en huisnummer in. De inhoud en het woningtype komen uit de openbare registers (BAG en 3D BAG); daarna pas je aan wat anders is.</p>
+</div></div>
+
+<main>
+<section>
+  <div class="kaart sec" id="adresKaart">
+    <h2><span class="nr">1</span>Adres opzoeken</h2>
+    <form class="adres-rij" id="adresForm" autocomplete="off">
+      <div class="veld"><label for="aPc">Postcode</label><input type="text" id="aPc" placeholder="1234 AB" maxlength="7" autocapitalize="characters"></div>
+      <div class="veld"><label for="aHn">Huisnummer</label><input type="text" inputmode="numeric" id="aHn" placeholder="12" maxlength="5"></div>
+      <div class="veld"><label for="aTv">Toevoeging</label><input type="text" id="aTv" placeholder="A / bis" maxlength="6"></div>
+      <button type="submit" class="knop" id="aZoek">Bereken herbouwwaarde</button>
+    </form>
+    <p id="hbMeld" class="hint" role="status" aria-live="polite" style="margin:10px 0 0" hidden></p>
+    <div id="hbKeuze" class="hb-keuze"></div>
+  </div>
+
+  <div id="hbBlok" hidden style="margin:0 0 16px">
+    <iframe id="hbFrame" title="Herbouwwaarde van PandWise voor dit adres" referrerpolicy="same-origin"></iframe>
+    <p class="hint" style="margin:10px 0 0"><a id="hbDossier" href="/">Open het volledige woningdossier van dit adres</a></p>
+  </div>
+
+  <div class="kaart">
+    <h2>Zo werkt het</h2>
+    <ul class="hb-uitleg" style="margin:0;padding-left:18px">
+      <li>De inhoud in m³ komt uit de 3D BAG, het woningtype uit de BAG. Je past beide aan als het anders is.</li>
+      <li>Je kiest het afwerkingsniveau, losse bijgebouwen, het dak (schuin en plat) en toeslagen, en vult in wat herinrichting van de tuin kost.</li>
+      <li>De uitkomst kun je afdrukken of delen via e-mail of WhatsApp.</li>
+      <li><b>Appartement:</b> de Vereniging van Eigenaars stelt de herbouwwaarde vast en sluit een collectieve opstalverzekering af. PandWise berekent daar geen herbouwwaarde.</li>
+      <li><b>Monument of bijzonder pand:</b> een erkend opstaltaxateur moet de herbouwwaarde bepalen.</li>
+    </ul>
+    <p class="hint" style="margin:12px 0 0">Indicatie met richtprijzen per m³ (peil 2026), geen taxatie of advies. De herbouwwaardemeter of opgave van je eigen verzekeraar is leidend.</p>
+  </div>
+</section>
+</main>
+<footer>
+  <p>PandWise · Herbouwwaarde · Bronnen: Kadaster (BAG), PDOK, © 3DBAG by tudelft3d and 3DGI, CBS · Lettertypen via Google Fonts · <a href="../">Naar de woningcheck</a></p>
+</footer>
+
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i);};
+  var fr=$("hbFrame"), meld=$("hbMeld"), keuze=$("hbKeuze"), wacht=null;
+  function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+  function zeg(t,fout){ meld.hidden=!t; meld.textContent=t||""; meld.style.color=fout?"#B3261E":""; }
+  function toon(doc){
+    var tv=String(doc.huisletter||"")+String(doc.huisnummertoevoeging||"");
+    var hash="pc="+String(doc.postcode||"").replace(/\s/g,"")+"&hn="+doc.huisnummer+(tv?"&tv="+encodeURIComponent(tv):"");
+    keuze.innerHTML=""; fr.style.height="0"; $("hbBlok").hidden=false;
+    zeg("Gegevens ophalen voor "+String(doc.weergavenaam||"").replace(/\b(\d{4})([A-Z]{2})\b/,"$1 $2")+"… Dit duurt enkele seconden.");
+    $("hbDossier").href="/#"+hash;
+    try{ history.replaceState(null,"","#"+hash); }catch(e){}
+    fr.src="about:blank"; setTimeout(function(){ fr.src="/?embed=1&blok=herbouw&t="+Date.now()+"#"+hash; },30);
+    clearTimeout(wacht); wacht=setTimeout(function(){ if(fr.offsetHeight<60) zeg("Het ophalen duurt lang of is mislukt. Probeer het opnieuw, of open het volledige woningdossier.",true); },45000);
+  }
+  function zoek(pc,hn,tv){
+    pc=String(pc||"").replace(/\s/g,"").toUpperCase(); hn=String(hn||"").replace(/\D/g,""); tv=String(tv||"").replace(/[^0-9A-Za-z]/g,"");
+    keuze.innerHTML=""; $("hbBlok").hidden=true;
+    if(!/^\d{4}[A-Z]{2}$/.test(pc)||!hn){ zeg("Vul een postcode (1234 AB) en een huisnummer in.",true); return; }
+    zeg("Adres zoeken…"); $("aZoek").disabled=true;
+    var ctl=("AbortController" in window)?new AbortController():null; if(ctl) setTimeout(function(){ctl.abort();},15000);
+    fetch("https://api.pdok.nl/bzk/locatieserver/search/v3_1/free?q="+encodeURIComponent("postcode:"+pc+" AND huisnummer:"+hn)+"&fq=type:adres&rows=60&fl=weergavenaam,postcode,huisnummer,huisletter,huisnummertoevoeging",ctl?{signal:ctl.signal}:{})
+      .then(function(r){ if(!r.ok) throw new Error("http"); return r.json(); })
+      .then(function(j){ $("aZoek").disabled=false;
+        var docs=((j.response||{}).docs||[]).filter(function(d){return String(d.huisnummer)===hn;});
+        if(!docs.length){ zeg("Geen adres gevonden voor "+pc+" "+hn+". Controleer postcode en huisnummer.",true); return; }
+        var sl=function(d){return (String(d.huisletter||"")+String(d.huisnummertoevoeging||"")).toUpperCase();};
+        var raak=docs.filter(function(d){return sl(d)===tv.toUpperCase();});
+        if(raak.length){ toon(raak[0]); return; }
+        if(docs.length===1&&!tv){ toon(docs[0]); return; }
+        zeg(tv?"Deze toevoeging bestaat niet op dit huisnummer. Kies het juiste adres:":"Er zijn meerdere adressen op dit huisnummer. Kies het juiste adres:");
+        docs.sort(function(a,b){return sl(a)<sl(b)?-1:1;});
+        keuze.innerHTML=docs.map(function(d,i){return '<button type="button" data-i="'+i+'">'+esc(String(d.weergavenaam||"").replace(/\b(\d{4})([A-Z]{2})\b/,"$1 $2"))+'</button>';}).join("");
+        keuze.onclick=function(e){ var b=e.target.closest("button"); if(!b) return; var d=docs[+b.dataset.i]; $("aTv").value=String(d.huisletter||"")+String(d.huisnummertoevoeging||""); toon(d); };
+      })
+      .catch(function(){ $("aZoek").disabled=false; zeg("Het adres opzoeken lukt nu niet. Probeer het over een moment opnieuw.",true); });
+  }
+  $("adresForm").addEventListener("submit",function(e){ e.preventDefault(); zoek($("aPc").value,$("aHn").value,$("aTv").value); });
+  window.addEventListener("message",function(e){
+    if(e.origin!==location.origin||e.source!==fr.contentWindow||!e.data||e.data.pandwise!=="hoogte") return;
+    var h=Math.max(0,Math.min(9000,+e.data.h||0)); if(h<60) return;
+    fr.style.height=h+"px"; zeg(""); clearTimeout(wacht);
+  });
+  try{ var P=new URLSearchParams((location.hash||"").replace(/^#/,"")||location.search.replace(/^\?/,""));
+    var pc=P.get("pc")||P.get("postcode"), hn=P.get("hn")||P.get("huisnummer"), tv=P.get("tv")||P.get("toevoeging")||"";
+    if(pc&&hn){ $("aPc").value=String(pc).replace(/^(\d{4})\s*([A-Za-z]{2})$/,"$1 $2").toUpperCase(); $("aHn").value=hn; $("aTv").value=tv; zoek(pc,hn,tv); }
+  }catch(e){}
+})();
+</script>
+</body>
+</html>
