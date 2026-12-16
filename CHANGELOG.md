@@ -2,6 +2,9 @@
 
 Ontstaan uit de oorspronkelijke README (28 november 2026). Nieuwste versie bovenaan. De huidige werking staat in [README.md](README.md); constanten van het waardemodel staan in `INDIC` in `index.html`.
 
+### 2.85.9
+- Herbouwwaarde: het type woning is ook te kiezen in het uitkomstblok.
+
 ### 2.85.8
 - Voettekst: uitleg hoe je met postcode en huisnummer in het webadres direct een dossier opent.
 - Startpagina: "Energielabel aanvragen" staat bij de Diensten en in de voettekst, met een link naar het aanvraagformulier.
