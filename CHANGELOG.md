@@ -2,6 +2,9 @@
 
 Ontstaan uit de oorspronkelijke README (28 november 2026). Nieuwste versie bovenaan. De huidige werking staat in [README.md](README.md); constanten van het waardemodel staan in `INDIC` in `index.html`.
 
+### 2.86.1
+- Herbouwwaarde in het dossier: geen berekening bij appartementen (VvE) en bij monumenten of bijzondere panden (erkend opstaltaxateur).
+
 ### 2.86.0
 - Dossier: blok Herbouwwaarde met de knop "Bereken herbouwwaarde"; rekent met inhoud, woningtype, afwerking, bijgebouwen en toeslagen.
 
