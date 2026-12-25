@@ -1018,7 +1018,7 @@
       <a class="hulp-blok" href="bezichtiging.html"><b>Bezichtigingschecklist</b><span>Waar let je op bij een bezichtiging, afgestemd op bouwjaar en woningtype.</span></a>
       <a class="hulp-blok" href="woz-waarde.html"><b>WOZ-waarde opzoeken</b><span>Het verloop per jaar, per m² en naast het gemiddelde van de buurt.</span></a>
       <a class="hulp-blok" href="kalender.html"><b>Jaarkalender onderhoud</b><span>Klussen per maand, afvinken en in je eigen agenda zetten.</span></a>
-      <a class="hulp-blok" href="#herbouw" data-naarherb><b>Herbouwwaarde</b><span>Vul een adres in en bereken in het dossier wat herbouw van de woning kost, voor de opstalverzekering.</span></a>
+      <a class="hulp-blok" href="herbouwwaarde/"><b>Herbouwwaarde</b><span>Vul postcode en huisnummer in en bereken wat herbouw van de woning kost, voor de opstalverzekering.</span></a>
       <a class="hulp-blok" href="inboedel.html"><b>Inboedelwaarde</b><span>Indicatie van de waarde van je inboedel met de puntenmethode.</span></a>
       <a class="hulp-blok" href="vastleggen.html"><b>Inboedel vastleggen</b><span>Eén lijst van je spullen met prijs, staat, foto's en bonnen.</span></a>
       <a class="hulp-blok" href="dagwaarde.html"><b>Dagwaarde</b><span>Wat je spullen nu nog waard zijn: nieuwwaarde min afschrijving.</span></a>
@@ -4763,7 +4763,7 @@ document.addEventListener('input',e=>{
 });
 
 bronReset();
-const MODEL_VERSIE = '2.87.4'; const MODEL_DATUM = '2026-12-01';
+const MODEL_VERSIE = '2.87.5'; const MODEL_DATUM = '2026-12-01';
 function maakDeelLink(adres, vraagprijs, status, datum) {
   const p=new URLSearchParams(); if(adres) p.set('q',adres); if(vraagprijs) p.set('vp',String(Math.round(vraagprijs))); if(status) p.set('st',status); if(datum) p.set('dt',datum);
   return location.pathname+'#'+p.toString(); }

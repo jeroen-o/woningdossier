@@ -2,6 +2,9 @@
 
 Ontstaan uit de oorspronkelijke README (28 november 2026). Nieuwste versie bovenaan. De huidige werking staat in [README.md](README.md); constanten van het waardemodel staan in `INDIC` in `index.html`.
 
+### 2.87.5
+- Startpagina: het blok Herbouwwaarde opent de losse pagina /herbouwwaarde/.
+
 ### 2.87.4
 - Herbouwwaarde: bij een rijksmonument op of naast het adres vraagt het blok eerst of de woning zelf het monument is; bij een rijksbeschermd stads- of dorpsgezicht staat een waarschuwing in de uitkomst, het rapport en de gedeelde tekst.
 - Woning verduurzamen: waarschuwing bij een beschermd gezicht of een rijksmonument op of naast het adres, vanuit het dossier en na zelf zoeken.
